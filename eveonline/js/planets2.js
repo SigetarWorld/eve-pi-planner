@@ -117,7 +117,7 @@
         if (!accountsEl) { dst.innerHTML = '<p style="color:var(--text-dim);padding:1rem;">Карточек нет.</p>'; return; }
 
         var cards = accountsEl.querySelectorAll('.card > .uv');
-        if (!cards.length) { dst.innerHTML = '<p style="color:var(--text-dim);padding:1rem;">Карточек нет — добавьте персонажа выше.</p>'; return; }
+        if (!cards.length) { dst.innerHTML = '<p style="color:var(--text-dim);padding:1rem;">Карточек нет — подключите персонажа через «LOG IN with EVE Online», карточка появится сама.</p>'; return; }
 
         /* Собираем карточки в массив для сортировки по группам */
         var cardArr = [];

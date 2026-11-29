@@ -6340,3 +6340,8 @@ main { z-index: auto; }
 .wh-mine-total .st-name { font-weight: 600; }
 .wh-mine-total-sub { display: block; font-size: 0.72rem; font-weight: 400; color: var(--text-dim); white-space: nowrap; }
 .wh-mine-total-sub .uv-sep { margin: 0 0.3em; }
+
+/* Верх вкладки «Планеты» без строк «Регион» и «Персонаж» (карточки добавляются сами):
+   панели ниже — меньше внутренние отступы */
+.planets-top-controls { padding: 0.45rem 0.6rem; justify-content: center; }
+.planets-top > .eve-roster { padding-top: 0.3rem; padding-bottom: 0.3rem; }

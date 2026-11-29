@@ -2060,7 +2060,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '29.11.2026 21:30';
+const APP_BUILD = '29.11.2026 21:45';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -4096,7 +4096,7 @@ document.addEventListener('keydown', (event) => {
 
 function refreshAccounts() {
     const count = accounts.querySelectorAll('.card, .card-slot').length;
-    accountCounter.textContent = `Карточек: ${count}`;
+    if (accountCounter) accountCounter.textContent = `Карточек: ${count}`;
     cardsHint.hidden = count > 0;
     updateStats();
 }
@@ -5486,27 +5486,20 @@ function lineWithRoom() {
     }) || addAccount('', false);
 }
 
-function tryAddPilot() {
-    const name = pilotNew.value.trim();
-    if (!name || cardNamesTaken().has(name.toLowerCase())) {
-        pilotNew.classList.add('ct-invalid');
-        pilotNew.focus();
-        refreshPilotSelects();
-        return;
-    }
+/* Карточка персонажа: подбирается по его колониям в EVE (pickCardForCharacter)
+   и ставится в первый ряд, где есть место. auto — добавлена сама (вход
+   персонажа): окно редактирования не открываем, карточка сразу в просмотре. */
+function addPilotCard(name, auto) {
     const char = (typeof eveChars === 'function' ? eveChars() : [])
         .find((c) => (c.characterName || '').toLowerCase() === name.toLowerCase());
-    pilotNewAdd.disabled = true;
-    pilotNewAdd.dataset.busy = '1';
-    pilotNew.disabled = true;
-    pickCardForCharacter(char).then(({ level, saved, note, issues }) => {
-        delete pilotNewAdd.dataset.busy;
+    return pickCardForCharacter(char).then(({ level, saved, note, issues }) => {
+        if (cardNamesTaken().has(name.toLowerCase())) return;      // пока ждали EVE, карточка уже появилась
         const line = lineWithRoom();
         if (addCard(line, name, saved, level)) {
             const card = line.querySelector('[data-role="cards"]').lastElementChild;
             const all = (issues || (saved ? [] : [{ text: note }])).concat(cardFillIssues(card, saved));
             if (isMixLevel(card.dataset.level)) {
-                if (all.length) openCardEditor(card, all, { isNew: true });
+                if (all.length && !auto) openCardEditor(card, all, { isNew: true });
                 else {
                     setCardView(card, true);
                     saveAccounts();
@@ -5516,12 +5509,59 @@ function tryAddPilot() {
         refreshLine(line);
         refreshAccounts();
         refreshPilotSelects();
+    });
+}
+
+function tryAddPilot() {
+    if (!pilotNew) return;
+    const name = pilotNew.value.trim();
+    if (!name || cardNamesTaken().has(name.toLowerCase())) {
+        pilotNew.classList.add('ct-invalid');
+        pilotNew.focus();
+        refreshPilotSelects();
+        return;
+    }
+    pilotNewAdd.disabled = true;
+    pilotNewAdd.dataset.busy = '1';
+    pilotNew.disabled = true;
+    addPilotCard(name, false).then(() => {
+        delete pilotNewAdd.dataset.busy;
+        refreshPilotSelects();
         if (!cardEditor) pilotNew.focus();
     });
 }
 
-pilotNewAdd.addEventListener('click', tryAddPilot);
-pilotNew.addEventListener('change', () => pilotNew.classList.remove('ct-invalid'));
+if (pilotNewAdd) pilotNewAdd.addEventListener('click', tryAddPilot);
+if (pilotNew) pilotNew.addEventListener('change', () => pilotNew.classList.remove('ct-invalid'));
+
+/* ---- Карточки добавляются сами ----
+   Каждый персонаж, подключённый через «LOG IN with EVE Online», один раз
+   получает карточку. Кого уже обработали — помним в браузере
+   (AUTO_CARDS_KEY, по characterId): удалённая карточка сама не вернётся,
+   её возвращает «Восстановить карточку». */
+const AUTO_CARDS_KEY = 'evepi.cards.auto';
+let autoCardsReady = false;          // ряды карточек уже прочитаны из хранилища
+let autoCardsBusy = false;
+async function autoAddCards() {
+    if (!autoCardsReady || autoCardsBusy || reloadingAccounts) return;
+    const chars = typeof eveChars === 'function' ? eveChars() : [];
+    const done = new Set((store.get(AUTO_CARDS_KEY, []) || []).map(String));
+    const todo = chars.filter((c) => c.characterId && c.characterName && !done.has(String(c.characterId)));
+    if (!todo.length) return;
+    autoCardsBusy = true;
+    try {
+        todo.forEach((c) => done.add(String(c.characterId)));
+        store.set(AUTO_CARDS_KEY, Array.from(done));
+        const taken = cardNamesTaken();
+        for (const c of todo) {
+            if (taken.has(c.characterName.toLowerCase())) continue;
+            // eslint-disable-next-line no-await-in-loop
+            await addPilotCard(c.characterName, true);
+        }
+    } finally {
+        autoCardsBusy = false;
+    }
+}
 
 /* ---- Перетаскивание карточек ----
    Карточку тянут за шапку. Бросить можно в любой ряд, где меньше трёх
@@ -5653,6 +5693,9 @@ refreshAccounts();
 }
 
 loadAccountsFromStore();
+autoCardsReady = true;
+refreshRestoreBtn();
+setTimeout(autoAddCards, 0);
 refreshRestoreBtn();
 
 /* Карта региона (js/calculator.js) пишет колонии прямо в карточки —
@@ -5716,6 +5759,7 @@ function renderEveAuth(message) {
     eveHint.textContent = message || '';
     renderEveRoster(list);
     refreshPilotSelects();
+    autoAddCards();
     eveIskRefresh();
 }
 
