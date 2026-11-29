@@ -2060,7 +2060,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '29.11.2026 20:50';
+const APP_BUILD = '29.11.2026 21:00';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -3738,7 +3738,12 @@ function warehouseHtml(owners) {
    Те же числа, что на карточках персонажей: колонии из плана карточки,
    по каждой — её товар и всё дерево под ним (входы рецепта, у P1 — P0),
    количество — запас в колонии на «сейчас» (viewStockOf, как в карточке).
-   Строки — товары по уровням P4…P0, столбец на карточку, «Всего». */
+   Строки — товары по уровням P4…P0, столбец на карточку, «Всего».
+   Фильтры — как над сводной таблицей: кнопки [P0]…[P4] сворачивают уровень,
+   список персонажей, торговый хаб (общий со сводной) — объём и ISK. */
+const mineFilter = { tiers: new Set(), owner: '' };
+let mineCols = [];
+
 async function renderMining() {
     const box = document.getElementById('wh-mine');
     const cards = Array.from(document.querySelectorAll('#accounts .card[data-name]'));
@@ -3748,7 +3753,7 @@ async function renderMining() {
     }
     box.innerHTML = '<p class="evt-dim">Считаю по карточкам…</p>';
     const chars = typeof eveChars === 'function' ? eveChars() : [];
-    const cols = await Promise.all(cards.map(async (card) => {
+    mineCols = await Promise.all(cards.map(async (card) => {
         const name = card.dataset.name;
         // колонии и товары — ровно как в карточке (её дерево)
         const tmp = document.createElement('div');
@@ -3770,34 +3775,106 @@ async function renderMining() {
         const char = chars.find((c) => (c.characterName || '').toLowerCase() === name.toLowerCase());
         return { name, char, qty, linked: !!stocks };
     }));
-    if (box.hidden) return;                       // пока считалось, ушли на другую вкладку
+    if (mineFilter.owner && !mineCols.some((c) => c.name === mineFilter.owner)) mineFilter.owner = '';
+    mineRedraw();
+}
+
+// Перерисовать таблицу; цены хаба догружаются и таблица обновляется ещё раз
+function mineRedraw() {
+    const box = document.getElementById('wh-mine');
+    if (!box || box.hidden) return;
+    box.innerHTML = mineHtml();
+    const hub = whHub();
+    const names = uniqValues(mineCols.flatMap((c) => Array.from(c.qty.keys())));
+    whLoadPrices(names, hub).then(() => {
+        if (hub === whHub() && !box.hidden) box.innerHTML = mineHtml();
+    });
+}
+
+function mineHtml() {
+    const cols = mineFilter.owner ? mineCols.filter((c) => c.name === mineFilter.owner) : mineCols;
     const names = uniqValues(cols.flatMap((c) => Array.from(c.qty.keys())));
     const many = cols.length > 1;
     const fmt = (n) => (n === null || n === undefined ? '—' : n ? n.toLocaleString('ru-RU') : '0');
+    const on = (t) => !mineFilter.tiers.has(t);
     const head = cols.map((c) => `<th scope="col" class="wh-col wh-col-owner"><span class="wh-col-in">${c.char ? whAvaHtml({ kind: 'char', char: c.char }) : ''}<span class="wh-col-name">${escapeHtml(c.name)}</span></span></th>`).join('');
     const span = cols.length + (many ? 2 : 1);
+    let sumVol = 0;
+    let sumIsk = 0;
+    let pricePending = false;
     const rows = [4, 3, 2, 1, 0].map((tier) => {
         const list = names.filter((n) => piTierOf(n) === tier).sort((a, b) => a.localeCompare(b));
         if (!list.length) return '';
-        let tierSum = 0;
+        const open = on(tier);
+        let tierQty = 0;
+        let tierVol = 0;
+        let tierIsk = 0;
         const body = list.map((n) => {
             const qs = cols.map((c) => (c.qty.has(n) ? c.qty.get(n) : undefined));
             const q = qs.reduce((a, b) => a + (b || 0), 0);
-            tierSum += q;
-            return `<tr class="wh-row"><th scope="row" class="st-name"><span class="st-name-inner">${iconFor(n) || ''}<span lang="en">${escapeHtml(n)}</span></span></th>`
+            const price = whPriceOf(n);
+            if (price === undefined) pricePending = true;
+            tierQty += q;
+            tierVol += whVolOf(n, q);
+            tierIsk += price ? price * q : 0;
+            return `<tr class="wh-row"${open ? '' : ' data-collapsed="1"'}><th scope="row" class="st-name"><span class="st-name-inner">${iconFor(n) || ''}<span lang="en">${escapeHtml(n)}</span></span></th>`
                 + qs.map((x) => `<td class="wh-n">${x === undefined ? '' : fmt(x)}</td>`).join('')
                 + (many ? `<td class="wh-n wh-sum">${fmt(q)}</td>` : '') + '</tr>';
         }).join('');
-        return `<tr class="wh-tier"><th colspan="${span}" scope="rowgroup"><span class="wh-tier-head">${tierBadgeHtml(`P${tier}`)}<span class="wh-tier-sum">${fmt(tierSum)} шт</span></span></th></tr>${body}`;
+        if (open) {
+            sumVol += tierVol;
+            sumIsk += tierIsk;
+        }
+        return `<tr class="wh-tier"><th colspan="${span}" scope="rowgroup">
+                <button type="button" class="wh-tier-head" data-role="wh-m-tier" data-tier="${tier}" aria-expanded="${open}" title="${open ? 'Свернуть' : 'Развернуть'} P${tier}">
+                    <span class="wh-arrow" aria-hidden="true">${open ? '▾' : '▸'}</span>${tierBadgeHtml(`P${tier}`)}
+                    <span class="wh-tier-sum">${whFmt(tierQty) || 0} шт<span class="uv-sep">·</span>${whFmtM3(tierVol)}<span class="uv-sep">·</span>${whFmtIsk(tierIsk) || '…'}</span>
+                </button></th></tr>${body}`;
     }).join('');
+    const tierBtns = [0, 1, 2, 3, 4].map((t) => `<button type="button" class="ct-tier ct-tier-p${t} uv-tier" data-role="wh-m-tier" data-tier="${t}"
+        aria-pressed="${on(t)}" title="${on(t) ? 'Свернуть' : 'Развернуть'} P${t}">P${t}</button>`).join('');
+    const opts = ['<option value="">Все персонажи</option>']
+        .concat(mineCols.map((c) => `<option value="${escapeHtml(c.name)}"${c.name === mineFilter.owner ? ' selected' : ''}>${escapeHtml(c.name)}</option>`)).join('');
+    const hub = whHub();
+    const hubs = typeof PI_PRICE_HUBS !== 'undefined' ? PI_PRICE_HUBS : [];
+    const hubSel = hubs.length ? `<label class="wh-hub"><span class="chain-bar-label">Торговый хаб</span>
+            <select class="ct-input wh-hub-sel" data-role="wh-m-hub" aria-label="Торговый хаб">${hubs.map((h) => `<option value="${escapeHtml(h.name)}"${hub && h.name === hub.name ? ' selected' : ''}>${escapeHtml(h.name)}</option>`).join('')}</select></label>` : '';
     const offline = cols.filter((c) => !c.linked).map((c) => escapeHtml(c.name));
-    box.innerHTML = (rows ? `<div class="st-scroll"><table class="stats-p1 wh-table wh-mine-table">
+    return `<div class="wh-filters">
+            <span class="uv-tiers wh-tiers" role="group" aria-label="Уровни">${tierBtns}</span>
+            <select class="ct-input wh-owner-sel" data-role="wh-m-owner" aria-label="Персонаж">${opts}</select>
+            ${hubSel}
+        </div>`
+        + (rows ? `<div class="st-scroll"><table class="stats-p1 wh-table wh-mine-table">
             <thead><tr><th scope="col" class="st-name">Товар</th>${head}${many ? '<th scope="col" class="wh-col">Всего</th>' : ''}</tr></thead>
             <tbody>${rows}</tbody>
+            <tfoot><tr><th scope="row" class="st-name">Итого</th><td colspan="${span - 1}" class="wh-total">${whFmtM3(sumVol)}<span class="uv-sep">·</span>${whFmtIsk(sumIsk) || '0 ISK'}${pricePending ? ' …' : ''}</td></tr></tfoot>
         </table></div>` : '<p class="evt-dim">В карточках нет колоний</p>')
         + (offline.length ? `<ul class="wh-mine-notes"><li>Не подключены к EVE (числа «—»): ${offline.join(', ')}</li></ul>` : '')
         + '<p class="evt-dim wh-mine-hint">Числа — как на карточках: запас товара в колониях на сейчас.</p>';
 }
+
+// Фильтры «Текущей добычи» — свои (data-role wh-m-*), чтобы не трогать сводную
+document.addEventListener('click', (event) => {
+    const t = event.target.closest && event.target.closest('[data-role="wh-m-tier"]');
+    if (!t) return;
+    const tier = Number(t.dataset.tier);
+    if (mineFilter.tiers.has(tier)) mineFilter.tiers.delete(tier);
+    else mineFilter.tiers.add(tier);
+    mineRedraw();
+});
+document.addEventListener('change', (event) => {
+    const hubSel = event.target.closest && event.target.closest('[data-role="wh-m-hub"]');
+    if (hubSel) {
+        try { localStorage.setItem(typeof PI_HUB_STORAGE !== 'undefined' ? PI_HUB_STORAGE : 'eve-pi-hub', hubSel.value); } catch (e) { /* без памяти */ }
+        mineRedraw();
+        return;
+    }
+    const sel = event.target.closest && event.target.closest('[data-role="wh-m-owner"]');
+    if (!sel) return;
+    mineFilter.owner = sel.value;
+    mineRedraw();
+});
 
 async function renderWarehouse() {
     const body = document.getElementById('wh-body');
