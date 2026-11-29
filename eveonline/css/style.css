@@ -6331,3 +6331,8 @@ main { z-index: auto; }
 .wh-mine-table .wh-mine-day { color: hsl(var(--primary)); }
 .wh-mine-notes { margin: 0.75rem 0 0; padding-left: 1.1rem; font-size: 13px; color: hsl(var(--warning)); }
 .wh-mine-hint { margin-top: 0.6rem; font-size: 12px; }
+
+/* «Текущая добыча» — тот же вид, что у сводной: значки [P0]…[P4] как на карточках, всё по центру */
+.uv.wh-mine-box { background: none; border: 0; font-size: inherit; }
+.uv.wh-mine-box > .wh-filters { justify-content: center; }
+.uv.wh-mine-box .wh-mine-notes, .uv.wh-mine-box .wh-mine-hint { text-align: center; list-style: none; padding-left: 0; }

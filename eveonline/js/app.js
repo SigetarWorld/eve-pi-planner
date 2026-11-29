@@ -2060,7 +2060,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '29.11.2026 21:00';
+const APP_BUILD = '29.11.2026 21:10';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -3840,18 +3840,18 @@ function mineHtml() {
     const hubSel = hubs.length ? `<label class="wh-hub"><span class="chain-bar-label">Торговый хаб</span>
             <select class="ct-input wh-hub-sel" data-role="wh-m-hub" aria-label="Торговый хаб">${hubs.map((h) => `<option value="${escapeHtml(h.name)}"${hub && h.name === hub.name ? ' selected' : ''}>${escapeHtml(h.name)}</option>`).join('')}</select></label>` : '';
     const offline = cols.filter((c) => !c.linked).map((c) => escapeHtml(c.name));
-    return `<div class="wh-filters">
+    return `<div class="uv wh-mine-box"><div class="wh-filters">
             <span class="uv-tiers wh-tiers" role="group" aria-label="Уровни">${tierBtns}</span>
             <select class="ct-input wh-owner-sel" data-role="wh-m-owner" aria-label="Персонаж">${opts}</select>
             ${hubSel}
         </div>`
-        + (rows ? `<div class="st-scroll"><table class="stats-p1 wh-table wh-mine-table">
+        + (rows ? `<div class="wh-sum-row"><div class="st-scroll"><table class="stats-p1 wh-table wh-mine-table">
             <thead><tr><th scope="col" class="st-name">Товар</th>${head}${many ? '<th scope="col" class="wh-col">Всего</th>' : ''}</tr></thead>
             <tbody>${rows}</tbody>
             <tfoot><tr><th scope="row" class="st-name">Итого</th><td colspan="${span - 1}" class="wh-total">${whFmtM3(sumVol)}<span class="uv-sep">·</span>${whFmtIsk(sumIsk) || '0 ISK'}${pricePending ? ' …' : ''}</td></tr></tfoot>
-        </table></div>` : '<p class="evt-dim">В карточках нет колоний</p>')
+        </table></div></div>` : '<p class="evt-dim">В карточках нет колоний</p>')
         + (offline.length ? `<ul class="wh-mine-notes"><li>Не подключены к EVE (числа «—»): ${offline.join(', ')}</li></ul>` : '')
-        + '<p class="evt-dim wh-mine-hint">Числа — как на карточках: запас товара в колониях на сейчас.</p>';
+        + '<p class="evt-dim wh-mine-hint">Числа — как на карточках: запас товара в колониях на сейчас.</p></div>';
 }
 
 // Фильтры «Текущей добычи» — свои (data-role wh-m-*), чтобы не трогать сводную
