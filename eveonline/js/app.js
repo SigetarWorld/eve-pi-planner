@@ -2060,7 +2060,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '29.11.2026 21:10';
+const APP_BUILD = '29.11.2026 21:20';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -3736,8 +3736,8 @@ function warehouseHtml(owners) {
 
 /* ---- «Текущая добыча» (окно «Планетарный склад») ----
    Те же числа, что на карточках персонажей: колонии из плана карточки,
-   по каждой — её товар и всё дерево под ним (входы рецепта, у P1 — P0),
-   количество — запас в колонии на «сейчас» (viewStockOf, как в карточке).
+   по каждой — её главный товар (и товары уровней, включённых кнопками на
+   карточке), количество — запас в колонии на «сейчас» (viewStockOf).
    Строки — товары по уровням P4…P0, столбец на карточку, «Всего».
    Фильтры — как над сводной таблицей: кнопки [P0]…[P4] сворачивают уровень,
    список персонажей, торговый хаб (общий со сводной) — объём и ISK. */
@@ -3758,9 +3758,17 @@ async function renderMining() {
         // колонии и товары — ровно как в карточке (её дерево)
         const tmp = document.createElement('div');
         tmp.innerHTML = cardViewHtml(card);
+        /* Только то, что карточка показывает: главный товар колонии и товары
+           уровней, включённых кнопками [P0]…[P4] на самой карточке. Ветки
+           дерева (из чего делается) не берём — у колонии P4 в них P1/P2,
+           которых в карточке не видно. */
+        const shown = viewShownOf(card);
         const colonies = Array.from(tmp.querySelectorAll('.uv-colony')).map((col) => ({
             planet: col.dataset.planet,
-            items: uniqValues(Array.from(col.querySelectorAll('[data-qty]')).map((el) => el.dataset.qty))
+            items: uniqValues([col.dataset.prod].concat(Array.from(col.querySelectorAll('.uv-node'))
+                .filter((node) => shown.has(node.dataset.tier))
+                .map((node) => { const q = node.querySelector(':scope > .uv-line [data-qty]'); return q ? q.dataset.qty : ''; }))
+                .filter(Boolean))
         }));
         const stocks = await viewStockOf(name);
         const qty = new Map();
