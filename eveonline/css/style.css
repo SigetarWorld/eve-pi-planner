@@ -6345,3 +6345,7 @@ main { z-index: auto; }
    панели ниже — меньше внутренние отступы */
 .planets-top-controls { padding: 0.45rem 0.6rem; justify-content: center; }
 .planets-top > .eve-roster { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+
+/* Вкладка «Планеты» без общей рамки: панели и карточки сразу на фоне страницы — больше места */
+#planets.tab-content { padding: 0; background: none; border: 0; box-shadow: none; }
+#planets.tab-content::before, #planets.tab-content::after { content: none; }
