@@ -6320,3 +6320,9 @@ input.eve-plex-input {
     transform: translate(-50%, 0);
     pointer-events: auto;
 }
+
+/* Окна (Статистика, Планетарный склад, доход за 7 дней…) — поверх общей шапки сайта.
+   Общий main — отдельный слой (z-index: 1), и окна внутри него не могли подняться
+   выше шапки (z-index: 60); здесь main слоем не делаем. */
+main { z-index: auto; }
+.ct-modal { z-index: 200; }
