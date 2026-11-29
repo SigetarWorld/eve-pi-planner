@@ -2060,7 +2060,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '29.11.2026 20:40';
+const APP_BUILD = '29.11.2026 20:50';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -3735,72 +3735,68 @@ function warehouseHtml(owners) {
 }
 
 /* ---- «Текущая добыча» (окно «Планетарный склад») ----
-   Сводная таблица: что сейчас добывают экстракторы всех персонажей —
-   ресурс P0 × персонаж, штук в час, «Всего» и в сутки. Считаются только
-   работающие экстракторы (программа ещё не кончилась); скорость — из EVE:
-   qty_per_cycle за cycle_time секунд. Остановленные — строкой под таблицей. */
+   Те же числа, что на карточках персонажей: колонии из плана карточки,
+   по каждой — её товар и всё дерево под ним (входы рецепта, у P1 — P0),
+   количество — запас в колонии на «сейчас» (viewStockOf, как в карточке).
+   Строки — товары по уровням P4…P0, столбец на карточку, «Всего». */
 async function renderMining() {
     const box = document.getElementById('wh-mine');
-    const chars = typeof eveChars === 'function' ? eveChars() : [];
-    if (!chars.length) {
-        box.innerHTML = '<p class="evt-dim">Подключите персонажей через «LOG IN with EVE Online»</p>';
+    const cards = Array.from(document.querySelectorAll('#accounts .card[data-name]'));
+    if (!cards.length) {
+        box.innerHTML = '<p class="evt-dim">Карточек нет — добавьте персонажа на вкладке «Планеты»</p>';
         return;
     }
-    box.innerHTML = '<p class="evt-dim">Загрузка добычи из EVE…</p>';
-    const now = Date.now();
-    const per = await Promise.all(chars.map(async (char) => {
-        const rate = new Map();
-        let active = 0;
-        let stopped = 0;
-        try {
-            const data = await loadEveTest(char);
-            data.details.forEach(({ layout }) => (layout.pins || []).forEach((p) => {
-                const ex = p.extractor_details;
-                if (!ex || !ex.product_type_id) return;
-                const exp = p.expiry_time ? new Date(p.expiry_time).getTime() : 0;
-                if (!(exp > now) || !(ex.cycle_time > 0) || !(ex.qty_per_cycle > 0)) {
-                    stopped += 1;
-                    return;
-                }
-                active += 1;
-                const name = PI_NAME_BY_ID.get(ex.product_type_id) || `#${ex.product_type_id}`;
-                rate.set(name, (rate.get(name) || 0) + ex.qty_per_cycle * 3600 / ex.cycle_time);
-            }));
-            return { char, rate, active, stopped };
-        } catch (e) {
-            return { char, rate, active, stopped, error: e.message };
-        }
+    box.innerHTML = '<p class="evt-dim">Считаю по карточкам…</p>';
+    const chars = typeof eveChars === 'function' ? eveChars() : [];
+    const cols = await Promise.all(cards.map(async (card) => {
+        const name = card.dataset.name;
+        // колонии и товары — ровно как в карточке (её дерево)
+        const tmp = document.createElement('div');
+        tmp.innerHTML = cardViewHtml(card);
+        const colonies = Array.from(tmp.querySelectorAll('.uv-colony')).map((col) => ({
+            planet: col.dataset.planet,
+            items: uniqValues(Array.from(col.querySelectorAll('[data-qty]')).map((el) => el.dataset.qty))
+        }));
+        const stocks = await viewStockOf(name);
+        const qty = new Map();
+        colonies.forEach((c) => {
+            const data = stocks && stocks.get(c.planet);
+            c.items.forEach((item) => {
+                const n = data ? Math.floor(data.stock.get(item) || 0) : null;
+                if (n === null) { if (!qty.has(item)) qty.set(item, null); return; }
+                qty.set(item, (qty.get(item) || 0) + n);
+            });
+        });
+        const char = chars.find((c) => (c.characterName || '').toLowerCase() === name.toLowerCase());
+        return { name, char, qty, linked: !!stocks };
     }));
-    if (box.hidden) return;                       // пока грузилось, ушли на другую вкладку
-    const owners = per.filter((o) => o.active || o.stopped || o.error);
-    const names = uniqValues(owners.flatMap((o) => Array.from(o.rate.keys()))).sort((a, b) => a.localeCompare(b));
-    const many = owners.length > 1;
-    const fmt = (n) => (n ? Math.round(n).toLocaleString('ru-RU') : '');
-    const head = owners.map((o) => `<th scope="col" class="wh-col wh-col-owner"><span class="wh-col-in">${whAvaHtml({ kind: 'char', char: o.char })}<span class="wh-col-name">${escapeHtml(o.char.characterName)}</span></span></th>`).join('');
-    const rows = names.map((n) => {
-        const qs = owners.map((o) => o.rate.get(n) || 0);
-        const q = qs.reduce((a, b) => a + b, 0);
-        return `<tr class="wh-row"><th scope="row" class="st-name"><span class="st-name-inner">${iconFor(n) || ''}<span lang="en">${escapeHtml(n)}</span></span></th>`
-            + qs.map((x) => `<td class="wh-n">${fmt(x)}</td>`).join('')
-            + (many ? `<td class="wh-n wh-sum">${fmt(q)}</td>` : '')
-            + `<td class="wh-n wh-mine-day">${fmt(q * 24)}</td></tr>`;
+    if (box.hidden) return;                       // пока считалось, ушли на другую вкладку
+    const names = uniqValues(cols.flatMap((c) => Array.from(c.qty.keys())));
+    const many = cols.length > 1;
+    const fmt = (n) => (n === null || n === undefined ? '—' : n ? n.toLocaleString('ru-RU') : '0');
+    const head = cols.map((c) => `<th scope="col" class="wh-col wh-col-owner"><span class="wh-col-in">${c.char ? whAvaHtml({ kind: 'char', char: c.char }) : ''}<span class="wh-col-name">${escapeHtml(c.name)}</span></span></th>`).join('');
+    const span = cols.length + (many ? 2 : 1);
+    const rows = [4, 3, 2, 1, 0].map((tier) => {
+        const list = names.filter((n) => piTierOf(n) === tier).sort((a, b) => a.localeCompare(b));
+        if (!list.length) return '';
+        let tierSum = 0;
+        const body = list.map((n) => {
+            const qs = cols.map((c) => (c.qty.has(n) ? c.qty.get(n) : undefined));
+            const q = qs.reduce((a, b) => a + (b || 0), 0);
+            tierSum += q;
+            return `<tr class="wh-row"><th scope="row" class="st-name"><span class="st-name-inner">${iconFor(n) || ''}<span lang="en">${escapeHtml(n)}</span></span></th>`
+                + qs.map((x) => `<td class="wh-n">${x === undefined ? '' : fmt(x)}</td>`).join('')
+                + (many ? `<td class="wh-n wh-sum">${fmt(q)}</td>` : '') + '</tr>';
+        }).join('');
+        return `<tr class="wh-tier"><th colspan="${span}" scope="rowgroup"><span class="wh-tier-head">${tierBadgeHtml(`P${tier}`)}<span class="wh-tier-sum">${fmt(tierSum)} шт</span></span></th></tr>${body}`;
     }).join('');
-    const colTotals = owners.map((o) => Array.from(o.rate.values()).reduce((a, b) => a + b, 0));
-    const all = colTotals.reduce((a, b) => a + b, 0);
-    const foot = `<tr><th scope="row" class="st-name">Итого в час</th>${colTotals.map((x) => `<td class="wh-n wh-sum">${fmt(x)}</td>`).join('')}`
-        + (many ? `<td class="wh-n wh-sum">${fmt(all)}</td>` : '') + `<td class="wh-n wh-sum">${fmt(all * 24)}</td></tr>`;
-    const notes = owners.map((o) => {
-        if (o.error) return `<li><b>${escapeHtml(o.char.characterName)}</b>: не удалось прочитать колонии (${escapeHtml(o.error)})</li>`;
-        if (o.stopped) return `<li><b>${escapeHtml(o.char.characterName)}</b>: работают ${o.active}, остановлено экстракторов — ${o.stopped}</li>`;
-        return '';
-    }).join('');
+    const offline = cols.filter((c) => !c.linked).map((c) => escapeHtml(c.name));
     box.innerHTML = (rows ? `<div class="st-scroll"><table class="stats-p1 wh-table wh-mine-table">
-            <thead><tr><th scope="col" class="st-name">Ресурс, шт/час</th>${head}${many ? '<th scope="col" class="wh-col">Всего</th>' : ''}<th scope="col" class="wh-col" title="Всего × 24 часа">В сутки</th></tr></thead>
+            <thead><tr><th scope="col" class="st-name">Товар</th>${head}${many ? '<th scope="col" class="wh-col">Всего</th>' : ''}</tr></thead>
             <tbody>${rows}</tbody>
-            <tfoot>${foot}</tfoot>
-        </table></div>` : '<p class="evt-dim">Сейчас ни один экстрактор не работает</p>')
-        + (notes ? `<ul class="wh-mine-notes">${notes}</ul>` : '')
-        + '<p class="evt-dim wh-mine-hint">Скорость — по данным EVE на момент, когда колонию последний раз открывали в игре; к концу программы добыча экстрактора снижается.</p>';
+        </table></div>` : '<p class="evt-dim">В карточках нет колоний</p>')
+        + (offline.length ? `<ul class="wh-mine-notes"><li>Не подключены к EVE (числа «—»): ${offline.join(', ')}</li></ul>` : '')
+        + '<p class="evt-dim wh-mine-hint">Числа — как на карточках: запас товара в колониях на сейчас.</p>';
 }
 
 async function renderWarehouse() {
