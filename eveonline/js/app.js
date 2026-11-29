@@ -2060,7 +2060,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '29.11.2026 21:20';
+const APP_BUILD = '29.11.2026 21:30';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -3807,9 +3807,6 @@ function mineHtml() {
     const on = (t) => !mineFilter.tiers.has(t);
     const head = cols.map((c) => `<th scope="col" class="wh-col wh-col-owner"><span class="wh-col-in">${c.char ? whAvaHtml({ kind: 'char', char: c.char }) : ''}<span class="wh-col-name">${escapeHtml(c.name)}</span></span></th>`).join('');
     const span = cols.length + (many ? 2 : 1);
-    let sumVol = 0;
-    let sumIsk = 0;
-    let pricePending = false;
     const rows = [4, 3, 2, 1, 0].map((tier) => {
         const list = names.filter((n) => piTierOf(n) === tier).sort((a, b) => a.localeCompare(b));
         if (!list.length) return '';
@@ -3817,11 +3814,14 @@ function mineHtml() {
         let tierQty = 0;
         let tierVol = 0;
         let tierIsk = 0;
+        let tierPending = false;
+        const colSum = cols.map(() => 0);
         const body = list.map((n) => {
             const qs = cols.map((c) => (c.qty.has(n) ? c.qty.get(n) : undefined));
+            qs.forEach((x, i) => { colSum[i] += x || 0; });
             const q = qs.reduce((a, b) => a + (b || 0), 0);
             const price = whPriceOf(n);
-            if (price === undefined) pricePending = true;
+            if (price === undefined) tierPending = true;
             tierQty += q;
             tierVol += whVolOf(n, q);
             tierIsk += price ? price * q : 0;
@@ -3829,15 +3829,14 @@ function mineHtml() {
                 + qs.map((x) => `<td class="wh-n">${x === undefined ? '' : fmt(x)}</td>`).join('')
                 + (many ? `<td class="wh-n wh-sum">${fmt(q)}</td>` : '') + '</tr>';
         }).join('');
-        if (open) {
-            sumVol += tierVol;
-            sumIsk += tierIsk;
-        }
+        // итог уровня — строкой под его товарами (уровни между собой не складываем)
+        const total = `<tr class="wh-mine-total"><th scope="row" class="st-name">Итого P${tier}<span class="wh-mine-total-sub">${whFmtM3(tierVol)}<span class="uv-sep">·</span>${whFmtIsk(tierIsk) || '0 ISK'}${tierPending ? ' …' : ''}</span></th>`
+            + colSum.map((x) => `<td class="wh-n wh-sum">${fmt(x)}</td>`).join('')
+            + (many ? `<td class="wh-n wh-sum">${fmt(tierQty)}</td>` : '') + '</tr>';
         return `<tr class="wh-tier"><th colspan="${span}" scope="rowgroup">
                 <button type="button" class="wh-tier-head" data-role="wh-m-tier" data-tier="${tier}" aria-expanded="${open}" title="${open ? 'Свернуть' : 'Развернуть'} P${tier}">
                     <span class="wh-arrow" aria-hidden="true">${open ? '▾' : '▸'}</span>${tierBadgeHtml(`P${tier}`)}
-                    <span class="wh-tier-sum">${whFmt(tierQty) || 0} шт<span class="uv-sep">·</span>${whFmtM3(tierVol)}<span class="uv-sep">·</span>${whFmtIsk(tierIsk) || '…'}</span>
-                </button></th></tr>${body}`;
+                </button></th></tr>${body}${total}`;
     }).join('');
     const tierBtns = [0, 1, 2, 3, 4].map((t) => `<button type="button" class="ct-tier ct-tier-p${t} uv-tier" data-role="wh-m-tier" data-tier="${t}"
         aria-pressed="${on(t)}" title="${on(t) ? 'Свернуть' : 'Развернуть'} P${t}">P${t}</button>`).join('');
@@ -3856,7 +3855,6 @@ function mineHtml() {
         + (rows ? `<div class="wh-sum-row"><div class="st-scroll"><table class="stats-p1 wh-table wh-mine-table">
             <thead><tr><th scope="col" class="st-name">Товар</th>${head}${many ? '<th scope="col" class="wh-col">Всего</th>' : ''}</tr></thead>
             <tbody>${rows}</tbody>
-            <tfoot><tr><th scope="row" class="st-name">Итого</th><td colspan="${span - 1}" class="wh-total">${whFmtM3(sumVol)}<span class="uv-sep">·</span>${whFmtIsk(sumIsk) || '0 ISK'}${pricePending ? ' …' : ''}</td></tr></tfoot>
         </table></div></div>` : '<p class="evt-dim">В карточках нет колоний</p>')
         + (offline.length ? `<ul class="wh-mine-notes"><li>Не подключены к EVE (числа «—»): ${offline.join(', ')}</li></ul>` : '')
         + '<p class="evt-dim wh-mine-hint">Числа — как на карточках: запас товара в колониях на сейчас.</p></div>';

@@ -6336,3 +6336,7 @@ main { z-index: auto; }
 .uv.wh-mine-box { background: none; border: 0; font-size: inherit; }
 .uv.wh-mine-box > .wh-filters { justify-content: center; }
 .uv.wh-mine-box .wh-mine-notes, .uv.wh-mine-box .wh-mine-hint { text-align: center; list-style: none; padding-left: 0; }
+.wh-mine-table .wh-mine-total th, .wh-mine-table .wh-mine-total td { border-top: 1px solid hsl(var(--primary) / .45); background: hsl(var(--primary) / .05); }
+.wh-mine-total .st-name { font-weight: 600; }
+.wh-mine-total-sub { display: block; font-size: 0.72rem; font-weight: 400; color: var(--text-dim); white-space: nowrap; }
+.wh-mine-total-sub .uv-sep { margin: 0 0.3em; }
