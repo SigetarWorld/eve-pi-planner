@@ -6326,3 +6326,8 @@ input.eve-plex-input {
    выше шапки (z-index: 60); здесь main слоем не делаем. */
 main { z-index: auto; }
 .ct-modal { z-index: 200; }
+
+/* «Текущая добыча» в окне склада */
+.wh-mine-table .wh-mine-day { color: hsl(var(--primary)); }
+.wh-mine-notes { margin: 0.75rem 0 0; padding-left: 1.1rem; font-size: 13px; color: hsl(var(--warning)); }
+.wh-mine-hint { margin-top: 0.6rem; font-size: 12px; }
