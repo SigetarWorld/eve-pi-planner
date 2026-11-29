@@ -322,7 +322,12 @@ async function eveAccess(characterId) {
     return eveRefreshToken(state, false);
 }
 
+/* «Обновить из EVE»: на минуту запросы идут мимо кэша браузера —
+   иначе он ещё до 10 минут отдаёт прежний ответ ESI. */
+let eveFreshUntil = 0;
+function eveForceFresh(ms = 60000) { eveFreshUntil = Date.now() + ms; }
 const eveRequest = (url, options, state) => fetch(url, {
+    ...(Date.now() < eveFreshUntil ? { cache: 'no-store' } : {}),
     ...options,
     headers: { ...(options.headers || {}), Authorization: 'Bearer ' + state.accessToken }
 });

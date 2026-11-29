@@ -1872,6 +1872,8 @@ const piTierOf = (name) => (PI_COMMODITIES[name] ? PI_COMMODITIES[name][1] : 0);
 async function analyzeColonies(characterId) {
     const path = `/characters/${characterId}/planets/`;
     const colonies = await eveFetchJson(`${ESI_BASE}${path}?datasource=tranquility`, {}, characterId);
+    // Когда EVE последний раз обновил колонии персонажа (самая свежая) — для подсказки после «Обновить из EVE»
+    analyzeColonies.lastUpdate = colonies.reduce((m, c) => (c.last_update && c.last_update > m ? c.last_update : m), '');
     const result = await Promise.all(colonies.map(async (col) => {
         const layout = await eveFetchJson(
             `${ESI_BASE}${path}${col.planet_id}/?datasource=tranquility`, {}, characterId);
@@ -2058,7 +2060,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '11.11.2026 01:56';
+const APP_BUILD = '29.11.2026 20:20';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -4563,7 +4565,7 @@ function cardViewHtml(card) {
                     ${VIEW_TIERS.map((t) => `<button type="button" class="ct-tier ct-tier-${t.toLowerCase()} uv-tier" data-role="uv-tier" data-tier="${t}" aria-pressed="false" title="Показать все ${t}">${t}</button>`).join('')}
                 </span>
                 <button type="button" class="card-light" aria-pressed="${card.classList.contains('is-lit')}" title="Подсветить карточку" aria-label="Подсветить карточку">${uiIcon('light')}</button>
-                <button type="button" class="uv-edit uv-sync" data-role="card-sync" title="Восстановить из EVE: план карточки заменится тем, что сейчас в колониях (нажать дважды)" aria-label="Восстановить карточку из EVE">${uiIcon('sync')}</button>
+                <button type="button" class="uv-edit uv-sync" data-role="card-sync" title="Обновить из EVE: карточка перестроится так, как колонии сейчас в игре (прежний план — в корзину)" aria-label="Обновить карточку из EVE">${uiIcon('sync')}</button>
                 <button type="button" class="uv-edit" data-role="card-edit" title="Редактировать план карточки" aria-label="Редактировать карточку">${uiIcon('edit')}</button>
                 <button type="button" class="uv-fold uv-fold-all" data-role="uv-fold-all" title="Развернуть все колонии" aria-label="Развернуть все колонии">${uiIcon('plus')}</button>
                 <button type="button" class="account-del" data-role="card-del"
@@ -4782,10 +4784,27 @@ function planFactMark(view, stocks) {
         </div>`);
 }
 
-/* «Восстановить из EVE» на карточке: план заменяется тем, что сейчас
-   в колониях персонажа (как при добавлении карточки). Нажать дважды —
-   первое нажатие только взводит кнопку. Прежний план уходит в корзину,
-   его возвращает «Восстановить карточку». */
+/* «Обновить из EVE» на карточке (одно нажатие): план заменяется тем, что
+   сейчас в колониях персонажа (как при добавлении карточки), запросы — мимо
+   кэша браузера. Прежний план уходит в корзину, его возвращает
+   «Восстановить карточку». Внизу — сообщение, на какое время EVE отдал данные. */
+/* Короткое сообщение внизу экрана (само исчезает через 12 с, клик — закрыть) */
+function eveToast(html) {
+    let box = document.getElementById('eve-toast');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'eve-toast';
+        box.className = 'eve-toast';
+        box.setAttribute('role', 'status');
+        box.addEventListener('click', () => box.classList.remove('is-on'));
+        document.body.appendChild(box);
+    }
+    box.innerHTML = html;
+    box.classList.add('is-on');
+    clearTimeout(eveToast.timer);
+    eveToast.timer = setTimeout(() => box.classList.remove('is-on'), 12000);
+}
+
 async function syncCardFromEve(card, btn) {
     const name = card.dataset.name || '';
     const char = (typeof eveChars === 'function' ? eveChars() : [])
@@ -4796,13 +4815,20 @@ async function syncCardFromEve(card, btn) {
     }
     btn.disabled = true;
     btn.classList.add('is-busy');
+    if (typeof eveForceFresh === 'function') eveForceFresh();   // свежий ответ ESI, не из кэша браузера
+    analyzeColonies.lastUpdate = '';
     const { level, saved, note } = await pickCardForCharacter(char);
     btn.disabled = false;
     btn.classList.remove('is-busy');
     if (!saved) {
         btn.title = note || 'EVE не отдал колонии';
+        eveToast(`«${name}»: ${note || 'EVE не отдал колонии'}`);
         return;
     }
+    const upd = analyzeColonies.lastUpdate ? new Date(analyzeColonies.lastUpdate) : null;
+    const when = upd && !isNaN(upd) ? upd.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+    eveToast(`Карточка «${name}» перестроена по EVE. ${note || ''}`
+        + (when ? `<br>Данные EVE на ${when}. Если в игре что-то менял позже — открой эту колонию в игре, подожди до 10 минут и нажми «Обновить из EVE» ещё раз.` : ''));
     const line = card.closest('.account-line');
     const cards = line.querySelector('[data-role="cards"]');
     const index = Array.from(cards.children).indexOf(card);
@@ -4843,19 +4869,7 @@ function handleViewClick(event) {
     }
     const sync = event.target.closest('[data-role="card-sync"]');
     if (sync) {
-        if (!sync.dataset.armed) {
-            sync.dataset.armed = '1';
-            sync.classList.add('is-armed');
-            sync.dataset.tip = 'Нажмите ещё раз: план карточки заменится тем, что сейчас в EVE (прежний — в корзину)';
-            setTimeout(() => {
-                delete sync.dataset.armed;
-                sync.classList.remove('is-armed');
-                sync.dataset.tip = 'Восстановить из EVE: план карточки заменится тем, что сейчас в колониях (нажать дважды)';
-            }, 4000);
-            return true;
-        }
-        delete sync.dataset.armed;
-        sync.classList.remove('is-armed');
+        if (sync.disabled) return true;
         syncCardFromEve(card, sync);
         return true;
     }

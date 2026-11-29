@@ -6294,3 +6294,29 @@ input.eve-plex-input {
     width: 14px;
     height: 14px;
 }
+
+/* Сообщение после «Обновить из EVE» — внизу по центру, само исчезает */
+.eve-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 1000;
+    max-width: min(640px, calc(100vw - 32px));
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: hsl(var(--foreground));
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--primary) / .6);
+    box-shadow: 0 8px 30px hsl(var(--background) / .8);
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    cursor: pointer;
+}
+.eve-toast.is-on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
