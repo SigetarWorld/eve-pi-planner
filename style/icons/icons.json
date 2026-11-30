@@ -2793,5 +2793,22 @@
   ],
   "standard": true,
   "redrawn": ""
+ },
+ {
+  "file": "eve/ui-clock.svg",
+  "group": "eve",
+  "aliases": [],
+  "viewBox": "0 0 24 24",
+  "fill": "none",
+  "stroke_width": "1.8",
+  "linecap": "round",
+  "styles_in_use": [
+   "0 0 24 24 · контур 1.8 round"
+  ],
+  "used_in": [
+   "eveonline/js/app.js: часики перед временем экстракторов в строке колонии (UI_SVG.clock)"
+  ],
+  "standard": true,
+  "redrawn": ""
  }
 ]

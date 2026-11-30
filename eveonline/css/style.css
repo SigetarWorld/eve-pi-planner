@@ -6356,3 +6356,6 @@ main { z-index: auto; }
 .card > .uv .uv-ext { font-weight: 400; }
 /* справа в строке колонии — кнопка «Развернуть» (появляется при наведении): время стоит левее неё */
 .uv-colony > .uv-node > .uv-line > .uv-ext { margin-right: 24px; }
+/* часики перед временем — такой же квадратный значок, как склады в строке */
+.uv-ext { display: inline-flex; align-items: center; gap: 0.3rem; }
+.uv-ext-ico { color: var(--accent); border-color: hsl(var(--primary) / 0.55); background: hsl(var(--primary) / 0.08); }

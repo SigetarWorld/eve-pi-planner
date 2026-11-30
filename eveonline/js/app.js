@@ -26,7 +26,8 @@ const UI_SVG = {
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     isk: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
     day: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
-    plex: '<path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7Z"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>'
+    plex: '<path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7Z"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',
+    clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2.5h5M12 2.5V5"/>'
 };
 const uiIcon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${UI_SVG[name]}</svg>`;
 const iskBadge = (name, title) => `<span class="eve-isk-badge" title="${title}">${uiIcon(name)}</span>`;
@@ -2060,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '30.11.2026 18:40';
+const APP_BUILD = '30.11.2026 18:50';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -4860,9 +4861,10 @@ function viewExtLeftFill(col, data) {
     if (!el) {
         el = document.createElement('span');
         el.className = 'uv-ext';
+        el.innerHTML = `<span class="uv-store uv-ext-ico">${uiIcon('clock')}</span><span class="uv-ext-time"></span>`;
         line.appendChild(el);
     }
-    el.textContent = fmtExtLeft(avg);
+    el.querySelector('.uv-ext-time').textContent = fmtExtLeft(avg);
     el.title = (lefts.length > 1 ? `Экстракторов: ${lefts.length}, среднее осталось ${fmtExtLeft(avg)}\n` : 'Экстрактор: осталось\n')
         + lefts.map((x, i) => `бур ${i + 1}: ${x > 0 ? fmtExtLeft(x) : 'остановлен'}`).join('\n');
 }
