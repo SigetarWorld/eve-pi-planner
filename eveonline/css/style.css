@@ -6351,8 +6351,8 @@ main { z-index: auto; }
 #planets.tab-content::before, #planets.tab-content::after { content: none; }
 
 /* Осталось работать экстракторам колонии — справа в строке карточки */
-.uv-ext { margin-left: auto; padding-left: 0.5rem; flex: 0 0 auto; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); }
-.uv-ext.is-soon { color: var(--yellow); }
-.uv-ext.is-stop { color: var(--red); }
+/* шрифт и цвет — как у названия планеты (.uv-sys) */
+.uv-ext { margin-left: auto; padding-left: 0.5rem; flex: 0 0 auto; font: inherit; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.card > .uv .uv-ext { font-weight: 400; }
 /* справа в строке колонии — кнопка «Развернуть» (появляется при наведении): время стоит левее неё */
 .uv-colony > .uv-node > .uv-line > .uv-ext { margin-right: 24px; }

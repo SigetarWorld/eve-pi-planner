@@ -2060,7 +2060,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '30.11.2026 18:30';
+const APP_BUILD = '30.11.2026 18:40';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -4843,7 +4843,7 @@ const storeIconHtml = (typeId, title) => {
    как 0). Время из EVE (expiry_time), обновляется, когда колонию открывают в игре. */
 const fmtExtLeft = (ms) => {
     const m = Math.max(0, Math.floor(ms / 60000));
-    return `${Math.floor(m / 60)}ч ${String(m % 60).padStart(2, '0')}м`;
+    return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 };
 function viewExtLeftFill(col, data) {
     const line = col.querySelector(':scope > .uv-node > .uv-line');
@@ -4863,8 +4863,6 @@ function viewExtLeftFill(col, data) {
         line.appendChild(el);
     }
     el.textContent = fmtExtLeft(avg);
-    el.classList.toggle('is-stop', avg <= 0);
-    el.classList.toggle('is-soon', avg > 0 && avg < 6 * 3600000);
     el.title = (lefts.length > 1 ? `Экстракторов: ${lefts.length}, среднее осталось ${fmtExtLeft(avg)}\n` : 'Экстрактор: осталось\n')
         + lefts.map((x, i) => `бур ${i + 1}: ${x > 0 ? fmtExtLeft(x) : 'остановлен'}`).join('\n');
 }
