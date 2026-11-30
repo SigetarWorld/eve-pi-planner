@@ -235,7 +235,7 @@
         hideUnused = !hideUnused;
         save(PM_HIDE_KEY, hideUnused);
         hideBtn.setAttribute('aria-pressed', String(hideUnused));
-        draw();
+        redraw(centers[region] || '');
     });
 
     /* ---- Камера ---- */
@@ -330,7 +330,7 @@
     }
 
     // Раскладка одной системы (в её координатах): планеты, значки, рамки
-    function layoutSystem(row, busy, bare) {
+    function layoutSystem(row, busy, bare, ignoreHl) {
         const [name, , , sec, letters] = row;
         const pillW = pillWidth(name);
         // система дальше радиуса от основной — без планет (быстрее и чище)
@@ -342,10 +342,10 @@
                 ? allRes.filter((r) => plan.some((e) => e.sys === name && e.num === ROMAN(k + 1) && e.res === r))
                 : allRes;
             // выбраны ресурсы в таблице — только они
-            if (highlight.size) res = res.filter((r) => hlMatch(r, type));
+            if (highlight.size && !ignoreHl) res = res.filter((r) => hlMatch(r, type));
             return { type, num: ROMAN(k + 1), res, allRes };
         }).filter((pl) => {
-            if (highlight.size && !pl.res.length) return false;
+            if (highlight.size && !ignoreHl && !pl.res.length) return false;
             if (!hideUnused) return true;
             // скрыть планету, если у неё нет записей в плане вообще (любой тир)
             return plan.some((e) => e.sys === name && e.num === pl.num);
@@ -459,7 +459,10 @@
         }
         near = nearSystems(data);
         const sys = data.s.map((row, i) => layoutSystem(row, busy[i], near && !near.has(i)));
-        const cell = gridStep(data, sys);
+        /* шаг сетки — как без выбора ресурсов: выбрал/снял ресурс — карта
+           не сжимается и не растягивается, системы остаются на местах */
+        const cell = gridStep(data, highlight.size
+            ? data.s.map((row, i) => layoutSystem(row, busy[i], near && !near.has(i), true)) : sys);
         points = data.s.map(([, x, y]) => ({ x: x * cell, y: y * cell }));
         names = data.s.map((row) => row[0]);
 
@@ -955,7 +958,7 @@
         // ресурс другого уровня — переключаем значки на его уровень
         const want = P1_LIST.includes(res) ? 1 : 2;
         if (highlight.has(res) && tier !== want && !(tier === 0 && want === 1)) setTier(want);
-        else draw();
+        else redraw(centers[region] || '');
         updateTables();
     });
 
@@ -963,7 +966,8 @@
         tier = t;
         save(PM_TIER_KEY, t);
         root.querySelectorAll('[data-pm-tier]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.pmTier) === t)));
-        if (region) draw();
+        // уже нарисовано — камеру не трогаем (масштаб и место остаются)
+        if (region) { if (world) redraw(centers[region] || ''); else draw(); }
     }
     root.querySelectorAll('[data-pm-tier]').forEach((b) => b.addEventListener('click', () => setTier(Number(b.dataset.pmTier))));
 
