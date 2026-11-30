@@ -6349,3 +6349,10 @@ main { z-index: auto; }
 /* Вкладка «Планеты» без общей рамки: панели и карточки сразу на фоне страницы — больше места */
 #planets.tab-content { padding: 0; background: none; border: 0; box-shadow: none; }
 #planets.tab-content::before, #planets.tab-content::after { content: none; }
+
+/* Осталось работать экстракторам колонии — справа в строке карточки */
+.uv-ext { margin-left: auto; padding-left: 0.5rem; flex: 0 0 auto; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); }
+.uv-ext.is-soon { color: var(--yellow); }
+.uv-ext.is-stop { color: var(--red); }
+/* справа в строке колонии — кнопка «Развернуть» (появляется при наведении): время стоит левее неё */
+.uv-colony > .uv-node > .uv-line > .uv-ext { margin-right: 24px; }

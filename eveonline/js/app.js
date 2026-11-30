@@ -2060,7 +2060,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '29.11.2026 21:45';
+const APP_BUILD = '30.11.2026 18:30';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -4582,7 +4582,10 @@ function viewStockOf(name) {
             });
             const tierMax = Math.max(0, ...Array.from(made).map(piTierOf));
             const main = Array.from(made).filter((n) => piTierOf(n) === tierMax).sort();
-            out.set(planet.name || String(col.planet_id), { stock, where, stores, from: col.last_update, made, main, planetType: PLANET_TYPE_OF_ESI[col.planet_type] || '' });
+            // когда кончаются программы экстракторов колонии (по EVE) — для «осталось» в строке карточки
+            const extEnds = pins.filter((p) => p.extractor_details && p.extractor_details.product_type_id)
+                .map((p) => (p.expiry_time ? new Date(p.expiry_time).getTime() : 0));
+            out.set(planet.name || String(col.planet_id), { stock, where, stores, from: col.last_update, made, main, extEnds, planetType: PLANET_TYPE_OF_ESI[col.planet_type] || '' });
         });
         return out;
     }).catch(() => {
@@ -4835,6 +4838,37 @@ const storeIconHtml = (typeId, title) => {
     return `<span class="uv-store uv-store-${kind}" title="${escapeHtml(title)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${STORE_SVG[kind]}</svg></span>`;
 };
 
+/* Сколько осталось работать экстракторам колонии — справа в её строке,
+   «12ч 05м». Буров два и больше — среднее по ним (кончившийся считается
+   как 0). Время из EVE (expiry_time), обновляется, когда колонию открывают в игре. */
+const fmtExtLeft = (ms) => {
+    const m = Math.max(0, Math.floor(ms / 60000));
+    return `${Math.floor(m / 60)}ч ${String(m % 60).padStart(2, '0')}м`;
+};
+function viewExtLeftFill(col, data) {
+    const line = col.querySelector(':scope > .uv-node > .uv-line');
+    if (!line) return;
+    let el = line.querySelector(':scope > .uv-ext');
+    const ends = data && data.extEnds ? data.extEnds : [];
+    if (!ends.length) {
+        if (el) el.remove();
+        return;
+    }
+    const now = Date.now();
+    const lefts = ends.map((t) => Math.max(0, t - now));
+    const avg = lefts.reduce((a, b) => a + b, 0) / lefts.length;
+    if (!el) {
+        el = document.createElement('span');
+        el.className = 'uv-ext';
+        line.appendChild(el);
+    }
+    el.textContent = fmtExtLeft(avg);
+    el.classList.toggle('is-stop', avg <= 0);
+    el.classList.toggle('is-soon', avg > 0 && avg < 6 * 3600000);
+    el.title = (lefts.length > 1 ? `Экстракторов: ${lefts.length}, среднее осталось ${fmtExtLeft(avg)}\n` : 'Экстрактор: осталось\n')
+        + lefts.map((x, i) => `бур ${i + 1}: ${x > 0 ? fmtExtLeft(x) : 'остановлен'}`).join('\n');
+}
+
 function renderCardView(card) {
     let view = card.querySelector(':scope > .uv');
     const html = cardViewHtml(card);
@@ -4847,6 +4881,7 @@ function renderCardView(card) {
         if (!view.isConnected) return;
         view.querySelectorAll('.uv-colony').forEach((col) => {
             const data = stocks && stocks.get(col.dataset.planet);
+            viewExtLeftFill(col, data);
             /* Склады колонии кнопками у главного товара; пустой Launchpad
                или Storage Facility подсвечен. Нажатие — что в нём лежит. */
             const box = col.querySelector('[data-role="uv-stores"]');
