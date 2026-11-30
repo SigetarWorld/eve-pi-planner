@@ -45,6 +45,8 @@
     const PM_POS_KEY = 'evepi.plan.pos';
     const PM_PANELS_KEY = 'evepi.plan.panels';
     const PM_HIDE_KEY = 'evepi.plan.hideUnused';
+    const PM_CENTER_KEY = 'evepi.plan.center';   // { регион: основная система }
+    const PM_RADIUS_KEY = 'evepi.plan.radius';   // прыжков от основной системы, где показывать планеты
     const MAX_PLANETS = 6;  // планет у одного персонажа (Interplanetary Consolidation V)
 
     const PLANET_IMAGES = {
@@ -112,7 +114,13 @@
     let pos = load(PM_POS_KEY, {}) || {};
     let tier = Number(load(PM_TIER_KEY, 1));
     if (![0, 1, 2].includes(tier)) tier = 1;
-    let highlight = '';  // ресурс, подсвеченный из таблицы
+    /* Ресурсы, выбранные в таблице слева (можно несколько): на карте
+       остаются только они, остальные значки и планеты без них скрыты */
+    const highlight = new Set();
+    const hlMatch = (res, type) => highlight.has(res) || highlight.has(p1OfP0(res, type));
+    let centers = load(PM_CENTER_KEY, {}) || {};
+    let radius = Number(load(PM_RADIUS_KEY, 0)) || 0;   // 0 — все системы региона
+    let near = null;                                    // индексы систем с планетами (null — все)
     let hideUnused = Boolean(load(PM_HIDE_KEY, false));
     const savePlan = () => save(PM_PLAN_KEY, plan);
     const lower = (s) => String(s || '').toLowerCase();
@@ -133,6 +141,13 @@
         <div class="mm-bar">
             <label class="mm-region-label" for="pm-region">Регион</label>
             <select id="pm-region" class="ct-input mm-region-select"></select>
+            <label class="mm-region-label" for="pm-center">Система</label>
+            <select id="pm-center" class="ct-input mm-region-select pm-center-select" title="Основная система — по центру карты"></select>
+            <label class="mm-region-label" for="pm-radius">Радиус</label>
+            <select id="pm-radius" class="ct-input pm-radius-select" title="В скольких прыжках от основной системы показывать планеты и ресурсы">
+                <option value="0">все</option>
+                ${[1, 2, 3, 4, 5, 6, 8, 10].map((n) => `<option value="${n}">${n} ${n === 1 ? 'прыжок' : n < 5 ? 'прыжка' : 'прыжков'}</option>`).join('')}
+            </select>
             <div class="pm-tiers" role="group" aria-label="Уровень ресурсов">
                 <button type="button" data-pm-tier="0" title="Сырьё, которое добывается на планете"><span class="ct-tier ct-tier-p0">P0</span></button>
                 <button type="button" data-pm-tier="1" title="P1 из сырья планеты"><span class="ct-tier ct-tier-p1">P1</span></button>
@@ -186,6 +201,8 @@
         </div>`;
     const $ = (name) => root.querySelector(`[data-pm="${name}"]`);
     const regionSelect = root.querySelector('#pm-region');
+    const centerSelect = root.querySelector('#pm-center');
+    const radiusSelect = root.querySelector('#pm-radius');
     const view = $('view');
     const svg = $('svg');
     const pop = $('pop');
@@ -225,12 +242,26 @@
     const camera = { x: 0, y: 0, k: 1 };
     let world = null;
     let bounds = null;
+    let nearBounds = null;   // рамка систем в радиусе — по ней масштаб при основной системе
     let region = '';
     const applyCamera = () => world && world.setAttribute('transform', `translate(${camera.x} ${camera.y}) scale(${camera.k})`);
     function fit() {
         if (!bounds || !view.clientWidth) return;
         const w = view.clientWidth;
         const h = view.clientHeight;
+        // основная система — в центре экрана, масштаб по системам вокруг неё
+        const ci = centerIndex();
+        if (ci >= 0 && points[ci]) {
+            const c = points[ci];
+            const b = nearBounds && Number.isFinite(nearBounds.minX) ? nearBounds : bounds;
+            const hw = Math.max(c.x - b.minX, b.maxX - c.x, 60);
+            const hh = Math.max(c.y - b.minY, b.maxY - c.y, 60);
+            camera.k = Math.min(1.6, Math.min(w / (2 * hw), h / (2 * hh)) * 0.95);
+            camera.x = w / 2 - c.x * camera.k;
+            camera.y = h / 2 - c.y * camera.k;
+            applyCamera();
+            return;
+        }
         camera.k = Math.min(1.6, Math.min(w / (bounds.maxX - bounds.minX), h / (bounds.maxY - bounds.minY)) * 0.95);
         camera.x = w / 2 - ((bounds.minX + bounds.maxX) / 2) * camera.k;
         camera.y = h / 2 - ((bounds.minY + bounds.maxY) / 2) * camera.k;
@@ -299,18 +330,22 @@
     }
 
     // Раскладка одной системы (в её координатах): планеты, значки, рамки
-    function layoutSystem(row, busy) {
+    function layoutSystem(row, busy, bare) {
         const [name, , , sec, letters] = row;
         const pillW = pillWidth(name);
-        const list = [...(letters || '')].map((code, k) => {
+        // система дальше радиуса от основной — без планет (быстрее и чище)
+        const list = bare ? [] : [...(letters || '')].map((code, k) => {
             const type = PLANET_TYPE_CODES[code] || code;
             const allRes = (RES_BY_TYPE[type] || {})[tier] || [];
             // Скрыть пустые: оставляем только ресурсы, у которых есть записи в плане
-            const res = hideUnused
+            let res = hideUnused
                 ? allRes.filter((r) => plan.some((e) => e.sys === name && e.num === ROMAN(k + 1) && e.res === r))
                 : allRes;
+            // выбраны ресурсы в таблице — только они
+            if (highlight.size) res = res.filter((r) => hlMatch(r, type));
             return { type, num: ROMAN(k + 1), res, allRes };
         }).filter((pl) => {
+            if (highlight.size && !pl.res.length) return false;
             if (!hideUnused) return true;
             // скрыть планету, если у неё нет записей в плане вообще (любой тир)
             return plan.some((e) => e.sys === name && e.num === pl.num);
@@ -369,6 +404,41 @@
         return cell;
     }
 
+    /* ---- Основная система и радиус ----
+       Основная система — в центре карты. Планеты и ресурсы показываются
+       только у систем не дальше «Радиуса» прыжков от неё (по вратам
+       региона); остальные — одни названия. Без основной системы — все. */
+    function centerIndex() {
+        const data = MAP_REGIONS[region];
+        const c = centers[region];
+        return data && c ? data.s.findIndex((r) => r[0] === c) : -1;
+    }
+    function nearSystems(data) {
+        const start = centerIndex();
+        if (start < 0 || !radius) return null;
+        const adj = data.s.map(() => []);
+        for (let k = 0; k < data.j.length; k += 2) {
+            adj[data.j[k]].push(data.j[k + 1]);
+            adj[data.j[k + 1]].push(data.j[k]);
+        }
+        const dist = new Map([[start, 0]]);
+        const queue = [start];
+        while (queue.length) {
+            const a = queue.shift();
+            if (dist.get(a) >= radius) continue;
+            adj[a].forEach((b) => { if (!dist.has(b)) { dist.set(b, dist.get(a) + 1); queue.push(b); } });
+        }
+        return new Set(dist.keys());
+    }
+    function fillCenters() {
+        const data = MAP_REGIONS[region];
+        const list = data ? data.s.map((r) => r[0]).sort((a, b) => a.localeCompare(b)) : [];
+        centerSelect.innerHTML = '<option value="">— не выбрана —</option>'
+            + list.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+        centerSelect.value = list.includes(centers[region]) ? centers[region] : '';
+        centerSelect.disabled = !list.length;
+    }
+
     let names = [];
     let points = [];
     function draw(opts = {}) {
@@ -387,7 +457,8 @@
             busy[a].push(ang);
             busy[b].push(ang + Math.PI);
         }
-        const sys = data.s.map((row, i) => layoutSystem(row, busy[i]));
+        near = nearSystems(data);
+        const sys = data.s.map((row, i) => layoutSystem(row, busy[i], near && !near.has(i)));
         const cell = gridStep(data, sys);
         points = data.s.map(([, x, y]) => ({ x: x * cell, y: y * cell }));
         names = data.s.map((row) => row[0]);
@@ -405,12 +476,17 @@
         }
 
         bounds = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+        nearBounds = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
         let planetCount = 0;
         sys.forEach((s, i) => {
             const p = points[i];
             bounds.minX = Math.min(bounds.minX, p.x + s.bbox.x1); bounds.maxX = Math.max(bounds.maxX, p.x + s.bbox.x2);
             bounds.minY = Math.min(bounds.minY, p.y + s.bbox.y1); bounds.maxY = Math.max(bounds.maxY, p.y + s.bbox.y2);
-            const g = el('g', { class: 'pm-system', 'data-sys': s.name, transform: `translate(${p.x} ${p.y})` }, nodes);
+            if (!near || near.has(i)) {
+                nearBounds.minX = Math.min(nearBounds.minX, p.x + s.bbox.x1); nearBounds.maxX = Math.max(nearBounds.maxX, p.x + s.bbox.x2);
+                nearBounds.minY = Math.min(nearBounds.minY, p.y + s.bbox.y1); nearBounds.maxY = Math.max(nearBounds.maxY, p.y + s.bbox.y2);
+            }
+            const g = el('g', { class: `pm-system${i === centerIndex() ? ' is-center' : ''}${near && !near.has(i) ? ' is-far' : ''}`, 'data-sys': s.name, transform: `translate(${p.x} ${p.y})` }, nodes);
             const branches = el('g', {}, g);
 
             s.planets.forEach((pl) => {
@@ -441,7 +517,7 @@
                 lbl.textContent = pl.type;
 
                 pl.icons.forEach((ic) => {
-                    const hl = highlight && (highlight === ic.res || p1OfP0(ic.res, pl.type) === highlight);
+                    const hl = highlight.size > 0 && hlMatch(ic.res, pl.type);
                     const rg = el('g', {
                         class: `pm-res${ic.who.length ? ' is-plan' : ''}${hl ? ' is-hl' : ''}`,
                         'data-sys': s.name, 'data-num': pl.num, 'data-type': pl.type, 'data-res': ic.res,
@@ -755,7 +831,7 @@
             dc.classList.toggle('is-more', d.startsWith('+'));
             dc.classList.toggle('is-less', d.startsWith('-'));
             row.classList.toggle('is-zero', !n && !m);
-            row.classList.toggle('is-hl', row.dataset.res === highlight);
+            row.classList.toggle('is-hl', highlight.has(row.dataset.res));
             sum += n;
             sumManual += Number(m) || 0;
         });
@@ -873,11 +949,13 @@
         const name = event.target.closest('.st-name-inner');
         if (!name) return;
         const res = name.closest('tr').dataset.res;
-        highlight = highlight === res ? '' : res;
+        // можно выбрать несколько: повторное нажатие снимает выбор
+        if (highlight.has(res)) highlight.delete(res);
+        else highlight.add(res);
         // ресурс другого уровня — переключаем значки на его уровень
         const want = P1_LIST.includes(res) ? 1 : 2;
-        if (highlight && tier !== want && !(tier === 0 && want === 1)) setTier(want);
-        else redraw();
+        if (highlight.has(res) && tier !== want && !(tier === 0 && want === 1)) setTier(want);
+        else draw();
         updateTables();
     });
 
@@ -898,6 +976,8 @@
             + list.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
         const saved = load(PM_REGION_KEY, '') || (src && src.value) || '';
         if (list.includes(saved)) { regionSelect.value = saved; region = saved; }
+        radiusSelect.value = String(radius);
+        fillCenters();
         showPanels();
         setTier(tier);
         updateTables();
@@ -905,6 +985,18 @@
     regionSelect.addEventListener('change', () => {
         region = regionSelect.value;
         save(PM_REGION_KEY, region);
+        fillCenters();
+        draw();
+    });
+    centerSelect.addEventListener('change', () => {
+        centers[region] = centerSelect.value;
+        if (!centerSelect.value) delete centers[region];
+        save(PM_CENTER_KEY, centers);
+        draw();
+    });
+    radiusSelect.addEventListener('change', () => {
+        radius = Number(radiusSelect.value) || 0;
+        save(PM_RADIUS_KEY, radius);
         draw();
     });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillRegions);

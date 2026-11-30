@@ -6366,3 +6366,9 @@ main { z-index: auto; }
 #calculator.tab-content::before, #calculator.tab-content::after { content: none; }
 #calculator > .maps-views { padding: 0.45rem 0.6rem; margin: 0 0 0.6rem; background: var(--bg-panel-2); border: 1px solid var(--eve-border); border-radius: var(--radius-sm); }
 #calculator > .maps-views .maps-view-btn { height: 2.3rem; min-height: 2.3rem; box-sizing: border-box; }
+
+/* Карта планирования: основная система и системы дальше радиуса */
+.pm-center-select { min-width: 9rem; }
+.pm-radius-select { width: auto; min-width: 6.5rem; }
+.pm-system.is-center .mm-system-pill { stroke-width: 2.6; filter: drop-shadow(0 0 6px hsl(var(--primary) / 0.7)); }
+.pm-system.is-far { opacity: 0.55; }
