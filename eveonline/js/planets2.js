@@ -99,6 +99,7 @@
                 if (n.nodeType !== 1) continue;
                 if (n.classList.contains('uv-where')) continue;
                 if (n.classList.contains('uv-toggle') || n.classList.contains('uv-toggle-gap')) continue;
+                if (n.classList.contains('uv-ext')) continue;   // таймер экстракторов у планеты один
                 parts.push(n);
             }
             var dstLine = cols[i - 1].querySelector('.uv-line');
@@ -108,6 +109,8 @@
                 sep.textContent = '|';
                 dstLine.appendChild(sep);
                 parts.forEach(function (el) { dstLine.appendChild(el); });
+                var ext = dstLine.querySelector(':scope > .uv-ext');
+                if (ext) dstLine.appendChild(ext);              // таймер — в конец строки, справа
             }
             cols[i].remove();
         }

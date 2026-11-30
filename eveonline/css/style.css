@@ -6354,8 +6354,8 @@ main { z-index: auto; }
 /* шрифт и цвет — как у названия планеты (.uv-sys) */
 .uv-ext { margin-left: auto; padding-left: 0.5rem; flex: 0 0 auto; font: inherit; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 .card > .uv .uv-ext { font-weight: 400; }
-/* справа в строке колонии — кнопка «Развернуть» (появляется при наведении): время стоит левее неё */
-.uv-colony > .uv-node > .uv-line > .uv-ext { margin-right: 24px; }
+/* справа в строке колонии — кнопка «Развернуть» (только при наведении): тогда время сдвигается левее неё */
+.card .uv-colony:hover > .uv-node > .uv-line > .uv-ext { margin-right: 24px; }
 /* часики перед временем — такой же квадратный значок, как склады в строке */
 .uv-ext { display: inline-flex; align-items: center; gap: 0.3rem; }
 .uv-ext-ico { color: var(--accent); border-color: hsl(var(--primary) / 0.55); background: hsl(var(--primary) / 0.08); }

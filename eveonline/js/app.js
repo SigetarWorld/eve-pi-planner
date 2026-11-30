@@ -2061,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '30.11.2026 18:50';
+const APP_BUILD = '30.11.2026 19:00';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -4879,9 +4879,11 @@ function renderCardView(card) {
     applyViewVisibility(card);
     viewStockOf(card.dataset.name).then((stocks) => {
         if (!view.isConnected) return;
+        const extSeen = new Set();            // таймер экстракторов — один на планету (первая её строка)
         view.querySelectorAll('.uv-colony').forEach((col) => {
             const data = stocks && stocks.get(col.dataset.planet);
-            viewExtLeftFill(col, data);
+            viewExtLeftFill(col, extSeen.has(col.dataset.planet) ? null : data);
+            extSeen.add(col.dataset.planet);
             /* Склады колонии кнопками у главного товара; пустой Launchpad
                или Storage Facility подсвечен. Нажатие — что в нём лежит. */
             const box = col.querySelector('[data-role="uv-stores"]');
