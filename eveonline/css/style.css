@@ -6359,3 +6359,10 @@ main { z-index: auto; }
 /* часики перед временем — такой же квадратный значок, как склады в строке */
 .uv-ext { display: inline-flex; align-items: center; gap: 0.3rem; }
 .uv-ext-ico { color: var(--accent); border-color: hsl(var(--primary) / 0.55); background: hsl(var(--primary) / 0.08); }
+
+/* Вкладка «Карты» без общей рамки и заголовка: кнопки карт — панелью на всю ширину,
+   как панель над карточками на «Планетах» */
+#calculator.tab-content { padding: 0; background: none; border: 0; box-shadow: none; }
+#calculator.tab-content::before, #calculator.tab-content::after { content: none; }
+#calculator > .maps-views { padding: 0.45rem 0.6rem; margin: 0 0 0.6rem; background: var(--bg-panel-2); border: 1px solid var(--eve-border); border-radius: var(--radius-sm); }
+#calculator > .maps-views .maps-view-btn { height: 2.3rem; min-height: 2.3rem; box-sizing: border-box; }
