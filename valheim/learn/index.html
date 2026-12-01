@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обучение — [AI] Валера — Sigetar</title>
+    <meta name="description" content="Бои [AI] Валеры против врагов Valheim: победы, поражения, статистика по врагам.">
+    <link rel="stylesheet" href="/style/site.css?v=3">
+    <style>
+        /* Valheim → «Обучение»: бои [AI] Валеры против врагов.
+           Общий стиль: /style/site.css (E:\WebSite\Style). Здесь — только своё.
+
+           Данные: /valheim/data/battles.json
+           {
+             "updated": "2026-12-02T01:00:00",          // когда выгружено (необязательно)
+             "battles": [
+               {
+                 "date":     "2026-12-01T20:15:00",     // когда был бой
+                 "enemy":    "Greyling",                // враг
+                 "biome":    "Meadows",                 // биом (необязательно)
+                 "result":   "win",                     // win — победа, loss — поражение, flee — отступил
+                 "duration": 42,                        // длительность боя, секунд (необязательно)
+                 "dealt":    120,                       // нанёс урона (необязательно)
+                 "taken":    35                         // получил урона (необязательно)
+               }
+             ]
+           } */
+
+        .lr-stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 1.5rem; }
+        .lr-stat-win .stat-value { color: hsl(var(--success)); text-shadow: 0 0 18px hsl(var(--success) / .5); }
+        .lr-stat-loss .stat-value { color: hsl(var(--danger)); text-shadow: 0 0 18px hsl(var(--danger) / .5); }
+
+        .lr-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .lr-table th, .lr-table td { padding: 8px 10px; border-bottom: 1px solid hsl(var(--border) / .6); text-align: right; white-space: nowrap; }
+        .lr-table th:first-child, .lr-table td:first-child { text-align: left; }
+        .lr-table thead th {
+            font-family: var(--font-heading);
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: hsl(var(--muted-foreground));
+        }
+        .lr-table td { font-variant-numeric: tabular-nums; color: hsl(var(--foreground)); }
+        .lr-scroll { overflow-x: auto; }
+
+        /* полоска «победы / поражения / отступил» у врага */
+        .lr-bar { display: flex; width: 120px; height: 8px; margin-left: auto; background: hsl(var(--border) / .5); }
+        .lr-bar span { display: block; height: 100%; }
+        .lr-bar .w { background: hsl(var(--success)); }
+        .lr-bar .l { background: hsl(var(--danger)); }
+        .lr-bar .f { background: hsl(var(--muted-foreground)); }
+
+        .lr-res { font-family: var(--font-heading); font-weight: 700; letter-spacing: 0.08em; }
+        .lr-res.win { color: hsl(var(--success)); }
+        .lr-res.loss { color: hsl(var(--danger)); }
+        .lr-res.flee { color: hsl(var(--muted-foreground)); }
+        .lr-dim { color: hsl(var(--muted-foreground)); }
+
+        .lr-empty { margin-top: 1.5rem; }
+        .lr-empty p { margin: 0 0 0.5rem; }
+    </style>
+</head>
+<body>
+    <script src="/style/layout.js?v=1"></script>
+
+    <main>
+    <div class="container">
+        <nav class="subnav" aria-label="Раздел Valheim">
+            <a class="subnav-link" href="/valheim/">Мод</a>
+            <a class="subnav-link" href="/valheim/learn/" aria-current="page">Обучение</a>
+        </nav>
+
+        <p class="eyebrow">// 01 — Обучение в бою</p>
+        <h1 class="section-title">Бои [AI] Валеры</h1>
+        <p class="section-lead">Как [AI] Валера сражается с врагами Valheim: сколько боёв провёл, кого побеждает,
+            от кого отступает. Данные о том, чему он уже научился, — на вкладке «Мод» в дорожной карте.</p>
+
+        <div id="lr-body"><p class="lr-dim">Загрузка боёв…</p></div>
+    </div>
+    </main>
+
+    <script>
+    (async function () {
+        const box = document.getElementById('lr-body');
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const num = (n) => Math.round(n).toLocaleString('ru-RU');
+        const pct = (a, b) => (b ? Math.round(a / b * 100) + '%' : '—');
+        const dur = (s) => (s >= 60 ? Math.floor(s / 60) + ' мин ' + String(Math.round(s % 60)).padStart(2, '0') + ' с' : Math.round(s) + ' с');
+        const when = (d) => { const t = new Date(d); return isNaN(t) ? esc(d || '') : t.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+        const RES = { win: 'Победа', loss: 'Поражение', flee: 'Отступил' };
+
+        let data;
+        try {
+            data = await fetch('/valheim/data/battles.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { battles: [] }));
+        } catch (e) { data = { battles: [] }; }
+        const list = (Array.isArray(data) ? data : (data.battles || []))
+            .filter((b) => b && b.enemy)
+            .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+        if (!list.length) {
+            box.innerHTML = `<div class="panel lr-empty">
+                <h3 class="h-split">Боёв пока нет <span>скоро</span></h3>
+                <p>Здесь появится статистика боёв [AI] Валеры: победы и поражения, разбивка по врагам и последние схватки.</p>
+                <p class="lr-dim">Данные загружаются из файла <code>data/battles.json</code>.</p>
+            </div>`;
+            return;
+        }
+
+        /* ---- сводка ---- */
+        const cnt = (r) => list.filter((b) => b.result === r).length;
+        const wins = cnt('win');
+        const losses = cnt('loss');
+        const flees = cnt('flee');
+        const enemies = new Set(list.map((b) => b.enemy)).size;
+        let html = `<div class="stats lr-stats">
+            <div class="stat"><span class="stat-value">${num(list.length)}</span><span class="stat-label">Боёв</span></div>
+            <div class="stat lr-stat-win"><span class="stat-value">${num(wins)}</span><span class="stat-label">Побед</span></div>
+            <div class="stat lr-stat-loss"><span class="stat-value">${num(losses)}</span><span class="stat-label">Поражений</span></div>
+            <div class="stat"><span class="stat-value">${pct(wins, list.length)}</span><span class="stat-label">Побед из всех</span></div>
+            <div class="stat"><span class="stat-value">${num(enemies)}</span><span class="stat-label">Видов врагов</span></div>
+        </div>`;
+
+        /* ---- по врагам ---- */
+        const by = new Map();
+        list.forEach((b) => {
+            const e = by.get(b.enemy) || { name: b.enemy, n: 0, w: 0, l: 0, f: 0, t: 0, tn: 0 };
+            e.n++;
+            if (b.result === 'win') e.w++; else if (b.result === 'loss') e.l++; else if (b.result === 'flee') e.f++;
+            if (b.duration > 0) { e.t += b.duration; e.tn++; }
+            by.set(b.enemy, e);
+        });
+        const rows = [...by.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).map((e) => `<tr>
+                <td>${esc(e.name)}</td>
+                <td>${num(e.n)}</td><td>${num(e.w)}</td><td>${num(e.l)}</td><td>${num(e.f)}</td>
+                <td>${pct(e.w, e.n)}</td>
+                <td>${e.tn ? dur(e.t / e.tn) : '—'}</td>
+                <td><span class="lr-bar" title="победы ${e.w} · поражения ${e.l} · отступил ${e.f}"><span class="w" style="width:${e.w / e.n * 100}%"></span><span class="l" style="width:${e.l / e.n * 100}%"></span><span class="f" style="width:${e.f / e.n * 100}%"></span></span></td>
+            </tr>`).join('');
+        html += `<div class="grid"><div class="panel">
+            <h3 class="h-split">По врагам <span>${by.size}</span></h3>
+            <div class="lr-scroll"><table class="lr-table">
+                <thead><tr><th>Враг</th><th>Боёв</th><th>Побед</th><th>Поражений</th><th>Отступил</th><th>Побед, %</th><th>Средний бой</th><th></th></tr></thead>
+                <tbody>${rows}</tbody>
+            </table></div>
+        </div></div>`;
+
+        /* ---- последние бои ---- */
+        const last = list.slice(0, 20).map((b) => `<tr>
+                <td>${esc(b.enemy)}${b.biome ? ` <span class="lr-dim">· ${esc(b.biome)}</span>` : ''}</td>
+                <td><span class="lr-res ${esc(b.result)}">${RES[b.result] || esc(b.result || '')}</span></td>
+                <td>${b.duration > 0 ? dur(b.duration) : '—'}</td>
+                <td>${b.dealt >= 0 ? num(b.dealt) : '—'}</td>
+                <td>${b.taken >= 0 ? num(b.taken) : '—'}</td>
+                <td class="lr-dim">${when(b.date)}</td>
+            </tr>`).join('');
+        html += `<div class="grid"><div class="panel">
+            <h3 class="h-split">Последние бои <span>${Math.min(20, list.length)} из ${list.length}</span></h3>
+            <div class="lr-scroll"><table class="lr-table">
+                <thead><tr><th>Враг</th><th>Итог</th><th>Длительность</th><th>Нанёс урона</th><th>Получил</th><th>Когда</th></tr></thead>
+                <tbody>${last}</tbody>
+            </table></div>
+            ${data.updated ? `<p class="lr-dim" style="margin:1rem 0 0;font-size:12px">Данные на ${when(data.updated)}</p>` : ''}
+        </div></div>`;
+
+        box.innerHTML = html;
+    })();
+    </script>
+</body>
+</html>

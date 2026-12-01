@@ -633,3 +633,34 @@ button {
         flex-direction: column;
     }
 }
+
+/* ---------- Вкладки раздела (под шапкой сайта) ----------
+   <nav class="subnav" aria-label="Раздел"><a class="subnav-link" href="…" aria-current="page">…</a>…</nav>
+   Сейчас — в разделе Valheim: «Мод» и «Обучение». */
+.subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 1.75rem;
+    padding: 8px;
+    background: hsl(var(--card) / .7);
+    border: 1px solid hsl(var(--border) / .7);
+}
+.subnav-link {
+    padding: 8px 18px;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: hsl(var(--muted-foreground));
+    border: 1px solid hsl(var(--border));
+    transition: color .2s, border-color .2s, background .2s;
+}
+.subnav-link:hover { color: hsl(var(--foreground)); border-color: hsl(var(--primary) / .6); }
+.subnav-link[aria-current="page"] {
+    color: hsl(var(--primary));
+    border-color: hsl(var(--primary) / .7);
+    background: hsl(var(--primary) / .1);
+}
