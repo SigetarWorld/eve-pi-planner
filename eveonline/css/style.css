@@ -6426,9 +6426,14 @@ main { z-index: auto; }
    больше 4 персонажей — две колонки (итог один на всех) */
 .isk-chart-modal { z-index: 200; padding: 1rem; }
 .isk-chart-box { max-height: calc(100vh - 2rem); overflow-y: auto; }
-.isk-chart-box.is-wide { width: min(1320px, calc(100vw - 2rem)); }
-.isk-chart-rows.is-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+.isk-chart-box.is-wide { width: min(calc(var(--isk-cols, 2) * 640px + 60px), calc(100vw - 2rem)); }
+.isk-chart-rows.is-two { display: grid; grid-template-columns: repeat(var(--isk-cols, 2), minmax(0, 1fr)); gap: 0 1.5rem; }
 .isk-chart-col { display: flex; flex-direction: column; min-width: 0; }
 .isk-chart-daysums { margin: 0.4rem 0 0; padding: 0.4rem 0 0; border-top: 1px solid var(--eve-border); border-bottom: 0; }
 .isk-chart-daysums .isk-chart-char-label { font-size: 0.68rem; color: var(--text-dim); justify-content: center; }
 @media (max-width: 900px) { .isk-chart-rows.is-two { grid-template-columns: 1fr; } }
+/* выбор «В колонке» — справа в строке вкладок */
+.isk-chart-tabs { align-items: center; }
+.isk-per { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+.isk-per[hidden] { display: none; }
+.isk-per-sel { width: auto; min-width: 4.5rem; height: 2rem; }

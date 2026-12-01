@@ -2061,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '02.12.2026 01:20';
+const APP_BUILD = '02.12.2026 01:30';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -6216,6 +6216,12 @@ function iskPieHtml(chars, plus, minus) {
     return `<div class="isk-pie-row">${donut('Доход', plus, '+')}${donut('Расход', minus, '−')}</div>`;
 }
 
+/* «В колонке» в окне дохода: сколько персонажей в одной колонке (0 — авто), помнится в браузере */
+const ISK_PER_KEY = 'evepi.isk.perColumn';
+function iskPerColumn() {
+    try { return Math.max(0, Number(localStorage.getItem(ISK_PER_KEY)) || 0); } catch (e) { return 0; }
+}
+
 /* Модальное окно графика */
 let iskChartModal = null;
 
@@ -6240,6 +6246,12 @@ if (eveIskDailyEl) {
                 <div class="isk-chart-tabs" role="group" aria-label="Вид">
                     <button type="button" class="btn card-add isk-chart-tab" data-isk-view="bars" aria-pressed="true">Доход за 7 дней</button>
                     <button type="button" class="btn card-add isk-chart-tab" data-isk-view="pie" aria-pressed="false">Диаграмма</button>
+                    <label class="isk-per" title="Сколько персонажей в одной колонке" hidden>В колонке
+                        <select class="ct-input isk-per-sel" data-isk-per>
+                            <option value="0">авто</option>
+                            ${[2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20].map((n) => `<option value="${n}">${n}</option>`).join('')}
+                        </select>
+                    </label>
                 </div>
                 <button type="button" class="ct-modal-close" aria-label="Закрыть">&times;</button>
                 <div class="isk-chart-rows" id="isk-chart-rows">
@@ -6260,6 +6272,8 @@ if (eveIskDailyEl) {
             modal.querySelectorAll('[data-isk-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
             modal.querySelector('#isk-chart-rows').hidden = pie;
             modal.querySelector('#isk-pie').hidden = !pie;
+            const ps = modal.querySelector('.isk-per');
+            if (ps) ps.hidden = pie;
         }));
 
         /* Закрытие */
@@ -6311,11 +6325,19 @@ if (eveIskDailyEl) {
             charData.forEach(data => { for (let d = 0; d < 7; d++) daySums[d] += data[d]; });
             charMinus.forEach(data => { for (let d = 0; d < 7; d++) daySums[d] -= data[d]; });
 
+            /* Рисует колонки персонажей; вызывается заново при смене «В колонке» */
+            const drawRows = () => {
+            rowsEl.innerHTML = '';
+            modal.querySelectorAll('.isk-chart-daysums').forEach((x) => x.remove());
             /* Много персонажей (больше 4) — две колонки, у каждой своя шапка с датами.
                Суммы за день — по всем персонажам, одной строкой под колонками. */
-            const twoCols = dailyChars.length > 4;
-            const half = Math.ceil(dailyChars.length / 2);
+            // Сколько персонажей в колонке: выбор «В колонке» (0 — авто: до 4 — одна, больше — две)
+            const per = iskPerColumn();
+            const perCol = per > 0 ? per : (dailyChars.length > 4 ? Math.ceil(dailyChars.length / 2) : dailyChars.length);
+            const nCols = Math.max(1, Math.min(4, Math.ceil(dailyChars.length / Math.max(1, perCol))));
+            const twoCols = nCols > 1;
             modal.querySelector('.isk-chart-box').classList.toggle('is-wide', twoCols);
+            modal.querySelector('.isk-chart-box').style.setProperty('--isk-cols', nCols);
             rowsEl.classList.toggle('is-two', twoCols);
             const sumHtml = (d) => `<span class="isk-chart-daysum${daySums[d] < 0 ? ' is-negative' : ''}">${eveIskShort(daySums[d])}</span>`;
             const makeHeader = (withSums) => {
@@ -6327,7 +6349,7 @@ if (eveIskDailyEl) {
                     ).join('');
                 return header;
             };
-            const columns = (twoCols ? [0, 1] : [0]).map(() => {
+            const columns = Array.from({ length: nCols }, () => {
                 const col = document.createElement('div');
                 col.className = 'isk-chart-col';
                 col.appendChild(makeHeader(!twoCols));
@@ -6389,7 +6411,18 @@ if (eveIskDailyEl) {
                         });
                     });
                 }
-                columns[twoCols && ci >= half ? 1 : 0].appendChild(row);
+                // по колонкам подряд: первые perCol — в первую, следующие — во вторую…
+                columns[Math.min(nCols - 1, Math.floor(ci / Math.max(1, perCol)))].appendChild(row);
+            });
+
+            };
+            drawRows();
+            const perSel = modal.querySelector('[data-isk-per]');
+            perSel.value = String(iskPerColumn());
+            perSel.closest('.isk-per').hidden = !modal.querySelector('#isk-pie').hidden;   // на «Диаграмме» не нужен
+            perSel.addEventListener('change', () => {
+                try { localStorage.setItem(ISK_PER_KEY, perSel.value); } catch (e) { /* без памяти */ }
+                drawRows();
             });
 
             /* Итого */
