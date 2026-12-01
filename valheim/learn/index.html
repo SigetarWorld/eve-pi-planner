@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Обучение — [AI] Валера — Sigetar</title>
     <meta name="description" content="Бои [AI] Валеры против врагов Valheim: победы, поражения, статистика по врагам.">
-    <link rel="stylesheet" href="/style/site.css?v=3">
+    <link rel="stylesheet" href="/style/site.css?v=4">
     <style>
         /* Valheim → «Обучение»: бои [AI] Валеры против врагов.
            Общий стиль: /style/site.css (E:\WebSite\Style). Здесь — только своё.
@@ -62,13 +62,19 @@
 </head>
 <body>
     <script src="/style/layout.js?v=1"></script>
+    <!-- Панель раздела Valheim (общий компонент .appbar, как у EVE Planner) -->
+    <div class="appbar">
+        <div class="appbar-inner">
+            <span class="appbar-brand">[AI] Валера</span>
+            <nav class="appbar-tabs" aria-label="Раздел Valheim">
+                <a href="/valheim/">Мод</a>
+                <a href="/valheim/learn/" aria-current="page">Обучение</a>
+            </nav>
+        </div>
+    </div>
 
     <main>
     <div class="container">
-        <nav class="subnav" aria-label="Раздел Valheim">
-            <a class="subnav-link" href="/valheim/">Мод</a>
-            <a class="subnav-link" href="/valheim/learn/" aria-current="page">Обучение</a>
-        </nav>
 
         <p class="eyebrow">// 01 — Обучение в бою</p>
         <h1 class="section-title">Бои [AI] Валеры</h1>

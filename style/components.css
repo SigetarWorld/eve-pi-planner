@@ -634,33 +634,71 @@ button {
     }
 }
 
-/* ---------- Вкладки раздела (под шапкой сайта) ----------
-   <nav class="subnav" aria-label="Раздел"><a class="subnav-link" href="…" aria-current="page">…</a>…</nav>
-   Сейчас — в разделе Valheim: «Мод» и «Обучение». */
-.subnav {
+/* ---------- Панель раздела под шапкой сайта (как у EVE Planner) ----------
+   Сразу после <script src="/style/layout.js">:
+   <div class="appbar"><div class="appbar-inner">
+       <span class="appbar-brand">Название</span>
+       <nav class="appbar-tabs" aria-label="Раздел">
+           <a href="…" aria-current="page">Вкладка</a> …
+       </nav>
+   </div></div>
+   Прилипает под общей шапкой; активная вкладка — янтарная с подчёркиванием. */
+.appbar {
+    position: sticky;
+    top: var(--site-header-h);
+    z-index: 50;
+    background: hsl(var(--background) / .94);
+    border-bottom: 1px solid hsl(var(--border) / .5);
+}
+.appbar-inner {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 1.75rem;
-    padding: 8px;
-    background: hsl(var(--card) / .7);
-    border: 1px solid hsl(var(--border) / .7);
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    max-width: 1600px;
+    min-height: 64px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
 }
-.subnav-link {
-    padding: 8px 18px;
+.appbar-brand {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    background: linear-gradient(92deg, hsl(var(--primary)), hsl(33 100% 77%) 60%, hsl(var(--primary)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px hsl(var(--primary) / .35));
+}
+.appbar-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.appbar-tabs a {
+    position: relative;
+    padding: 8px 9px;
     font-family: var(--font-heading);
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: none;
     color: hsl(var(--muted-foreground));
-    border: 1px solid hsl(var(--border));
-    transition: color .2s, border-color .2s, background .2s;
+    transition: color 0.2s;
 }
-.subnav-link:hover { color: hsl(var(--foreground)); border-color: hsl(var(--primary) / .6); }
-.subnav-link[aria-current="page"] {
+.appbar-tabs a:hover { color: hsl(var(--foreground)); }
+.appbar-tabs a[aria-current="page"] {
     color: hsl(var(--primary));
-    border-color: hsl(var(--primary) / .7);
-    background: hsl(var(--primary) / .1);
+    text-shadow: 0 0 14px hsl(var(--primary) / .55);
+}
+.appbar-tabs a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    bottom: 2px;
+    height: 2px;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 12px hsl(var(--primary) / .8);
 }

@@ -5,7 +5,7 @@
     <title>Companion AI — Valheim Mod — Sigetar</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Companion AI — самообучающийся компаньон Валера для Valheim. Дорожная карта, возможности и план развития.">
-    <link rel="stylesheet" href="/style/site.css?v=3">
+    <link rel="stylesheet" href="/style/site.css?v=4">
     <style>
         /* ===== Roadmap horizontal timeline ===== */
 
@@ -742,16 +742,21 @@
 </head>
 <body>
     <script src="/style/layout.js?v=1"></script>
+    <!-- Панель раздела Valheim (общий компонент .appbar, как у EVE Planner) -->
+    <div class="appbar">
+        <div class="appbar-inner">
+            <span class="appbar-brand">[AI] Валера</span>
+            <nav class="appbar-tabs" aria-label="Раздел Valheim">
+                <a href="/valheim/" aria-current="page">Мод</a>
+                <a href="/valheim/learn/">Обучение</a>
+            </nav>
+        </div>
+    </div>
 
     <main>
 
     <!-- =============== HORIZONTAL ROADMAP =============== -->
     <div class="container">
-        <!-- Вкладки раздела Valheim (те же — на /valheim/learn/) -->
-        <nav class="subnav" aria-label="Раздел Valheim">
-            <a class="subnav-link" href="/valheim/" aria-current="page">Мод</a>
-            <a class="subnav-link" href="/valheim/learn/">Обучение</a>
-        </nav>
         <section class="vm-about">
             <p class="eyebrow">// 01 — Описание мода [AI] Валера для игры Valheim</p>
             <h2 class="vm-section-title"><span>[AI]</span> Валера — компаньон, который учится</h2>

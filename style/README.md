@@ -58,6 +58,7 @@
 
 ## Готовые компоненты
 
+- Панель раздела под шапкой сайта (как у EVE Planner): `<div class="appbar"><div class="appbar-inner"><span class="appbar-brand">Название</span><nav class="appbar-tabs"><a href="…" aria-current="page">Вкладка</a>…</nav></div></div>` — сразу после `layout.js`. Сейчас — в разделе Valheim.
 - Раздел: `<p class="eyebrow">// 01 — Название</p>`, `<h2 class="section-title">`, `<p class="section-lead">`, разделитель `<hr class="rule">`.
 - Ряд плиток: `<div class="grid">` + `<div class="panel">`, заголовок плитки `<h3 class="h-split">Название <span>подпись</span></h3>`.
 - Общая картинка на ряд: `<div class="grid grid--shared-bg" style="--shared-img: url('/img/….jpg')">` + плитки `panel panel--shared`.
