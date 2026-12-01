@@ -2061,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '02.12.2026 01:15';
+const APP_BUILD = '02.12.2026 01:20';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -6311,14 +6311,35 @@ if (eveIskDailyEl) {
             charData.forEach(data => { for (let d = 0; d < 7; d++) daySums[d] += data[d]; });
             charMinus.forEach(data => { for (let d = 0; d < 7; d++) daySums[d] -= data[d]; });
 
-            /* Шапка с датами + суммой за день */
-            const header = document.createElement('div');
-            header.className = 'isk-chart-header';
-            header.innerHTML = '<span class="isk-chart-char-label"></span>'
-                + dayLabels.map((lbl, d) =>
-                    `<span class="isk-chart-date${d === todayIdx ? ' is-today' : ''}">${lbl}<br><span class="isk-chart-daysum${daySums[d] < 0 ? ' is-negative' : ''}">${eveIskShort(daySums[d])}</span></span>`
-                ).join('');
-            rowsEl.appendChild(header);
+            /* Много персонажей (больше 4) — две колонки, у каждой своя шапка с датами.
+               Суммы за день — по всем персонажам, одной строкой под колонками. */
+            const twoCols = dailyChars.length > 4;
+            const half = Math.ceil(dailyChars.length / 2);
+            modal.querySelector('.isk-chart-box').classList.toggle('is-wide', twoCols);
+            rowsEl.classList.toggle('is-two', twoCols);
+            const sumHtml = (d) => `<span class="isk-chart-daysum${daySums[d] < 0 ? ' is-negative' : ''}">${eveIskShort(daySums[d])}</span>`;
+            const makeHeader = (withSums) => {
+                const header = document.createElement('div');
+                header.className = 'isk-chart-header';
+                header.innerHTML = '<span class="isk-chart-char-label"></span>'
+                    + dayLabels.map((lbl, d) =>
+                        `<span class="isk-chart-date${d === todayIdx ? ' is-today' : ''}">${lbl}${withSums ? '<br>' + sumHtml(d) : ''}</span>`
+                    ).join('');
+                return header;
+            };
+            const columns = (twoCols ? [0, 1] : [0]).map(() => {
+                const col = document.createElement('div');
+                col.className = 'isk-chart-col';
+                col.appendChild(makeHeader(!twoCols));
+                rowsEl.appendChild(col);
+                return col;
+            });
+            if (twoCols) {
+                const sums = makeHeader(true);
+                sums.classList.add('isk-chart-daysums');
+                sums.querySelector('.isk-chart-char-label').textContent = 'За день';
+                rowsEl.after(sums);
+            }
 
             /* Строка на каждого персонажа */
             const evePortrait = (id) => `https://images.evetech.net/characters/${encodeURIComponent(id)}/portrait?size=32`;
@@ -6368,7 +6389,7 @@ if (eveIskDailyEl) {
                         });
                     });
                 }
-                rowsEl.appendChild(row);
+                columns[twoCols && ci >= half ? 1 : 0].appendChild(row);
             });
 
             /* Итого */
