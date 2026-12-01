@@ -2061,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '02.12.2026 00:55';
+const APP_BUILD = '02.12.2026 00:50';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -6204,9 +6204,11 @@ if (eveIskDailyEl) {
 
         try {
             /* Загружаем данные по всем персонажам параллельно */
-            const results = await Promise.allSettled(
-                dailyChars.map((c) => eveWalletIncome7d(c.characterId))
-            );
+            const [results, wallets] = await Promise.all([
+                Promise.allSettled(dailyChars.map((c) => eveWalletIncome7d(c.characterId))),
+                // сколько ISK у персонажа на кошельке сейчас — под его именем
+                Promise.allSettled(dailyChars.map((c) => eveWalletBalance(c.characterId)))
+            ]);
             if (!iskChartModal) return;
 
             /* charData[i] = { plus: [7], minus: [7] } — доход и расход за каждый день */
@@ -6267,7 +6269,9 @@ if (eveIskDailyEl) {
                 const charLabel = document.createElement('span');
                 charLabel.className = 'isk-chart-char-label';
                 charLabel.innerHTML = `<img class="isk-chart-avatar" src="${evePortrait(c.characterId).replace('size=32','size=64')}" alt="" width="40" height="40">`
-                    + `<span class="isk-chart-char-name">${escapeHtml(c.characterName)}</span>`;
+                    + `<span class="isk-chart-char-name">${escapeHtml(c.characterName)}</span>`
+                    + (wallets[ci].status === 'fulfilled' && typeof wallets[ci].value === 'number'
+                        ? `<span class="isk-chart-wallet" title="На кошельке: ${Math.round(wallets[ci].value).toLocaleString('ru-RU')} ISK">${eveIskShort(wallets[ci].value)}</span>` : '');
                 charLabel.title = c.characterName + ': ' + eveIskShort(charTotal);
                 row.appendChild(charLabel);
 
