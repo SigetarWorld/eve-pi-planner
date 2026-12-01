@@ -2061,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '02.12.2026 00:45';
+const APP_BUILD = '02.12.2026 00:55';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -6218,13 +6218,10 @@ if (eveIskDailyEl) {
             const charData = charFull.map((x) => x.plus);
             const charMinus = charFull.map((x) => x.minus);
 
-            /* Масштаб: доход — вверх от нуля, расход — вниз; высота частей по максимумам */
-            let globalMax = 0;
-            let minusMax = 0;
-            charData.forEach((data) => data.forEach((v) => { if (v > globalMax) globalMax = v; }));
-            charMinus.forEach((data) => data.forEach((v) => { if (v > minusMax) minusMax = v; }));
-            const scaleMax = Math.max(1, globalMax + minusMax);
-            const upShare = minusMax ? globalMax / scaleMax : 1;     // доля высоты ячейки над нулём
+            /* Масштаб: итог дня (доход − расход) — вверх от линии по центру строки,
+               отрицательный — красным вниз; обе половины по одному максимуму */
+            let absMax = 1;
+            charData.forEach((data, i) => data.forEach((v, d) => { absMax = Math.max(absMax, Math.abs(v - charMinus[i][d])); }));
             const plusTotal = charData.reduce((s, data) => s + data.reduce((a, b) => a + b, 0), 0);
             const minusTotal = charMinus.reduce((s, data) => s + data.reduce((a, b) => a + b, 0), 0);
             const grandTotal = plusTotal - minusTotal;
@@ -6279,25 +6276,24 @@ if (eveIskDailyEl) {
                     const v = data[d];
                     const m = minus[d];
                     const net = v - m;
-                    // высота столбиков — в долях своей части ячейки (над нулём / под нулём)
-                    const upPct = globalMax ? v / globalMax * 100 : 0;
-                    const downPct = minusMax ? m / minusMax * 100 : 0;
+                    const pct = Math.abs(net) / absMax * 100;
                     const cell = document.createElement('div');
                     cell.className = 'isk-chart-cell';
                     cell.title = `${dayLabels[d]}: доход +${eveIskShort(v)}, расход −${eveIskShort(m)}, итого ${net >= 0 ? '+' : ''}${eveIskShort(net)}`;
-                    cell.innerHTML = `<div class="isk-chart-up" style="flex:${upShare} 1 0"><div class="isk-chart-vbar" style="height:0%;background:linear-gradient(0deg,${grad[0]},${grad[1]});"></div></div>`
-                        + (minusMax ? `<div class="isk-chart-zero"></div><div class="isk-chart-down" style="flex:${1 - upShare} 1 0"><div class="isk-chart-vbar is-minus" style="height:0%"></div></div>` : '')
-                        // подпись есть всегда (пустая — пробел), чтобы ноль у всех дней был на одной высоте
-                        + `<span class="isk-chart-val${net < 0 ? ' is-negative' : ''}">${v || m ? eveIskShort(net) : '&nbsp;'}</span>`;
+                    const label = v || m ? `<span class="isk-chart-val${net < 0 ? ' is-negative' : ''}">${eveIskShort(net)}</span>` : '';
+                    // верхняя половина: столбик плюса (подпись минуса — над линией); нижняя — наоборот
+                    cell.innerHTML = `<div class="isk-chart-up">${net < 0 ? label : ''}<div class="isk-chart-vbar" style="height:0%;background:linear-gradient(0deg,${grad[0]},${grad[1]});"></div></div>`
+                        + '<div class="isk-chart-zero"></div>'
+                        + `<div class="isk-chart-down"><div class="isk-chart-vbar is-minus" style="height:0%"></div>${net >= 0 ? label : ''}</div>`;
                     row.appendChild(cell);
 
                     /* Анимация */
                     requestAnimationFrame(() => {
                         requestAnimationFrame(() => {
-                            const bar = cell.querySelector('.isk-chart-up .isk-chart-vbar');
-                            if (bar) bar.style.height = (v ? Math.max(2, upPct) : 0) + '%';
+                            const up = cell.querySelector('.isk-chart-up .isk-chart-vbar');
                             const down = cell.querySelector('.isk-chart-down .isk-chart-vbar');
-                            if (down) down.style.height = (m ? Math.max(2, downPct) : 0) + '%';
+                            if (up) up.style.height = (net > 0 ? Math.max(2, pct) : 0) + '%';
+                            if (down) down.style.height = (net < 0 ? Math.max(2, pct) : 0) + '%';
                         });
                     });
                 }
