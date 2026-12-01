@@ -6359,6 +6359,12 @@ main { z-index: auto; }
 /* часики перед временем — такой же квадратный значок, как склады в строке */
 .uv-ext { display: inline-flex; align-items: center; gap: 0.3rem; }
 .uv-ext-ico { color: var(--accent); border-color: hsl(var(--primary) / 0.55); background: hsl(var(--primary) / 0.08); }
+/* 4 цвета часиков: осталось > ¾ программы — зелёный, > ½ — светло-зелёный, > ¼ — серо-зелёный, меньше — серый */
+.uv-ext[data-q="1"] .uv-ext-ico { --q: 142 70% 48%; }
+.uv-ext[data-q="2"] .uv-ext-ico { --q: 100 45% 52%; }
+.uv-ext[data-q="3"] .uv-ext-ico { --q: 80 18% 55%; }
+.uv-ext[data-q="4"] .uv-ext-ico { --q: 215 10% 55%; }
+.uv-ext[data-q] .uv-ext-ico { color: hsl(var(--q)); border-color: hsl(var(--q) / 0.55); background: hsl(var(--q) / 0.1); }
 
 /* Вкладка «Карты» без общей рамки и заголовка: кнопки карт — панелью на всю ширину,
    как панель над карточками на «Планетах» */

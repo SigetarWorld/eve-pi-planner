@@ -2061,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '30.11.2026 19:00';
+const APP_BUILD = '02.12.2026 00:30';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -4584,9 +4584,10 @@ function viewStockOf(name) {
             const tierMax = Math.max(0, ...Array.from(made).map(piTierOf));
             const main = Array.from(made).filter((n) => piTierOf(n) === tierMax).sort();
             // когда кончаются программы экстракторов колонии (по EVE) — для «осталось» в строке карточки
-            const extEnds = pins.filter((p) => p.extractor_details && p.extractor_details.product_type_id)
-                .map((p) => (p.expiry_time ? new Date(p.expiry_time).getTime() : 0));
-            out.set(planet.name || String(col.planet_id), { stock, where, stores, from: col.last_update, made, main, extEnds, planetType: PLANET_TYPE_OF_ESI[col.planet_type] || '' });
+            const extPins = pins.filter((p) => p.extractor_details && p.extractor_details.product_type_id);
+            const extEnds = extPins.map((p) => (p.expiry_time ? new Date(p.expiry_time).getTime() : 0));
+            const extStarts = extPins.map((p) => (p.install_time ? new Date(p.install_time).getTime() : 0));
+            out.set(planet.name || String(col.planet_id), { stock, where, stores, from: col.last_update, made, main, extEnds, extStarts, planetType: PLANET_TYPE_OF_ESI[col.planet_type] || '' });
         });
         return out;
     }).catch(() => {
@@ -4865,6 +4866,16 @@ function viewExtLeftFill(col, data) {
         line.appendChild(el);
     }
     el.querySelector('.uv-ext-time').textContent = fmtExtLeft(avg);
+    /* Цвет часиков — какая часть программы осталась (среднее по бурам):
+       q1 больше ¾ — зелёный (только запустили) … q4 меньше ¼ или стоит — серый */
+    const starts = data.extStarts || [];
+    const shares = ends.map((t, i) => {
+        const len = t - (starts[i] || 0);
+        return starts[i] && len > 0 ? Math.max(0, Math.min(1, (t - now) / len)) : (t > now ? 1 : 0);
+    });
+    const share = shares.reduce((a, b) => a + b, 0) / shares.length;
+    const q = share > 0.75 ? 1 : share > 0.5 ? 2 : share > 0.25 ? 3 : 4;
+    el.dataset.q = String(q);
     el.title = (lefts.length > 1 ? `Экстракторов: ${lefts.length}, среднее осталось ${fmtExtLeft(avg)}\n` : 'Экстрактор: осталось\n')
         + lefts.map((x, i) => `бур ${i + 1}: ${x > 0 ? fmtExtLeft(x) : 'остановлен'}`).join('\n');
 }
