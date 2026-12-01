@@ -6392,3 +6392,11 @@ main { z-index: auto; }
 .isk-chart-val.is-negative, .isk-chart-daysum.is-negative { color: var(--red); }
 /* сумма на кошельке под именем персонажа */
 .isk-chart-wallet { font-size: 0.62rem; font-weight: 600; color: var(--accent); white-space: nowrap; text-align: center; }
+/* Сверка графика с кошельком */
+.isk-chart-check { margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--eve-border); font-size: 0.72rem; color: var(--text-dim); }
+.isk-check-title { margin-bottom: 0.3rem; font-weight: 600; color: var(--text); }
+.isk-check-row { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0.15rem 0; }
+.isk-check-row b { min-width: 6rem; color: var(--text); font-weight: 600; }
+.isk-check-ok { color: var(--green); }
+.isk-check-bad { color: var(--red); }
+.isk-check-lag { color: var(--yellow); }

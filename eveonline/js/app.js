@@ -2061,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '02.12.2026 00:50';
+const APP_BUILD = '02.12.2026 01:00';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -6110,9 +6110,10 @@ const ISK_BAR_GRADIENTS = [
     ['#6a85b6', '#bac8e0'],   // стальной → серебро
 ];
 
-/* Загрузка журнала за 7 дней — все виды дохода.
-   Учитываются: рыночные продажи, баунти с аномалий, миссии, ESS.
-   Возвращает массив из 7 чисел: доход за каждый день. */
+/* Загрузка журнала кошелька за 7 дней (по дням в местном времени):
+   plus — все поступления, minus — все списания (переводы между
+   персонажами тоже: у одного расход, у другого доход), startBal/endBal —
+   остаток до и после периода по журналу — для сверки с графиком. */
 const EVE_INCOME_TYPES = new Set([
     'market_transaction',              // продажа на рынке
     'bounty_prizes',                   // баунти с аномалий / ратинга
@@ -6129,6 +6130,11 @@ async function eveWalletIncome7d(charId) {
     const cutoff = todayStart - (days - 1) * 24 * 3600 * 1000;
     const dayBuckets = new Array(days).fill(0);
     const dayMinus = new Array(days).fill(0);      // расходы за день (все списания), положительным числом
+    let startBal = null;   // остаток перед первой операцией периода
+    let endBal = null;     // остаток после последней операции
+    let startAt = Infinity;
+    let endAt = -Infinity;
+    let beforeBal = null;  // остаток на начало периода, если в периоде операций нет
 
     let page = 1;
     for (;;) {
@@ -6141,10 +6147,19 @@ async function eveWalletIncome7d(charId) {
         let anyOld = false;
         for (const e of entries) {
             const t = new Date(e.date).getTime();
-            if (t < cutoff) { anyOld = true; continue; }
+            if (t < cutoff) {
+                anyOld = true;
+                if (beforeBal === null && typeof e.balance === 'number') beforeBal = e.balance;
+                continue;
+            }
             const amt = Number(e.amount) || 0;
+            // остаток на кошельке до и после периода — для сверки с графиком
+            if (typeof e.balance === 'number') {
+                if (endAt < t) { endAt = t; endBal = e.balance; }
+                if (startAt > t) { startAt = t; startBal = e.balance - amt; }
+            }
             if (!amt) continue;
-            if (amt > 0 && !EVE_INCOME_TYPES.has(e.ref_type)) continue;
+            // все поступления — доход, все списания — расход (переводы тоже)
             /* Начало дня транзакции в локальном часовом поясе */
             const ed = new Date(t);
             const entryDay = new Date(ed.getFullYear(), ed.getMonth(), ed.getDate()).getTime();
@@ -6158,7 +6173,8 @@ async function eveWalletIncome7d(charId) {
         page++;
         if (page > 20) break;
     }
-    return { plus: dayBuckets, minus: dayMinus };
+    if (startBal === null) { startBal = beforeBal; endBal = beforeBal; }
+    return { plus: dayBuckets, minus: dayMinus, startBal, endBal };
 }
 
 /* Модальное окно графика */
@@ -6189,8 +6205,9 @@ if (eveIskDailyEl) {
                 </div>
                 <div class="isk-chart-footer" id="isk-chart-footer" hidden>
                     <span class="isk-chart-total" id="isk-chart-total"></span>
-                    <span class="isk-chart-hint">Доход: продажи, баунти, миссии, ESS · расход: все списания</span>
+                    <span class="isk-chart-hint">Все поступления и списания кошелька, переводы тоже · журнал EVE отстаёт до часа</span>
                 </div>
+                <div class="isk-chart-check" id="isk-chart-check" hidden></div>
             </div>`;
         document.body.appendChild(modal);
         iskChartModal = modal;
@@ -6307,6 +6324,28 @@ if (eveIskDailyEl) {
             /* Итого */
             const footer = modal.querySelector('#isk-chart-footer');
             footer.hidden = false;
+            /* Сверка: изменение остатка по журналу EVE за 7 дней = итог графика */
+            const checkEl = modal.querySelector('#isk-chart-check');
+            const sign = (x) => (x >= 0 ? '+' : '') + eveIskShort(x);
+            checkEl.innerHTML = '<div class="isk-check-title">Сверка с кошельком за 7 дней</div>'
+                + dailyChars.map((c, ci) => {
+                    const f = charFull[ci];
+                    const chart = charData[ci].reduce((a, b) => a + b, 0) - charMinus[ci].reduce((a, b) => a + b, 0);
+                    const now = wallets[ci].status === 'fulfilled' && typeof wallets[ci].value === 'number' ? wallets[ci].value : null;
+                    if (f.startBal === null || f.startBal === undefined) {
+                        return `<div class="isk-check-row"><b>${escapeHtml(c.characterName)}</b><span>в журнале нет операций</span></div>`;
+                    }
+                    const diff = f.endBal - f.startBal;
+                    const ok = Math.abs(diff - chart) < 1;
+                    const lag = now !== null && Math.abs(now - f.endBal) >= 1
+                        ? `<span class="isk-check-lag" title="Операции, которые EVE ещё не отдал в журнал (задержка до часа)">ещё не в журнале: ${sign(now - f.endBal)}</span>` : '';
+                    return `<div class="isk-check-row"><b>${escapeHtml(c.characterName)}</b>`
+                        + `<span>${eveIskShort(f.startBal)} → ${eveIskShort(f.endBal)} = ${sign(diff)}</span>`
+                        + `<span>график ${sign(chart)}</span>`
+                        + `<span class="${ok ? 'isk-check-ok' : 'isk-check-bad'}">${ok ? '✓ совпадает' : '✗ разница ' + sign(diff - chart)}</span>${lag}</div>`;
+                }).join('');
+            checkEl.hidden = false;
+
             const totalEl = modal.querySelector('#isk-chart-total');
             totalEl.textContent = `Итого: ${grandTotal >= 0 ? '+' : ''}${eveIskShort(grandTotal)}  (доход +${eveIskShort(plusTotal)}, расход −${eveIskShort(minusTotal)})`;
             totalEl.className = 'isk-chart-total ' + (grandTotal < 0 ? 'is-negative' : 'is-positive');
