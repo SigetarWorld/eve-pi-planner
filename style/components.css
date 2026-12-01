@@ -654,9 +654,9 @@ button {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    max-width: 1600px;
+    justify-content: flex-start;          /* название и вкладки рядом, не по краям */
+    gap: 0.5rem 2rem;
+    max-width: var(--container-max);      /* по ширине содержимого страницы */
     min-height: 64px;
     margin: 0 auto;
     padding: 0 1.5rem;
