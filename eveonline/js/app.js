@@ -2061,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '02.12.2026 01:00';
+const APP_BUILD = '02.12.2026 01:15';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -6177,6 +6177,45 @@ async function eveWalletIncome7d(charId) {
     return { plus: dayBuckets, minus: dayMinus, startBal, endBal };
 }
 
+/* Круговые диаграммы «Доход» и «Расход» за 7 дней: доля каждого персонажа.
+   Цвета персонажей — по порядку (проверенная палитра для тёмного фона),
+   между долями зазор, подписи — в легенде (имя, сумма, %). */
+const ISK_PIE_COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'];
+function iskPieHtml(chars, plus, minus) {
+    const color = (i) => (i < ISK_PIE_COLORS.length ? ISK_PIE_COLORS[i] : 'var(--text-dim)');   // 9-й и дальше — серым
+    const donut = (title, vals, sign) => {
+        const total = vals.reduce((a, b) => a + b, 0);
+        const R = 54;
+        const C = 2 * Math.PI * R;
+        let off = 0;
+        const parts = vals.map((v, i) => ({ v, i })).filter((x) => x.v > 0);
+        const gap = parts.length > 1 ? 2 : 0;
+        const arcs = parts.map(({ v, i }) => {
+            const len = v / total * C;
+            const arc = `<circle class="isk-pie-arc" r="${R}" cx="70" cy="70" fill="none" stroke="${color(i)}" stroke-width="22"
+                stroke-dasharray="${Math.max(0.5, len - gap)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)">
+                <title>${escapeHtml(chars[i].characterName)}: ${sign}${eveIskShort(v)} (${Math.round(v / total * 100)}%)</title></circle>`;
+            off += len;
+            return arc;
+        }).join('');
+        const legend = vals.map((v, i) => `<li><span class="isk-pie-key" style="background:${color(i)}"></span>`
+            + `<span class="isk-pie-name">${escapeHtml(chars[i].characterName)}</span>`
+            + `<span class="isk-pie-val">${v ? sign + eveIskShort(v) : '0'}</span>`
+            + `<span class="isk-pie-pct">${total ? Math.round(v / total * 100) + '%' : ''}</span></li>`).join('');
+        return `<figure class="isk-pie-fig">
+                <figcaption>${title}</figcaption>
+                <svg class="isk-pie-svg" viewBox="0 0 140 140" role="img" aria-label="${title}: ${sign}${eveIskShort(total)}">
+                    <circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--eve-border)" stroke-width="22" opacity="0.35"/>
+                    ${arcs}
+                    <text x="70" y="66" text-anchor="middle" class="isk-pie-total ${sign === '−' ? 'is-negative' : ''}">${total ? sign + eveIskShort(total) : '0'}</text>
+                    <text x="70" y="82" text-anchor="middle" class="isk-pie-sub">за 7 дней</text>
+                </svg>
+                <ul class="isk-pie-legend">${legend}</ul>
+            </figure>`;
+    };
+    return `<div class="isk-pie-row">${donut('Доход', plus, '+')}${donut('Расход', minus, '−')}</div>`;
+}
+
 /* Модальное окно графика */
 let iskChartModal = null;
 
@@ -6198,19 +6237,30 @@ if (eveIskDailyEl) {
         modal.className = 'isk-chart-modal';
         modal.innerHTML = `
             <div class="isk-chart-box">
-                <h3>Доход за 7 дней</h3>
+                <div class="isk-chart-tabs" role="group" aria-label="Вид">
+                    <button type="button" class="btn card-add isk-chart-tab" data-isk-view="bars" aria-pressed="true">Доход за 7 дней</button>
+                    <button type="button" class="btn card-add isk-chart-tab" data-isk-view="pie" aria-pressed="false">Диаграмма</button>
+                </div>
                 <button type="button" class="ct-modal-close" aria-label="Закрыть">&times;</button>
                 <div class="isk-chart-rows" id="isk-chart-rows">
                     <p style="color:var(--text-dim);font-size:0.78rem;padding:1rem 0;">Загрузка данных из EVE…</p>
                 </div>
+                <div class="isk-pie" id="isk-pie" hidden></div>
                 <div class="isk-chart-footer" id="isk-chart-footer" hidden>
                     <span class="isk-chart-total" id="isk-chart-total"></span>
-                    <span class="isk-chart-hint">Все поступления и списания кошелька, переводы тоже · журнал EVE отстаёт до часа</span>
                 </div>
-                <div class="isk-chart-check" id="isk-chart-check" hidden></div>
+                <details class="isk-chart-check" id="isk-chart-check" hidden></details>
             </div>`;
         document.body.appendChild(modal);
         iskChartModal = modal;
+
+        /* Вкладки: график по дням / круговая диаграмма */
+        modal.querySelectorAll('[data-isk-view]').forEach((b) => b.addEventListener('click', () => {
+            const pie = b.dataset.iskView === 'pie';
+            modal.querySelectorAll('[data-isk-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            modal.querySelector('#isk-chart-rows').hidden = pie;
+            modal.querySelector('#isk-pie').hidden = !pie;
+        }));
 
         /* Закрытие */
         modal.querySelector('.ct-modal-close').addEventListener('click', closeIskChart);
@@ -6327,7 +6377,8 @@ if (eveIskDailyEl) {
             /* Сверка: изменение остатка по журналу EVE за 7 дней = итог графика */
             const checkEl = modal.querySelector('#isk-chart-check');
             const sign = (x) => (x >= 0 ? '+' : '') + eveIskShort(x);
-            checkEl.innerHTML = '<div class="isk-check-title">Сверка с кошельком за 7 дней</div>'
+            // свёрнута по умолчанию — щелчок по заголовку разворачивает
+            checkEl.innerHTML = '<summary class="isk-check-title">Сверка с кошельком за 7 дней</summary>'
                 + dailyChars.map((c, ci) => {
                     const f = charFull[ci];
                     const chart = charData[ci].reduce((a, b) => a + b, 0) - charMinus[ci].reduce((a, b) => a + b, 0);
@@ -6347,8 +6398,16 @@ if (eveIskDailyEl) {
             checkEl.hidden = false;
 
             const totalEl = modal.querySelector('#isk-chart-total');
-            totalEl.textContent = `Итого: ${grandTotal >= 0 ? '+' : ''}${eveIskShort(grandTotal)}  (доход +${eveIskShort(plusTotal)}, расход −${eveIskShort(minusTotal)})`;
-            totalEl.className = 'isk-chart-total ' + (grandTotal < 0 ? 'is-negative' : 'is-positive');
+            // Итого — сколько ISK сейчас на кошельках всех персонажей отчёта (суммы под именами)
+            const walletSum = wallets.reduce((a, w) => a + (w.status === 'fulfilled' && typeof w.value === 'number' ? w.value : 0), 0);
+            totalEl.textContent = `Итого: ${eveIskShort(walletSum)}`;
+            totalEl.title = `На кошельках всех персонажей отчёта: ${Math.round(walletSum).toLocaleString('ru-RU')} ISK`;
+            totalEl.className = 'isk-chart-total';
+
+            /* Диаграмма: доли персонажей в доходе и расходе за 7 дней */
+            modal.querySelector('#isk-pie').innerHTML = iskPieHtml(dailyChars,
+                charData.map((d) => d.reduce((a, b) => a + b, 0)),
+                charMinus.map((d) => d.reduce((a, b) => a + b, 0)));
 
         } catch (err) {
             if (iskChartModal) {
