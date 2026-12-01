@@ -2061,7 +2061,7 @@ const EVE_TEST_PILOTS = ['Sigetar', 'CrazyJam'];
 /* Версия страницы — в заголовке окна «Тест»: по ней видно, дошло ли
    обновление сайта до браузера. APP_BUILD меняется при каждой правке
    app.js; версии файлов берутся из адресов скриптов и стилей (?v=). */
-const APP_BUILD = '02.12.2026 00:30';
+const APP_BUILD = '02.12.2026 00:45';
 // Версия — и под кнопкой «← Sigetar.ru» в шапке
 (function showHeaderVersion() {
     const el = document.getElementById('app-version');
@@ -6128,6 +6128,7 @@ async function eveWalletIncome7d(charId) {
     const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const cutoff = todayStart - (days - 1) * 24 * 3600 * 1000;
     const dayBuckets = new Array(days).fill(0);
+    const dayMinus = new Array(days).fill(0);      // расходы за день (все списания), положительным числом
 
     let page = 1;
     for (;;) {
@@ -6142,20 +6143,22 @@ async function eveWalletIncome7d(charId) {
             const t = new Date(e.date).getTime();
             if (t < cutoff) { anyOld = true; continue; }
             const amt = Number(e.amount) || 0;
-            if (amt <= 0) continue;
-            if (!EVE_INCOME_TYPES.has(e.ref_type)) continue;
+            if (!amt) continue;
+            if (amt > 0 && !EVE_INCOME_TYPES.has(e.ref_type)) continue;
             /* Начало дня транзакции в локальном часовом поясе */
             const ed = new Date(t);
             const entryDay = new Date(ed.getFullYear(), ed.getMonth(), ed.getDate()).getTime();
             const daysAgo = Math.round((todayStart - entryDay) / (24 * 3600 * 1000));
             const idx = days - 1 - daysAgo;
-            if (idx >= 0 && idx < days) dayBuckets[idx] += amt;
+            if (idx < 0 || idx >= days) continue;
+            if (amt > 0) dayBuckets[idx] += amt;
+            else dayMinus[idx] += -amt;
         }
         if (anyOld || entries.length < 2500) break;
         page++;
         if (page > 20) break;
     }
-    return dayBuckets;
+    return { plus: dayBuckets, minus: dayMinus };
 }
 
 /* Модальное окно графика */
@@ -6186,7 +6189,7 @@ if (eveIskDailyEl) {
                 </div>
                 <div class="isk-chart-footer" id="isk-chart-footer" hidden>
                     <span class="isk-chart-total" id="isk-chart-total"></span>
-                    <span class="isk-chart-hint">Продажи, баунти, миссии, ESS</span>
+                    <span class="isk-chart-hint">Доход: продажи, баунти, миссии, ESS · расход: все списания</span>
                 </div>
             </div>`;
         document.body.appendChild(modal);
@@ -6206,16 +6209,25 @@ if (eveIskDailyEl) {
             );
             if (!iskChartModal) return;
 
-            /* charData[i] = массив из 7 чисел (доход за каждый день) */
-            const charData = dailyChars.map((c, i) => {
+            /* charData[i] = { plus: [7], minus: [7] } — доход и расход за каждый день */
+            const zero7 = () => new Array(7).fill(0);
+            const charFull = dailyChars.map((c, i) => {
                 const r = results[i];
-                return r.status === 'fulfilled' ? r.value : new Array(7).fill(0);
+                return r.status === 'fulfilled' ? r.value : { plus: zero7(), minus: zero7() };
             });
+            const charData = charFull.map((x) => x.plus);
+            const charMinus = charFull.map((x) => x.minus);
 
-            /* Общий максимум для масштабирования баров */
-            let globalMax = 1;
+            /* Масштаб: доход — вверх от нуля, расход — вниз; высота частей по максимумам */
+            let globalMax = 0;
+            let minusMax = 0;
             charData.forEach((data) => data.forEach((v) => { if (v > globalMax) globalMax = v; }));
-            const grandTotal = charData.reduce((s, data) => s + data.reduce((a, b) => a + b, 0), 0);
+            charMinus.forEach((data) => data.forEach((v) => { if (v > minusMax) minusMax = v; }));
+            const scaleMax = Math.max(1, globalMax + minusMax);
+            const upShare = minusMax ? globalMax / scaleMax : 1;     // доля высоты ячейки над нулём
+            const plusTotal = charData.reduce((s, data) => s + data.reduce((a, b) => a + b, 0), 0);
+            const minusTotal = charMinus.reduce((s, data) => s + data.reduce((a, b) => a + b, 0), 0);
+            const grandTotal = plusTotal - minusTotal;
 
             /* Метки дат для шапки */
             const dayLabels = [];
@@ -6231,13 +6243,14 @@ if (eveIskDailyEl) {
             /* Суммы по дням (для шапки) */
             const daySums = new Array(7).fill(0);
             charData.forEach(data => { for (let d = 0; d < 7; d++) daySums[d] += data[d]; });
+            charMinus.forEach(data => { for (let d = 0; d < 7; d++) daySums[d] -= data[d]; });
 
             /* Шапка с датами + суммой за день */
             const header = document.createElement('div');
             header.className = 'isk-chart-header';
             header.innerHTML = '<span class="isk-chart-char-label"></span>'
                 + dayLabels.map((lbl, d) =>
-                    `<span class="isk-chart-date${d === todayIdx ? ' is-today' : ''}">${lbl}<br><span class="isk-chart-daysum">${eveIskShort(daySums[d])}</span></span>`
+                    `<span class="isk-chart-date${d === todayIdx ? ' is-today' : ''}">${lbl}<br><span class="isk-chart-daysum${daySums[d] < 0 ? ' is-negative' : ''}">${eveIskShort(daySums[d])}</span></span>`
                 ).join('');
             rowsEl.appendChild(header);
 
@@ -6246,7 +6259,8 @@ if (eveIskDailyEl) {
 
             dailyChars.forEach((c, ci) => {
                 const data = charData[ci];
-                const charTotal = data.reduce((a, b) => a + b, 0);
+                const minus = charMinus[ci];
+                const charTotal = data.reduce((a, b) => a + b, 0) - minus.reduce((a, b) => a + b, 0);
                 const grad = ISK_BAR_GRADIENTS[ci % ISK_BAR_GRADIENTS.length];
 
                 const row = document.createElement('div');
@@ -6263,19 +6277,27 @@ if (eveIskDailyEl) {
                 /* 7 ячеек-баров */
                 for (let d = 0; d < 7; d++) {
                     const v = data[d];
-                    const pct = Math.max(0, v / globalMax * 100);
+                    const m = minus[d];
+                    const net = v - m;
+                    // высота столбиков — в долях своей части ячейки (над нулём / под нулём)
+                    const upPct = globalMax ? v / globalMax * 100 : 0;
+                    const downPct = minusMax ? m / minusMax * 100 : 0;
                     const cell = document.createElement('div');
                     cell.className = 'isk-chart-cell';
-                    cell.title = dayLabels[d] + ': ' + eveIskShort(v);
-                    cell.innerHTML = `<div class="isk-chart-vbar" style="height:0%;background:linear-gradient(0deg,${grad[0]},${grad[1]});"></div>`
-                        + (v > 0 ? `<span class="isk-chart-val">${eveIskShort(v)}</span>` : '');
+                    cell.title = `${dayLabels[d]}: доход +${eveIskShort(v)}, расход −${eveIskShort(m)}, итого ${net >= 0 ? '+' : ''}${eveIskShort(net)}`;
+                    cell.innerHTML = `<div class="isk-chart-up" style="flex:${upShare} 1 0"><div class="isk-chart-vbar" style="height:0%;background:linear-gradient(0deg,${grad[0]},${grad[1]});"></div></div>`
+                        + (minusMax ? `<div class="isk-chart-zero"></div><div class="isk-chart-down" style="flex:${1 - upShare} 1 0"><div class="isk-chart-vbar is-minus" style="height:0%"></div></div>` : '')
+                        // подпись есть всегда (пустая — пробел), чтобы ноль у всех дней был на одной высоте
+                        + `<span class="isk-chart-val${net < 0 ? ' is-negative' : ''}">${v || m ? eveIskShort(net) : '&nbsp;'}</span>`;
                     row.appendChild(cell);
 
                     /* Анимация */
                     requestAnimationFrame(() => {
                         requestAnimationFrame(() => {
-                            const bar = cell.querySelector('.isk-chart-vbar');
-                            if (bar) bar.style.height = Math.max(2, pct) + '%';
+                            const bar = cell.querySelector('.isk-chart-up .isk-chart-vbar');
+                            if (bar) bar.style.height = (v ? Math.max(2, upPct) : 0) + '%';
+                            const down = cell.querySelector('.isk-chart-down .isk-chart-vbar');
+                            if (down) down.style.height = (m ? Math.max(2, downPct) : 0) + '%';
                         });
                     });
                 }
@@ -6286,8 +6308,8 @@ if (eveIskDailyEl) {
             const footer = modal.querySelector('#isk-chart-footer');
             footer.hidden = false;
             const totalEl = modal.querySelector('#isk-chart-total');
-            totalEl.textContent = 'Итого: +' + eveIskShort(grandTotal);
-            totalEl.className = 'isk-chart-total is-positive';
+            totalEl.textContent = `Итого: ${grandTotal >= 0 ? '+' : ''}${eveIskShort(grandTotal)}  (доход +${eveIskShort(plusTotal)}, расход −${eveIskShort(minusTotal)})`;
+            totalEl.className = 'isk-chart-total ' + (grandTotal < 0 ? 'is-negative' : 'is-positive');
 
         } catch (err) {
             if (iskChartModal) {
