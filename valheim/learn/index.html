@@ -35,6 +35,16 @@
         .st-group-head svg { width: 22px; height: 22px; color: var(--rc); }
         .st-group-head h3 { margin: 0; font-family: var(--font-heading); font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; }
         .st-group-head span { color: var(--rc); font-family: var(--font-display); }
+        /* сворачивание биома: клик по заголовку; состояние помнится в браузере */
+        .st-group-head { width: 100%; padding: 6px 0; background: none; border: 0; border-bottom: 1px solid hsl(var(--border) / .5); color: inherit; cursor: pointer; text-align: left; font: inherit; }
+        .st-group-head:hover h3 { color: hsl(var(--primary)); }
+        .st-group-head small { margin-left: auto; color: hsl(var(--muted-foreground)); font-size: 12px; letter-spacing: .08em; }
+        .st-group-head .st-chev { width: 16px; height: 16px; color: hsl(var(--muted-foreground)); transition: transform .2s; }
+        .st-group.collapsed .st-chev { transform: rotate(-90deg); }
+        .st-group.collapsed .st-cards { display: none; }
+        .st-toggle-all { margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 14px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-family: var(--font-heading); }
+        .st-toggle-all button { background: none; border: 0; padding: 0; color: hsl(var(--muted-foreground)); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+        .st-toggle-all button:hover { color: hsl(var(--primary)); }
         .st-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; margin-top: .8rem; }
         .st-card { padding: 14px; background: hsl(var(--card) / .75); border: 1px solid hsl(var(--border) / .7); border-top: 2px solid var(--rc); font-size: 13px; }
         .st-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
@@ -147,6 +157,8 @@
         const sec = (title, items, note) => `<div class="st-sec"><div class="st-sec-title">${title}${note ? ` <small>· ${esc(note)}</small>` : ''}</div>
             <div class="st-sec-row">${items.map(([k, v]) => `<em>${k ? `<span>${k}:</span> ` : ''}${v}</em><i>|</i>`).join('')}</div></div>`;
         const fights = (x) => [['Боёв', num(x.n)], ['Гибелей', num(x.deaths)], ['Побед', `<b>${pct(x.winrate)}</b>`]];
+        const CHEV = '<svg class="st-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+        const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'враг' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'врага' : 'врагов');
         const card = (f) => {
             const r = f.readiness, a = f.arena || {}, w = f.world || {}, best = a.best || {};
             const boss = BOSS[f.prefab] ? icons[BOSS[f.prefab][1]] : '';
@@ -175,11 +187,14 @@
             const list = foes.filter((f) => f.biome === name).sort((x, y) => (x.readiness.score ?? 999) - (y.readiness.score ?? 999));
             if (!list.length) return;
             const b = d.readiness.biomes.find((x) => x.name === name) || {};
-            h += `<section class="st-group" id="b-${ic}" style="--rc:${rc(b.score)}"><div class="st-group-head">${icons[ic]}<h3>${esc(name)}</h3><span>${b.score ?? ''}</span></div>
+            h += `<section class="st-group" id="b-${ic}" style="--rc:${rc(b.score)}"><button type="button" class="st-group-head" aria-expanded="true">${icons[ic]}<h3>${esc(name)}</h3><span>${b.score ?? ''}</span><small>${list.length} ${plural(list.length)}</small>${CHEV}</button>
                 <div class="st-cards">${list.map(card).join('')}</div></section>`;
         });
         const other = foes.filter((f) => !f.biome);
-        if (other.length) h += `<section class="st-group" style="--rc:hsl(var(--muted-foreground))"><div class="st-group-head"><h3>Прочие</h3></div><div class="st-cards">${other.map(card).join('')}</div></section>`;
+        if (other.length) h += `<section class="st-group" id="b-other" style="--rc:hsl(var(--muted-foreground))"><button type="button" class="st-group-head" aria-expanded="true"><h3>Прочие</h3><small>${other.length} ${plural(other.length)}</small>${CHEV}</button><div class="st-cards">${other.map(card).join('')}</div></section>`;
+        const TOGGLE = `<div class="st-toggle-all"><button type="button" data-all="0">Развернуть все</button><button type="button" data-all="1">Свернуть все</button></div>`;
+        const at = h.indexOf('<section class="st-group"');
+        if (at >= 0) h = h.slice(0, at) + TOGGLE + h.slice(at);
         document.getElementById('st').innerHTML = h;
         // разделитель «|» не должен висеть в конце строки, если строка переносится
         const fixSeps = () => document.querySelectorAll('.st-sec-row i').forEach((sep) => {
@@ -188,6 +203,34 @@
             if (prev && next && next.offsetTop > prev.offsetTop) sep.classList.add('eol');
         });
         fixSeps();
+
+        // свернуть / развернуть биом
+        const KEY = 'valheim-stats-collapsed';
+        let shut = [];
+        try { shut = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { shut = []; }
+        const setOpen = (sec, open) => {
+            sec.classList.toggle('collapsed', !open);
+            sec.querySelector('.st-group-head').setAttribute('aria-expanded', String(open));
+        };
+        const save = () => {
+            const ids = [...document.querySelectorAll('.st-group.collapsed')].map((x) => x.id);
+            try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) { /* без памяти — не страшно */ }
+        };
+        document.querySelectorAll('.st-group').forEach((sec) => setOpen(sec, !shut.includes(sec.id)));
+        document.getElementById('st').addEventListener('click', (e) => {
+            const head = e.target.closest('.st-group-head');
+            const all = e.target.closest('[data-all]');
+            if (head) setOpen(head.parentElement, head.parentElement.classList.contains('collapsed'));
+            else if (all) document.querySelectorAll('.st-group').forEach((sec) => setOpen(sec, all.dataset.all === '0'));
+            else return;
+            save(); fixSeps();
+        });
+        // плитка биома вверху ведёт к разделу — раскрываем его
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('a[href^="#b-"]');
+            const sec = a && document.getElementById(a.getAttribute('href').slice(1));
+            if (sec && sec.classList.contains('collapsed')) { setOpen(sec, true); save(); fixSeps(); }
+        });
         let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fixSeps, 100); });
     })();
     </script>
