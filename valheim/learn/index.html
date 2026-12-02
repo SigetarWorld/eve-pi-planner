@@ -83,7 +83,13 @@
             font-family: var(--font-heading); font-size: 12px; letter-spacing: .06em; white-space: nowrap; margin-bottom: -1px; }
         .st-tab:hover { color: hsl(var(--foreground)); }
         .st-tab[aria-selected="true"] { color: hsl(var(--primary)); background: hsl(var(--card)); border-color: hsl(var(--border) / .7); border-top: 2px solid hsl(var(--primary)); }
-        .st-tab .star { color: hsl(var(--rare)); }
+        /* звёздочка — иконка сайта /style/icons/star.svg */
+        .st-tab .star { display: inline-flex; gap: 1px; vertical-align: -2px; margin-left: 3px; color: hsl(var(--rare)); }
+        .st-tab .star svg, .st-stars svg { width: 12px; height: 12px; fill: currentColor; fill-opacity: .35; }
+        .st-stars { position: absolute; z-index: 1; top: 6px; left: 6px; display: none; gap: 2px; padding: 3px 5px; color: hsl(var(--rare));
+            background: hsl(var(--background) / .75); border: 1px solid hsl(var(--rare) / .5); }
+        .st-stars svg { width: 14px; height: 14px; filter: drop-shadow(0 0 4px hsl(var(--rare) / .6)); }
+        .st-stars.on { display: flex; }
         /* все закладки лежат в одной клетке друг на друге: высота = самой высокой, карточка не прыгает */
         .st-panes { display: grid; }
         .st-pane { grid-area: 1 / 1; }
@@ -129,7 +135,7 @@
         Object.values(cat.biomes || {}).forEach((b) => { if (b.img) BIOME_BG[b.ru] = b; });
         const BOSS = { Eikthyr: ['Луга','eikthyr'], gd_king: ['Чёрный лес','elder'], Bonemass: ['Болота','bonemass'], Dragon: ['Горы','moder'], GoblinKing: ['Равнины','yagluth'], SeekerQueen: ['Туманные земли','queen'], Fader: ['Пепельные земли','fader'] };
         const icons = {};
-        await Promise.all(BIOMES.map((b) => b[1]).concat(Object.values(BOSS).map((b) => b[1])).map(async (n) => {
+        await Promise.all(BIOMES.map((b) => b[1]).concat(Object.values(BOSS).map((b) => b[1]), ['star']).map(async (n) => {
             icons[n] = (await fetch('/style/icons/' + n + '.svg').then((r) => r.text())).replace(/<\?xml[^>]*>/, '');
         }));
         const rc = (score, label) => (label === 'мало данных' || label === 'не пробовал' || score == null ? 'hsl(var(--muted-foreground))'
@@ -173,7 +179,8 @@
         const CHEV = '<svg class="st-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
         const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'враг' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'врага' : 'врагов');
         // градация: x1, x2_1star … → «×1», «×2 ★»
-        const gradeTab = (g) => `×${g.enemies}${g.stars ? ' <span class="star">' + '★'.repeat(g.stars) + '</span>' : ''}`;
+        const starIcons = (n) => (icons.star || '★').repeat(n);
+        const gradeTab = (g) => `×${g.enemies}${g.stars ? '<span class="star">' + starIcons(Math.min(g.stars, 2)) + '</span>' : ''}`;
         const card = (f) => {
             const r = f.readiness, a = f.arena || {}, w = f.world || {}, best = a.best || {};
             const boss = BOSS[f.prefab] ? icons[BOSS[f.prefab][1]] : '';
@@ -188,13 +195,13 @@
             const grades = (f.grades || []).filter((g) => g.all && g.all.n);
             const starImg = (n) => (n && c.stars && c.stars[n] ? c.stars[n] : { img: c.img, src: c.src });
             const tabs = grades.length ? `<div class="st-tabs" role="tablist">
-                <button type="button" class="st-tab" role="tab" aria-selected="true" data-g="all" data-img="${img || ''}" data-src="${esc(c.src || '')}">Все</button>
-                ${grades.map((g) => { const si = starImg(Math.min(g.stars, 2)); return `<button type="button" class="st-tab" role="tab" aria-selected="false" data-g="${g.key}" data-img="${si.img || ''}" data-src="${esc(si.src || '')}" title="${esc(g.label)}">${gradeTab(g)}</button>`; }).join('')}
+                <button type="button" class="st-tab" role="tab" aria-selected="true" data-g="all" data-stars="0" data-img="${img || ''}" data-src="${esc(c.src || '')}">Все</button>
+                ${grades.map((g) => { const si = starImg(Math.min(g.stars, 2)); return `<button type="button" class="st-tab" role="tab" aria-selected="false" data-g="${g.key}" data-stars="${Math.min(g.stars, 2)}" data-img="${si.img || ''}" data-src="${esc(si.src || '')}" title="${esc(g.label)}">${gradeTab(g)}</button>`; }).join('')}
             </div>` : '';
             const fightsBlock = (ar, wo, type) => [ar && ar.n ? sec('Арена', fights(ar)) : '', wo && wo.n ? sec('Мир', fights(wo), type) : ''].filter(Boolean).join('<hr class="st-rule">');
             const panes = `<div class="st-panes"><div class="st-pane" data-g="all">${fightsBlock(a, w, w.type)}</div>` + grades.map((g) => `<div class="st-pane off" data-g="${g.key}">${fightsBlock(g.arena, g.world) || sec(esc(g.label), fights(g.all))}</div>`).join('') + '</div>';
             return `<div class="st-card${img ? ' has-img' : ''}${tabs ? ' has-tabs' : ''}" style="--rc:${rc(r.score, r.label)}">${tabs}
-                ${img ? `<div class="st-card-img"${bg ? ` style="--bg1:url('${bg.img}');--bg2:url('${esc(bg.src)}')"` : ''}><img src="${img}"${fb(img, c.src)} alt="${esc(name)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*0.95)this.classList.add('wide')"></div><div class="st-card-body">` : ''}
+                ${img ? `<div class="st-card-img"${bg ? ` style="--bg1:url('${bg.img}');--bg2:url('${esc(bg.src)}')"` : ''}>${tabs ? '<span class="st-stars"></span>' : ''}<img src="${img}"${fb(img, c.src)} alt="${esc(name)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*0.95)this.classList.add('wide')"></div><div class="st-card-body">` : ''}
                 <div class="st-card-head"><span class="st-card-name">${boss}${esc(name)}</span><span class="st-card-score">${r.score ?? '—'}<small>${r.label}</small></span></div>
                 ${[
                     a.n || w.n ? panes : '',
@@ -234,6 +241,8 @@
             const cardEl = t.closest('.st-card');
             cardEl.querySelectorAll('.st-tab').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
             cardEl.querySelectorAll('.st-pane').forEach((p) => p.classList.toggle('off', p.dataset.g !== t.dataset.g));
+            const badge = cardEl.querySelector('.st-stars');
+            if (badge) { const n = +t.dataset.stars || 0; badge.innerHTML = starIcons(n); badge.classList.toggle('on', n > 0); }
             const im = cardEl.querySelector('.st-card-img img');
             if (im && t.dataset.img && !im.src.endsWith(t.dataset.img)) {
                 const src = t.dataset.src;
