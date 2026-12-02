@@ -7,57 +7,70 @@
     <meta name="description" content="Бои [AI] Валеры против врагов Valheim: победы, поражения, статистика по врагам.">
     <link rel="stylesheet" href="/style/site.css?v=5">
     <style>
-        /* Valheim → «Статистика»: бои [AI] Валеры против врагов.
-           Общий стиль: /style/site.css (E:\WebSite\Style). Здесь — только своё.
+        /* Valheim → «Статистика»: готовность [AI] Валеры по врагам.
+           Данные: /valheim/data/valera_stats.json (из E:\AI bot\site), каталог врагов: /valheim/data/foes.json,
+           картинки: /valheim/img/foes, /valheim/img/biomes (качает download-foes.bat). */
+        .st-hero { display: grid; grid-template-columns: 220px 1fr; gap: 20px; margin-top: 1.5rem; align-items: stretch; }
+        .st-ready { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 18px; background: hsl(var(--card) / .7); border: 1px solid hsl(var(--border) / .7); }
+        .st-ready b { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--rc); text-shadow: 0 0 18px color-mix(in srgb, var(--rc) 50%, transparent); }
+        .st-ready small { margin-top: .4rem; font-family: var(--font-heading); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+        .st-ready em { margin-top: .3rem; font-style: normal; font-family: var(--font-heading); font-weight: 700; color: var(--rc); text-transform: uppercase; letter-spacing: .12em; }
+        .st-tiles { grid-template-columns: repeat(4, 1fr); }
+        .st-tiles .stat-value { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
+        .st-sub { display: block; margin-top: .25rem; font-size: 12px; color: hsl(var(--muted-foreground)); }
 
-           Данные: /valheim/data/battles.json
-           {
-             "updated": "2026-12-02T01:00:00",          // когда выгружено (необязательно)
-             "battles": [
-               {
-                 "date":     "2026-12-01T20:15:00",     // когда был бой
-                 "enemy":    "Greyling",                // враг
-                 "biome":    "Meadows",                 // биом (необязательно)
-                 "result":   "win",                     // win — победа, loss — поражение, flee — отступил
-                 "duration": 42,                        // длительность боя, секунд (необязательно)
-                 "dealt":    120,                       // нанёс урона (необязательно)
-                 "taken":    35                         // получил урона (необязательно)
-               }
-             ]
-           } */
+        .st-biomes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 1.5rem; }
+        .st-biome { display: flex; flex-direction: column; gap: 6px; padding: 12px 10px; background: hsl(var(--card) / .7); border: 1px solid hsl(var(--border) / .7); text-decoration: none; color: hsl(var(--foreground)); }
+        .st-biome:hover { border-color: var(--rc); }
+        .st-biome-top { display: flex; align-items: center; gap: 8px; }
+        .st-biome-top svg { width: 22px; height: 22px; color: var(--rc); flex: 0 0 auto; }
+        .st-biome-name { font-family: var(--font-heading); font-weight: 700; font-size: 13px; line-height: 1.15; }
+        .st-biome-score { font-family: var(--font-display); font-size: 1.4rem; color: var(--rc); }
+        .st-meter { height: 4px; background: hsl(var(--border) / .6); }
+        .st-meter i { display: block; height: 100%; background: var(--rc); }
+        .st-biome small { font-size: 11px; color: hsl(var(--muted-foreground)); }
 
-        .lr-stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 1.5rem; }
-        .lr-stat-win .stat-value { color: hsl(var(--success)); text-shadow: 0 0 18px hsl(var(--success) / .5); }
-        .lr-stat-loss .stat-value { color: hsl(var(--danger)); text-shadow: 0 0 18px hsl(var(--danger) / .5); }
-
-        .lr-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        .lr-table th, .lr-table td { padding: 8px 10px; border-bottom: 1px solid hsl(var(--border) / .6); text-align: right; white-space: nowrap; }
-        .lr-table th:first-child, .lr-table td:first-child { text-align: left; }
-        .lr-table thead th {
-            font-family: var(--font-heading);
-            font-size: 11px;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: hsl(var(--muted-foreground));
-        }
-        .lr-table td { font-variant-numeric: tabular-nums; color: hsl(var(--foreground)); }
-        .lr-scroll { overflow-x: auto; }
-
-        /* полоска «победы / поражения / отступил» у врага */
-        .lr-bar { display: flex; width: 120px; height: 8px; margin-left: auto; background: hsl(var(--border) / .5); }
-        .lr-bar span { display: block; height: 100%; }
-        .lr-bar .w { background: hsl(var(--success)); }
-        .lr-bar .l { background: hsl(var(--danger)); }
-        .lr-bar .f { background: hsl(var(--muted-foreground)); }
-
-        .lr-res { font-family: var(--font-heading); font-weight: 700; letter-spacing: 0.08em; }
-        .lr-res.win { color: hsl(var(--success)); }
-        .lr-res.loss { color: hsl(var(--danger)); }
-        .lr-res.flee { color: hsl(var(--muted-foreground)); }
-        .lr-dim { color: hsl(var(--muted-foreground)); }
-
-        .lr-empty { margin-top: 1.5rem; }
-        .lr-empty p { margin: 0 0 0.5rem; }
+        .st-group { margin-top: 2.2rem; }
+        .st-group-head { display: flex; align-items: center; gap: 10px; }
+        .st-group-head svg { width: 22px; height: 22px; color: var(--rc); }
+        .st-group-head h3 { margin: 0; font-family: var(--font-heading); font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; }
+        .st-group-head span { color: var(--rc); font-family: var(--font-display); }
+        .st-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; margin-top: .8rem; }
+        .st-card { padding: 14px; background: hsl(var(--card) / .75); border: 1px solid hsl(var(--border) / .7); border-top: 2px solid var(--rc); font-size: 13px; }
+        .st-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+        .st-card-name { font-family: var(--font-heading); font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+        .st-card-name svg { width: 18px; height: 18px; color: hsl(var(--rare)); }
+        .st-card-score { font-family: var(--font-display); color: var(--rc); white-space: nowrap; }
+        .st-card-score small { font-family: var(--font-heading); font-size: 11px; margin-left: 4px; letter-spacing: .08em; text-transform: uppercase; }
+        /* блоки «Арена» / «Мир»: заголовок по центру, ниже — Боёв | Побед | Гибелей, между блоками — полоска в стиле сайта (.rule) */
+        .st-sec { text-align: center; }
+        .st-sec-title { font-family: var(--font-heading); font-weight: 700; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+        .st-sec-title small { font-size: 11px; letter-spacing: .08em; text-transform: none; font-weight: 400; opacity: .8; }
+        .st-sec-row { margin-top: 3px; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 2px; }
+        .st-sec-row em { font-style: normal; white-space: nowrap; }
+        .st-sec-row span { color: hsl(var(--muted-foreground)); }
+        .st-sec-row b { color: hsl(var(--primary)); font-weight: 600; }
+        .st-sec-row i { font-style: normal; margin: 0 8px; color: hsl(var(--border)); }
+        .st-sec-row i:last-child { display: none; }
+        .st-sec-row i.eol { visibility: hidden; }
+        .st-rule { height: 1px; border: 0; margin: 9px 0; background: linear-gradient(90deg, transparent, hsl(var(--secondary) / .6), transparent); }
+        .st-kv { display: grid; grid-template-columns: 78px 1fr; gap: 3px 8px; }
+        .st-kv dt { color: hsl(var(--muted-foreground)); }
+        .st-kv dd { margin: 0; color: hsl(var(--foreground)); }
+        .st-kv dd b { color: hsl(var(--primary)); font-weight: 600; }
+        /* картинка врага — слева во всю высоту карточки, данные — справа */
+        .st-card.has-img { display: grid; grid-template-columns: 130px 1fr; gap: 0 14px; padding-left: 0; padding-top: 0; padding-bottom: 0; }
+        .st-card.has-img > .st-card-body { padding: 14px 0; min-width: 0; }
+        /* фон картинки — картинка биома, притемнённая; поверх — сам враг */
+        .st-card-img { position: relative; overflow: hidden;
+            background: linear-gradient(180deg, hsl(var(--background) / .35), hsl(var(--background) / .75)), var(--bg1, none) center / cover no-repeat, var(--bg2, none) center / cover no-repeat, hsl(var(--background) / .6);
+            border-right: 1px solid hsl(var(--border) / .6); }
+        .st-card-img img { position: relative; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .6)); }
+        /* широкие картинки (кабан, медведь, пеплозавр) не обрезаем — показываем целиком по центру */
+        .st-card-img img.wide { object-fit: contain; object-position: 50% 50%; padding: 0 6px; }
+        .st-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+        .st-skills { grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; }
+        @media (max-width: 1000px) { .st-biomes { grid-template-columns: repeat(4, 1fr); } .st-hero { grid-template-columns: 1fr; } .st-tiles { grid-template-columns: repeat(2, 1fr); } }
     </style>
 </head>
 <body>
@@ -76,100 +89,106 @@
 
     <main>
     <div class="container">
-
         <p class="eyebrow">// 01 — Статистика боёв</p>
-        <h1 class="section-title">Бои [AI] Валеры</h1>
-        <p class="section-lead">Как [AI] Валера сражается с врагами Valheim: сколько боёв провёл, кого побеждает,
-            от кого отступает. Чему он уже научился — на вкладке «Дорожная карта».</p>
-
-        <div id="lr-body"><p class="lr-dim">Загрузка боёв…</p></div>
+        <h1 class="section-title">Готовность [AI] Валеры</h1>
+        <div id="st"></div>
     </div>
     </main>
-
     <script>
     (async function () {
-        const box = document.getElementById('lr-body');
-        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        const num = (n) => Math.round(n).toLocaleString('ru-RU');
-        const pct = (a, b) => (b ? Math.round(a / b * 100) + '%' : '—');
-        const dur = (s) => (s >= 60 ? Math.floor(s / 60) + ' мин ' + String(Math.round(s % 60)).padStart(2, '0') + ' с' : Math.round(s) + ' с');
-        const when = (d) => { const t = new Date(d); return isNaN(t) ? esc(d || '') : t.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
-        const RES = { win: 'Победа', loss: 'Поражение', flee: 'Отступил' };
-
-        let data;
-        try {
-            data = await fetch('/valheim/data/battles.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { battles: [] }));
-        } catch (e) { data = { battles: [] }; }
-        const list = (Array.isArray(data) ? data : (data.battles || []))
-            .filter((b) => b && b.enemy)
-            .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-
-        if (!list.length) {
-            box.innerHTML = `<div class="panel lr-empty">
-                <h3 class="h-split">Боёв пока нет <span>скоро</span></h3>
-                <p>Здесь появится статистика боёв [AI] Валеры: победы и поражения, разбивка по врагам и последние схватки.</p>
-                <p class="lr-dim">Данные загружаются из файла <code>data/battles.json</code>.</p>
-            </div>`;
-            return;
-        }
-
-        /* ---- сводка ---- */
-        const cnt = (r) => list.filter((b) => b.result === r).length;
-        const wins = cnt('win');
-        const losses = cnt('loss');
-        const flees = cnt('flee');
-        const enemies = new Set(list.map((b) => b.enemy)).size;
-        let html = `<div class="stats lr-stats">
-            <div class="stat"><span class="stat-value">${num(list.length)}</span><span class="stat-label">Боёв</span></div>
-            <div class="stat lr-stat-win"><span class="stat-value">${num(wins)}</span><span class="stat-label">Побед</span></div>
-            <div class="stat lr-stat-loss"><span class="stat-value">${num(losses)}</span><span class="stat-label">Поражений</span></div>
-            <div class="stat"><span class="stat-value">${pct(wins, list.length)}</span><span class="stat-label">Побед из всех</span></div>
-            <div class="stat"><span class="stat-value">${num(enemies)}</span><span class="stat-label">Видов врагов</span></div>
+        const d = await fetch('/valheim/data/valera_stats.json').then((r) => r.json());
+        const BIOMES = [['Луга','meadows'],['Чёрный лес','blackforest'],['Болота','swamp'],['Горы','mountains'],['Равнины','plains'],['Туманные земли','mistlands'],['Пепельные земли','ashlands']];
+        // каталог врагов с Valheim Вики: имя по-русски, картинка, биом (data/foes.json)
+        const cat = await fetch('/valheim/data/foes.json').then((r) => r.json()).catch(() => ({ foes: [], biomes: {} }));
+        const CAT = {};
+        cat.foes.forEach((o) => [o.id, ...(o.aliases || [])].forEach((k) => { if (!CAT[k]) CAT[k] = o; }));
+        const BIOME_BG = {};
+        Object.values(cat.biomes || {}).forEach((b) => { if (b.img) BIOME_BG[b.ru] = b; });
+        const BOSS = { Eikthyr: ['Луга','eikthyr'], gd_king: ['Чёрный лес','elder'], Bonemass: ['Болота','bonemass'], Dragon: ['Горы','moder'], GoblinKing: ['Равнины','yagluth'], SeekerQueen: ['Туманные земли','queen'], Fader: ['Пепельные земли','fader'] };
+        const icons = {};
+        await Promise.all(BIOMES.map((b) => b[1]).concat(Object.values(BOSS).map((b) => b[1])).map(async (n) => {
+            icons[n] = (await fetch('/style/icons/' + n + '.svg').then((r) => r.text())).replace(/<\?xml[^>]*>/, '');
+        }));
+        const rc = (score, label) => (label === 'мало данных' || label === 'не пробовал' || score == null ? 'hsl(var(--muted-foreground))'
+            : score >= 80 ? 'hsl(var(--success))' : score >= 60 ? 'hsl(var(--primary))' : 'hsl(var(--danger))');
+        const lab = (score) => (score >= 80 ? 'готов' : score >= 60 ? 'почти' : 'слабо');
+        const pct = (x) => (x == null ? '—' : Math.round(x * 100) + '%');
+        const num = (n) => Number(n || 0).toLocaleString('ru-RU');
+        const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const s = d.summary;
+        let h = `<div class="st-hero">
+            <div class="st-ready" style="--rc:${rc(d.readiness.overall)}"><b>${d.readiness.overall}</b><small>готовность из 100</small><em>${lab(d.readiness.overall)}</em></div>
+            <div class="stats st-tiles">
+                <div class="stat"><span class="stat-value">${num(s.arena.bouts)}</span><span class="stat-label">боёв на арене</span><span class="st-sub">побед ${num(s.arena.wins)} · ${pct(s.arena.wins / s.arena.bouts)}</span></div>
+                <div class="stat"><span class="stat-value">${num(s.world.n)}</span><span class="stat-label">обычных боёв</span><span class="st-sub">побед ${num(s.world.wins)} · гибелей ${num(s.world.deaths)}</span></div>
+                <div class="stat"><span class="stat-value">${num(s.foes_met)}</span><span class="stat-label">врагов встречено</span><span class="st-sub">лучший — ${esc(s.arena.best_foe)}</span></div>
+                <div class="stat"><span class="stat-value">${Math.round(s.arena.damage_dealt / 1000)} тыс</span><span class="stat-label">урона нанёс</span><span class="st-sub">получил ${Math.round(s.arena.damage_taken / 1000)} тыс</span></div>
+            </div></div>`;
+        h += '<div class="st-biomes">' + d.readiness.biomes.map((b) => {
+            const ic = (BIOMES.find((x) => x[0] === b.name) || [])[1];
+            return `<a class="st-biome" href="#b-${ic}" style="--rc:${rc(b.score)}"><span class="st-biome-top">${icons[ic] || ''}<span class="st-biome-name">${esc(b.name)}</span></span>
+                <span class="st-biome-score">${b.score}</span><span class="st-meter"><i style="width:${b.score}%"></i></span><small>${b.label} · врагов ${b.foes_tried} из ${b.foes_total}</small></a>`;
+        }).join('') + '</div>';
+        h += `<div class="stats st-skills">
+            <div class="stat"><span class="stat-value">${pct(d.skills.aim.accuracy)}</span><span class="stat-label">стрельба</span><span class="st-sub">${num(d.skills.aim.hits)} из ${num(d.skills.aim.shots)} · упреждение ${d.skills.aim.lead_correction}</span></div>
+            <div class="stat"><span class="stat-value">${pct(d.skills.defense['парирование'].rate)}</span><span class="stat-label">парирование</span><span class="st-sub">${num(d.skills.defense['парирование'].ok)} из ${num(d.skills.defense['парирование'].n)}</span></div>
+            <div class="stat"><span class="stat-value">${num(s.arena.best_bout_damage)}</span><span class="stat-label">рекорд урона за бой</span><span class="st-sub">на арене</span></div>
         </div>`;
-
-        /* ---- по врагам ---- */
-        const by = new Map();
-        list.forEach((b) => {
-            const e = by.get(b.enemy) || { name: b.enemy, n: 0, w: 0, l: 0, f: 0, t: 0, tn: 0 };
-            e.n++;
-            if (b.result === 'win') e.w++; else if (b.result === 'loss') e.l++; else if (b.result === 'flee') e.f++;
-            if (b.duration > 0) { e.t += b.duration; e.tn++; }
-            by.set(b.enemy, e);
+        const foes = d.foes.filter((f) => f.prefab !== 'Player' && f.readiness.label !== 'не пробовал');
+        const VAR_BIOME = { Skeleton_Swamps: 'Болота', Bat_Swamp: 'Болота', Skeleton_Mountains: 'Горы' };
+        foes.forEach((f) => { const c = CAT[f.prefab]; if (!f.biome) f.biome = VAR_BIOME[f.prefab] || ''; if (!f.biome) f.biome = (BOSS[f.prefab] || [])[0] || (c && c.biome) || ''; });
+        // игровые коды предметов → русские названия (как в игре)
+        const ITEM_RU = { Club: 'Дубина', AxeFlint: 'Кремнёвый топор', SwordBronze: 'Бронзовый меч', SwordIron: 'Железный меч', SwordSilver: 'Серебряный меч',
+            KnifeSilver: 'Серебряный нож', KnifeBlackMetal: 'Нож из чёрного металла', MaceIron: 'Железная булава', MaceSilver: 'Морозник', MaceNeedle: 'Дикобраз',
+            SpearWolfFang: 'Копьё-клык', AxeJotunBane: 'Погибель йотунов', SwordMistwalker: 'Туманоход', SpearCarapace: 'Копьё из панциря',
+            ArrowWood: 'Деревянные стрелы', ArrowFlint: 'Кремнёвые стрелы', ArrowBronze: 'Бронзовые стрелы', ArrowIron: 'Железные стрелы', ArrowSilver: 'Серебряные стрелы', ArrowNeedle: 'Игольчатые стрелы' };
+        const item = (n) => ITEM_RU[n] || n;
+        // блок карточки: заголовок по центру и строка «подпись: значение | …»
+        const sec = (title, items, note) => `<div class="st-sec"><div class="st-sec-title">${title}${note ? ` <small>· ${esc(note)}</small>` : ''}</div>
+            <div class="st-sec-row">${items.map(([k, v]) => `<em>${k ? `<span>${k}:</span> ` : ''}${v}</em><i>|</i>`).join('')}</div></div>`;
+        const fights = (x) => [['Боёв', num(x.n)], ['Гибелей', num(x.deaths)], ['Побед', `<b>${pct(x.winrate)}</b>`]];
+        const card = (f) => {
+            const r = f.readiness, a = f.arena || {}, w = f.world || {}, best = a.best || {};
+            const boss = BOSS[f.prefab] ? icons[BOSS[f.prefab][1]] : '';
+            const par = f.defense && f.defense['парирование'];
+            const c = CAT[f.prefab] || {};
+            const VAR = { Bjorn_sleeping: 'спящий', Draugr_Ranged: 'лучник', GoblinArcher: 'лучник', Skeleton_Mountains: 'горы', Skeleton_Swamps: 'болото', Bat_Swamp: 'болото', Wolf_cub: 'волчонок' };
+            const img = c.img, name = (c.ru || f.title) + (VAR[f.prefab] ? ' (' + VAR[f.prefab] + ')' : '');
+            const bg = BIOME_BG[f.biome];
+            // если локальной картинки нет — берём прямо с вики
+            const fb = (local, src) => (src ? ` onerror="this.onerror=null;this.src='${esc(src)}'"` : '');
+            return `<div class="st-card${img ? ' has-img' : ''}" style="--rc:${rc(r.score, r.label)}">
+                ${img ? `<div class="st-card-img"${bg ? ` style="--bg1:url('${bg.img}');--bg2:url('${esc(bg.src)}')"` : ''}><img src="${img}"${fb(img, c.src)} alt="${esc(name)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*0.95)this.classList.add('wide')"></div><div class="st-card-body">` : ''}
+                <div class="st-card-head"><span class="st-card-name">${boss}${esc(name)}</span><span class="st-card-score">${r.score ?? '—'}<small>${r.label}</small></span></div>
+                ${[
+                    a.n ? sec('Арена', fights(a)) : '',
+                    w.n ? sec('Мир', fights(w), w.type) : '',
+                    w.best_variant && w.best_variant.n ? sec('Тактика', [['Лучшая', esc(w.best_variant.name)]]) : '',
+                    f.windups_sec && f.windups_sec.attack ? sec('Замах', [['Время', f.windups_sec.attack + ' с'], par && par.n ? ['Парирование', `<b>${pct(par.rate)}</b>`] : null].filter(Boolean)) : '',
+                    // внизу: экипировка и еда, с которыми Валера побеждает чаще всего
+                    best.weapons && best.weapons.n ? sec('Экипировка', [['Оружие', esc(item(best.weapons.name))], best.ammo && best.ammo.n ? ['Стрелы', esc(item(best.ammo.name))] : null].filter(Boolean)) : '',
+                    best.food && best.food.n ? sec('Еда', [['', esc(best.food.name)]]) : '',
+                ].filter(Boolean).join('<hr class="st-rule">')}
+                ${img ? '</div>' : ''}</div>`;
+        };
+        BIOMES.forEach(([name, ic]) => {
+            const list = foes.filter((f) => f.biome === name).sort((x, y) => (x.readiness.score ?? 999) - (y.readiness.score ?? 999));
+            if (!list.length) return;
+            const b = d.readiness.biomes.find((x) => x.name === name) || {};
+            h += `<section class="st-group" id="b-${ic}" style="--rc:${rc(b.score)}"><div class="st-group-head">${icons[ic]}<h3>${esc(name)}</h3><span>${b.score ?? ''}</span></div>
+                <div class="st-cards">${list.map(card).join('')}</div></section>`;
         });
-        const rows = [...by.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).map((e) => `<tr>
-                <td>${esc(e.name)}</td>
-                <td>${num(e.n)}</td><td>${num(e.w)}</td><td>${num(e.l)}</td><td>${num(e.f)}</td>
-                <td>${pct(e.w, e.n)}</td>
-                <td>${e.tn ? dur(e.t / e.tn) : '—'}</td>
-                <td><span class="lr-bar" title="победы ${e.w} · поражения ${e.l} · отступил ${e.f}"><span class="w" style="width:${e.w / e.n * 100}%"></span><span class="l" style="width:${e.l / e.n * 100}%"></span><span class="f" style="width:${e.f / e.n * 100}%"></span></span></td>
-            </tr>`).join('');
-        html += `<div class="grid"><div class="panel">
-            <h3 class="h-split">По врагам <span>${by.size}</span></h3>
-            <div class="lr-scroll"><table class="lr-table">
-                <thead><tr><th>Враг</th><th>Боёв</th><th>Побед</th><th>Поражений</th><th>Отступил</th><th>Побед, %</th><th>Средний бой</th><th></th></tr></thead>
-                <tbody>${rows}</tbody>
-            </table></div>
-        </div></div>`;
-
-        /* ---- последние бои ---- */
-        const last = list.slice(0, 20).map((b) => `<tr>
-                <td>${esc(b.enemy)}${b.biome ? ` <span class="lr-dim">· ${esc(b.biome)}</span>` : ''}</td>
-                <td><span class="lr-res ${esc(b.result)}">${RES[b.result] || esc(b.result || '')}</span></td>
-                <td>${b.duration > 0 ? dur(b.duration) : '—'}</td>
-                <td>${b.dealt >= 0 ? num(b.dealt) : '—'}</td>
-                <td>${b.taken >= 0 ? num(b.taken) : '—'}</td>
-                <td class="lr-dim">${when(b.date)}</td>
-            </tr>`).join('');
-        html += `<div class="grid"><div class="panel">
-            <h3 class="h-split">Последние бои <span>${Math.min(20, list.length)} из ${list.length}</span></h3>
-            <div class="lr-scroll"><table class="lr-table">
-                <thead><tr><th>Враг</th><th>Итог</th><th>Длительность</th><th>Нанёс урона</th><th>Получил</th><th>Когда</th></tr></thead>
-                <tbody>${last}</tbody>
-            </table></div>
-            ${data.updated ? `<p class="lr-dim" style="margin:1rem 0 0;font-size:12px">Данные на ${when(data.updated)}</p>` : ''}
-        </div></div>`;
-
-        box.innerHTML = html;
+        const other = foes.filter((f) => !f.biome);
+        if (other.length) h += `<section class="st-group" style="--rc:hsl(var(--muted-foreground))"><div class="st-group-head"><h3>Прочие</h3></div><div class="st-cards">${other.map(card).join('')}</div></section>`;
+        document.getElementById('st').innerHTML = h;
+        // разделитель «|» не должен висеть в конце строки, если строка переносится
+        const fixSeps = () => document.querySelectorAll('.st-sec-row i').forEach((sep) => {
+            sep.classList.remove('eol');
+            const prev = sep.previousElementSibling, next = sep.nextElementSibling;
+            if (prev && next && next.offsetTop > prev.offsetTop) sep.classList.add('eol');
+        });
+        fixSeps();
+        let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fixSeps, 100); });
     })();
     </script>
 </body>
