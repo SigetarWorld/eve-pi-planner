@@ -33,3 +33,5 @@ valheim/learn/draft.html
 valheim/data/valera_stats.json
 # скрипты из корня E:\WebSite (не часть сайта)
 download-foes.bat
+download-foes.ps1
+download-foes.log
