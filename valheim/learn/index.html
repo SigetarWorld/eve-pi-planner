@@ -19,7 +19,7 @@
         .st-tiles .stat-value { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
         .st-sub { display: block; margin-top: .25rem; font-size: 12px; color: hsl(var(--muted-foreground)); }
 
-        .st-biomes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 1.5rem; }
+        .st-biomes { display: grid; grid-template-columns: repeat(var(--n, 8), 1fr); gap: 10px; margin-top: 1.5rem; }
         .st-biome { display: flex; flex-direction: column; gap: 6px; padding: 12px 10px; background: hsl(var(--card) / .7); border: 1px solid hsl(var(--border) / .7); text-decoration: none; color: hsl(var(--foreground)); }
         .st-biome:hover { border-color: var(--rc); }
         .st-biome-top { display: flex; align-items: center; gap: 8px; }
@@ -107,7 +107,7 @@
     <script>
     (async function () {
         const d = await fetch('/valheim/data/valera_stats.json').then((r) => r.json());
-        const BIOMES = [['Луга','meadows'],['Чёрный лес','blackforest'],['Болота','swamp'],['Горы','mountains'],['Равнины','plains'],['Туманные земли','mistlands'],['Пепельные земли','ashlands']];
+        const BIOMES = [['Луга','meadows'],['Чёрный лес','blackforest'],['Болота','swamp'],['Горы','mountains'],['Равнины','plains'],['Туманные земли','mistlands'],['Пепельные земли','ashlands'],['Глубокий Север','deepnorth']];
         // каталог врагов с Valheim Вики: имя по-русски, картинка, биом (data/foes.json)
         const cat = await fetch('/valheim/data/foes.json').then((r) => r.json()).catch(() => ({ foes: [], biomes: {} }));
         const CAT = {};
@@ -131,12 +131,12 @@
             <div class="stats st-tiles">
                 <div class="stat"><span class="stat-value">${num(s.arena.bouts)}</span><span class="stat-label">боёв на арене</span><span class="st-sub">побед ${num(s.arena.wins)} · ${pct(s.arena.wins / s.arena.bouts)}</span></div>
                 <div class="stat"><span class="stat-value">${num(s.world.n)}</span><span class="stat-label">обычных боёв</span><span class="st-sub">побед ${num(s.world.wins)} · гибелей ${num(s.world.deaths)}</span></div>
-                <div class="stat"><span class="stat-value">${num(s.foes_met)}</span><span class="stat-label">врагов встречено</span><span class="st-sub">лучший — ${esc(s.arena.best_foe)}</span></div>
+                <div class="stat"><span class="stat-value">${num(s.foes_met)}</span><span class="stat-label">врагов встречено</span><span class="st-sub">лучший — ${esc((CAT[s.arena.best_foe] || {}).ru || s.arena.best_foe)}</span></div>
                 <div class="stat"><span class="stat-value">${Math.round(s.arena.damage_dealt / 1000)} тыс</span><span class="stat-label">урона нанёс</span><span class="st-sub">получил ${Math.round(s.arena.damage_taken / 1000)} тыс</span></div>
             </div></div>`;
-        h += '<div class="st-biomes">' + d.readiness.biomes.map((b) => {
+        h += `<div class="st-biomes" style="--n:${d.readiness.biomes.length}">` + d.readiness.biomes.map((b) => {
             const ic = (BIOMES.find((x) => x[0] === b.name) || [])[1];
-            return `<a class="st-biome" href="#b-${ic}" style="--rc:${rc(b.score)}"><span class="st-biome-top">${icons[ic] || ''}<span class="st-biome-name">${esc(b.name)}</span></span>
+            return `<a class="st-biome" href="#b-${ic}" style="--rc:${rc(b.score, b.label)}"><span class="st-biome-top">${icons[ic] || ''}<span class="st-biome-name">${esc(b.name)}</span></span>
                 <span class="st-biome-score">${b.score}</span><span class="st-meter"><i style="width:${b.score}%"></i></span><small>${b.label} · врагов ${b.foes_tried} из ${b.foes_total}</small></a>`;
         }).join('') + '</div>';
         h += `<div class="stats st-skills">
@@ -146,7 +146,7 @@
         </div>`;
         const foes = d.foes.filter((f) => f.prefab !== 'Player' && f.readiness.label !== 'не пробовал');
         const VAR_BIOME = { Skeleton_Swamps: 'Болота', Bat_Swamp: 'Болота', Skeleton_Mountains: 'Горы' };
-        foes.forEach((f) => { const c = CAT[f.prefab]; if (!f.biome) f.biome = VAR_BIOME[f.prefab] || ''; if (!f.biome) f.biome = (BOSS[f.prefab] || [])[0] || (c && c.biome) || ''; });
+        foes.forEach((f) => { if (f.biome === 'Дальний север') f.biome = 'Глубокий Север'; const c = CAT[f.prefab]; if (!f.biome) f.biome = VAR_BIOME[f.prefab] || ''; if (!f.biome) f.biome = (BOSS[f.prefab] || [])[0] || (c && c.biome) || ''; if (f.biome === 'Дальний север') f.biome = 'Глубокий Север'; });
         // игровые коды предметов → русские названия (как в игре)
         const ITEM_RU = { Club: 'Дубина', AxeFlint: 'Кремнёвый топор', SwordBronze: 'Бронзовый меч', SwordIron: 'Железный меч', SwordSilver: 'Серебряный меч',
             KnifeSilver: 'Серебряный нож', KnifeBlackMetal: 'Нож из чёрного металла', MaceIron: 'Железная булава', MaceSilver: 'Морозник', MaceNeedle: 'Дикобраз',

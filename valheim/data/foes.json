@@ -188,7 +188,9 @@
   },
   {
    "id": "Skeleton_Hildir",
-   "aliases": [],
+   "aliases": [
+    "Skeleton_Hildir_nochest"
+   ],
    "ru": "Бренна",
    "en": "Brenna",
    "biome": "Чёрный лес",
@@ -222,6 +224,7 @@
    "id": "Skeleton",
    "aliases": [
     "Skeleton_Mountains",
+    "Skeleton_NoArcher",
     "Skeleton_Swamps"
    ],
    "ru": "Скелет",
@@ -347,7 +350,9 @@
   },
   {
    "id": "BogWitchKvastur",
-   "aliases": [],
+   "aliases": [
+    "Kvastur"
+   ],
    "ru": "Квастур",
    "en": "Kvastur",
    "biome": "Болота",
@@ -529,7 +534,9 @@
   },
   {
    "id": "Fenring_Cultist_Hildir",
-   "aliases": [],
+   "aliases": [
+    "Fenring_Cultist_Hildir_nochest"
+   ],
    "ru": "Гейрафа",
    "en": "Geirrhafa",
    "biome": "Горы",
@@ -677,7 +684,10 @@
   },
   {
    "id": "GoblinBruteBros",
-   "aliases": [],
+   "aliases": [
+    "GoblinBruteBros_nochest",
+    "GoblinShaman_Hildir_nochest"
+   ],
    "ru": "Зил и Тангр",
    "en": "Zil & Thungr",
    "biome": "Равнины",
@@ -822,7 +832,10 @@
   },
   {
    "id": "DvergerMage",
-   "aliases": [],
+   "aliases": [
+    "DvergerMageFire",
+    "DvergerMageIce"
+   ],
    "ru": "Дверг-маг",
    "en": "Dvergr mage",
    "biome": "Туманные земли",
@@ -1057,7 +1070,9 @@
   },
   {
    "id": "Charred_Melee",
-   "aliases": [],
+   "aliases": [
+    "Charred_Melee_Dyrnwyn"
+   ],
    "ru": "Обугленный воин",
    "en": "Charred Warrior",
    "biome": "Пепельные земли",

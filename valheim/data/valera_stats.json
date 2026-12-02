@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-01T20:33:32Z",
+ "generated": "2026-12-02T13:13:10Z",
  "name": "[AI] Валера",
  "world": "433855821",
  "summary": {
@@ -40,7 +40,7 @@
   "days_active": 0
  },
  "readiness": {
-  "overall": 58,
+  "overall": 39,
   "biomes": [
    {
     "name": "Луга",
@@ -52,70 +52,113 @@
    },
    {
     "name": "Чёрный лес",
-    "score": 56,
+    "score": 44,
     "label": "слабо",
     "foes_tried": 7,
-    "foes_total": 7,
+    "foes_total": 9,
     "weak": [
+     "Skeleton_NoArcher",
      "Greydwarf_Elite",
      "Bjorn",
-     "Troll"
+     "Troll",
+     "Skeleton_Hildir_nochest"
     ]
    },
    {
     "name": "Болота",
-    "score": 69,
-    "label": "почти",
-    "foes_tried": 8,
-    "foes_total": 8,
+    "score": 57,
+    "label": "слабо",
+    "foes_tried": 12,
+    "foes_total": 13,
     "weak": [
-     "Draugr"
+     "Draugr",
+     "Skeleton_Swamps",
+     "Kvastur"
     ]
    },
    {
     "name": "Горы",
-    "score": 64,
-    "label": "почти",
+    "score": 50,
+    "label": "слабо",
     "foes_tried": 7,
-    "foes_total": 7,
+    "foes_total": 9,
     "weak": [
      "Wolf",
-     "StoneGolem"
+     "Skeleton_Mountains",
+     "StoneGolem",
+     "Fenring_Cultist_Hildir_nochest"
     ]
    },
    {
     "name": "Равнины",
-    "score": 68,
-    "label": "почти",
-    "foes_tried": 7,
-    "foes_total": 7,
+    "score": 48,
+    "label": "слабо",
+    "foes_tried": 8,
+    "foes_total": 10,
     "weak": [
      "GoblinBrute",
-     "Unbjorn"
+     "Unbjorn",
+     "GoblinShaman_Hildir_nochest",
+     "GoblinBruteBros_nochest"
     ]
    },
    {
     "name": "Туманные земли",
-    "score": 48,
+    "score": 21,
     "label": "слабо",
     "foes_tried": 4,
-    "foes_total": 4,
+    "foes_total": 9,
     "weak": [
+     "SeekerBrood",
      "Tick",
+     "Dverger",
+     "DvergerMage",
+     "DvergerMageFire",
+     "DvergerMageIce",
      "Gjall"
     ]
    },
    {
     "name": "Пепельные земли",
-    "score": 33,
+    "score": 23,
     "label": "слабо",
     "foes_tried": 3,
-    "foes_total": 7,
+    "foes_total": 10,
     "weak": [
+     "Charred_Twitcher",
+     "BlobLava",
      "Charred_Mage",
      "Volture",
      "FallenValkyrie",
-     "Morgen"
+     "Morgen",
+     "Charred_Melee_Dyrnwyn"
+    ]
+   },
+   {
+    "name": "Глубокий Север",
+    "score": 0,
+    "label": "не пробовал",
+    "foes_tried": 0,
+    "foes_total": 18,
+    "weak": [
+     "Frysling",
+     "Greydwarf_Frozen",
+     "Greydwarf_Shaman_Frozen",
+     "Skeleton_DeepNorth",
+     "BlobFrost",
+     "BlobMorkMini",
+     "BlobMork",
+     "BlobMorkBig",
+     "ShadowPerson",
+     "ElakingMole",
+     "Elaking",
+     "FenringLeader",
+     "TrollFrost",
+     "Barka",
+     "JotunWarrior",
+     "JotunWitch",
+     "SkeletonBig",
+     "GiantSkeleton"
     ]
    }
   ],
@@ -1309,6 +1352,43 @@
     "attack": 0.8,
     "attack_bow": 1.18
    }
+  },
+  {
+   "prefab": "Skeleton_NoArcher",
+   "title": "Skeleton_NoArcher",
+   "biome": "Чёрный лес",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
   },
   {
    "prefab": "Greydwarf_Elite",
@@ -2521,6 +2601,43 @@
    }
   },
   {
+   "prefab": "Skeleton_Hildir_nochest",
+   "title": "Skeleton_Hildir_nochest",
+   "biome": "Чёрный лес",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
    "prefab": "Draugr",
    "title": "Draugr",
    "biome": "Болота",
@@ -2793,6 +2910,88 @@
    "windups_sec": {
     "attack": 0.75,
     "attack_bow": 1.33
+   }
+  },
+  {
+   "prefab": "Draugr_Ranged",
+   "title": "Draugr_Ranged",
+   "biome": "Болота",
+   "readiness": {
+    "score": 0,
+    "label": "мало данных",
+    "fights": 2
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 2,
+    "wins": 0,
+    "deaths": 2,
+    "winrate": 0.0,
+    "source": "tactics",
+    "type": null,
+    "best_variant": {
+     "n": 1,
+     "wins": 0,
+     "deaths": 1,
+     "winrate": 0.0,
+     "mean": -1.812,
+     "name": "натиск"
+    },
+    "variants": {
+     "щит": {
+      "n": 1,
+      "wins": 0,
+      "deaths": 1,
+      "winrate": 0.0,
+      "mean": -1.944
+     },
+     "натиск": {
+      "n": 1,
+      "wins": 0,
+      "deaths": 1,
+      "winrate": 0.0,
+      "mean": -1.812
+     }
+    },
+    "player": {
+     "bow": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.5
+     },
+     "melee": {
+      "n": 2,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 0.5,
+      "mean": 0.686
+     }
+    },
+    "player_bow_dist": 17.6
+   },
+   "defense": {
+    "парирование": {
+     "n": 1,
+     "ok": 0,
+     "rate": 0.0
+    }
+   },
+   "windups_sec": {
+    "attack_bow": 1.11
    }
   },
   {
@@ -3300,6 +3499,157 @@
    "defense": {},
    "windups_sec": {
     "attack_mace": 1.21
+   }
+  },
+  {
+   "prefab": "Skeleton_Swamps",
+   "title": "Skeleton_Swamps",
+   "biome": "Болота",
+   "readiness": {
+    "score": 34,
+    "label": "слабо",
+    "fights": 5
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 5,
+    "wins": 4,
+    "deaths": 3,
+    "winrate": 0.8,
+    "source": "tactics",
+    "type": null,
+    "best_variant": {
+     "n": 2,
+     "wins": 2,
+     "deaths": 1,
+     "winrate": 1.0,
+     "mean": 0.157,
+     "name": "щит"
+    },
+    "variants": {
+     "щит": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 1,
+      "winrate": 1.0,
+      "mean": 0.157
+     },
+     "перекаты": {
+      "n": 1,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": 0.0,
+      "mean": -0.664
+     },
+     "натиск": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 2,
+      "winrate": 1.0,
+      "mean": 0.139
+     }
+    },
+    "player": {
+     "bow": {
+      "n": 17,
+      "wins": 3,
+      "deaths": 0,
+      "winrate": 0.176,
+      "mean": 0.488
+     }
+    },
+    "player_bow_dist": 11.8
+   },
+   "defense": {
+    "парирование": {
+     "n": 8,
+     "ok": 4,
+     "rate": 0.5
+    }
+   },
+   "windups_sec": {
+    "attack": 0.79,
+    "attack_bow": 1.35
+   }
+  },
+  {
+   "prefab": "Bat_Swamp",
+   "title": "Bat_Swamp",
+   "biome": "Болота",
+   "readiness": {
+    "score": 67,
+    "label": "мало данных",
+    "fights": 1
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 1,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": 0.0,
+    "source": "tactics",
+    "type": "летает",
+    "best_variant": {
+     "n": 1,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": 0.0,
+     "mean": 0.434,
+     "name": "лук"
+    },
+    "variants": {
+     "лук": {
+      "n": 1,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": 0.0,
+      "mean": 0.434
+     }
+    },
+    "player": {
+     "melee": {
+      "n": 2,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": 0.0,
+      "mean": 0.246
+     }
+    },
+    "player_bow_dist": null
+   },
+   "defense": {
+    "парирование": {
+     "n": 2,
+     "ok": 0,
+     "rate": 0.0
+    }
+   },
+   "windups_sec": {
+    "attack": 0.23
    }
   },
   {
@@ -4314,6 +4664,103 @@
    "windups_sec": {
     "attack": 0.64
    }
+  },
+  {
+   "prefab": "Writhan",
+   "title": "Writhan",
+   "biome": "Болота",
+   "readiness": {
+    "score": 83,
+    "label": "мало данных",
+    "fights": 1
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 1,
+    "wins": 1,
+    "deaths": 0,
+    "winrate": 1.0,
+    "source": "tactics",
+    "type": null,
+    "best_variant": {
+     "n": 1,
+     "wins": 1,
+     "deaths": 0,
+     "winrate": 1.0,
+     "mean": 1.02,
+     "name": "щит"
+    },
+    "variants": {
+     "щит": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.02
+     }
+    },
+    "player": {
+     "bow": {
+      "n": 4,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 0.25,
+      "mean": 0.664
+     }
+    },
+    "player_bow_dist": 32.1
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "Kvastur",
+   "title": "Kvastur",
+   "biome": "Болота",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
   },
   {
    "prefab": "Abomination",
@@ -5394,6 +5841,53 @@
    }
   },
   {
+   "prefab": "Skeleton_Mountains",
+   "title": "Skeleton_Mountains",
+   "biome": "Горы",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {
+     "bow": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.247
+     }
+    },
+    "player_bow_dist": 10.4
+   },
+   "defense": {},
+   "windups_sec": {
+    "attack_bow": 1.4
+   }
+  },
+  {
    "prefab": "Ulv",
    "title": "Ulv",
    "biome": "Горы",
@@ -6448,6 +6942,43 @@
    }
   },
   {
+   "prefab": "Fenring_Cultist_Hildir_nochest",
+   "title": "Fenring_Cultist_Hildir_nochest",
+   "biome": "Горы",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
    "prefab": "Deathsquito",
    "title": "Deathsquito",
    "biome": "Равнины",
@@ -6973,6 +7504,74 @@
    "windups_sec": {
     "swing_longsword": 0.64,
     "spear_throw": 0.77
+   }
+  },
+  {
+   "prefab": "GoblinArcher",
+   "title": "GoblinArcher",
+   "biome": "Равнины",
+   "readiness": {
+    "score": 0,
+    "label": "мало данных",
+    "fights": 1
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 1,
+    "wins": 0,
+    "deaths": 1,
+    "winrate": 0.0,
+    "source": "tactics",
+    "type": "крепкий",
+    "best_variant": {
+     "n": 1,
+     "wins": 0,
+     "deaths": 1,
+     "winrate": 0.0,
+     "mean": -2.072,
+     "name": "отскок"
+    },
+    "variants": {
+     "отскок": {
+      "n": 1,
+      "wins": 0,
+      "deaths": 1,
+      "winrate": 0.0,
+      "mean": -2.072
+     }
+    },
+    "player": {
+     "bow": {
+      "n": 1,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": 0.0,
+      "mean": 0.207
+     }
+    },
+    "player_bow_dist": 22.0
+   },
+   "defense": {
+    "парирование": {
+     "n": 1,
+     "ok": 0,
+     "rate": 0.0
+    }
+   },
+   "windups_sec": {
+    "spear_throw": 0.93
    }
   },
   {
@@ -8268,6 +8867,117 @@
    }
   },
   {
+   "prefab": "GoblinShaman_Hildir_nochest",
+   "title": "GoblinShaman_Hildir_nochest",
+   "biome": "Равнины",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "GoblinBruteBros_nochest",
+   "title": "GoblinBruteBros_nochest",
+   "biome": "Равнины",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "SeekerBrood",
+   "title": "SeekerBrood",
+   "biome": "Туманные земли",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
    "prefab": "Tick",
    "title": "Tick",
    "biome": "Туманные земли",
@@ -9074,6 +9784,154 @@
    }
   },
   {
+   "prefab": "Dverger",
+   "title": "Dverger",
+   "biome": "Туманные земли",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "DvergerMage",
+   "title": "DvergerMage",
+   "biome": "Туманные земли",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "DvergerMageFire",
+   "title": "DvergerMageFire",
+   "biome": "Туманные земли",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "DvergerMageIce",
+   "title": "DvergerMageIce",
+   "biome": "Туманные земли",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
    "prefab": "Gjall",
    "title": "Gjall",
    "biome": "Туманные земли",
@@ -9623,6 +10481,80 @@
    }
   },
   {
+   "prefab": "Charred_Twitcher",
+   "title": "Charred_Twitcher",
+   "biome": "Пепельные земли",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "BlobLava",
+   "title": "BlobLava",
+   "biome": "Пепельные земли",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
    "prefab": "Asksvin",
    "title": "Asksvin",
    "biome": "Пепельные земли",
@@ -9939,13 +10871,13 @@
    "windups_sec": {}
   },
   {
-   "prefab": "Bat_Swamp",
-   "title": "Bat_Swamp",
-   "biome": null,
+   "prefab": "Charred_Melee_Dyrnwyn",
+   "title": "Charred_Melee_Dyrnwyn",
+   "biome": "Пепельные земли",
    "readiness": {
-    "score": 67,
-    "label": "мало данных",
-    "fights": 1
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
    },
    "arena": {
     "n": 0,
@@ -9961,50 +10893,685 @@
    },
    "crowd_share": null,
    "world": {
-    "n": 1,
+    "n": 0,
     "wins": 0,
     "deaths": 0,
-    "winrate": 0.0,
-    "source": "tactics",
-    "type": "летает",
-    "best_variant": {
-     "n": 1,
-     "wins": 0,
-     "deaths": 0,
-     "winrate": 0.0,
-     "mean": 0.434,
-     "name": "лук"
-    },
-    "variants": {
-     "лук": {
-      "n": 1,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": 0.0,
-      "mean": 0.434
-     }
-    },
-    "player": {
-     "melee": {
-      "n": 2,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": 0.0,
-      "mean": 0.246
-     }
-    },
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
     "player_bow_dist": null
    },
-   "defense": {
-    "парирование": {
-     "n": 2,
-     "ok": 0,
-     "rate": 0.0
-    }
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "Frysling",
+   "title": "Frysling",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
    },
-   "windups_sec": {
-    "attack": 0.23
-   }
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "Greydwarf_Frozen",
+   "title": "Greydwarf_Frozen",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "Greydwarf_Shaman_Frozen",
+   "title": "Greydwarf_Shaman_Frozen",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "Skeleton_DeepNorth",
+   "title": "Skeleton_DeepNorth",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "BlobFrost",
+   "title": "BlobFrost",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "BlobMorkMini",
+   "title": "BlobMorkMini",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "BlobMork",
+   "title": "BlobMork",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "BlobMorkBig",
+   "title": "BlobMorkBig",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "ShadowPerson",
+   "title": "ShadowPerson",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "ElakingMole",
+   "title": "ElakingMole",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "Elaking",
+   "title": "Elaking",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "FenringLeader",
+   "title": "FenringLeader",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "TrollFrost",
+   "title": "TrollFrost",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "Barka",
+   "title": "Barka",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "JotunWarrior",
+   "title": "JotunWarrior",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "JotunWitch",
+   "title": "JotunWitch",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "SkeletonBig",
+   "title": "SkeletonBig",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
+  },
+  {
+   "prefab": "GiantSkeleton",
+   "title": "GiantSkeleton",
+   "biome": "Глубокий Север",
+   "readiness": {
+    "score": null,
+    "label": "не пробовал",
+    "fights": 0
+   },
+   "arena": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "best": {},
+    "options": {}
+   },
+   "stars": {
+    "world": {},
+    "arena": {}
+   },
+   "crowd_share": null,
+   "world": {
+    "n": 0,
+    "wins": 0,
+    "deaths": 0,
+    "winrate": null,
+    "source": null,
+    "type": null,
+    "best_variant": null,
+    "variants": {},
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {},
+   "windups_sec": {}
   },
   {
    "prefab": "Bjorn_sleeping",
@@ -10371,156 +11938,6 @@
    }
   },
   {
-   "prefab": "Draugr_Ranged",
-   "title": "Draugr_Ranged",
-   "biome": null,
-   "readiness": {
-    "score": 0,
-    "label": "мало данных",
-    "fights": 2
-   },
-   "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
-   },
-   "stars": {
-    "world": {},
-    "arena": {}
-   },
-   "crowd_share": null,
-   "world": {
-    "n": 2,
-    "wins": 0,
-    "deaths": 2,
-    "winrate": 0.0,
-    "source": "tactics",
-    "type": null,
-    "best_variant": {
-     "n": 1,
-     "wins": 0,
-     "deaths": 1,
-     "winrate": 0.0,
-     "mean": -1.812,
-     "name": "натиск"
-    },
-    "variants": {
-     "щит": {
-      "n": 1,
-      "wins": 0,
-      "deaths": 1,
-      "winrate": 0.0,
-      "mean": -1.944
-     },
-     "натиск": {
-      "n": 1,
-      "wins": 0,
-      "deaths": 1,
-      "winrate": 0.0,
-      "mean": -1.812
-     }
-    },
-    "player": {
-     "bow": {
-      "n": 1,
-      "wins": 1,
-      "deaths": 0,
-      "winrate": 1.0,
-      "mean": 1.5
-     },
-     "melee": {
-      "n": 2,
-      "wins": 1,
-      "deaths": 0,
-      "winrate": 0.5,
-      "mean": 0.686
-     }
-    },
-    "player_bow_dist": 17.6
-   },
-   "defense": {
-    "парирование": {
-     "n": 1,
-     "ok": 0,
-     "rate": 0.0
-    }
-   },
-   "windups_sec": {
-    "attack_bow": 1.11
-   }
-  },
-  {
-   "prefab": "GoblinArcher",
-   "title": "GoblinArcher",
-   "biome": null,
-   "readiness": {
-    "score": 0,
-    "label": "мало данных",
-    "fights": 1
-   },
-   "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
-   },
-   "stars": {
-    "world": {},
-    "arena": {}
-   },
-   "crowd_share": null,
-   "world": {
-    "n": 1,
-    "wins": 0,
-    "deaths": 1,
-    "winrate": 0.0,
-    "source": "tactics",
-    "type": "крепкий",
-    "best_variant": {
-     "n": 1,
-     "wins": 0,
-     "deaths": 1,
-     "winrate": 0.0,
-     "mean": -2.072,
-     "name": "отскок"
-    },
-    "variants": {
-     "отскок": {
-      "n": 1,
-      "wins": 0,
-      "deaths": 1,
-      "winrate": 0.0,
-      "mean": -2.072
-     }
-    },
-    "player": {
-     "bow": {
-      "n": 1,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": 0.0,
-      "mean": 0.207
-     }
-    },
-    "player_bow_dist": 22.0
-   },
-   "defense": {
-    "парирование": {
-     "n": 1,
-     "ok": 0,
-     "rate": 0.0
-    }
-   },
-   "windups_sec": {
-    "spear_throw": 0.93
-   }
-  },
-  {
    "prefab": "GoblinKing",
    "title": "GoblinKing",
    "biome": null,
@@ -10809,136 +12226,6 @@
    "windups_sec": {}
   },
   {
-   "prefab": "Skeleton_Mountains",
-   "title": "Skeleton_Mountains",
-   "biome": null,
-   "readiness": {
-    "score": null,
-    "label": "не пробовал",
-    "fights": 0
-   },
-   "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
-   },
-   "stars": {
-    "world": {},
-    "arena": {}
-   },
-   "crowd_share": null,
-   "world": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "source": null,
-    "type": null,
-    "best_variant": null,
-    "variants": {},
-    "player": {
-     "bow": {
-      "n": 1,
-      "wins": 1,
-      "deaths": 0,
-      "winrate": 1.0,
-      "mean": 1.247
-     }
-    },
-    "player_bow_dist": 10.4
-   },
-   "defense": {},
-   "windups_sec": {
-    "attack_bow": 1.4
-   }
-  },
-  {
-   "prefab": "Skeleton_Swamps",
-   "title": "Skeleton_Swamps",
-   "biome": null,
-   "readiness": {
-    "score": 34,
-    "label": "слабо",
-    "fights": 5
-   },
-   "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
-   },
-   "stars": {
-    "world": {},
-    "arena": {}
-   },
-   "crowd_share": null,
-   "world": {
-    "n": 5,
-    "wins": 4,
-    "deaths": 3,
-    "winrate": 0.8,
-    "source": "tactics",
-    "type": null,
-    "best_variant": {
-     "n": 2,
-     "wins": 2,
-     "deaths": 1,
-     "winrate": 1.0,
-     "mean": 0.157,
-     "name": "щит"
-    },
-    "variants": {
-     "щит": {
-      "n": 2,
-      "wins": 2,
-      "deaths": 1,
-      "winrate": 1.0,
-      "mean": 0.157
-     },
-     "перекаты": {
-      "n": 1,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": 0.0,
-      "mean": -0.664
-     },
-     "натиск": {
-      "n": 2,
-      "wins": 2,
-      "deaths": 2,
-      "winrate": 1.0,
-      "mean": 0.139
-     }
-    },
-    "player": {
-     "bow": {
-      "n": 17,
-      "wins": 3,
-      "deaths": 0,
-      "winrate": 0.176,
-      "mean": 0.488
-     }
-    },
-    "player_bow_dist": 11.8
-   },
-   "defense": {
-    "парирование": {
-     "n": 8,
-     "ok": 4,
-     "rate": 0.5
-    }
-   },
-   "windups_sec": {
-    "attack": 0.79,
-    "attack_bow": 1.35
-   }
-  },
-  {
    "prefab": "TentaRoot",
    "title": "TentaRoot",
    "biome": null,
@@ -11005,66 +12292,6 @@
    "windups_sec": {
     "attack": 1.36
    }
-  },
-  {
-   "prefab": "Writhan",
-   "title": "Writhan",
-   "biome": null,
-   "readiness": {
-    "score": 83,
-    "label": "мало данных",
-    "fights": 1
-   },
-   "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
-   },
-   "stars": {
-    "world": {},
-    "arena": {}
-   },
-   "crowd_share": null,
-   "world": {
-    "n": 1,
-    "wins": 1,
-    "deaths": 0,
-    "winrate": 1.0,
-    "source": "tactics",
-    "type": null,
-    "best_variant": {
-     "n": 1,
-     "wins": 1,
-     "deaths": 0,
-     "winrate": 1.0,
-     "mean": 1.02,
-     "name": "щит"
-    },
-    "variants": {
-     "щит": {
-      "n": 1,
-      "wins": 1,
-      "deaths": 0,
-      "winrate": 1.0,
-      "mean": 1.02
-     }
-    },
-    "player": {
-     "bow": {
-      "n": 4,
-      "wins": 1,
-      "deaths": 0,
-      "winrate": 0.25,
-      "mean": 0.664
-     }
-    },
-    "player_bow_dist": 32.1
-   },
-   "defense": {},
-   "windups_sec": {}
   },
   {
    "prefab": "gd_king",
