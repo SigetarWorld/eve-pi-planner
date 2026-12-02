@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-02T14:36:09Z",
+ "generated": "2026-12-02T14:46:01Z",
  "name": "[AI] Валера",
  "world": "433855821",
  "summary": {
@@ -35,6 +35,224 @@
    "two_plus": 0,
    "by_foe": []
   },
+  "grades": [
+   {
+    "key": "x1",
+    "label": "обычный бой",
+    "enemies": 1,
+    "stars": 0,
+    "all": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "world": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "arena": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    }
+   },
+   {
+    "key": "x2",
+    "label": "против ×2",
+    "enemies": 2,
+    "stars": 0,
+    "all": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "world": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "arena": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    }
+   },
+   {
+    "key": "x3",
+    "label": "против ×3",
+    "enemies": 3,
+    "stars": 0,
+    "all": {
+     "n": 22,
+     "wins": 12,
+     "deaths": 10,
+     "winrate": 0.545
+    },
+    "world": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "arena": {
+     "n": 22,
+     "wins": 12,
+     "deaths": 10,
+     "winrate": 0.545
+    }
+   },
+   {
+    "key": "x1_1star",
+    "label": "против ×1 ★",
+    "enemies": 1,
+    "stars": 1,
+    "all": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "world": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "arena": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    }
+   },
+   {
+    "key": "x2_1star",
+    "label": "против ×2 ★",
+    "enemies": 2,
+    "stars": 1,
+    "all": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "world": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "arena": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    }
+   },
+   {
+    "key": "x3_1star",
+    "label": "против ×3 ★",
+    "enemies": 3,
+    "stars": 1,
+    "all": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "world": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "arena": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    }
+   },
+   {
+    "key": "x1_2star",
+    "label": "против ×1 ★★",
+    "enemies": 1,
+    "stars": 2,
+    "all": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "world": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "arena": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    }
+   },
+   {
+    "key": "x2_2star",
+    "label": "против ×2 ★★",
+    "enemies": 2,
+    "stars": 2,
+    "all": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "world": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "arena": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    }
+   },
+   {
+    "key": "x3_2star",
+    "label": "против ×3 ★★",
+    "enemies": 3,
+    "stars": 2,
+    "all": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "world": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    },
+    "arena": {
+     "n": 0,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": null
+    }
+   }
+  ],
   "journal_from": "2026-12-02T13:44:38Z",
   "journal_to": "2026-12-02T14:03:36Z",
   "days_active": 1
@@ -48,7 +266,225 @@
     "label": "почти",
     "foes_tried": 3,
     "foes_total": 3,
-    "weak": []
+    "weak": [],
+    "grades": [
+     {
+      "key": "x1",
+      "label": "обычный бой",
+      "enemies": 1,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2",
+      "label": "против ×2",
+      "enemies": 2,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3",
+      "label": "против ×3",
+      "enemies": 3,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_1star",
+      "label": "против ×1 ★",
+      "enemies": 1,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_1star",
+      "label": "против ×2 ★",
+      "enemies": 2,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_1star",
+      "label": "против ×3 ★",
+      "enemies": 3,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_2star",
+      "label": "против ×1 ★★",
+      "enemies": 1,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_2star",
+      "label": "против ×2 ★★",
+      "enemies": 2,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_2star",
+      "label": "против ×3 ★★",
+      "enemies": 3,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     }
+    ]
    },
    {
     "name": "Чёрный лес",
@@ -61,6 +497,224 @@
      "Медведь",
      "Тролль",
      "<color=orange>Бренна</color>"
+    ],
+    "grades": [
+     {
+      "key": "x1",
+      "label": "обычный бой",
+      "enemies": 1,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2",
+      "label": "против ×2",
+      "enemies": 2,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3",
+      "label": "против ×3",
+      "enemies": 3,
+      "stars": 0,
+      "all": {
+       "n": 22,
+       "wins": 12,
+       "deaths": 10,
+       "winrate": 0.545
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 22,
+       "wins": 12,
+       "deaths": 10,
+       "winrate": 0.545
+      }
+     },
+     {
+      "key": "x1_1star",
+      "label": "против ×1 ★",
+      "enemies": 1,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_1star",
+      "label": "против ×2 ★",
+      "enemies": 2,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_1star",
+      "label": "против ×3 ★",
+      "enemies": 3,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_2star",
+      "label": "против ×1 ★★",
+      "enemies": 1,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_2star",
+      "label": "против ×2 ★★",
+      "enemies": 2,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_2star",
+      "label": "против ×3 ★★",
+      "enemies": 3,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     }
     ]
    },
    {
@@ -72,6 +726,224 @@
     "weak": [
      "Скелет",
      "Драугр"
+    ],
+    "grades": [
+     {
+      "key": "x1",
+      "label": "обычный бой",
+      "enemies": 1,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2",
+      "label": "против ×2",
+      "enemies": 2,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3",
+      "label": "против ×3",
+      "enemies": 3,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_1star",
+      "label": "против ×1 ★",
+      "enemies": 1,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_1star",
+      "label": "против ×2 ★",
+      "enemies": 2,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_1star",
+      "label": "против ×3 ★",
+      "enemies": 3,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_2star",
+      "label": "против ×1 ★★",
+      "enemies": 1,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_2star",
+      "label": "против ×2 ★★",
+      "enemies": 2,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_2star",
+      "label": "против ×3 ★★",
+      "enemies": 3,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     }
     ]
    },
    {
@@ -85,6 +957,224 @@
      "Волк",
      "Каменный голем",
      "<color=orange>Гейрафа</color>"
+    ],
+    "grades": [
+     {
+      "key": "x1",
+      "label": "обычный бой",
+      "enemies": 1,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2",
+      "label": "против ×2",
+      "enemies": 2,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3",
+      "label": "против ×3",
+      "enemies": 3,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_1star",
+      "label": "против ×1 ★",
+      "enemies": 1,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_1star",
+      "label": "против ×2 ★",
+      "enemies": 2,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_1star",
+      "label": "против ×3 ★",
+      "enemies": 3,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_2star",
+      "label": "против ×1 ★★",
+      "enemies": 1,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_2star",
+      "label": "против ×2 ★★",
+      "enemies": 2,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_2star",
+      "label": "против ×3 ★★",
+      "enemies": 3,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     }
     ]
    },
    {
@@ -98,6 +1188,224 @@
      "Гнилолап",
      "<color=orange>Зил</color>",
      "<color=orange>Зил и Тангр</color>"
+    ],
+    "grades": [
+     {
+      "key": "x1",
+      "label": "обычный бой",
+      "enemies": 1,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2",
+      "label": "против ×2",
+      "enemies": 2,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3",
+      "label": "против ×3",
+      "enemies": 3,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_1star",
+      "label": "против ×1 ★",
+      "enemies": 1,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_1star",
+      "label": "против ×2 ★",
+      "enemies": 2,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_1star",
+      "label": "против ×3 ★",
+      "enemies": 3,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_2star",
+      "label": "против ×1 ★★",
+      "enemies": 1,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_2star",
+      "label": "против ×2 ★★",
+      "enemies": 2,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_2star",
+      "label": "против ×3 ★★",
+      "enemies": 3,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     }
     ]
    },
    {
@@ -114,6 +1422,224 @@
      "Дверг-маг",
      "Дверг-маг",
      "Гьялль"
+    ],
+    "grades": [
+     {
+      "key": "x1",
+      "label": "обычный бой",
+      "enemies": 1,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2",
+      "label": "против ×2",
+      "enemies": 2,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3",
+      "label": "против ×3",
+      "enemies": 3,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_1star",
+      "label": "против ×1 ★",
+      "enemies": 1,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_1star",
+      "label": "против ×2 ★",
+      "enemies": 2,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_1star",
+      "label": "против ×3 ★",
+      "enemies": 3,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_2star",
+      "label": "против ×1 ★★",
+      "enemies": 1,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_2star",
+      "label": "против ×2 ★★",
+      "enemies": 2,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_2star",
+      "label": "против ×3 ★★",
+      "enemies": 3,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     }
     ]
    },
    {
@@ -130,6 +1656,224 @@
      "Падшая валькирия",
      "Морген",
      "<color=orange>Владыка Рето</color>"
+    ],
+    "grades": [
+     {
+      "key": "x1",
+      "label": "обычный бой",
+      "enemies": 1,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2",
+      "label": "против ×2",
+      "enemies": 2,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3",
+      "label": "против ×3",
+      "enemies": 3,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_1star",
+      "label": "против ×1 ★",
+      "enemies": 1,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_1star",
+      "label": "против ×2 ★",
+      "enemies": 2,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_1star",
+      "label": "против ×3 ★",
+      "enemies": 3,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_2star",
+      "label": "против ×1 ★★",
+      "enemies": 1,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_2star",
+      "label": "против ×2 ★★",
+      "enemies": 2,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_2star",
+      "label": "против ×3 ★★",
+      "enemies": 3,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     }
     ]
    },
    {
@@ -153,6 +1897,224 @@
      "Безглазый",
      "Барка",
      "Гаммельтролль"
+    ],
+    "grades": [
+     {
+      "key": "x1",
+      "label": "обычный бой",
+      "enemies": 1,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2",
+      "label": "против ×2",
+      "enemies": 2,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3",
+      "label": "против ×3",
+      "enemies": 3,
+      "stars": 0,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_1star",
+      "label": "против ×1 ★",
+      "enemies": 1,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_1star",
+      "label": "против ×2 ★",
+      "enemies": 2,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_1star",
+      "label": "против ×3 ★",
+      "enemies": 3,
+      "stars": 1,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x1_2star",
+      "label": "против ×1 ★★",
+      "enemies": 1,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x2_2star",
+      "label": "против ×2 ★★",
+      "enemies": 2,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     },
+     {
+      "key": "x3_2star",
+      "label": "против ×3 ★★",
+      "enemies": 3,
+      "stars": 2,
+      "all": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "world": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      },
+      "arena": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null
+      }
+     }
     ]
    }
   ],
@@ -343,6 +2305,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 14,
     "wins": 4,
@@ -575,6 +2538,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 11,
     "wins": 3,
@@ -793,6 +2757,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 11,
     "wins": 3,
@@ -1044,6 +3009,32 @@
     }
    },
    "crowd_share": null,
+   "grades": [
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "world": {
     "n": 12,
     "wins": 8,
@@ -1303,6 +3294,32 @@
     }
    },
    "crowd_share": null,
+   "grades": [
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "world": {
     "n": 16,
     "wins": 12,
@@ -1419,6 +3436,32 @@
     }
    },
    "crowd_share": null,
+   "grades": [
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "world": {
     "n": 2,
     "wins": 2,
@@ -1641,6 +3684,32 @@
     }
    },
    "crowd_share": null,
+   "grades": [
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "world": {
     "n": 10,
     "wins": 5,
@@ -1907,6 +3976,32 @@
     }
    },
    "crowd_share": null,
+   "grades": [
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "world": {
     "n": 4,
     "wins": 4,
@@ -2136,6 +4231,32 @@
     }
    },
    "crowd_share": null,
+   "grades": [
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "world": {
     "n": 9,
     "wins": 6,
@@ -2394,6 +4515,32 @@
     }
    },
    "crowd_share": null,
+   "grades": [
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 10,
+      "wins": 0,
+      "deaths": 10,
+      "winrate": 0.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 10,
+      "wins": 0,
+      "deaths": 10,
+      "winrate": 0.0
+     }
+    }
+   ],
    "world": {
     "n": 27,
     "wins": 1,
@@ -2645,6 +4792,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 8,
     "wins": 2,
@@ -2751,6 +4899,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -2788,6 +4937,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 1,
     "wins": 0,
@@ -3027,6 +5177,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 4,
     "wins": 2,
@@ -3280,6 +5431,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 6,
     "wins": 4,
@@ -3376,6 +5528,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 5,
     "wins": 4,
@@ -3630,6 +5783,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 13,
     "wins": 6,
@@ -3734,6 +5888,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 2,
     "wins": 0,
@@ -3987,6 +6142,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 3,
     "wins": 2,
@@ -4234,6 +6390,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 4,
     "wins": 2,
@@ -4494,6 +6651,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 1,
     "wins": 1,
@@ -4727,6 +6885,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 4,
     "wins": 1,
@@ -4816,6 +6975,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 1,
     "wins": 1,
@@ -5047,6 +7207,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 5,
     "wins": 3,
@@ -5323,6 +7484,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 1,
     "wins": 1,
@@ -5575,6 +7737,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -5612,6 +7775,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -5851,6 +8015,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 13,
     "wins": 5,
@@ -6141,6 +8306,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 9,
     "wins": 3,
@@ -6422,6 +8588,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 1,
     "wins": 1,
@@ -6674,6 +8841,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 5,
     "wins": 4,
@@ -6949,6 +9117,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 10,
     "wins": 1,
@@ -7055,6 +9224,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -7263,6 +9433,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 18,
     "wins": 8,
@@ -7523,6 +9694,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 11,
     "wins": 7,
@@ -7776,6 +9948,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 8,
     "wins": 8,
@@ -8028,6 +10201,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 64,
     "wins": 39,
@@ -8125,6 +10299,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 1,
     "wins": 0,
@@ -8364,6 +10539,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 42,
     "wins": 17,
@@ -8632,6 +10808,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 20,
     "wins": 6,
@@ -8893,6 +11070,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 9,
     "wins": 5,
@@ -8980,6 +11158,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -9017,6 +11196,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -9054,6 +11234,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -9269,6 +11450,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 42,
     "wins": 6,
@@ -9528,6 +11710,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 45,
     "wins": 20,
@@ -9628,6 +11811,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -9665,6 +11849,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -9702,6 +11887,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -9739,6 +11925,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -9954,6 +12141,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 135,
     "wins": 90,
@@ -10223,6 +12411,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 44,
     "wins": 0,
@@ -10372,6 +12561,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 2,
     "wins": 2,
@@ -10432,6 +12622,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -10469,6 +12660,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -10506,6 +12698,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -10635,6 +12828,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 3,
     "wins": 2,
@@ -10705,6 +12899,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -10834,6 +13029,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 8,
     "wins": 5,
@@ -10910,6 +13106,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -10947,6 +13144,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -10984,6 +13182,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11021,6 +13220,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11058,6 +13258,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11095,6 +13296,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11132,6 +13334,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11169,6 +13372,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11206,6 +13410,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11243,6 +13448,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11280,6 +13486,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11317,6 +13524,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11354,6 +13562,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11391,6 +13600,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11428,6 +13638,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11465,6 +13676,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11502,6 +13714,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -11539,6 +13752,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 1,
     "wins": 0,
@@ -11609,6 +13823,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 5,
     "wins": 0,
@@ -11699,6 +13914,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 3,
     "wins": 0,
@@ -11837,6 +14053,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 8,
     "wins": 0,
@@ -11981,6 +14198,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 4,
     "wins": 0,
@@ -12064,6 +14282,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 9,
     "wins": 3,
@@ -12154,6 +14373,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 0,
     "wins": 0,
@@ -12191,6 +14411,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 1,
     "wins": 1,
@@ -12259,6 +14480,7 @@
     "arena": {}
    },
    "crowd_share": null,
+   "grades": [],
    "world": {
     "n": 6,
     "wins": 0,
