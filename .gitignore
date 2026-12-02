@@ -27,3 +27,9 @@ valheim/editor.py
 valheim/editor_error.log
 valheim/valera-icons/
 valheim/data/features.json
+
+# Valheim «Статистика»: черновик и исходные данные — не публикуем до одобрения
+valheim/learn/draft.html
+valheim/data/valera_stats.json
+# скрипты из корня E:\WebSite (не часть сайта)
+download-foes.bat
