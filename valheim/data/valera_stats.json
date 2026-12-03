@@ -1,34 +1,34 @@
 {
  "schema": 1,
- "generated": "2026-12-02T16:57:15Z",
+ "generated": "2026-12-03T07:50:17Z",
  "name": "[AI] Валера",
  "world": "433855821",
  "summary": {
   "arena": {
-   "bouts": 418,
-   "wins": 282,
-   "losses": 136,
+   "bouts": 540,
+   "wins": 372,
+   "losses": 168,
    "draws": 0,
-   "kills": 445,
-   "deaths": 136,
+   "kills": 577,
+   "deaths": 168,
    "best_foe": "Asksvin",
-   "damage_dealt": 269960,
-   "damage_taken": 41632,
-   "best_bout_damage": 3070
+   "damage_dealt": 308590,
+   "damage_taken": 50777,
+   "best_bout_damage": 3703
   },
   "arena_learned": {
-   "n": 301,
-   "wins": 228,
-   "deaths": 73,
-   "winrate": 0.757
+   "n": 353,
+   "wins": 272,
+   "deaths": 81,
+   "winrate": 0.771
   },
   "world": {
-   "n": 745,
-   "wins": 314,
-   "deaths": 240,
-   "winrate": 0.421
+   "n": 881,
+   "wins": 396,
+   "deaths": 271,
+   "winrate": 0.449
   },
-  "foes_met": 53,
+  "foes_met": 54,
   "star_wins": {
    "total": 0,
    "one_star": 0,
@@ -42,10 +42,10 @@
     "enemies": 1,
     "stars": 0,
     "all": {
-     "n": 2,
-     "wins": 2,
-     "deaths": 0,
-     "winrate": 1.0
+     "n": 48,
+     "wins": 43,
+     "deaths": 5,
+     "winrate": 0.896
     },
     "world": {
      "n": 0,
@@ -54,10 +54,10 @@
      "winrate": null
     },
     "arena": {
-     "n": 2,
-     "wins": 2,
-     "deaths": 0,
-     "winrate": 1.0
+     "n": 48,
+     "wins": 43,
+     "deaths": 5,
+     "winrate": 0.896
     }
    },
    {
@@ -66,10 +66,10 @@
     "enemies": 2,
     "stars": 0,
     "all": {
-     "n": 2,
-     "wins": 1,
-     "deaths": 1,
-     "winrate": 0.5
+     "n": 37,
+     "wins": 35,
+     "deaths": 2,
+     "winrate": 0.946
     },
     "world": {
      "n": 0,
@@ -78,10 +78,10 @@
      "winrate": null
     },
     "arena": {
-     "n": 2,
-     "wins": 1,
-     "deaths": 1,
-     "winrate": 0.5
+     "n": 37,
+     "wins": 35,
+     "deaths": 2,
+     "winrate": 0.946
     }
    },
    {
@@ -90,10 +90,10 @@
     "enemies": 3,
     "stars": 0,
     "all": {
-     "n": 28,
-     "wins": 12,
-     "deaths": 16,
-     "winrate": 0.429
+     "n": 46,
+     "wins": 22,
+     "deaths": 24,
+     "winrate": 0.478
     },
     "world": {
      "n": 0,
@@ -102,10 +102,10 @@
      "winrate": null
     },
     "arena": {
-     "n": 28,
-     "wins": 12,
-     "deaths": 16,
-     "winrate": 0.429
+     "n": 46,
+     "wins": 22,
+     "deaths": 24,
+     "winrate": 0.478
     }
    },
    {
@@ -114,10 +114,10 @@
     "enemies": 1,
     "stars": 1,
     "all": {
-     "n": 3,
-     "wins": 1,
+     "n": 4,
+     "wins": 2,
      "deaths": 2,
-     "winrate": 0.333
+     "winrate": 0.5
     },
     "world": {
      "n": 0,
@@ -126,10 +126,10 @@
      "winrate": null
     },
     "arena": {
-     "n": 3,
-     "wins": 1,
+     "n": 4,
+     "wins": 2,
      "deaths": 2,
-     "winrate": 0.333
+     "winrate": 0.5
     }
    },
    {
@@ -138,10 +138,10 @@
     "enemies": 2,
     "stars": 1,
     "all": {
-     "n": 5,
-     "wins": 0,
-     "deaths": 5,
-     "winrate": 0.0
+     "n": 13,
+     "wins": 1,
+     "deaths": 12,
+     "winrate": 0.077
     },
     "world": {
      "n": 0,
@@ -150,10 +150,10 @@
      "winrate": null
     },
     "arena": {
-     "n": 5,
-     "wins": 0,
-     "deaths": 5,
-     "winrate": 0.0
+     "n": 13,
+     "wins": 1,
+     "deaths": 12,
+     "winrate": 0.077
     }
    },
    {
@@ -186,10 +186,10 @@
     "enemies": 1,
     "stars": 2,
     "all": {
-     "n": 4,
-     "wins": 0,
-     "deaths": 4,
-     "winrate": 0.0
+     "n": 9,
+     "wins": 2,
+     "deaths": 7,
+     "winrate": 0.222
     },
     "world": {
      "n": 0,
@@ -198,10 +198,10 @@
      "winrate": null
     },
     "arena": {
-     "n": 4,
-     "wins": 0,
-     "deaths": 4,
-     "winrate": 0.0
+     "n": 9,
+     "wins": 2,
+     "deaths": 7,
+     "winrate": 0.222
     }
    },
    {
@@ -210,10 +210,10 @@
     "enemies": 2,
     "stars": 2,
     "all": {
-     "n": 0,
-     "wins": 0,
-     "deaths": 0,
-     "winrate": null
+     "n": 9,
+     "wins": 1,
+     "deaths": 8,
+     "winrate": 0.111
     },
     "world": {
      "n": 0,
@@ -222,10 +222,10 @@
      "winrate": null
     },
     "arena": {
-     "n": 0,
-     "wins": 0,
-     "deaths": 0,
-     "winrate": null
+     "n": 9,
+     "wins": 1,
+     "deaths": 8,
+     "winrate": 0.111
     }
    },
    {
@@ -271,19 +271,109 @@
     "t": "2026-12-02T16:41:05Z",
     "prefab": "Bjorn",
     "title": "Медведь"
+   },
+   {
+    "grade": 3,
+    "key": "x3",
+    "label": "против ×3",
+    "losses": 3,
+    "t": "2026-12-02T21:45:50Z",
+    "prefab": "Skeleton_Hildir_nochest",
+    "title": "<color=orange>Бренна</color>"
+   },
+   {
+    "grade": 3,
+    "key": "x3",
+    "label": "против ×3",
+    "losses": 5,
+    "t": "2026-12-02T17:13:08Z",
+    "prefab": "Troll",
+    "title": "Тролль"
    }
   ],
-  "dressed": [],
+  "dressed": [
+   {
+    "grade": 7,
+    "key": "x1_2star",
+    "label": "против ×1 ★★",
+    "biome": "Чёрный лес",
+    "dress": "Горы",
+    "losses": 6,
+    "t": "2026-12-02T17:02:01Z",
+    "prefab": "Bjorn",
+    "title": "Медведь"
+   },
+   {
+    "grade": 5,
+    "key": "x2_1star",
+    "label": "против ×2 ★",
+    "biome": "Чёрный лес",
+    "dress": "Равнины",
+    "losses": 7,
+    "t": "2026-12-02T17:43:32Z",
+    "prefab": "Troll",
+    "title": "Тролль"
+   }
+  ],
+  "crowd": {
+   "n": 43,
+   "avg": 8.07,
+   "votes": 43,
+   "hist": {
+    "1": 2,
+    "2": 1,
+    "3": 0,
+    "4": 1,
+    "5": 1,
+    "6": 0,
+    "7": 2,
+    "8": 4,
+    "9": 32
+   },
+   "best": {
+    "score": 9,
+    "votes": 1,
+    "foe": "Draugr_Ranged",
+    "title": "Драугр",
+    "grade": "против ×2",
+    "t": "2026-12-02T22:32:43Z"
+   },
+   "tactic": {
+    "n": 38,
+    "avg": 8.05,
+    "votes": 38,
+    "hist": {
+     "1": 2,
+     "2": 0,
+     "3": 1,
+     "4": 0,
+     "5": 1,
+     "6": 1,
+     "7": 2,
+     "8": 3,
+     "9": 28
+    },
+    "best": {
+     "score": 9,
+     "votes": 1,
+     "foe": "Draugr_Ranged",
+     "title": "Драугр",
+     "grade": "против ×2",
+     "t": "2026-12-02T22:32:43Z"
+    }
+   }
+  },
+  "best_days": [],
   "journal_from": "2026-12-02T13:44:38Z",
-  "journal_to": "2026-12-02T16:56:36Z",
+  "journal_to": "2026-12-02T22:32:43Z",
   "days_active": 1
  },
  "readiness": {
-  "overall": 40,
+  "overall": 44,
   "biomes": [
    {
     "name": "Луга",
-    "score": 67,
+    "score": 71,
     "label": "почти",
     "foes_tried": 3,
     "foes_total": 3,
@@ -295,10 +385,10 @@
       "enemies": 1,
       "stars": 0,
       "all": {
-       "n": 0,
-       "wins": 0,
+       "n": 3,
+       "wins": 3,
        "deaths": 0,
-       "winrate": null
+       "winrate": 1.0
       },
       "world": {
        "n": 0,
@@ -307,10 +397,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 0,
-       "wins": 0,
+       "n": 3,
+       "wins": 3,
        "deaths": 0,
-       "winrate": null
+       "winrate": 1.0
       }
      },
      {
@@ -509,12 +599,11 @@
    },
    {
     "name": "Чёрный лес",
-    "score": 54,
-    "label": "слабо",
+    "score": 62,
+    "label": "почти",
     "foes_tried": 8,
-    "foes_total": 9,
+    "foes_total": 8,
     "weak": [
-     "Грейдворф-дикарь",
      "Медведь",
      "Тролль",
      "<color=orange>Бренна</color>"
@@ -526,10 +615,10 @@
       "enemies": 1,
       "stars": 0,
       "all": {
-       "n": 2,
-       "wins": 2,
-       "deaths": 0,
-       "winrate": 1.0
+       "n": 19,
+       "wins": 16,
+       "deaths": 3,
+       "winrate": 0.842
       },
       "world": {
        "n": 0,
@@ -538,10 +627,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 2,
-       "wins": 2,
-       "deaths": 0,
-       "winrate": 1.0
+       "n": 19,
+       "wins": 16,
+       "deaths": 3,
+       "winrate": 0.842
       }
      },
      {
@@ -550,10 +639,10 @@
       "enemies": 2,
       "stars": 0,
       "all": {
-       "n": 2,
-       "wins": 1,
-       "deaths": 1,
-       "winrate": 0.5
+       "n": 16,
+       "wins": 14,
+       "deaths": 2,
+       "winrate": 0.875
       },
       "world": {
        "n": 0,
@@ -562,10 +651,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 2,
-       "wins": 1,
-       "deaths": 1,
-       "winrate": 0.5
+       "n": 16,
+       "wins": 14,
+       "deaths": 2,
+       "winrate": 0.875
       }
      },
      {
@@ -574,10 +663,10 @@
       "enemies": 3,
       "stars": 0,
       "all": {
-       "n": 28,
-       "wins": 12,
-       "deaths": 16,
-       "winrate": 0.429
+       "n": 46,
+       "wins": 22,
+       "deaths": 24,
+       "winrate": 0.478
       },
       "world": {
        "n": 0,
@@ -586,10 +675,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 28,
-       "wins": 12,
-       "deaths": 16,
-       "winrate": 0.429
+       "n": 46,
+       "wins": 22,
+       "deaths": 24,
+       "winrate": 0.478
       }
      },
      {
@@ -598,10 +687,10 @@
       "enemies": 1,
       "stars": 1,
       "all": {
-       "n": 3,
-       "wins": 1,
+       "n": 4,
+       "wins": 2,
        "deaths": 2,
-       "winrate": 0.333
+       "winrate": 0.5
       },
       "world": {
        "n": 0,
@@ -610,10 +699,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 3,
-       "wins": 1,
+       "n": 4,
+       "wins": 2,
        "deaths": 2,
-       "winrate": 0.333
+       "winrate": 0.5
       }
      },
      {
@@ -622,10 +711,10 @@
       "enemies": 2,
       "stars": 1,
       "all": {
-       "n": 5,
-       "wins": 0,
-       "deaths": 5,
-       "winrate": 0.0
+       "n": 13,
+       "wins": 1,
+       "deaths": 12,
+       "winrate": 0.077
       },
       "world": {
        "n": 0,
@@ -634,10 +723,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 5,
-       "wins": 0,
-       "deaths": 5,
-       "winrate": 0.0
+       "n": 13,
+       "wins": 1,
+       "deaths": 12,
+       "winrate": 0.077
       }
      },
      {
@@ -670,10 +759,10 @@
       "enemies": 1,
       "stars": 2,
       "all": {
-       "n": 4,
-       "wins": 0,
-       "deaths": 4,
-       "winrate": 0.0
+       "n": 9,
+       "wins": 2,
+       "deaths": 7,
+       "winrate": 0.222
       },
       "world": {
        "n": 0,
@@ -682,10 +771,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 4,
-       "wins": 0,
-       "deaths": 4,
-       "winrate": 0.0
+       "n": 9,
+       "wins": 2,
+       "deaths": 7,
+       "winrate": 0.222
       }
      },
      {
@@ -694,10 +783,10 @@
       "enemies": 2,
       "stars": 2,
       "all": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null
+       "n": 9,
+       "wins": 1,
+       "deaths": 8,
+       "winrate": 0.111
       },
       "world": {
        "n": 0,
@@ -706,10 +795,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null
+       "n": 9,
+       "wins": 1,
+       "deaths": 8,
+       "winrate": 0.111
       }
      },
      {
@@ -740,13 +829,13 @@
    },
    {
     "name": "Болота",
-    "score": 61,
+    "score": 74,
     "label": "почти",
     "foes_tried": 12,
     "foes_total": 12,
     "weak": [
-     "Скелет",
-     "Драугр"
+     "Драугр",
+     "Мерзость"
     ],
     "grades": [
      {
@@ -755,10 +844,10 @@
       "enemies": 1,
       "stars": 0,
       "all": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null
+       "n": 26,
+       "wins": 24,
+       "deaths": 2,
+       "winrate": 0.923
       },
       "world": {
        "n": 0,
@@ -767,10 +856,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null
+       "n": 26,
+       "wins": 24,
+       "deaths": 2,
+       "winrate": 0.923
       }
      },
      {
@@ -779,10 +868,10 @@
       "enemies": 2,
       "stars": 0,
       "all": {
-       "n": 0,
-       "wins": 0,
+       "n": 21,
+       "wins": 21,
        "deaths": 0,
-       "winrate": null
+       "winrate": 1.0
       },
       "world": {
        "n": 0,
@@ -791,10 +880,10 @@
        "winrate": null
       },
       "arena": {
-       "n": 0,
-       "wins": 0,
+       "n": 21,
+       "wins": 21,
        "deaths": 0,
-       "winrate": null
+       "winrate": 1.0
       }
      },
      {
@@ -2143,16 +2232,16 @@
  },
  "skills": {
   "aim": {
-   "lead_correction": 1.079,
-   "shots": 752,
-   "hits": 623,
-   "accuracy": 0.828
+   "lead_correction": 1.314,
+   "shots": 1043,
+   "hits": 888,
+   "accuracy": 0.851
   },
   "defense": {
    "парирование": {
-    "n": 789,
-    "ok": 518,
-    "rate": 0.657
+    "n": 799,
+    "ok": 519,
+    "rate": 0.65
    },
    "перекаты": {
     "n": 531,
@@ -2161,10 +2250,10 @@
    }
   },
   "journal_technique": {
-   "parries": 101,
-   "blocks": 15,
-   "dodges": 111,
-   "hits": 771
+   "parries": 236,
+   "blocks": 30,
+   "dodges": 405,
+   "hits": 2165
   }
  },
  "foes": [
@@ -2173,30 +2262,30 @@
    "title": "Никс",
    "biome": "Луга",
    "readiness": {
-    "score": 69,
+    "score": 72,
     "label": "почти",
-    "fights": 17
+    "fights": 19
    },
    "arena": {
-    "n": 3,
-    "wins": 3,
+    "n": 4,
+    "wins": 4,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
      "weapons": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.776,
+      "mean": 1.774,
       "name": "Club"
      },
      "food": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.776,
+      "mean": 1.774,
       "name": "на здоровье"
      },
      "ammo": {
@@ -2227,11 +2316,11 @@
     "options": {
      "weapons": {
       "Club": {
-       "n": 1,
-       "wins": 1,
+       "n": 2,
+       "wins": 2,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.776
+       "mean": 1.774
       },
       "AxeStone": {
        "n": 1,
@@ -2250,11 +2339,11 @@
      },
      "food": {
       "на здоровье": {
-       "n": 1,
-       "wins": 1,
+       "n": 2,
+       "wins": 2,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.776
+       "mean": 1.774
       },
       "на выносливость": {
        "n": 1,
@@ -2323,25 +2412,62 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 1.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 14,
-    "wins": 4,
+    "n": 15,
+    "wins": 5,
     "deaths": 0,
-    "winrate": 0.286,
+    "winrate": 0.333,
     "source": "tactics",
     "type": "слабый",
     "best_variant": {
-     "n": 9,
-     "wins": 4,
+     "n": 10,
+     "wins": 5,
      "deaths": 0,
-     "winrate": 0.444,
-     "mean": 0.888,
+     "winrate": 0.5,
+     "mean": 0.949,
      "name": "натиск"
     },
     "variants": {
@@ -2360,11 +2486,11 @@
       "mean": 0.496
      },
      "натиск": {
-      "n": 9,
-      "wins": 4,
+      "n": 10,
+      "wins": 5,
       "deaths": 0,
-      "winrate": 0.444,
-      "mean": 0.888
+      "winrate": 0.5,
+      "mean": 0.949
      },
      "отскок": {
       "n": 1,
@@ -2408,30 +2534,30 @@
    "title": "Кабан",
    "biome": "Луга",
    "readiness": {
-    "score": 69,
+    "score": 72,
     "label": "почти",
-    "fights": 14
+    "fights": 16
    },
    "arena": {
-    "n": 3,
-    "wins": 3,
+    "n": 4,
+    "wins": 4,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
      "weapons": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.778,
+      "mean": 1.777,
       "name": "Club"
      },
      "food": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.778,
+      "mean": 1.777,
       "name": "на здоровье"
      },
      "ammo": {
@@ -2462,11 +2588,11 @@
     "options": {
      "weapons": {
       "Club": {
-       "n": 1,
-       "wins": 1,
+       "n": 2,
+       "wins": 2,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.778
+       "mean": 1.777
       },
       "AxeStone": {
        "n": 1,
@@ -2485,11 +2611,11 @@
      },
      "food": {
       "на здоровье": {
-       "n": 1,
-       "wins": 1,
+       "n": 2,
+       "wins": 2,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.778
+       "mean": 1.777
       },
       "на выносливость": {
        "n": 1,
@@ -2558,25 +2684,62 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 1.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 11,
-    "wins": 3,
+    "n": 12,
+    "wins": 4,
     "deaths": 0,
-    "winrate": 0.273,
+    "winrate": 0.333,
     "source": "tactics",
     "type": "слабый",
     "best_variant": {
-     "n": 7,
-     "wins": 3,
+     "n": 8,
+     "wins": 4,
      "deaths": 0,
-     "winrate": 0.429,
-     "mean": 0.91,
+     "winrate": 0.5,
+     "mean": 0.984,
      "name": "натиск"
     },
     "variants": {
@@ -2595,11 +2758,11 @@
       "mean": 0.5
      },
      "натиск": {
-      "n": 7,
-      "wins": 3,
+      "n": 8,
+      "wins": 4,
       "deaths": 0,
-      "winrate": 0.429,
-      "mean": 0.91
+      "winrate": 0.5,
+      "mean": 0.984
      }
     },
     "player": {
@@ -2629,46 +2792,46 @@
    "title": "Грейлинг",
    "biome": "Луга",
    "readiness": {
-    "score": 64,
+    "score": 68,
     "label": "почти",
-    "fights": 14
+    "fights": 16
    },
    "arena": {
-    "n": 3,
-    "wins": 3,
+    "n": 4,
+    "wins": 4,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
      "weapons": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.771,
+      "mean": 1.765,
       "name": "Club"
      },
      "food": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.765,
+      "name": "на здоровье"
+     },
+     "ammo": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.771,
-      "name": "на здоровье"
-     },
-     "ammo": {
-      "n": 0,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": null,
-      "mean": 0.0,
+      "mean": 1.759,
       "name": "ArrowWood"
      },
      "bow_distance": {
-      "n": 0,
-      "wins": 0,
+      "n": 1,
+      "wins": 1,
       "deaths": 0,
-      "winrate": null,
-      "mean": 0.0,
+      "winrate": 1.0,
+      "mean": 1.759,
       "name": "средне"
      },
      "first_target": {
@@ -2683,11 +2846,11 @@
     "options": {
      "weapons": {
       "Club": {
-       "n": 1,
-       "wins": 1,
+       "n": 2,
+       "wins": 2,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.771
+       "mean": 1.765
       },
       "AxeStone": {
        "n": 1,
@@ -2706,11 +2869,11 @@
      },
      "food": {
       "на здоровье": {
-       "n": 1,
-       "wins": 1,
+       "n": 2,
+       "wins": 2,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.771
+       "mean": 1.765
       },
       "на выносливость": {
        "n": 1,
@@ -2729,20 +2892,20 @@
      },
      "ammo": {
       "ArrowWood": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.759
       }
      },
      "bow_distance": {
       "средне": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.759
       },
       "далеко": {
        "n": 0,
@@ -2779,25 +2942,62 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 1.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 11,
-    "wins": 3,
+    "n": 12,
+    "wins": 4,
     "deaths": 1,
-    "winrate": 0.273,
+    "winrate": 0.333,
     "source": "tactics",
     "type": "слабый",
     "best_variant": {
-     "n": 7,
-     "wins": 3,
+     "n": 8,
+     "wins": 4,
      "deaths": 0,
-     "winrate": 0.429,
-     "mean": 0.916,
+     "winrate": 0.5,
+     "mean": 0.989,
      "name": "натиск"
     },
     "variants": {
@@ -2816,11 +3016,11 @@
       "mean": 0.338
      },
      "натиск": {
-      "n": 7,
-      "wins": 3,
+      "n": 8,
+      "wins": 4,
       "deaths": 0,
-      "winrate": 0.429,
-      "mean": 0.916
+      "winrate": 0.5,
+      "mean": 0.989
      }
     },
     "player": {
@@ -2857,13 +3057,13 @@
    "title": "Грейдворф",
    "biome": "Чёрный лес",
    "readiness": {
-    "score": 70,
+    "score": 79,
     "label": "почти",
-    "fights": 14
+    "fights": 22
    },
    "arena": {
-    "n": 2,
-    "wins": 2,
+    "n": 4,
+    "wins": 4,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -2876,19 +3076,19 @@
       "name": "Club"
      },
      "food": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.77,
-      "name": "на здоровье"
+      "mean": 1.763,
+      "name": "на выносливость"
      },
      "ammo": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.77,
+      "mean": 1.768,
       "name": "ArrowFlint"
      },
      "bow_distance": {
@@ -2925,18 +3125,18 @@
        "mean": 1.766
       },
       "KnifeFlint": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.765
       },
       "SpearFlint": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.76
       }
      },
      "food": {
@@ -2948,27 +3148,27 @@
        "mean": 1.77
       },
       "на выносливость": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.763
+      },
+      "поровну": {
        "n": 1,
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.766
-      },
-      "поровну": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "mean": 1.765
       }
      },
      "ammo": {
       "ArrowFlint": {
-       "n": 1,
-       "wins": 1,
+       "n": 2,
+       "wins": 2,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.77
+       "mean": 1.768
       },
       "ArrowFire": {
        "n": 1,
@@ -2994,11 +3194,11 @@
        "mean": 1.766
       },
       "близко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.765
       }
      },
      "first_target": {
@@ -3023,11 +3223,11 @@
     "world": {},
     "arena": {
      "0": {
-      "n": 2,
-      "wins": 2,
+      "n": 8,
+      "wins": 8,
       "deaths": 0,
       "winrate": 1.0,
-      "wins_weighted": 2.0,
+      "wins_weighted": 8.0,
       "star_wins": {
        "1": 0,
        "2+": 0
@@ -3038,9 +3238,9 @@
    "crowd_share": null,
    "grades": [
     {
-     "key": "x3",
-     "label": "против ×3",
-     "enemies": 3,
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
      "stars": 0,
      "all": {
       "n": 2,
@@ -3060,15 +3260,63 @@
       "deaths": 0,
       "winrate": 1.0
      }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     }
     }
    ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 12,
-    "wins": 8,
+    "n": 18,
+    "wins": 14,
     "deaths": 2,
-    "winrate": 0.667,
+    "winrate": 0.778,
     "source": "tactics",
     "type": "слабый",
     "best_variant": {
@@ -3076,10 +3324,17 @@
      "wins": 2,
      "deaths": 0,
      "winrate": 1.0,
-     "mean": 1.459,
-     "name": "отскок"
+     "mean": 1.5,
+     "name": "лук"
     },
     "variants": {
+     "лук": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.5
+     },
      "щит": {
       "n": 4,
       "wins": 3,
@@ -3095,18 +3350,18 @@
       "mean": 0.853
      },
      "натиск": {
-      "n": 3,
-      "wins": 0,
+      "n": 4,
+      "wins": 1,
       "deaths": 0,
-      "winrate": 0.0,
-      "mean": 0.266
+      "winrate": 0.25,
+      "mean": 0.573
      },
      "отскок": {
-      "n": 2,
-      "wins": 2,
+      "n": 5,
+      "wins": 5,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.459
+      "mean": 1.482
      }
     },
     "player": {
@@ -3135,7 +3390,7 @@
     }
    },
    "windups_sec": {
-    "throw": 1.79,
+    "throw": 1.39,
     "attack": 0.9
    }
   },
@@ -3144,13 +3399,13 @@
    "title": "Скелет",
    "biome": "Чёрный лес",
    "readiness": {
-    "score": 75,
-    "label": "почти",
-    "fights": 18
+    "score": 82,
+    "label": "готов",
+    "fights": 26
    },
    "arena": {
-    "n": 2,
-    "wins": 2,
+    "n": 4,
+    "wins": 4,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -3163,19 +3418,19 @@
       "name": "Club"
      },
      "food": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.766,
+      "mean": 1.76,
       "name": "на здоровье"
      },
      "ammo": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.766,
+      "mean": 1.76,
       "name": "ArrowFlint"
      },
      "bow_distance": {
@@ -3212,27 +3467,27 @@
        "mean": 1.735
       },
       "KnifeFlint": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
-      },
-      "SpearFlint": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
-      }
-     },
-     "food": {
-      "на здоровье": {
        "n": 1,
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.766
+       "mean": 1.747
+      },
+      "SpearFlint": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.754
+      }
+     },
+     "food": {
+      "на здоровье": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.76
       },
       "на выносливость": {
        "n": 1,
@@ -3242,27 +3497,27 @@
        "mean": 1.735
       },
       "поровну": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
-      }
-     },
-     "ammo": {
-      "ArrowFlint": {
        "n": 1,
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.766
+       "mean": 1.747
+      }
+     },
+     "ammo": {
+      "ArrowFlint": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.76
       },
       "ArrowFire": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.747
       }
      },
      "bow_distance": {
@@ -3274,18 +3529,18 @@
        "mean": 1.766
       },
       "далеко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.747
       },
       "близко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.754
       }
      },
      "first_target": {
@@ -3310,11 +3565,11 @@
     "world": {},
     "arena": {
      "0": {
-      "n": 2,
-      "wins": 2,
+      "n": 8,
+      "wins": 8,
       "deaths": 0,
       "winrate": 1.0,
-      "wins_weighted": 2.0,
+      "wins_weighted": 8.0,
       "star_wins": {
        "1": 0,
        "2+": 0
@@ -3325,9 +3580,9 @@
    "crowd_share": null,
    "grades": [
     {
-     "key": "x3",
-     "label": "против ×3",
-     "enemies": 3,
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
      "stars": 0,
      "all": {
       "n": 2,
@@ -3347,32 +3602,80 @@
       "deaths": 0,
       "winrate": 1.0
      }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     }
     }
    ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 16,
-    "wins": 12,
+    "n": 22,
+    "wins": 18,
     "deaths": 2,
-    "winrate": 0.75,
+    "winrate": 0.818,
     "source": "tactics",
     "type": "слабый",
     "best_variant": {
-     "n": 4,
-     "wins": 3,
+     "n": 2,
+     "wins": 2,
      "deaths": 0,
-     "winrate": 0.75,
-     "mean": 1.171,
-     "name": "отскок"
+     "winrate": 1.0,
+     "mean": 1.448,
+     "name": "лук"
     },
     "variants": {
      "лук": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.5
+      "mean": 1.448
      },
      "щит": {
       "n": 2,
@@ -3396,11 +3699,11 @@
       "mean": 0.909
      },
      "отскок": {
-      "n": 4,
-      "wins": 3,
+      "n": 9,
+      "wins": 8,
       "deaths": 0,
-      "winrate": 0.75,
-      "mean": 1.171
+      "winrate": 0.889,
+      "mean": 1.352
      }
     },
     "player": {
@@ -3430,107 +3733,7 @@
    },
    "windups_sec": {
     "attack": 0.8,
-    "attack_bow": 1.21
-   }
-  },
-  {
-   "prefab": "Skeleton_NoArcher",
-   "title": "Скелет",
-   "biome": "Чёрный лес",
-   "readiness": {
-    "score": 88,
-    "label": "мало данных",
-    "fights": 2
-   },
-   "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
-   },
-   "stars": {
-    "world": {},
-    "arena": {
-     "0": {
-      "n": 2,
-      "wins": 2,
-      "deaths": 0,
-      "winrate": 1.0,
-      "wins_weighted": 2.0,
-      "star_wins": {
-       "1": 0,
-       "2+": 0
-      }
-     }
-    }
-   },
-   "crowd_share": null,
-   "grades": [
-    {
-     "key": "x3",
-     "label": "против ×3",
-     "enemies": 3,
-     "stars": 0,
-     "all": {
-      "n": 2,
-      "wins": 2,
-      "deaths": 0,
-      "winrate": 1.0
-     },
-     "world": {
-      "n": 0,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": null
-     },
-     "arena": {
-      "n": 2,
-      "wins": 2,
-      "deaths": 0,
-      "winrate": 1.0
-     }
-    }
-   ],
-   "postponed": [],
-   "dressed": [],
-   "world": {
-    "n": 2,
-    "wins": 2,
-    "deaths": 0,
-    "winrate": 1.0,
-    "source": "tactics",
-    "type": "слабый",
-    "best_variant": {
-     "n": 2,
-     "wins": 2,
-     "deaths": 0,
-     "winrate": 1.0,
-     "mean": 1.485,
-     "name": "натиск"
-    },
-    "variants": {
-     "натиск": {
-      "n": 2,
-      "wins": 2,
-      "deaths": 0,
-      "winrate": 1.0,
-      "mean": 1.485
-     }
-    },
-    "player": {},
-    "player_bow_dist": null
-   },
-   "defense": {
-    "парирование": {
-     "n": 3,
-     "ok": 2,
-     "rate": 0.667
-    }
-   },
-   "windups_sec": {
-    "attack": 0.8
+    "attack_bow": 1.15
    }
   },
   {
@@ -3538,13 +3741,13 @@
    "title": "Грейдворф-шаман",
    "biome": "Чёрный лес",
    "readiness": {
-    "score": 69,
+    "score": 80,
     "label": "почти",
-    "fights": 12
+    "fights": 20
    },
    "arena": {
-    "n": 2,
-    "wins": 2,
+    "n": 4,
+    "wins": 4,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -3557,19 +3760,19 @@
       "name": "Club"
      },
      "food": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.769,
+      "mean": 1.761,
       "name": "на здоровье"
      },
      "ammo": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.769,
+      "mean": 1.761,
       "name": "ArrowFlint"
      },
      "bow_distance": {
@@ -3606,27 +3809,27 @@
        "mean": 1.656
       },
       "KnifeFlint": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
-      },
-      "SpearFlint": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
-      }
-     },
-     "food": {
-      "на здоровье": {
        "n": 1,
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.769
+       "mean": 1.762
+      },
+      "SpearFlint": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.753
+      }
+     },
+     "food": {
+      "на здоровье": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.761
       },
       "на выносливость": {
        "n": 1,
@@ -3636,27 +3839,27 @@
        "mean": 1.656
       },
       "поровну": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
-      }
-     },
-     "ammo": {
-      "ArrowFlint": {
        "n": 1,
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.769
+       "mean": 1.762
+      }
+     },
+     "ammo": {
+      "ArrowFlint": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.761
       },
       "ArrowFire": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.762
       }
      },
      "bow_distance": {
@@ -3668,18 +3871,18 @@
        "mean": 1.769
       },
       "далеко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.762
       },
       "близко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.753
       }
      },
      "first_target": {
@@ -3704,11 +3907,11 @@
     "world": {},
     "arena": {
      "0": {
-      "n": 2,
-      "wins": 2,
+      "n": 8,
+      "wins": 8,
       "deaths": 0,
       "winrate": 1.0,
-      "wins_weighted": 2.0,
+      "wins_weighted": 8.0,
       "star_wins": {
        "1": 0,
        "2+": 0
@@ -3719,9 +3922,9 @@
    "crowd_share": null,
    "grades": [
     {
-     "key": "x3",
-     "label": "против ×3",
-     "enemies": 3,
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
      "stars": 0,
      "all": {
       "n": 2,
@@ -3741,32 +3944,80 @@
       "deaths": 0,
       "winrate": 1.0
      }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     }
     }
    ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 10,
-    "wins": 5,
+    "n": 16,
+    "wins": 11,
     "deaths": 1,
-    "winrate": 0.5,
+    "winrate": 0.688,
     "source": "tactics",
     "type": "плюётся",
     "best_variant": {
-     "n": 2,
-     "wins": 2,
+     "n": 8,
+     "wins": 8,
      "deaths": 0,
      "winrate": 1.0,
-     "mean": 1.45,
+     "mean": 1.478,
      "name": "лук"
     },
     "variants": {
      "лук": {
-      "n": 2,
-      "wins": 2,
+      "n": 8,
+      "wins": 8,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.45
+      "mean": 1.478
      },
      "щит": {
       "n": 2,
@@ -3824,7 +4075,7 @@
    },
    "windups_sec": {
     "attack": 0.9,
-    "spray": 1.16
+    "spray": 1.22
    }
   },
   {
@@ -3832,13 +4083,13 @@
    "title": "Дух",
    "biome": "Чёрный лес",
    "readiness": {
-    "score": 86,
+    "score": 92,
     "label": "готов",
-    "fights": 6
+    "fights": 14
    },
    "arena": {
-    "n": 2,
-    "wins": 2,
+    "n": 4,
+    "wins": 4,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -3851,11 +4102,11 @@
       "name": "AxeFlint"
      },
      "food": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.959,
+      "mean": 1.855,
       "name": "на выносливость"
      },
      "ammo": {
@@ -3900,18 +4151,18 @@
        "mean": 1.959
       },
       "KnifeFlint": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.903
       },
       "SpearFlint": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.75
       }
      },
      "food": {
@@ -3923,18 +4174,18 @@
        "mean": 1.955
       },
       "на выносливость": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.855
+      },
+      "поровну": {
        "n": 1,
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.959
-      },
-      "поровну": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "mean": 1.903
       }
      },
      "ammo": {
@@ -3998,11 +4249,11 @@
     "world": {},
     "arena": {
      "0": {
-      "n": 2,
-      "wins": 2,
+      "n": 8,
+      "wins": 8,
       "deaths": 0,
       "winrate": 1.0,
-      "wins_weighted": 2.0,
+      "wins_weighted": 8.0,
       "star_wins": {
        "1": 0,
        "2+": 0
@@ -4013,9 +4264,9 @@
    "crowd_share": null,
    "grades": [
     {
-     "key": "x3",
-     "label": "против ×3",
-     "enemies": 3,
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
      "stars": 0,
      "all": {
       "n": 2,
@@ -4035,32 +4286,87 @@
       "deaths": 0,
       "winrate": 1.0
      }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     }
     }
    ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 4,
-    "wins": 4,
+    "n": 10,
+    "wins": 10,
     "deaths": 0,
     "winrate": 1.0,
     "source": "tactics",
     "type": "обычный",
     "best_variant": {
-     "n": 3,
-     "wins": 3,
+     "n": 8,
+     "wins": 8,
      "deaths": 0,
      "winrate": 1.0,
-     "mean": 1.345,
+     "mean": 1.383,
      "name": "натиск"
     },
     "variants": {
-     "натиск": {
-      "n": 3,
-      "wins": 3,
+     "щит": {
+      "n": 1,
+      "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.345
+      "mean": 1.321
+     },
+     "натиск": {
+      "n": 8,
+      "wins": 8,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.383
      },
      "отскок": {
       "n": 1,
@@ -4081,7 +4387,7 @@
     }
    },
    "windups_sec": {
-    "attack": 1.18
+    "attack": 1.19
    }
   },
   {
@@ -4089,13 +4395,13 @@
    "title": "Грейдворф-дикарь",
    "biome": "Чёрный лес",
    "readiness": {
-    "score": 51,
-    "label": "слабо",
-    "fights": 11
+    "score": 70,
+    "label": "почти",
+    "fights": 19
    },
    "arena": {
-    "n": 2,
-    "wins": 2,
+    "n": 4,
+    "wins": 4,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -4108,27 +4414,27 @@
       "name": "Club"
      },
      "food": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.818,
+      "mean": 1.776,
       "name": "на здоровье"
      },
      "ammo": {
-      "n": 1,
-      "wins": 1,
+      "n": 3,
+      "wins": 3,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.818,
+      "mean": 1.757,
       "name": "ArrowFlint"
      },
      "bow_distance": {
-      "n": 1,
-      "wins": 1,
+      "n": 2,
+      "wins": 2,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.818,
+      "mean": 1.776,
       "name": "средне"
      },
      "first_target": {
@@ -4157,27 +4463,27 @@
        "mean": 1.658
       },
       "KnifeFlint": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
-      },
-      "SpearFlint": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
-      }
-     },
-     "food": {
-      "на здоровье": {
        "n": 1,
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.818
+       "mean": 1.719
+      },
+      "SpearFlint": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.735
+      }
+     },
+     "food": {
+      "на здоровье": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.776
       },
       "на выносливость": {
        "n": 1,
@@ -4187,20 +4493,20 @@
        "mean": 1.658
       },
       "поровну": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
-      }
-     },
-     "ammo": {
-      "ArrowFlint": {
        "n": 1,
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.818
+       "mean": 1.719
+      }
+     },
+     "ammo": {
+      "ArrowFlint": {
+       "n": 3,
+       "wins": 3,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.757
       },
       "ArrowFire": {
        "n": 1,
@@ -4212,11 +4518,11 @@
      },
      "bow_distance": {
       "средне": {
-       "n": 1,
-       "wins": 1,
+       "n": 2,
+       "wins": 2,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.818
+       "mean": 1.776
       },
       "далеко": {
        "n": 1,
@@ -4226,11 +4532,11 @@
        "mean": 1.658
       },
       "близко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.719
       }
      },
      "first_target": {
@@ -4255,11 +4561,11 @@
     "world": {},
     "arena": {
      "0": {
-      "n": 2,
-      "wins": 2,
+      "n": 8,
+      "wins": 8,
       "deaths": 0,
       "winrate": 1.0,
-      "wins_weighted": 2.0,
+      "wins_weighted": 8.0,
       "star_wins": {
        "1": 0,
        "2+": 0
@@ -4270,9 +4576,9 @@
    "crowd_share": null,
    "grades": [
     {
-     "key": "x3",
-     "label": "против ×3",
-     "enemies": 3,
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
      "stars": 0,
      "all": {
       "n": 2,
@@ -4292,23 +4598,71 @@
       "deaths": 0,
       "winrate": 1.0
      }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0
+     }
     }
    ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 9,
-    "wins": 6,
+    "n": 15,
+    "wins": 12,
     "deaths": 4,
-    "winrate": 0.667,
+    "winrate": 0.8,
     "source": "tactics",
     "type": "крепкий",
     "best_variant": {
-     "n": 4,
-     "wins": 4,
+     "n": 10,
+     "wins": 10,
      "deaths": 0,
      "winrate": 1.0,
-     "mean": 1.078,
+     "mean": 1.107,
      "name": "отскок"
     },
     "variants": {
@@ -4334,11 +4688,11 @@
       "mean": -0.254
      },
      "отскок": {
-      "n": 4,
-      "wins": 4,
+      "n": 10,
+      "wins": 10,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.078
+      "mean": 1.107
      }
     },
     "player": {
@@ -4361,9 +4715,9 @@
    },
    "defense": {
     "парирование": {
-     "n": 8,
+     "n": 11,
      "ok": 5,
-     "rate": 0.625
+     "rate": 0.455
     }
    },
    "windups_sec": {
@@ -4377,28 +4731,28 @@
    "readiness": {
     "score": 30,
     "label": "слабо",
-    "fights": 81
+    "fights": 90
    },
    "arena": {
-    "n": 10,
-    "wins": 4,
-    "deaths": 6,
-    "winrate": 0.4,
+    "n": 13,
+    "wins": 5,
+    "deaths": 8,
+    "winrate": 0.385,
     "best": {
      "weapons": {
-      "n": 4,
-      "wins": 2,
-      "deaths": 2,
+      "n": 6,
+      "wins": 3,
+      "deaths": 3,
       "winrate": 0.5,
-      "mean": -0.243,
+      "mean": -0.291,
       "name": "AxeFlint"
      },
      "food": {
-      "n": 4,
-      "wins": 2,
-      "deaths": 2,
+      "n": 6,
+      "wins": 3,
+      "deaths": 3,
       "winrate": 0.5,
-      "mean": -0.388,
+      "mean": -0.387,
       "name": "на здоровье"
      },
      "ammo": {
@@ -4429,18 +4783,18 @@
     "options": {
      "weapons": {
       "Club": {
-       "n": 2,
+       "n": 3,
        "wins": 1,
-       "deaths": 1,
-       "winrate": 0.5,
-       "mean": -0.581
+       "deaths": 2,
+       "winrate": 0.333,
+       "mean": -1.139
       },
       "AxeFlint": {
-       "n": 4,
-       "wins": 2,
-       "deaths": 2,
+       "n": 6,
+       "wins": 3,
+       "deaths": 3,
        "winrate": 0.5,
-       "mean": -0.243
+       "mean": -0.291
       },
       "KnifeFlint": {
        "n": 1,
@@ -4459,18 +4813,18 @@
      },
      "food": {
       "на здоровье": {
-       "n": 4,
-       "wins": 2,
-       "deaths": 2,
+       "n": 6,
+       "wins": 3,
+       "deaths": 3,
        "winrate": 0.5,
-       "mean": -0.388
+       "mean": -0.387
       },
       "на выносливость": {
-       "n": 5,
+       "n": 6,
        "wins": 2,
-       "deaths": 3,
-       "winrate": 0.4,
-       "mean": -0.626
+       "deaths": 4,
+       "winrate": 0.333,
+       "mean": -0.897
       },
       "поровну": {
        "n": 1,
@@ -4563,14 +4917,14 @@
       }
      },
      "2": {
-      "n": 4,
-      "wins": 0,
-      "deaths": 4,
-      "winrate": 0.0,
-      "wins_weighted": 0.0,
+      "n": 7,
+      "wins": 1,
+      "deaths": 6,
+      "winrate": 0.143,
+      "wins_weighted": 2.0,
       "star_wins": {
        "1": 0,
-       "2+": 0
+       "2+": 1
       }
      }
     }
@@ -4703,10 +5057,10 @@
      "enemies": 1,
      "stars": 2,
      "all": {
-      "n": 4,
-      "wins": 0,
-      "deaths": 4,
-      "winrate": 0.0
+      "n": 7,
+      "wins": 1,
+      "deaths": 6,
+      "winrate": 0.143
      },
      "world": {
       "n": 0,
@@ -4715,10 +5069,10 @@
       "winrate": null
      },
      "arena": {
-      "n": 4,
-      "wins": 0,
-      "deaths": 4,
-      "winrate": 0.0
+      "n": 7,
+      "wins": 1,
+      "deaths": 6,
+      "winrate": 0.143
      }
     }
    ],
@@ -4738,20 +5092,30 @@
      "t": "2026-12-02T16:41:05Z"
     }
    ],
-   "dressed": [],
+   "dressed": [
+    {
+     "grade": 7,
+     "key": "x1_2star",
+     "label": "против ×1 ★★",
+     "biome": "Чёрный лес",
+     "dress": "Горы",
+     "losses": 6,
+     "t": "2026-12-02T17:02:01Z"
+    }
+   ],
    "world": {
-    "n": 71,
-    "wins": 5,
-    "deaths": 30,
-    "winrate": 0.07,
+    "n": 77,
+    "wins": 6,
+    "deaths": 32,
+    "winrate": 0.078,
     "source": "tactics",
     "type": "большой",
     "best_variant": {
-     "n": 33,
+     "n": 36,
      "wins": 0,
      "deaths": 4,
      "winrate": 0.0,
-     "mean": -0.753,
+     "mean": -0.704,
      "name": "отскок"
     },
     "variants": {
@@ -4763,11 +5127,11 @@
       "mean": -0.151
      },
      "щит": {
-      "n": 16,
-      "wins": 4,
-      "deaths": 12,
-      "winrate": 0.25,
-      "mean": -1.57
+      "n": 18,
+      "wins": 5,
+      "deaths": 13,
+      "winrate": 0.278,
+      "mean": -1.503
      },
      "перекаты": {
       "n": 10,
@@ -4777,18 +5141,18 @@
       "mean": -1.642
      },
      "натиск": {
-      "n": 11,
+      "n": 12,
       "wins": 1,
-      "deaths": 7,
-      "winrate": 0.091,
-      "mean": -1.45
+      "deaths": 8,
+      "winrate": 0.083,
+      "mean": -1.503
      },
      "отскок": {
-      "n": 33,
+      "n": 36,
       "wins": 0,
       "deaths": 4,
       "winrate": 0.0,
-      "mean": -0.753
+      "mean": -0.704
      }
     },
     "player": {
@@ -4810,12 +5174,12 @@
     }
    },
    "windups_sec": {
-    "attack_swipe_combo": 0.81,
-    "attack_bite": 0.76,
+    "attack_swipe_combo": 0.79,
+    "attack_bite": 0.77,
     "attack_claws": 1.02,
-    "attack_swipe_l": 0.79,
+    "attack_swipe_l": 0.78,
     "attack_swipe_r": 0.78,
-    "attack_slam": 1.27
+    "attack_slam": 1.26
    }
   },
   {
@@ -4823,46 +5187,46 @@
    "title": "Тролль",
    "biome": "Чёрный лес",
    "readiness": {
-    "score": 16,
+    "score": 31,
     "label": "слабо",
-    "fights": 9
+    "fights": 57
    },
    "arena": {
-    "n": 1,
-    "wins": 0,
-    "deaths": 1,
-    "winrate": 0.0,
+    "n": 6,
+    "wins": 3,
+    "deaths": 3,
+    "winrate": 0.5,
     "best": {
      "weapons": {
-      "n": 0,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": null,
-      "mean": 0.0,
-      "name": "AxeFlint"
+      "n": 4,
+      "wins": 3,
+      "deaths": 1,
+      "winrate": 0.75,
+      "mean": 0.512,
+      "name": "KnifeFlint"
      },
      "food": {
-      "n": 0,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": null,
-      "mean": 0.0,
-      "name": "на выносливость"
+      "n": 4,
+      "wins": 3,
+      "deaths": 1,
+      "winrate": 0.75,
+      "mean": 0.512,
+      "name": "поровну"
      },
      "ammo": {
-      "n": 0,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": null,
-      "mean": 0.0,
+      "n": 4,
+      "wins": 2,
+      "deaths": 2,
+      "winrate": 0.5,
+      "mean": -0.393,
       "name": "ArrowFlint"
      },
      "bow_distance": {
-      "n": 0,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": null,
-      "mean": 0.0,
+      "n": 4,
+      "wins": 2,
+      "deaths": 2,
+      "winrate": 0.5,
+      "mean": -0.393,
       "name": "средне"
      },
      "first_target": {
@@ -4884,18 +5248,18 @@
        "mean": -1.891
       },
       "AxeFlint": {
-       "n": 0,
+       "n": 1,
        "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.105
       },
       "KnifeFlint": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "n": 4,
+       "wins": 3,
+       "deaths": 1,
+       "winrate": 0.75,
+       "mean": 0.512
       },
       "SpearFlint": {
        "n": 0,
@@ -4914,27 +5278,27 @@
        "mean": -1.891
       },
       "на выносливость": {
-       "n": 0,
+       "n": 1,
        "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.105
       },
       "поровну": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "n": 4,
+       "wins": 3,
+       "deaths": 1,
+       "winrate": 0.75,
+       "mean": 0.512
       }
      },
      "ammo": {
       "ArrowFlint": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "n": 4,
+       "wins": 2,
+       "deaths": 2,
+       "winrate": 0.5,
+       "mean": -0.393
       },
       "ArrowFire": {
        "n": 0,
@@ -4946,11 +5310,11 @@
      },
      "bow_distance": {
       "средне": {
-       "n": 0,
-       "wins": 0,
-       "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "n": 4,
+       "wins": 2,
+       "deaths": 2,
+       "winrate": 0.5,
+       "mean": -0.393
       },
       "далеко": {
        "n": 0,
@@ -4987,62 +5351,283 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 8,
+      "wins": 2,
+      "deaths": 6,
+      "winrate": 0.25,
+      "wins_weighted": 2.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     },
+     "1": {
+      "n": 9,
+      "wins": 2,
+      "deaths": 7,
+      "winrate": 0.222,
+      "wins_weighted": 3.0,
+      "star_wins": {
+       "1": 2,
+       "2+": 0
+      }
+     },
+     "2": {
+      "n": 11,
+      "wins": 2,
+      "deaths": 9,
+      "winrate": 0.182,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 2
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
-   "postponed": [],
-   "dressed": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 1,
+      "deaths": 1,
+      "winrate": 0.5
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 1,
+      "deaths": 1,
+      "winrate": 0.5
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 5,
+      "wins": 0,
+      "deaths": 5,
+      "winrate": 0.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 5,
+      "wins": 0,
+      "deaths": 5,
+      "winrate": 0.0
+     }
+    },
+    {
+     "key": "x1_1star",
+     "label": "против ×1 ★",
+     "enemies": 1,
+     "stars": 1,
+     "all": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2_1star",
+     "label": "против ×2 ★",
+     "enemies": 2,
+     "stars": 1,
+     "all": {
+      "n": 8,
+      "wins": 1,
+      "deaths": 7,
+      "winrate": 0.125
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 8,
+      "wins": 1,
+      "deaths": 7,
+      "winrate": 0.125
+     }
+    },
+    {
+     "key": "x1_2star",
+     "label": "против ×1 ★★",
+     "enemies": 1,
+     "stars": 2,
+     "all": {
+      "n": 2,
+      "wins": 1,
+      "deaths": 1,
+      "winrate": 0.5
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 1,
+      "deaths": 1,
+      "winrate": 0.5
+     }
+    },
+    {
+     "key": "x2_2star",
+     "label": "против ×2 ★★",
+     "enemies": 2,
+     "stars": 2,
+     "all": {
+      "n": 9,
+      "wins": 1,
+      "deaths": 8,
+      "winrate": 0.111
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 9,
+      "wins": 1,
+      "deaths": 8,
+      "winrate": 0.111
+     }
+    }
+   ],
+   "postponed": [
+    {
+     "grade": 3,
+     "key": "x3",
+     "label": "против ×3",
+     "losses": 5,
+     "t": "2026-12-02T17:13:08Z"
+    }
+   ],
+   "dressed": [
+    {
+     "grade": 5,
+     "key": "x2_1star",
+     "label": "против ×2 ★",
+     "biome": "Чёрный лес",
+     "dress": "Равнины",
+     "losses": 7,
+     "t": "2026-12-02T17:43:32Z"
+    }
+   ],
    "world": {
-    "n": 8,
-    "wins": 2,
-    "deaths": 6,
-    "winrate": 0.25,
+    "n": 51,
+    "wins": 8,
+    "deaths": 27,
+    "winrate": 0.157,
     "source": "tactics",
     "type": "большой",
     "best_variant": {
-     "n": 2,
-     "wins": 1,
-     "deaths": 2,
-     "winrate": 0.5,
-     "mean": -0.801,
-     "name": "лук"
+     "n": 21,
+     "wins": 2,
+     "deaths": 7,
+     "winrate": 0.095,
+     "mean": -1.094,
+     "name": "щит"
     },
     "variants": {
      "лук": {
-      "n": 2,
-      "wins": 1,
-      "deaths": 2,
-      "winrate": 0.5,
-      "mean": -0.801
+      "n": 14,
+      "wins": 6,
+      "deaths": 9,
+      "winrate": 0.429,
+      "mean": -1.367
      },
      "щит": {
-      "n": 3,
-      "wins": 1,
-      "deaths": 2,
-      "winrate": 0.333,
-      "mean": -1.168
+      "n": 21,
+      "wins": 2,
+      "deaths": 7,
+      "winrate": 0.095,
+      "mean": -1.094
      },
      "перекаты": {
-      "n": 1,
+      "n": 4,
       "wins": 0,
-      "deaths": 1,
+      "deaths": 3,
       "winrate": 0.0,
-      "mean": -2.501
+      "mean": -2.024
      },
      "натиск": {
-      "n": 1,
+      "n": 3,
       "wins": 0,
-      "deaths": 1,
+      "deaths": 2,
       "winrate": 0.0,
-      "mean": -2.501
+      "mean": -1.8
      },
      "отскок": {
-      "n": 1,
+      "n": 9,
       "wins": 0,
-      "deaths": 0,
+      "deaths": 6,
       "winrate": 0.0,
-      "mean": -0.096
+      "mean": -1.637
      }
     },
     "player": {
@@ -5074,7 +5659,8 @@
     "punch": 1.14,
     "attack": 1.31,
     "swing_logv": 1.49,
-    "swing_logh": 1.27
+    "swing_logh": 1.27,
+    "throw": 1.24
    }
   },
   {
@@ -5082,124 +5668,341 @@
    "title": "<color=orange>Бренна</color>",
    "biome": "Чёрный лес",
    "readiness": {
-    "score": null,
-    "label": "не пробовал",
-    "fights": 0
+    "score": 35,
+    "label": "слабо",
+    "fights": 16
    },
    "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
+    "n": 4,
+    "wins": 2,
+    "deaths": 2,
+    "winrate": 0.5,
+    "best": {
+     "weapons": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.257,
+      "name": "Club"
+     },
+     "food": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.149,
+      "name": "на здоровье"
+     },
+     "ammo": {
+      "n": 3,
+      "wins": 2,
+      "deaths": 1,
+      "winrate": 0.667,
+      "mean": 0.099,
+      "name": "ArrowFlint"
+     },
+     "bow_distance": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.149,
+      "name": "средне"
+     },
+     "first_target": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null,
+      "mean": 0.0,
+      "name": "главного первым"
+     }
+    },
+    "options": {
+     "weapons": {
+      "Club": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.257
+      },
+      "AxeFlint": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.135
+      },
+      "KnifeFlint": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.002
+      },
+      "SpearFlint": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.04
+      }
+     },
+     "food": {
+      "на здоровье": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.149
+      },
+      "на выносливость": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.135
+      },
+      "поровну": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.002
+      }
+     },
+     "ammo": {
+      "ArrowFlint": {
+       "n": 3,
+       "wins": 2,
+       "deaths": 1,
+       "winrate": 0.667,
+       "mean": 0.099
+      },
+      "ArrowFire": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.135
+      }
+     },
+     "bow_distance": {
+      "средне": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.149
+      },
+      "далеко": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.135
+      },
+      "близко": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.002
+      }
+     },
+     "first_target": {
+      "главного первым": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "призванных первыми": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     }
+    }
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 10,
+      "wins": 4,
+      "deaths": 6,
+      "winrate": 0.4,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
-   "postponed": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 4,
+      "wins": 2,
+      "deaths": 2,
+      "winrate": 0.5
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 4,
+      "wins": 2,
+      "deaths": 2,
+      "winrate": 0.5
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 3,
+      "wins": 2,
+      "deaths": 1,
+      "winrate": 0.667
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 3,
+      "wins": 2,
+      "deaths": 1,
+      "winrate": 0.667
+     }
+    },
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 3,
+      "wins": 0,
+      "deaths": 3,
+      "winrate": 0.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 3,
+      "wins": 0,
+      "deaths": 3,
+      "winrate": 0.0
+     }
+    }
+   ],
+   "postponed": [
+    {
+     "grade": 3,
+     "key": "x3",
+     "label": "против ×3",
+     "losses": 3,
+     "t": "2026-12-02T21:45:50Z"
+    }
+   ],
    "dressed": [],
    "world": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "source": null,
-    "type": null,
-    "best_variant": null,
-    "variants": {},
+    "n": 12,
+    "wins": 4,
+    "deaths": 6,
+    "winrate": 0.333,
+    "source": "tactics",
+    "type": "стрелок",
+    "best_variant": {
+     "n": 6,
+     "wins": 3,
+     "deaths": 3,
+     "winrate": 0.5,
+     "mean": -1.322,
+     "name": "лук"
+    },
+    "variants": {
+     "лук": {
+      "n": 6,
+      "wins": 3,
+      "deaths": 3,
+      "winrate": 0.5,
+      "mean": -1.322
+     },
+     "щит": {
+      "n": 3,
+      "wins": 1,
+      "deaths": 2,
+      "winrate": 0.333,
+      "mean": -1.388
+     },
+     "перекаты": {
+      "n": 1,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": 0.0,
+      "mean": -0.441
+     },
+     "отскок": {
+      "n": 2,
+      "wins": 0,
+      "deaths": 1,
+      "winrate": 0.0,
+      "mean": -1.632
+     }
+    },
     "player": {},
     "player_bow_dist": null
    },
-   "defense": {},
-   "windups_sec": {}
+   "defense": {
+    "парирование": {
+     "n": 3,
+     "ok": 0,
+     "rate": 0.0
+    }
+   },
+   "windups_sec": {
+    "attack_fire": 1.51,
+    "attack": 0.8
+   }
   },
   {
    "prefab": "Bat_Swamp",
    "title": "Летучая мышь",
    "biome": "Болота",
    "readiness": {
-    "score": 67,
-    "label": "мало данных",
-    "fights": 1
-   },
-   "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
-   },
-   "stars": {
-    "world": {},
-    "arena": {}
-   },
-   "crowd_share": null,
-   "grades": [],
-   "postponed": [],
-   "dressed": [],
-   "world": {
-    "n": 1,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": 0.0,
-    "source": "tactics",
-    "type": "летает",
-    "best_variant": {
-     "n": 1,
-     "wins": 0,
-     "deaths": 0,
-     "winrate": 0.0,
-     "mean": 0.434,
-     "name": "лук"
-    },
-    "variants": {
-     "лук": {
-      "n": 1,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": 0.0,
-      "mean": 0.434
-     }
-    },
-    "player": {
-     "melee": {
-      "n": 2,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": 0.0,
-      "mean": 0.246
-     }
-    },
-    "player_bow_dist": null
-   },
-   "defense": {
-    "парирование": {
-     "n": 2,
-     "ok": 0,
-     "rate": 0.0
-    }
-   },
-   "windups_sec": {
-    "attack": 0.23
-   }
-  },
-  {
-   "prefab": "Surtling",
-   "title": "Суртлинг",
-   "biome": "Болота",
-   "readiness": {
-    "score": 73,
+    "score": 72,
     "label": "почти",
-    "fights": 5
+    "fights": 3
    },
    "arena": {
-    "n": 1,
-    "wins": 1,
+    "n": 2,
+    "wins": 2,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -5208,7 +6011,7 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.733,
+      "mean": 1.771,
       "name": "SwordBronze"
      },
      "food": {
@@ -5216,7 +6019,7 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.733,
+      "mean": 1.771,
       "name": "на здоровье"
      },
      "ammo": {
@@ -5251,14 +6054,14 @@
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.733
+       "mean": 1.771
       },
       "AxeBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.751
       },
       "MaceBronze": {
        "n": 0,
@@ -5295,14 +6098,14 @@
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.733
+       "mean": 1.771
       },
       "на выносливость": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.751
       },
       "поровну": {
        "n": 0,
@@ -5378,28 +6181,399 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 4,
-    "wins": 2,
+    "n": 1,
+    "wins": 0,
     "deaths": 0,
-    "winrate": 0.5,
+    "winrate": 0.0,
+    "source": "tactics",
+    "type": "летает",
+    "best_variant": {
+     "n": 1,
+     "wins": 0,
+     "deaths": 0,
+     "winrate": 0.0,
+     "mean": 0.434,
+     "name": "лук"
+    },
+    "variants": {
+     "лук": {
+      "n": 1,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": 0.0,
+      "mean": 0.434
+     }
+    },
+    "player": {
+     "melee": {
+      "n": 2,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": 0.0,
+      "mean": 0.246
+     }
+    },
+    "player_bow_dist": null
+   },
+   "defense": {
+    "парирование": {
+     "n": 3,
+     "ok": 0,
+     "rate": 0.0
+    }
+   },
+   "windups_sec": {
+    "attack": 0.23
+   }
+  },
+  {
+   "prefab": "Surtling",
+   "title": "Суртлинг",
+   "biome": "Болота",
+   "readiness": {
+    "score": 84,
+    "label": "готов",
+    "fights": 11
+   },
+   "arena": {
+    "n": 3,
+    "wins": 3,
+    "deaths": 0,
+    "winrate": 1.0,
+    "best": {
+     "weapons": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.768,
+      "name": "AxeBronze"
+     },
+     "food": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.768,
+      "name": "на выносливость"
+     },
+     "ammo": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.768,
+      "name": "ArrowBronze"
+     },
+     "bow_distance": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.768,
+      "name": "средне"
+     },
+     "first_target": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null,
+      "mean": 0.0,
+      "name": "главного первым"
+     }
+    },
+    "options": {
+     "weapons": {
+      "SwordBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.733
+      },
+      "AxeBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.768
+      },
+      "MaceBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.756
+      },
+      "AtgeirBronze": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "SpearBronze": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "KnifeCopper": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "food": {
+      "на здоровье": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.733
+      },
+      "на выносливость": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.768
+      },
+      "поровну": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.756
+      }
+     },
+     "ammo": {
+      "ArrowBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.768
+      },
+      "ArrowFire": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "ArrowPoison": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.756
+      }
+     },
+     "bow_distance": {
+      "средне": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.768
+      },
+      "далеко": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.756
+      },
+      "близко": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "first_target": {
+      "главного первым": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "призванных первыми": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     }
+    }
+   },
+   "stars": {
+    "world": {},
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
+   },
+   "crowd_share": null,
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
+   "postponed": [],
+   "dressed": [],
+   "world": {
+    "n": 8,
+    "wins": 6,
+    "deaths": 0,
+    "winrate": 0.75,
     "source": "tactics",
     "type": "стрелок",
     "best_variant": {
-     "n": 3,
-     "wins": 2,
+     "n": 4,
+     "wins": 4,
      "deaths": 0,
-     "winrate": 0.667,
-     "mean": 1.041,
-     "name": "щит"
+     "winrate": 1.0,
+     "mean": 1.5,
+     "name": "лук"
     },
     "variants": {
+     "лук": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.5
+     },
      "щит": {
       "n": 3,
       "wins": 2,
@@ -5449,13 +6623,13 @@
    "title": "Сгустень",
    "biome": "Болота",
    "readiness": {
-    "score": 68,
+    "score": 79,
     "label": "почти",
-    "fights": 7
+    "fights": 13
    },
    "arena": {
-    "n": 1,
-    "wins": 1,
+    "n": 3,
+    "wins": 3,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -5464,32 +6638,32 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.744,
-      "name": "SwordBronze"
+      "mean": 1.751,
+      "name": "MaceBronze"
      },
      "food": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.744,
-      "name": "на здоровье"
+      "mean": 1.751,
+      "name": "поровну"
      },
      "ammo": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.744,
-      "name": "ArrowBronze"
+      "mean": 1.751,
+      "name": "ArrowPoison"
      },
      "bow_distance": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.744,
-      "name": "средне"
+      "mean": 1.751,
+      "name": "близко"
      },
      "first_target": {
       "n": 0,
@@ -5510,11 +6684,342 @@
        "mean": 1.744
       },
       "AxeBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.737
+      },
+      "MaceBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.751
+      },
+      "AtgeirBronze": {
        "n": 0,
        "wins": 0,
        "deaths": 0,
        "winrate": null,
        "mean": 0.0
+      },
+      "SpearBronze": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "KnifeCopper": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "food": {
+      "на здоровье": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.744
+      },
+      "на выносливость": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.737
+      },
+      "поровну": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.751
+      }
+     },
+     "ammo": {
+      "ArrowBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.744
+      },
+      "ArrowFire": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.737
+      },
+      "ArrowPoison": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.751
+      }
+     },
+     "bow_distance": {
+      "средне": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.744
+      },
+      "далеко": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.737
+      },
+      "близко": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.751
+      }
+     },
+     "first_target": {
+      "главного первым": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "призванных первыми": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     }
+    }
+   },
+   "stars": {
+    "world": {},
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
+   },
+   "crowd_share": null,
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
+   "postponed": [],
+   "dressed": [],
+   "world": {
+    "n": 10,
+    "wins": 8,
+    "deaths": 1,
+    "winrate": 0.8,
+    "source": "tactics",
+    "type": "плюётся",
+    "best_variant": {
+     "n": 4,
+     "wins": 4,
+     "deaths": 0,
+     "winrate": 1.0,
+     "mean": 1.495,
+     "name": "отскок"
+    },
+    "variants": {
+     "щит": {
+      "n": 1,
+      "wins": 0,
+      "deaths": 1,
+      "winrate": 0.0,
+      "mean": -1.463
+     },
+     "перекаты": {
+      "n": 3,
+      "wins": 3,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 0.953
+     },
+     "натиск": {
+      "n": 2,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 0.5,
+      "mean": 0.901
+     },
+     "отскок": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.495
+     }
+    },
+    "player": {
+     "bow": {
+      "n": 15,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 0.133,
+      "mean": 0.521
+     },
+     "melee": {
+      "n": 2,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": 0.0,
+      "mean": 0.5
+     }
+    },
+    "player_bow_dist": 10.0
+   },
+   "defense": {
+    "парирование": {
+     "n": 3,
+     "ok": 0,
+     "rate": 0.0
+    }
+   },
+   "windups_sec": {
+    "attack": 1.04
+   }
+  },
+  {
+   "prefab": "Skeleton_Swamps",
+   "title": "Скелет",
+   "biome": "Болота",
+   "readiness": {
+    "score": 63,
+    "label": "почти",
+    "fights": 11
+   },
+   "arena": {
+    "n": 2,
+    "wins": 2,
+    "deaths": 0,
+    "winrate": 1.0,
+    "best": {
+     "weapons": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.768,
+      "name": "SwordBronze"
+     },
+     "food": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.768,
+      "name": "на здоровье"
+     },
+     "ammo": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.751,
+      "name": "ArrowFire"
+     },
+     "bow_distance": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.751,
+      "name": "средне"
+     },
+     "first_target": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null,
+      "mean": 0.0,
+      "name": "главного первым"
+     }
+    },
+    "options": {
+     "weapons": {
+      "SwordBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.768
+      },
+      "AxeBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.751
       },
       "MaceBronze": {
        "n": 0,
@@ -5551,14 +7056,14 @@
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.744
+       "mean": 1.768
       },
       "на выносливость": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.751
       },
       "поровну": {
        "n": 0,
@@ -5570,18 +7075,18 @@
      },
      "ammo": {
       "ArrowBronze": {
-       "n": 1,
-       "wins": 1,
-       "deaths": 0,
-       "winrate": 1.0,
-       "mean": 1.744
-      },
-      "ArrowFire": {
        "n": 0,
        "wins": 0,
        "deaths": 0,
        "winrate": null,
        "mean": 0.0
+      },
+      "ArrowFire": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.751
       },
       "ArrowPoison": {
        "n": 0,
@@ -5597,7 +7102,7 @@
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.744
+       "mean": 1.751
       },
       "далеко": {
        "n": 0,
@@ -5634,125 +7139,87 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
-   },
-   "crowd_share": null,
-   "grades": [],
-   "postponed": [],
-   "dressed": [],
-   "world": {
-    "n": 6,
-    "wins": 4,
-    "deaths": 1,
-    "winrate": 0.667,
-    "source": "tactics",
-    "type": "плюётся",
-    "best_variant": {
-     "n": 3,
-     "wins": 3,
-     "deaths": 0,
-     "winrate": 1.0,
-     "mean": 0.953,
-     "name": "перекаты"
-    },
-    "variants": {
-     "щит": {
-      "n": 1,
-      "wins": 0,
-      "deaths": 1,
-      "winrate": 0.0,
-      "mean": -1.463
-     },
-     "перекаты": {
-      "n": 3,
-      "wins": 3,
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 0.953
-     },
-     "натиск": {
-      "n": 1,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": 0.0,
-      "mean": 0.301
-     },
-     "отскок": {
-      "n": 1,
-      "wins": 1,
-      "deaths": 0,
-      "winrate": 1.0,
-      "mean": 1.5
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
      }
-    },
-    "player": {
-     "bow": {
-      "n": 15,
-      "wins": 2,
-      "deaths": 0,
-      "winrate": 0.133,
-      "mean": 0.521
-     },
-     "melee": {
-      "n": 2,
-      "wins": 0,
-      "deaths": 0,
-      "winrate": 0.0,
-      "mean": 0.5
-     }
-    },
-    "player_bow_dist": 10.0
-   },
-   "defense": {
-    "парирование": {
-     "n": 3,
-     "ok": 0,
-     "rate": 0.0
     }
    },
-   "windups_sec": {
-    "attack": 1.05
-   }
-  },
-  {
-   "prefab": "Skeleton_Swamps",
-   "title": "Скелет",
-   "biome": "Болота",
-   "readiness": {
-    "score": 34,
-    "label": "слабо",
-    "fights": 5
-   },
-   "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
-   },
-   "stars": {
-    "world": {},
-    "arena": {}
-   },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 5,
-    "wins": 4,
+    "n": 9,
+    "wins": 8,
     "deaths": 3,
-    "winrate": 0.8,
+    "winrate": 0.889,
     "source": "tactics",
-    "type": null,
+    "type": "крепкий",
     "best_variant": {
-     "n": 2,
-     "wins": 2,
-     "deaths": 1,
+     "n": 4,
+     "wins": 4,
+     "deaths": 0,
      "winrate": 1.0,
-     "mean": 0.157,
-     "name": "щит"
+     "mean": 1.486,
+     "name": "отскок"
     },
     "variants": {
      "щит": {
@@ -5775,6 +7242,13 @@
       "deaths": 2,
       "winrate": 1.0,
       "mean": 0.139
+     },
+     "отскок": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.486
      }
     },
     "player": {
@@ -5805,13 +7279,13 @@
    "title": "Драугр",
    "biome": "Болота",
    "readiness": {
-    "score": 57,
-    "label": "слабо",
-    "fights": 14
+    "score": 68,
+    "label": "почти",
+    "fights": 20
    },
    "arena": {
-    "n": 1,
-    "wins": 1,
+    "n": 3,
+    "wins": 3,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -5820,16 +7294,16 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.74,
-      "name": "SwordBronze"
+      "mean": 1.825,
+      "name": "AxeBronze"
      },
      "food": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.74,
-      "name": "на здоровье"
+      "mean": 1.825,
+      "name": "на выносливость"
      },
      "ammo": {
       "n": 1,
@@ -5866,18 +7340,18 @@
        "mean": 1.74
       },
       "AxeBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.825
       },
       "MaceBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.685
       },
       "AtgeirBronze": {
        "n": 0,
@@ -5910,18 +7384,18 @@
        "mean": 1.74
       },
       "на выносливость": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.825
       },
       "поровну": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.685
       }
      },
      "ammo": {
@@ -5940,11 +7414,11 @@
        "mean": 0.0
       },
       "ArrowPoison": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.685
       }
      },
      "bow_distance": {
@@ -5956,11 +7430,11 @@
        "mean": 1.74
       },
       "далеко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.685
       },
       "близко": {
        "n": 0,
@@ -5990,48 +7464,109 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 13,
-    "wins": 6,
+    "n": 17,
+    "wins": 10,
     "deaths": 3,
-    "winrate": 0.462,
+    "winrate": 0.588,
     "source": "tactics",
     "type": "стрелок",
     "best_variant": {
-     "n": 2,
-     "wins": 1,
+     "n": 3,
+     "wins": 2,
      "deaths": 0,
-     "winrate": 0.5,
-     "mean": 0.458,
+     "winrate": 0.667,
+     "mean": 0.805,
      "name": "лук"
     },
     "variants": {
      "лук": {
-      "n": 2,
-      "wins": 1,
+      "n": 3,
+      "wins": 2,
       "deaths": 0,
-      "winrate": 0.5,
-      "mean": 0.458
+      "winrate": 0.667,
+      "mean": 0.805
      },
      "щит": {
-      "n": 5,
-      "wins": 4,
+      "n": 7,
+      "wins": 6,
       "deaths": 2,
-      "winrate": 0.8,
-      "mean": 0.456
+      "winrate": 0.857,
+      "mean": 0.695
      },
      "перекаты": {
-      "n": 2,
-      "wins": 0,
+      "n": 3,
+      "wins": 1,
       "deaths": 0,
-      "winrate": 0.0,
-      "mean": -0.393
+      "winrate": 0.333,
+      "mean": 0.193
      },
      "натиск": {
       "n": 2,
@@ -6075,7 +7610,7 @@
    },
    "windups_sec": {
     "attack": 0.75,
-    "attack_bow": 1.33
+    "attack_bow": 1.27
    }
   },
   {
@@ -6083,42 +7618,281 @@
    "title": "Драугр",
    "biome": "Болота",
    "readiness": {
-    "score": 0,
-    "label": "мало данных",
-    "fights": 2
+    "score": 59,
+    "label": "слабо",
+    "fights": 8
    },
    "arena": {
-    "n": 0,
-    "wins": 0,
+    "n": 2,
+    "wins": 2,
     "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
+    "winrate": 1.0,
+    "best": {
+     "weapons": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.764,
+      "name": "SwordBronze"
+     },
+     "food": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.764,
+      "name": "на здоровье"
+     },
+     "ammo": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.764,
+      "name": "ArrowBronze"
+     },
+     "bow_distance": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.764,
+      "name": "средне"
+     },
+     "first_target": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null,
+      "mean": 0.0,
+      "name": "главного первым"
+     }
+    },
+    "options": {
+     "weapons": {
+      "SwordBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.764
+      },
+      "AxeBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.753
+      },
+      "MaceBronze": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "AtgeirBronze": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "SpearBronze": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "KnifeCopper": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "food": {
+      "на здоровье": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.764
+      },
+      "на выносливость": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.753
+      },
+      "поровну": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "ammo": {
+      "ArrowBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.764
+      },
+      "ArrowFire": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "ArrowPoison": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.753
+      }
+     },
+     "bow_distance": {
+      "средне": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.764
+      },
+      "далеко": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.753
+      },
+      "близко": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "first_target": {
+      "главного первым": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "призванных первыми": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     }
+    }
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 2,
-    "wins": 0,
+    "n": 6,
+    "wins": 4,
     "deaths": 2,
-    "winrate": 0.0,
+    "winrate": 0.667,
     "source": "tactics",
-    "type": null,
+    "type": "стрелок",
     "best_variant": {
-     "n": 1,
-     "wins": 0,
-     "deaths": 1,
-     "winrate": 0.0,
-     "mean": -1.812,
-     "name": "натиск"
+     "n": 4,
+     "wins": 4,
+     "deaths": 0,
+     "winrate": 1.0,
+     "mean": 1.5,
+     "name": "лук"
     },
     "variants": {
+     "лук": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.5
+     },
      "щит": {
       "n": 1,
       "wins": 0,
@@ -6168,13 +7942,13 @@
    "title": "Сгнившие останки",
    "biome": "Болота",
    "readiness": {
-    "score": 77,
-    "label": "почти",
-    "fights": 4
+    "score": 85,
+    "label": "готов",
+    "fights": 9
    },
    "arena": {
-    "n": 1,
-    "wins": 1,
+    "n": 3,
+    "wins": 3,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -6183,32 +7957,32 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.698,
-      "name": "SwordBronze"
+      "mean": 1.764,
+      "name": "MaceBronze"
      },
      "food": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.698,
-      "name": "на здоровье"
+      "mean": 1.764,
+      "name": "поровну"
      },
      "ammo": {
-      "n": 0,
-      "wins": 0,
+      "n": 1,
+      "wins": 1,
       "deaths": 0,
-      "winrate": null,
-      "mean": 0.0,
-      "name": "ArrowBronze"
+      "winrate": 1.0,
+      "mean": 1.764,
+      "name": "ArrowFire"
      },
      "bow_distance": {
-      "n": 0,
-      "wins": 0,
+      "n": 1,
+      "wins": 1,
       "deaths": 0,
-      "winrate": null,
-      "mean": 0.0,
-      "name": "средне"
+      "winrate": 1.0,
+      "mean": 1.764,
+      "name": "далеко"
      },
      "first_target": {
       "n": 0,
@@ -6229,18 +8003,18 @@
        "mean": 1.698
       },
       "AxeBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.738
       },
       "MaceBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.764
       },
       "AtgeirBronze": {
        "n": 0,
@@ -6273,34 +8047,34 @@
        "mean": 1.698
       },
       "на выносливость": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.738
       },
       "поровну": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.764
       }
      },
      "ammo": {
       "ArrowBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.738
       },
       "ArrowFire": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.764
       },
       "ArrowPoison": {
        "n": 0,
@@ -6312,18 +8086,18 @@
      },
      "bow_distance": {
       "средне": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.738
       },
       "далеко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.764
       },
       "близко": {
        "n": 0,
@@ -6353,26 +8127,87 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 3,
+      "wins": 3,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 3.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 3,
-    "wins": 2,
+    "n": 6,
+    "wins": 5,
     "deaths": 0,
-    "winrate": 0.667,
+    "winrate": 0.833,
     "source": "tactics",
     "type": "обычный",
     "best_variant": {
-     "n": 1,
-     "wins": 1,
+     "n": 4,
+     "wins": 4,
      "deaths": 0,
      "winrate": 1.0,
-     "mean": 1.459,
-     "name": "отскок"
+     "mean": 1.416,
+     "name": "натиск"
     },
     "variants": {
      "щит": {
@@ -6383,11 +8218,11 @@
       "mean": 0.079
      },
      "натиск": {
-      "n": 1,
-      "wins": 1,
+      "n": 4,
+      "wins": 4,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.348
+      "mean": 1.416
      },
      "отскок": {
       "n": 1,
@@ -6410,7 +8245,7 @@
    },
    "defense": {},
    "windups_sec": {
-    "attack_mace": 1.21
+    "attack_mace": 1.22
    }
   },
   {
@@ -6418,13 +8253,13 @@
    "title": "Призрак",
    "biome": "Болота",
    "readiness": {
-    "score": 73,
-    "label": "почти",
-    "fights": 5
+    "score": 84,
+    "label": "готов",
+    "fights": 11
    },
    "arena": {
-    "n": 1,
-    "wins": 1,
+    "n": 3,
+    "wins": 3,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -6433,32 +8268,32 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.841,
-      "name": "SwordBronze"
+      "mean": 1.867,
+      "name": "AxeBronze"
      },
      "food": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.841,
-      "name": "на здоровье"
+      "mean": 1.867,
+      "name": "на выносливость"
      },
      "ammo": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.841,
-      "name": "ArrowBronze"
+      "mean": 1.867,
+      "name": "ArrowFire"
      },
      "bow_distance": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.841,
-      "name": "средне"
+      "mean": 1.867,
+      "name": "далеко"
      },
      "first_target": {
       "n": 0,
@@ -6479,18 +8314,18 @@
        "mean": 1.841
       },
       "AxeBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.867
       },
       "MaceBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.572
       },
       "AtgeirBronze": {
        "n": 0,
@@ -6523,18 +8358,18 @@
        "mean": 1.841
       },
       "на выносливость": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.867
       },
       "поровну": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.572
       }
      },
      "ammo": {
@@ -6546,18 +8381,18 @@
        "mean": 1.841
       },
       "ArrowFire": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.867
       },
       "ArrowPoison": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.572
       }
      },
      "bow_distance": {
@@ -6569,18 +8404,18 @@
        "mean": 1.841
       },
       "далеко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.867
       },
       "близко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.572
       }
      },
      "first_target": {
@@ -6603,34 +8438,95 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 4,
-    "wins": 2,
+    "n": 8,
+    "wins": 6,
     "deaths": 0,
-    "winrate": 0.5,
+    "winrate": 0.75,
     "source": "tactics",
     "type": "летает",
     "best_variant": {
-     "n": 1,
-     "wins": 1,
+     "n": 5,
+     "wins": 5,
      "deaths": 0,
      "winrate": 1.0,
-     "mean": 1.381,
+     "mean": 0.85,
      "name": "лук"
     },
     "variants": {
      "лук": {
-      "n": 1,
-      "wins": 1,
+      "n": 5,
+      "wins": 5,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.381
+      "mean": 0.85
      },
      "щит": {
       "n": 1,
@@ -6667,13 +8563,13 @@
    },
    "defense": {
     "парирование": {
-     "n": 1,
-     "ok": 0,
-     "rate": 0.0
+     "n": 3,
+     "ok": 1,
+     "rate": 0.333
     }
    },
    "windups_sec": {
-    "attack": 0.64
+    "attack": 0.63
    }
   },
   {
@@ -6681,13 +8577,13 @@
    "title": "Слизняк",
    "biome": "Болота",
    "readiness": {
-    "score": 75,
-    "label": "мало данных",
-    "fights": 2
+    "score": 81,
+    "label": "готов",
+    "fights": 4
    },
    "arena": {
-    "n": 1,
-    "wins": 1,
+    "n": 3,
+    "wins": 3,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -6696,32 +8592,32 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.686,
-      "name": "SwordBronze"
+      "mean": 1.784,
+      "name": "AxeBronze"
      },
      "food": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.686,
-      "name": "на здоровье"
+      "mean": 1.784,
+      "name": "на выносливость"
      },
      "ammo": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.686,
-      "name": "ArrowBronze"
+      "mean": 1.784,
+      "name": "ArrowFire"
      },
      "bow_distance": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.686,
-      "name": "средне"
+      "mean": 1.784,
+      "name": "далеко"
      },
      "first_target": {
       "n": 0,
@@ -6742,18 +8638,18 @@
        "mean": 1.686
       },
       "AxeBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.784
       },
       "MaceBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.747
       },
       "AtgeirBronze": {
        "n": 0,
@@ -6786,18 +8682,18 @@
        "mean": 1.686
       },
       "на выносливость": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.784
       },
       "поровну": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.747
       }
      },
      "ammo": {
@@ -6809,18 +8705,18 @@
        "mean": 1.686
       },
       "ArrowFire": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.784
       },
       "ArrowPoison": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.747
       }
      },
      "bow_distance": {
@@ -6832,18 +8728,18 @@
        "mean": 1.686
       },
       "далеко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.784
       },
       "близко": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.747
       }
      },
      "first_target": {
@@ -6866,10 +8762,71 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
@@ -6909,7 +8866,7 @@
    },
    "defense": {},
    "windups_sec": {
-    "attack": 1.03
+    "attack": 1.04
    }
   },
   {
@@ -6917,13 +8874,13 @@
    "title": "Элитный драугр",
    "biome": "Болота",
    "readiness": {
-    "score": 67,
-    "label": "почти",
-    "fights": 5
+    "score": 80,
+    "label": "готов",
+    "fights": 11
    },
    "arena": {
-    "n": 1,
-    "wins": 1,
+    "n": 3,
+    "wins": 3,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -6932,16 +8889,16 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.841,
-      "name": "SwordBronze"
+      "mean": 1.958,
+      "name": "AxeBronze"
      },
      "food": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.841,
-      "name": "на здоровье"
+      "mean": 1.958,
+      "name": "на выносливость"
      },
      "ammo": {
       "n": 1,
@@ -6978,18 +8935,18 @@
        "mean": 1.841
       },
       "AxeBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.958
       },
       "MaceBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.853
       },
       "AtgeirBronze": {
        "n": 0,
@@ -7022,18 +8979,18 @@
        "mean": 1.841
       },
       "на выносливость": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.958
       },
       "поровну": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.853
       }
      },
      "ammo": {
@@ -7102,34 +9059,95 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
-    "n": 4,
-    "wins": 1,
+    "n": 8,
+    "wins": 5,
     "deaths": 0,
-    "winrate": 0.25,
+    "winrate": 0.625,
     "source": "tactics",
     "type": "быстрый",
     "best_variant": {
-     "n": 2,
-     "wins": 1,
+     "n": 6,
+     "wins": 5,
      "deaths": 0,
-     "winrate": 0.5,
-     "mean": 0.673,
+     "winrate": 0.833,
+     "mean": 0.593,
      "name": "щит"
     },
     "variants": {
      "щит": {
-      "n": 2,
-      "wins": 1,
+      "n": 6,
+      "wins": 5,
       "deaths": 0,
-      "winrate": 0.5,
-      "mean": 0.673
+      "winrate": 0.833,
+      "mean": 0.593
      },
      "перекаты": {
       "n": 1,
@@ -7172,7 +9190,7 @@
     }
    },
    "windups_sec": {
-    "attack": 0.7
+    "attack": 0.74
    }
   },
   {
@@ -7180,76 +9198,13 @@
    "title": "Скручень",
    "biome": "Болота",
    "readiness": {
-    "score": 83,
-    "label": "мало данных",
-    "fights": 1
+    "score": 88,
+    "label": "готов",
+    "fights": 7
    },
    "arena": {
-    "n": 0,
-    "wins": 0,
-    "deaths": 0,
-    "winrate": null,
-    "best": {},
-    "options": {}
-   },
-   "stars": {
-    "world": {},
-    "arena": {}
-   },
-   "crowd_share": null,
-   "grades": [],
-   "postponed": [],
-   "dressed": [],
-   "world": {
-    "n": 1,
-    "wins": 1,
-    "deaths": 0,
-    "winrate": 1.0,
-    "source": "tactics",
-    "type": null,
-    "best_variant": {
-     "n": 1,
-     "wins": 1,
-     "deaths": 0,
-     "winrate": 1.0,
-     "mean": 1.02,
-     "name": "щит"
-    },
-    "variants": {
-     "щит": {
-      "n": 1,
-      "wins": 1,
-      "deaths": 0,
-      "winrate": 1.0,
-      "mean": 1.02
-     }
-    },
-    "player": {
-     "bow": {
-      "n": 4,
-      "wins": 1,
-      "deaths": 0,
-      "winrate": 0.25,
-      "mean": 0.664
-     }
-    },
-    "player_bow_dist": 32.1
-   },
-   "defense": {},
-   "windups_sec": {}
-  },
-  {
-   "prefab": "Abomination",
-   "title": "Мерзость",
-   "biome": "Болота",
-   "readiness": {
-    "score": 63,
-    "label": "почти",
-    "fights": 6
-   },
-   "arena": {
-    "n": 1,
-    "wins": 1,
+    "n": 2,
+    "wins": 2,
     "deaths": 0,
     "winrate": 1.0,
     "best": {
@@ -7258,16 +9213,16 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.856,
-      "name": "SwordBronze"
+      "mean": 1.931,
+      "name": "AxeBronze"
      },
      "food": {
       "n": 1,
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 1.856,
-      "name": "на здоровье"
+      "mean": 1.931,
+      "name": "на выносливость"
      },
      "ammo": {
       "n": 0,
@@ -7301,14 +9256,14 @@
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.856
+       "mean": 1.79
       },
       "AxeBronze": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.931
       },
       "MaceBronze": {
        "n": 0,
@@ -7345,14 +9300,14 @@
        "wins": 1,
        "deaths": 0,
        "winrate": 1.0,
-       "mean": 1.856
+       "mean": 1.79
       },
       "на выносливость": {
-       "n": 0,
-       "wins": 0,
+       "n": 1,
+       "wins": 1,
        "deaths": 0,
-       "winrate": null,
-       "mean": 0.0
+       "winrate": 1.0,
+       "mean": 1.931
       },
       "поровну": {
        "n": 0,
@@ -7428,26 +9383,87 @@
    },
    "stars": {
     "world": {},
-    "arena": {}
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 4.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
    },
    "crowd_share": null,
-   "grades": [],
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x2",
+     "label": "против ×2",
+     "enemies": 2,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
    "postponed": [],
    "dressed": [],
    "world": {
     "n": 5,
-    "wins": 3,
-    "deaths": 1,
-    "winrate": 0.6,
+    "wins": 5,
+    "deaths": 0,
+    "winrate": 1.0,
     "source": "tactics",
     "type": "крепкий",
     "best_variant": {
-     "n": 3,
-     "wins": 2,
+     "n": 4,
+     "wins": 4,
      "deaths": 0,
-     "winrate": 0.667,
-     "mean": 0.372,
-     "name": "перекаты"
+     "winrate": 1.0,
+     "mean": 1.399,
+     "name": "отскок"
     },
     "variants": {
      "щит": {
@@ -7455,21 +9471,314 @@
       "wins": 1,
       "deaths": 0,
       "winrate": 1.0,
-      "mean": 0.065
+      "mean": 1.02
      },
-     "перекаты": {
-      "n": 3,
+     "отскок": {
+      "n": 4,
+      "wins": 4,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.399
+     }
+    },
+    "player": {
+     "bow": {
+      "n": 4,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 0.25,
+      "mean": 0.664
+     }
+    },
+    "player_bow_dist": 32.1
+   },
+   "defense": {
+    "парирование": {
+     "n": 1,
+     "ok": 0,
+     "rate": 0.0
+    }
+   },
+   "windups_sec": {
+    "attack_bite": 1.28
+   }
+  },
+  {
+   "prefab": "Abomination",
+   "title": "Мерзость",
+   "biome": "Болота",
+   "readiness": {
+    "score": 51,
+    "label": "слабо",
+    "fights": 16
+   },
+   "arena": {
+    "n": 5,
+    "wins": 3,
+    "deaths": 2,
+    "winrate": 0.6,
+    "best": {
+     "weapons": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.856,
+      "name": "SwordBronze"
+     },
+     "food": {
+      "n": 2,
       "wins": 2,
       "deaths": 0,
-      "winrate": 0.667,
-      "mean": 0.372
+      "winrate": 1.0,
+      "mean": 1.752,
+      "name": "поровну"
+     },
+     "ammo": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.752,
+      "name": "ArrowFire"
+     },
+     "bow_distance": {
+      "n": 2,
+      "wins": 1,
+      "deaths": 1,
+      "winrate": 0.5,
+      "mean": -0.29,
+      "name": "близко"
+     },
+     "first_target": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null,
+      "mean": 0.0,
+      "name": "главного первым"
+     }
+    },
+    "options": {
+     "weapons": {
+      "SwordBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.856
+      },
+      "AxeBronze": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.176
+      },
+      "MaceBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.856
+      },
+      "AtgeirBronze": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.229
+      },
+      "SpearBronze": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.648
+      },
+      "KnifeCopper": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "food": {
+      "на здоровье": {
+       "n": 2,
+       "wins": 1,
+       "deaths": 1,
+       "winrate": 0.5,
+       "mean": -0.186
+      },
+      "на выносливость": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.176
+      },
+      "поровну": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.752
+      }
+     },
+     "ammo": {
+      "ArrowBronze": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.176
+      },
+      "ArrowFire": {
+       "n": 2,
+       "wins": 2,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.752
+      },
+      "ArrowPoison": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.229
+      }
+     },
+     "bow_distance": {
+      "средне": {
+       "n": 1,
+       "wins": 0,
+       "deaths": 1,
+       "winrate": 0.0,
+       "mean": -2.176
+      },
+      "далеко": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.856
+      },
+      "близко": {
+       "n": 2,
+       "wins": 1,
+       "deaths": 1,
+       "winrate": 0.5,
+       "mean": -0.29
+      }
+     },
+     "first_target": {
+      "главного первым": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "призванных первыми": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     }
+    }
+   },
+   "stars": {
+    "world": {},
+    "arena": {
+     "0": {
+      "n": 4,
+      "wins": 2,
+      "deaths": 2,
+      "winrate": 0.5,
+      "wins_weighted": 2.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
+   },
+   "crowd_share": null,
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 4,
+      "wins": 2,
+      "deaths": 2,
+      "winrate": 0.5
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 4,
+      "wins": 2,
+      "deaths": 2,
+      "winrate": 0.5
+     }
+    }
+   ],
+   "postponed": [],
+   "dressed": [],
+   "world": {
+    "n": 11,
+    "wins": 5,
+    "deaths": 3,
+    "winrate": 0.455,
+    "source": "tactics",
+    "type": "крепкий",
+    "best_variant": {
+     "n": 3,
+     "wins": 3,
+     "deaths": 0,
+     "winrate": 1.0,
+     "mean": 0.928,
+     "name": "щит"
+    },
+    "variants": {
+     "щит": {
+      "n": 3,
+      "wins": 3,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 0.928
+     },
+     "перекаты": {
+      "n": 4,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 0.5,
+      "mean": 0.184
      },
      "натиск": {
-      "n": 1,
+      "n": 2,
       "wins": 0,
       "deaths": 1,
       "winrate": 0.0,
-      "mean": -2.218
+      "mean": -1.263
+     },
+     "отскок": {
+      "n": 2,
+      "wins": 0,
+      "deaths": 2,
+      "winrate": 0.0,
+      "mean": -3.065
      }
     },
     "player": {
@@ -7492,8 +9801,8 @@
    },
    "windups_sec": {
     "attack3": 1.64,
-    "attack": 1.02,
-    "attack2": 2.42
+    "attack": 1.03,
+    "attack2": 2.47
    }
   },
   {
@@ -14734,6 +17043,287 @@
    "windups_sec": {}
   },
   {
+   "prefab": "Skeleton_NoArcher",
+   "title": "Скелет",
+   "biome": null,
+   "readiness": {
+    "score": 84,
+    "label": "готов",
+    "fights": 4
+   },
+   "arena": {
+    "n": 1,
+    "wins": 1,
+    "deaths": 0,
+    "winrate": 1.0,
+    "best": {
+     "weapons": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.763,
+      "name": "Club"
+     },
+     "food": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.763,
+      "name": "на здоровье"
+     },
+     "ammo": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null,
+      "mean": 0.0,
+      "name": "ArrowFlint"
+     },
+     "bow_distance": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null,
+      "mean": 0.0,
+      "name": "средне"
+     },
+     "first_target": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null,
+      "mean": 0.0,
+      "name": "главного первым"
+     }
+    },
+    "options": {
+     "weapons": {
+      "Club": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.763
+      },
+      "AxeFlint": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "KnifeFlint": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "SpearFlint": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "food": {
+      "на здоровье": {
+       "n": 1,
+       "wins": 1,
+       "deaths": 0,
+       "winrate": 1.0,
+       "mean": 1.763
+      },
+      "на выносливость": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "поровну": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "ammo": {
+      "ArrowFlint": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "ArrowFire": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "bow_distance": {
+      "средне": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "далеко": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "близко": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     },
+     "first_target": {
+      "главного первым": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      },
+      "призванных первыми": {
+       "n": 0,
+       "wins": 0,
+       "deaths": 0,
+       "winrate": null,
+       "mean": 0.0
+      }
+     }
+    }
+   },
+   "stars": {
+    "world": {},
+    "arena": {
+     "0": {
+      "n": 3,
+      "wins": 3,
+      "deaths": 0,
+      "winrate": 1.0,
+      "wins_weighted": 3.0,
+      "star_wins": {
+       "1": 0,
+       "2+": 0
+      }
+     }
+    }
+   },
+   "crowd_share": null,
+   "grades": [
+    {
+     "key": "x1",
+     "label": "обычный бой",
+     "enemies": 1,
+     "stars": 0,
+     "all": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    },
+    {
+     "key": "x3",
+     "label": "против ×3",
+     "enemies": 3,
+     "stars": 0,
+     "all": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     },
+     "world": {
+      "n": 0,
+      "wins": 0,
+      "deaths": 0,
+      "winrate": null
+     },
+     "arena": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0
+     }
+    }
+   ],
+   "postponed": [],
+   "dressed": [],
+   "world": {
+    "n": 3,
+    "wins": 3,
+    "deaths": 0,
+    "winrate": 1.0,
+    "source": "tactics",
+    "type": "слабый",
+    "best_variant": {
+     "n": 2,
+     "wins": 2,
+     "deaths": 0,
+     "winrate": 1.0,
+     "mean": 1.485,
+     "name": "натиск"
+    },
+    "variants": {
+     "перекаты": {
+      "n": 1,
+      "wins": 1,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.5
+     },
+     "натиск": {
+      "n": 2,
+      "wins": 2,
+      "deaths": 0,
+      "winrate": 1.0,
+      "mean": 1.485
+     }
+    },
+    "player": {},
+    "player_bow_dist": null
+   },
+   "defense": {
+    "парирование": {
+     "n": 3,
+     "ok": 2,
+     "rate": 0.667
+    }
+   },
+   "windups_sec": {
+    "attack": 0.8
+   }
+  },
+  {
    "prefab": "TentaRoot",
    "title": "TentaRoot",
    "biome": null,
@@ -14901,8 +17491,8 @@
  "history": {
   "daily": [
    {
-    "arena_bouts": 44,
-    "arena_wins": 16,
+    "arena_bouts": 166,
+    "arena_wins": 106,
     "world_fights": 0,
     "world_wins": 0,
     "star_wins": 0,
@@ -14913,1306 +17503,83 @@
  },
  "recent": [
   {
-   "type": "fight",
-   "t": "2026-12-02T16:56:36Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": true,
-   "dur": 15.461,
-   "died": true,
-   "hp_lost": 0.984,
-   "player_hp_lost": 0,
-   "my_max_hp": 61.722,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 2,
-   "hits": 12,
-   "shots": 0,
-   "weapon": "SpearFlint",
-   "enemies": 1,
-   "max_stars": 2,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "натиск",
-     "forced": false,
-     "count": 1,
-     "stars": [
-      0,
-      0,
-      1
-     ],
-     "killed": 0,
-     "dealt": 0.071,
-     "taken": 0.984
-    }
+   "type": "crowd",
+   "t": "2026-12-02T22:32:43Z",
+   "foe": "Draugr_Ranged",
+   "title": "Драугр",
+   "grade": "против ×2",
+   "avg": 9,
+   "votes": 1,
+   "all": [
+    9
+   ],
+   "tactic_avg": 9,
+   "tactic_votes": 1,
+   "tactic_all": [
+    9
    ]
   },
   {
-   "type": "bout",
-   "t": "2026-12-02T16:56:36Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 1,
-   "max_stars": 2,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 1,
-     "stars": [
-      0,
-      0,
-      1
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 24.172,
-   "hp_left": 0.016,
-   "foe_hp_left": 0.919,
-   "weapon": "SpearFlint",
-   "build": "на выносливость",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 2,
-   "hits": 12,
-   "swings": 13,
-   "swing_hits": 12,
-   "dress": "Чёрный лес",
-   "grade": 7
-  },
-  {
    "type": "fight",
-   "t": "2026-12-02T16:55:59Z",
+   "t": "2026-12-02T22:32:28Z",
    "where": "arena",
-   "biome": "Чёрный лес",
-   "night": true,
-   "dur": 37.331,
-   "died": true,
-   "hp_lost": 0.917,
-   "player_hp_lost": 0,
-   "my_max_hp": 143.669,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 2,
-   "hits": 23,
-   "shots": 0,
-   "weapon": "AxeFlint",
-   "enemies": 1,
-   "max_stars": 2,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "отскок",
-     "forced": false,
-     "count": 1,
-     "stars": [
-      0,
-      0,
-      1
-     ],
-     "killed": 0,
-     "dealt": 0.29,
-     "taken": 0.917
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:55:59Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 1,
-   "max_stars": 2,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 1,
-     "stars": [
-      0,
-      0,
-      1
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 44.388,
-   "hp_left": 0.007,
-   "foe_hp_left": 0.654,
-   "weapon": "AxeFlint",
-   "build": "на здоровье",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 2,
-   "hits": 23,
-   "swings": 28,
-   "swing_hits": 24,
-   "dress": "Чёрный лес",
-   "grade": 7
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:53:26Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
+   "biome": "Болота",
    "night": false,
-   "dur": 21.641,
-   "died": true,
-   "hp_lost": 1.038,
-   "player_hp_lost": 0,
-   "my_max_hp": 61.648,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 4,
-   "hits": 15,
-   "shots": 0,
-   "weapon": "Club",
-   "enemies": 1,
-   "max_stars": 2,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "перекаты",
-     "forced": false,
-     "count": 1,
-     "stars": [
-      0,
-      0,
-      1
-     ],
-     "killed": 0,
-     "dealt": 0.113,
-     "taken": 1.038
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:53:26Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 1,
-   "max_stars": 2,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 1,
-     "stars": [
-      0,
-      0,
-      1
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 31.69,
-   "hp_left": 0.016,
-   "foe_hp_left": 0.875,
-   "weapon": "Club",
-   "build": "на выносливость",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 4,
-   "hits": 15,
-   "swings": 15,
-   "swing_hits": 13,
-   "dress": "Чёрный лес",
-   "grade": 7
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:52:41Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 14.927,
-   "died": true,
-   "hp_lost": 0.853,
-   "player_hp_lost": 0,
-   "my_max_hp": 144.248,
-   "parries": 2,
-   "blocks": 0,
-   "dodges": 3,
-   "hits": 11,
-   "shots": 0,
-   "weapon": "AxeFlint",
-   "enemies": 1,
-   "max_stars": 2,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
-     "forced": false,
-     "count": 1,
-     "stars": [
-      0,
-      0,
-      1
-     ],
-     "killed": 0,
-     "dealt": 0.05,
-     "taken": 0.853
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:52:41Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 1,
-   "max_stars": 2,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 1,
-     "stars": [
-      0,
-      0,
-      1
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 25.58,
-   "hp_left": 0.007,
-   "foe_hp_left": 0.857,
-   "weapon": "AxeFlint",
-   "build": "на здоровье",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 2,
-   "blocks": 0,
-   "dodges": 3,
-   "hits": 11,
-   "swings": 11,
-   "swing_hits": 11,
-   "dress": "Чёрный лес",
-   "grade": 7
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:41:05Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 71.655,
-   "died": true,
-   "hp_lost": 1.29,
-   "player_hp_lost": 0,
-   "my_max_hp": 142.789,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 15,
-   "hits": 19,
-   "shots": 0,
-   "weapon": "AxeFlint",
-   "enemies": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "перекаты",
-     "forced": false,
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ],
-     "killed": 0,
-     "dealt": 0.414,
-     "taken": 1.29
-    }
-   ]
-  },
-  {
-   "type": "grade",
-   "t": "2026-12-02T16:41:05Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "grade": 5,
-   "label": "против ×2 ★",
-   "enemies": 2,
-   "stars": 1,
-   "status": "postponed",
-   "losses": 5
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:41:05Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 77.904,
-   "hp_left": 0.007,
-   "foe_hp_left": 0.729,
-   "weapon": "AxeFlint",
-   "build": "на здоровье",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 15,
-   "hits": 19,
-   "swings": 25,
-   "swing_hits": 19,
-   "grade": 5
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:39:34Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 49.505,
-   "died": true,
-   "hp_lost": 1.147,
-   "player_hp_lost": 0,
-   "my_max_hp": 143.325,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 3,
-   "hits": 10,
-   "shots": 0,
-   "weapon": "AxeFlint",
-   "enemies": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "отскок",
-     "forced": false,
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ],
-     "killed": 0,
-     "dealt": 0.069,
-     "taken": 1.147
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:39:34Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 58.068,
-   "hp_left": 0.007,
-   "foe_hp_left": 0.863,
-   "weapon": "AxeFlint",
-   "build": "на здоровье",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 3,
-   "hits": 10,
-   "swings": 12,
-   "swing_hits": 9,
-   "grade": 5
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:38:23Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 37.821,
-   "died": true,
-   "hp_lost": 0.869,
-   "player_hp_lost": 0,
-   "my_max_hp": 143.669,
-   "parries": 4,
-   "blocks": 0,
-   "dodges": 3,
-   "hits": 15,
-   "shots": 0,
-   "weapon": "AxeFlint",
-   "enemies": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
-     "forced": false,
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ],
-     "killed": 0,
-     "dealt": 0.137,
-     "taken": 0.869
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:38:23Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 44.843,
-   "hp_left": 0.007,
-   "foe_hp_left": 0.791,
-   "weapon": "AxeFlint",
-   "build": "на здоровье",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 4,
-   "blocks": 0,
-   "dodges": 3,
-   "hits": 15,
-   "swings": 15,
-   "swing_hits": 12,
-   "grade": 5
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:37:25Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 17.282,
-   "died": true,
-   "hp_lost": 0.92,
-   "player_hp_lost": 0,
-   "my_max_hp": 144.248,
-   "parries": 0,
-   "blocks": 1,
-   "dodges": 1,
-   "hits": 4,
-   "shots": 0,
-   "weapon": "AxeFlint",
-   "enemies": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
-     "forced": false,
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ],
-     "killed": 0,
-     "dealt": 0,
-     "taken": 0.92
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:37:25Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 23.168,
-   "hp_left": 0.007,
-   "foe_hp_left": 0.951,
-   "weapon": "AxeFlint",
-   "build": "на здоровье",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 0,
-   "blocks": 1,
-   "dodges": 1,
-   "hits": 4,
-   "swings": 5,
-   "swing_hits": 3,
-   "grade": 5
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:36:49Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 76.261,
-   "died": true,
-   "hp_lost": 1.331,
-   "player_hp_lost": 0,
-   "my_max_hp": 142.547,
-   "parries": 7,
-   "blocks": 0,
-   "dodges": 4,
-   "hits": 20,
-   "shots": 0,
-   "weapon": "AxeFlint",
-   "enemies": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
-     "forced": false,
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ],
-     "killed": 0,
-     "dealt": 0.206,
-     "taken": 1.331
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:36:49Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 2,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 2,
-     "stars": [
-      0,
-      2
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 82.058,
-   "hp_left": 0.007,
-   "foe_hp_left": 0.635,
-   "weapon": "AxeFlint",
-   "build": "на здоровье",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 7,
-   "blocks": 0,
-   "dodges": 4,
-   "hits": 20,
-   "swings": 22,
-   "swing_hits": 21,
-   "grade": 5
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:35:07Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 50.38,
+   "dur": 31.699,
    "died": false,
-   "hp_lost": 0.265,
+   "hp_lost": 0,
    "player_hp_lost": 0,
-   "my_max_hp": 143.351,
-   "parries": 7,
-   "blocks": 0,
-   "dodges": 0,
-   "hits": 35,
-   "shots": 0,
-   "weapon": "AxeFlint",
-   "enemies": 1,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
-     "forced": false,
-     "count": 1,
-     "stars": [
-      0,
-      1
-     ],
-     "killed": 1,
-     "dealt": 0.94,
-     "taken": 0.265
-    }
-   ]
-  },
-  {
-   "type": "grade",
-   "t": "2026-12-02T16:35:07Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "grade": 4,
-   "label": "против ×1 ★",
-   "enemies": 1,
-   "stars": 1,
-   "status": "passed",
-   "losses": 1
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:35:07Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 1,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 1,
-     "stars": [
-      0,
-      1
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "win",
-   "ko": false,
-   "why": "победа",
-   "took": 57.487,
-   "hp_left": 0.913,
-   "foe_hp_left": 0,
-   "weapon": "AxeFlint",
-   "build": "на здоровье",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 7,
-   "blocks": 0,
-   "dodges": 0,
-   "hits": 35,
-   "swings": 37,
-   "swing_hits": 34,
-   "grade": 4
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:33:56Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 63.231,
-   "died": true,
-   "hp_lost": 1.403,
-   "player_hp_lost": 0,
-   "my_max_hp": 61.287,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 6,
-   "hits": 43,
-   "shots": 0,
-   "weapon": "SpearFlint",
-   "enemies": 1,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "отскок",
-     "forced": false,
-     "count": 1,
-     "stars": [
-      0,
-      1
-     ],
-     "killed": 0,
-     "dealt": 0.499,
-     "taken": 1.403
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:33:56Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 1,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 1,
-     "stars": [
-      0,
-      1
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 69.441,
-   "hp_left": 0.016,
-   "foe_hp_left": 0.52,
-   "weapon": "SpearFlint",
-   "build": "на выносливость",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 6,
-   "hits": 43,
-   "swings": 44,
-   "swing_hits": 43,
-   "grade": 4
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:32:34Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 49.447,
-   "died": true,
-   "hp_lost": 1.149,
-   "player_hp_lost": 0,
-   "my_max_hp": 61.421,
+   "my_max_hp": 173.387,
    "parries": 0,
    "blocks": 0,
-   "dodges": 9,
-   "hits": 4,
-   "shots": 0,
-   "weapon": "SpearFlint",
-   "enemies": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "перекаты",
-     "forced": false,
-     "count": 3,
-     "stars": [
-      3
-     ],
-     "killed": 0,
-     "dealt": 0.018,
-     "taken": 1.149
-    }
-   ]
-  },
-  {
-   "type": "grade",
-   "t": "2026-12-02T16:32:34Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "grade": 3,
-   "label": "против ×3",
-   "enemies": 3,
-   "stars": 0,
-   "status": "postponed",
-   "losses": 5
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:32:34Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 3,
-     "stars": [
-      3
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 56.832,
-   "hp_left": 0.016,
-   "foe_hp_left": 0.938,
-   "weapon": "SpearFlint",
-   "build": "на выносливость",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 0,
-   "blocks": 0,
-   "dodges": 9,
-   "hits": 4,
-   "swings": 10,
-   "swing_hits": 4,
-   "grade": 3
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T16:31:24Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 55.717,
-   "died": true,
-   "hp_lost": 1.679,
-   "player_hp_lost": 0,
-   "my_max_hp": 61.373,
-   "parries": 4,
-   "blocks": 2,
-   "dodges": 1,
-   "hits": 13,
-   "shots": 0,
-   "weapon": "SpearFlint",
-   "enemies": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
-     "forced": false,
-     "count": 3,
-     "stars": [
-      3
-     ],
-     "killed": 0,
-     "dealt": 0.338,
-     "taken": 1.679
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T16:31:24Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 3,
-     "stars": [
-      3
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 62.793,
-   "hp_left": 0.016,
-   "foe_hp_left": 0.958,
-   "weapon": "SpearFlint",
-   "build": "на выносливость",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 4,
-   "blocks": 2,
-   "dodges": 1,
-   "hits": 13,
-   "swings": 18,
-   "swing_hits": 13,
-   "grade": 3
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T15:47:40Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 18.475,
-   "died": true,
-   "hp_lost": 1.522,
-   "player_hp_lost": 0,
-   "my_max_hp": 61.722,
-   "parries": 2,
-   "blocks": 0,
-   "dodges": 0,
-   "hits": 7,
-   "shots": 0,
-   "weapon": "SpearFlint",
-   "enemies": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
-     "forced": false,
-     "count": 3,
-     "stars": [
-      3
-     ],
-     "killed": 0,
-     "dealt": 0.125,
-     "taken": 1.522
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T15:47:40Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 3,
-     "stars": [
-      3
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 25.866,
-   "hp_left": 0.016,
-   "foe_hp_left": 0.877,
-   "weapon": "SpearFlint",
-   "build": "на выносливость",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 2,
-   "blocks": 0,
-   "dodges": 0,
-   "hits": 7,
-   "swings": 7,
-   "swing_hits": 7,
-   "grade": 3
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T15:47:03Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 37.721,
-   "died": true,
-   "hp_lost": 1.241,
-   "player_hp_lost": 0,
-   "my_max_hp": 61.544,
-   "parries": 1,
-   "blocks": 1,
-   "dodges": 3,
-   "hits": 12,
-   "shots": 0,
-   "weapon": "SpearFlint",
-   "enemies": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "отскок",
-     "forced": false,
-     "count": 3,
-     "stars": [
-      3
-     ],
-     "killed": 0,
-     "dealt": 0.099,
-     "taken": 1.241
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T15:47:03Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 3,
-     "stars": [
-      3
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 44.762,
-   "hp_left": 0.016,
-   "foe_hp_left": 0.762,
-   "weapon": "SpearFlint",
-   "build": "на выносливость",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 1,
-   "blocks": 1,
-   "dodges": 3,
-   "hits": 12,
-   "swings": 13,
-   "swing_hits": 12,
-   "grade": 3
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T15:46:07Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 54.822,
-   "died": true,
-   "hp_lost": 1.628,
-   "player_hp_lost": 0,
-   "my_max_hp": 61.335,
-   "parries": 9,
-   "blocks": 1,
-   "dodges": 1,
-   "hits": 18,
-   "shots": 0,
-   "weapon": "SpearFlint",
-   "enemies": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
-     "forced": false,
-     "count": 3,
-     "stars": [
-      3
-     ],
-     "killed": 0,
-     "dealt": 0.465,
-     "taken": 1.628
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T15:46:07Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 3,
-     "stars": [
-      3
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 61.824,
-   "hp_left": 0.016,
-   "foe_hp_left": 0.826,
-   "weapon": "SpearFlint",
-   "build": "на выносливость",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 9,
-   "blocks": 1,
-   "dodges": 1,
-   "hits": 18,
-   "swings": 21,
-   "swing_hits": 19,
-   "grade": 3
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T15:44:49Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 59.676,
-   "died": false,
-   "hp_lost": 0.312,
-   "player_hp_lost": 0,
-   "my_max_hp": 61.306,
-   "parries": 13,
-   "blocks": 0,
-   "dodges": 0,
-   "hits": 60,
-   "shots": 0,
-   "weapon": "SpearFlint",
+   "dodges": 5,
+   "hits": 6,
+   "shots": 10,
+   "weapon": "BowFineWood",
    "enemies": 2,
    "max_stars": 0,
    "foes": [
     {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
+     "kind": "Draugr_Ranged",
+     "title": "Драугр",
+     "variant": "лук",
      "forced": false,
      "count": 2,
      "stars": [
       2
      ],
      "killed": 1,
-     "dealt": 1.995,
-     "taken": 0.312
+     "dealt": 2.009,
+     "taken": 0
     }
    ]
   },
   {
    "type": "grade",
-   "t": "2026-12-02T15:44:49Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
+   "t": "2026-12-02T22:32:28Z",
+   "foe": "Draugr_Ranged",
+   "title": "Драугр",
+   "biome": "Болота",
    "grade": 2,
    "label": "против ×2",
    "enemies": 2,
    "stars": 0,
    "status": "passed",
-   "losses": 0
+   "losses": 0,
+   "dress": "Болота"
   },
   {
    "type": "bout",
-   "t": "2026-12-02T15:44:49Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
+   "t": "2026-12-02T22:32:28Z",
+   "foe": "Draugr_Ranged",
+   "title": "Драугр",
+   "biome": "Болота",
    "pack": 2,
    "max_stars": 0,
    "foes": [
     {
-     "kind": "Bjorn",
-     "title": "Медведь",
+     "kind": "Draugr_Ranged",
+     "title": "Драугр",
      "count": 2,
      "stars": [
       2
@@ -16224,84 +17591,103 @@
    "result": "win",
    "ko": false,
    "why": "победа",
-   "took": 65.553,
-   "hp_left": 0.945,
+   "took": 45.126,
+   "hp_left": 1,
    "foe_hp_left": 0,
-   "weapon": "SpearFlint",
-   "build": "на выносливость",
-   "level": 9,
+   "weapon": "SwordBronze",
+   "build": "на здоровье",
+   "level": 16,
    "series_bout": 1,
-   "parries": 13,
+   "parries": 0,
    "blocks": 0,
-   "dodges": 0,
-   "hits": 60,
-   "swings": 60,
-   "swing_hits": 60,
+   "dodges": 5,
+   "hits": 6,
+   "swings": 0,
+   "swing_hits": 0,
+   "dress": "Болота",
    "grade": 2
   },
   {
+   "type": "crowd",
+   "t": "2026-12-02T22:31:47Z",
+   "foe": "Draugr",
+   "title": "Драугр",
+   "grade": "против ×2",
+   "avg": 9,
+   "votes": 1,
+   "all": [
+    9
+   ],
+   "tactic_avg": 9,
+   "tactic_votes": 1,
+   "tactic_all": [
+    9
+   ]
+  },
+  {
    "type": "fight",
-   "t": "2026-12-02T15:43:28Z",
+   "t": "2026-12-02T22:31:32Z",
    "where": "arena",
-   "biome": "Чёрный лес",
+   "biome": "Болота",
    "night": false,
-   "dur": 38.718,
+   "dur": 23.159,
    "died": false,
-   "hp_lost": 0.058,
+   "hp_lost": 0,
    "player_hp_lost": 0,
-   "my_max_hp": 61.535,
-   "parries": 4,
+   "my_max_hp": 72.54,
+   "parries": 0,
    "blocks": 0,
-   "dodges": 0,
-   "hits": 36,
-   "shots": 0,
-   "weapon": "SpearFlint",
-   "enemies": 1,
+   "dodges": 4,
+   "hits": 5,
+   "shots": 6,
+   "weapon": "BowFineWood",
+   "enemies": 2,
    "max_stars": 0,
    "foes": [
     {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
+     "kind": "Draugr",
+     "title": "Драугр",
+     "variant": "лук",
      "forced": false,
-     "count": 1,
+     "count": 2,
      "stars": [
-      1
+      2
      ],
      "killed": 1,
-     "dealt": 0.844,
-     "taken": 0.058
+     "dealt": 2.003,
+     "taken": 0
     }
    ]
   },
   {
    "type": "grade",
-   "t": "2026-12-02T15:43:28Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "grade": 1,
-   "label": "обычный бой",
-   "enemies": 1,
+   "t": "2026-12-02T22:31:32Z",
+   "foe": "Draugr",
+   "title": "Драугр",
+   "biome": "Болота",
+   "grade": 2,
+   "label": "против ×2",
+   "enemies": 2,
    "stars": 0,
    "status": "passed",
-   "losses": 0
+   "losses": 0,
+   "dress": "Болота"
   },
   {
    "type": "bout",
-   "t": "2026-12-02T15:43:28Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 1,
+   "t": "2026-12-02T22:31:32Z",
+   "foe": "Draugr",
+   "title": "Драугр",
+   "biome": "Болота",
+   "pack": 2,
    "max_stars": 0,
    "foes": [
     {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 1,
+     "kind": "Draugr",
+     "title": "Драугр",
+     "count": 2,
      "stars": [
-      1
+      2
      ]
     }
    ],
@@ -16310,214 +17696,83 @@
    "result": "win",
    "ko": false,
    "why": "победа",
-   "took": 45.763,
-   "hp_left": 0.935,
+   "took": 31.587,
+   "hp_left": 1,
    "foe_hp_left": 0,
-   "weapon": "SpearFlint",
+   "weapon": "AxeBronze",
    "build": "на выносливость",
-   "level": 9,
+   "level": 15,
    "series_bout": 1,
-   "parries": 4,
+   "parries": 0,
    "blocks": 0,
-   "dodges": 0,
-   "hits": 36,
-   "swings": 39,
-   "swing_hits": 35,
-   "grade": 1
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T15:36:21Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": false,
-   "dur": 65.665,
-   "died": true,
-   "hp_lost": 1.39,
-   "player_hp_lost": 0,
-   "my_max_hp": 106.611,
-   "parries": 7,
-   "blocks": 0,
-   "dodges": 2,
-   "hits": 32,
-   "shots": 2,
-   "weapon": "Bow",
-   "enemies": 1,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
-     "forced": true,
-     "count": 1,
-     "stars": [
-      0,
-      1
-     ],
-     "killed": 0,
-     "dealt": 0.223,
-     "taken": 1.39
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T15:36:21Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 1,
-   "max_stars": 1,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 1,
-     "stars": [
-      0,
-      1
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 76.67,
-   "hp_left": 0.009,
-   "foe_hp_left": 0.673,
-   "weapon": "KnifeFlint",
-   "build": "поровну",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 7,
-   "blocks": 0,
-   "dodges": 2,
-   "hits": 32,
-   "swings": 31,
-   "swing_hits": 28
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T15:34:49Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": true,
-   "dur": 55.456,
-   "died": true,
-   "hp_lost": 1.421,
-   "player_hp_lost": 0,
-   "my_max_hp": 106.841,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 3,
-   "hits": 18,
-   "shots": 0,
-   "weapon": "KnifeFlint",
-   "enemies": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "натиск",
-     "forced": false,
-     "count": 3,
-     "stars": [
-      3
-     ],
-     "killed": 0,
-     "dealt": 0.179,
-     "taken": 1.421
-    }
-   ]
-  },
-  {
-   "type": "bout",
-   "t": "2026-12-02T15:34:49Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
-   "pack": 3,
-   "max_stars": 0,
-   "foes": [
-    {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "count": 3,
-     "stars": [
-      3
-     ]
-    }
-   ],
-   "boss": false,
-   "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 63.506,
-   "hp_left": 0.009,
-   "foe_hp_left": 0.928,
-   "weapon": "KnifeFlint",
-   "build": "поровну",
-   "level": 9,
-   "series_bout": 1,
-   "parries": 1,
-   "blocks": 0,
-   "dodges": 3,
-   "hits": 18,
-   "swings": 20,
-   "swing_hits": 18
-  },
-  {
-   "type": "fight",
-   "t": "2026-12-02T15:31:09Z",
-   "where": "arena",
-   "biome": "Чёрный лес",
-   "night": true,
-   "dur": 135.458,
-   "died": true,
-   "hp_lost": 1.943,
-   "player_hp_lost": 0,
-   "my_max_hp": 105.507,
-   "parries": 21,
-   "blocks": 3,
    "dodges": 4,
-   "hits": 48,
-   "shots": 0,
-   "weapon": "KnifeFlint",
+   "hits": 5,
+   "swings": 0,
+   "swing_hits": 0,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:30:44Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": false,
+   "dur": 12.254,
+   "died": false,
+   "hp_lost": 0,
+   "player_hp_lost": 0,
+   "my_max_hp": 173.951,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 3,
+   "hits": 9,
+   "shots": 3,
+   "weapon": "SwordBronze",
    "enemies": 2,
    "max_stars": 0,
    "foes": [
     {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "щит",
+     "kind": "Skeleton_Swamps",
+     "title": "Скелет",
+     "variant": "отскок",
      "forced": false,
      "count": 2,
      "stars": [
       2
      ],
-     "killed": 0,
-     "dealt": 0.845,
-     "taken": 1.943
+     "killed": 1,
+     "dealt": 1.795,
+     "taken": 0
     }
    ]
   },
   {
+   "type": "grade",
+   "t": "2026-12-02T22:30:44Z",
+   "foe": "Skeleton_Swamps",
+   "title": "Скелет",
+   "biome": "Болота",
+   "grade": 2,
+   "label": "против ×2",
+   "enemies": 2,
+   "stars": 0,
+   "status": "passed",
+   "losses": 0,
+   "dress": "Болота"
+  },
+  {
    "type": "bout",
-   "t": "2026-12-02T15:31:09Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
+   "t": "2026-12-02T22:30:44Z",
+   "foe": "Skeleton_Swamps",
+   "title": "Скелет",
+   "biome": "Болота",
    "pack": 2,
    "max_stars": 0,
    "foes": [
     {
-     "kind": "Bjorn",
-     "title": "Медведь",
+     "kind": "Skeleton_Swamps",
+     "title": "Скелет",
      "count": 2,
      "stars": [
       2
@@ -16526,46 +17781,363 @@
    ],
    "boss": false,
    "party": false,
-   "result": "loss",
-   "ko": true,
-   "why": "погиб",
-   "took": 142.449,
-   "hp_left": 0.009,
-   "foe_hp_left": 0.442,
-   "weapon": "KnifeFlint",
-   "build": "поровну",
-   "level": 9,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 22.886,
+   "hp_left": 1,
+   "foe_hp_left": 0,
+   "weapon": "SwordBronze",
+   "build": "на здоровье",
+   "level": 14,
    "series_bout": 1,
-   "parries": 21,
-   "blocks": 3,
-   "dodges": 4,
-   "hits": 48,
-   "swings": 51,
-   "swing_hits": 44
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 3,
+   "hits": 9,
+   "swings": 2,
+   "swing_hits": 2,
+   "dress": "Болота",
+   "grade": 2
   },
   {
    "type": "fight",
-   "t": "2026-12-02T15:26:25Z",
+   "t": "2026-12-02T22:30:05Z",
    "where": "arena",
-   "biome": "Чёрный лес",
-   "night": true,
-   "dur": 25.224,
+   "biome": "Болота",
+   "night": false,
+   "dur": 11.27,
    "died": false,
-   "hp_lost": 0.005,
+   "hp_lost": 0,
    "player_hp_lost": 0,
-   "my_max_hp": 61.619,
-   "parries": 2,
+   "my_max_hp": 147.208,
+   "parries": 0,
    "blocks": 0,
    "dodges": 0,
-   "hits": 20,
+   "hits": 5,
+   "shots": 3,
+   "weapon": "MaceBronze",
+   "enemies": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Blob",
+     "title": "Сгустень",
+     "variant": "отскок",
+     "forced": false,
+     "count": 2,
+     "stars": [
+      2
+     ],
+     "killed": 1,
+     "dealt": 2.002,
+     "taken": 0
+    }
+   ]
+  },
+  {
+   "type": "grade",
+   "t": "2026-12-02T22:30:05Z",
+   "foe": "Blob",
+   "title": "Сгустень",
+   "biome": "Болота",
+   "grade": 2,
+   "label": "против ×2",
+   "enemies": 2,
+   "stars": 0,
+   "status": "passed",
+   "losses": 0,
+   "dress": "Болота"
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:30:05Z",
+   "foe": "Blob",
+   "title": "Сгустень",
+   "biome": "Болота",
+   "pack": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Blob",
+     "title": "Сгустень",
+     "count": 2,
+     "stars": [
+      2
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 20.311,
+   "hp_left": 1,
+   "foe_hp_left": 0,
+   "weapon": "MaceBronze",
+   "build": "поровну",
+   "level": 13,
+   "series_bout": 1,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 0,
+   "hits": 5,
+   "swings": 1,
+   "swing_hits": 1,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:29:44Z",
+   "foe": "Surtling",
+   "title": "Суртлинг",
+   "grade": "против ×2",
+   "avg": 9,
+   "votes": 1,
+   "all": [
+    9
+   ],
+   "tactic_avg": 9,
+   "tactic_votes": 1,
+   "tactic_all": [
+    9
+   ]
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:29:29Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": false,
+   "dur": 12.377,
+   "died": false,
+   "hp_lost": 0,
+   "player_hp_lost": 0,
+   "my_max_hp": 72.642,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 3,
+   "hits": 2,
+   "shots": 4,
+   "weapon": "BowFineWood",
+   "enemies": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Surtling",
+     "title": "Суртлинг",
+     "variant": "лук",
+     "forced": false,
+     "count": 2,
+     "stars": [
+      2
+     ],
+     "killed": 1,
+     "dealt": 2,
+     "taken": 0
+    }
+   ]
+  },
+  {
+   "type": "grade",
+   "t": "2026-12-02T22:29:29Z",
+   "foe": "Surtling",
+   "title": "Суртлинг",
+   "biome": "Болота",
+   "grade": 2,
+   "label": "против ×2",
+   "enemies": 2,
+   "stars": 0,
+   "status": "passed",
+   "losses": 0,
+   "dress": "Болота"
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:29:29Z",
+   "foe": "Surtling",
+   "title": "Суртлинг",
+   "biome": "Болота",
+   "pack": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Surtling",
+     "title": "Суртлинг",
+     "count": 2,
+     "stars": [
+      2
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 22.716,
+   "hp_left": 1,
+   "foe_hp_left": 0,
+   "weapon": "AxeBronze",
+   "build": "на выносливость",
+   "level": 12,
+   "series_bout": 1,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 3,
+   "hits": 2,
+   "swings": 1,
+   "swing_hits": 1,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:29:05Z",
+   "foe": "Bat_Swamp",
+   "title": "Летучая мышь",
+   "grade": "против ×2",
+   "avg": 9,
+   "votes": 1,
+   "all": [
+    9
+   ],
+   "tactic_avg": 9,
+   "tactic_votes": 1,
+   "tactic_all": [
+    9
+   ]
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:28:50Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": false,
+   "dur": 3.658,
+   "died": false,
+   "hp_lost": 0.02,
+   "player_hp_lost": 0,
+   "my_max_hp": 174.38,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 0,
+   "hits": 2,
    "shots": 0,
-   "weapon": "AxeFlint",
+   "weapon": "SwordBronze",
+   "enemies": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Bat_Swamp",
+     "title": "Летучая мышь",
+     "variant": "лук",
+     "forced": false,
+     "count": 2,
+     "stars": [
+      2
+     ],
+     "killed": 1,
+     "dealt": 2,
+     "taken": 0.02
+    }
+   ]
+  },
+  {
+   "type": "grade",
+   "t": "2026-12-02T22:28:50Z",
+   "foe": "Bat_Swamp",
+   "title": "Летучая мышь",
+   "biome": "Болота",
+   "grade": 2,
+   "label": "против ×2",
+   "enemies": 2,
+   "stars": 0,
+   "status": "passed",
+   "losses": 0,
+   "dress": "Болота"
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:28:50Z",
+   "foe": "Bat_Swamp",
+   "title": "Летучая мышь",
+   "biome": "Болота",
+   "pack": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Bat_Swamp",
+     "title": "Летучая мышь",
+     "count": 2,
+     "stars": [
+      2
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 10.046,
+   "hp_left": 0.981,
+   "foe_hp_left": 0,
+   "weapon": "SwordBronze",
+   "build": "на здоровье",
+   "level": 11,
+   "series_bout": 1,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 0,
+   "hits": 2,
+   "swings": 2,
+   "swing_hits": 2,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:28:39Z",
+   "foe": "Abomination",
+   "title": "Мерзость",
+   "grade": "обычный бой",
+   "avg": 8,
+   "votes": 1,
+   "all": [
+    8
+   ],
+   "tactic_avg": 7,
+   "tactic_votes": 1,
+   "tactic_all": [
+    7
+   ]
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:28:24Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": false,
+   "dur": 93.033,
+   "died": false,
+   "hp_lost": 0.097,
+   "player_hp_lost": 0,
+   "my_max_hp": 144.987,
+   "parries": 13,
+   "blocks": 0,
+   "dodges": 3,
+   "hits": 68,
+   "shots": 3,
+   "weapon": "SpearBronze",
    "enemies": 1,
    "max_stars": 0,
    "foes": [
     {
-     "kind": "Bjorn",
-     "title": "Медведь",
+     "kind": "Abomination",
+     "title": "Мерзость",
      "variant": "щит",
      "forced": false,
      "count": 1,
@@ -16573,23 +18145,37 @@
       1
      ],
      "killed": 1,
-     "dealt": 0.793,
-     "taken": 0.005
+     "dealt": 0.744,
+     "taken": 0.097
     }
    ]
   },
   {
+   "type": "grade",
+   "t": "2026-12-02T22:28:24Z",
+   "foe": "Abomination",
+   "title": "Мерзость",
+   "biome": "Болота",
+   "grade": 1,
+   "label": "обычный бой",
+   "enemies": 1,
+   "stars": 0,
+   "status": "passed",
+   "losses": 2,
+   "dress": "Болота"
+  },
+  {
    "type": "bout",
-   "t": "2026-12-02T15:26:25Z",
-   "foe": "Bjorn",
-   "title": "Медведь",
-   "biome": "Чёрный лес",
+   "t": "2026-12-02T22:28:24Z",
+   "foe": "Abomination",
+   "title": "Мерзость",
+   "biome": "Болота",
    "pack": 1,
    "max_stars": 0,
    "foes": [
     {
-     "kind": "Bjorn",
-     "title": "Медведь",
+     "kind": "Abomination",
+     "title": "Мерзость",
      "count": 1,
      "stars": [
       1
@@ -16601,53 +18187,699 @@
    "result": "win",
    "ko": false,
    "why": "победа",
-   "took": 32.282,
-   "hp_left": 0.81,
+   "took": 104.536,
+   "hp_left": 0.929,
    "foe_hp_left": 0,
-   "weapon": "AxeFlint",
-   "build": "на выносливость",
-   "level": 9,
+   "weapon": "SpearBronze",
+   "build": "поровну",
+   "level": 22,
    "series_bout": 1,
-   "parries": 2,
+   "parries": 13,
    "blocks": 0,
-   "dodges": 0,
-   "hits": 20,
-   "swings": 21,
-   "swing_hits": 19
+   "dodges": 3,
+   "hits": 68,
+   "swings": 63,
+   "swing_hits": 60,
+   "dress": "Болота",
+   "grade": 1
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:26:43Z",
+   "foe": "Abomination",
+   "title": "Мерзость",
+   "grade": "обычный бой",
+   "avg": 1,
+   "votes": 1,
+   "all": [
+    1
+   ],
+   "tactic_avg": 1,
+   "tactic_votes": 1,
+   "tactic_all": [
+    1
+   ]
   },
   {
    "type": "fight",
-   "t": "2026-12-02T14:03:36Z",
+   "t": "2026-12-02T22:26:28Z",
    "where": "arena",
-   "biome": "Чёрный лес",
+   "biome": "Болота",
    "night": false,
-   "dur": 18.763,
+   "dur": 92.9,
    "died": true,
-   "hp_lost": 0.5,
+   "hp_lost": 1.496,
    "player_hp_lost": 0,
-   "my_max_hp": 54.672,
+   "my_max_hp": 171.147,
    "parries": 0,
    "blocks": 0,
-   "dodges": 5,
-   "hits": 3,
-   "shots": 0,
-   "weapon": "AxeFlint",
-   "enemies": 3,
+   "dodges": 3,
+   "hits": 25,
+   "shots": 13,
+   "weapon": "AtgeirBronze",
+   "enemies": 1,
    "max_stars": 0,
    "foes": [
     {
-     "kind": "Bjorn",
-     "title": "Медведь",
-     "variant": "натиск",
-     "forced": false,
-     "count": 3,
+     "kind": "Abomination",
+     "title": "Мерзость",
+     "variant": "отскок",
+     "forced": true,
+     "count": 1,
      "stars": [
-      3
+      1
      ],
      "killed": 0,
-     "dealt": 0.039,
-     "taken": 0.5
+     "dealt": 0.191,
+     "taken": 1.496
     }
+   ]
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:26:28Z",
+   "foe": "Abomination",
+   "title": "Мерзость",
+   "biome": "Болота",
+   "pack": 1,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Abomination",
+     "title": "Мерзость",
+     "count": 1,
+     "stars": [
+      1
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "loss",
+   "ko": true,
+   "why": "погиб",
+   "took": 106.869,
+   "hp_left": 0.006,
+   "foe_hp_left": 0.755,
+   "weapon": "AtgeirBronze",
+   "build": "на здоровье",
+   "level": 22,
+   "series_bout": 1,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 3,
+   "hits": 25,
+   "swings": 14,
+   "swing_hits": 12,
+   "dress": "Болота",
+   "grade": 1
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:24:40Z",
+   "foe": "Writhan",
+   "title": "Скручень",
+   "grade": "против ×2",
+   "avg": 9,
+   "votes": 1,
+   "all": [
+    9
+   ],
+   "tactic_avg": 9,
+   "tactic_votes": 1,
+   "tactic_all": [
+    9
+   ]
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:24:25Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": false,
+   "dur": 55.394,
+   "died": false,
+   "hp_lost": 0.146,
+   "player_hp_lost": 0,
+   "my_max_hp": 72.242,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 1,
+   "hits": 13,
+   "shots": 6,
+   "weapon": "AxeBronze",
+   "enemies": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Writhan",
+     "title": "Скручень",
+     "variant": "отскок",
+     "forced": false,
+     "count": 2,
+     "stars": [
+      2
+     ],
+     "killed": 1,
+     "dealt": 1.558,
+     "taken": 0.146
+    }
+   ]
+  },
+  {
+   "type": "grade",
+   "t": "2026-12-02T22:24:25Z",
+   "foe": "Writhan",
+   "title": "Скручень",
+   "biome": "Болота",
+   "grade": 2,
+   "label": "против ×2",
+   "enemies": 2,
+   "stars": 0,
+   "status": "passed",
+   "losses": 0,
+   "dress": "Болота"
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:24:25Z",
+   "foe": "Writhan",
+   "title": "Скручень",
+   "biome": "Болота",
+   "pack": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Writhan",
+     "title": "Скручень",
+     "count": 2,
+     "stars": [
+      2
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 62.448,
+   "hp_left": 1,
+   "foe_hp_left": 0,
+   "weapon": "AxeBronze",
+   "build": "на выносливость",
+   "level": 21,
+   "series_bout": 1,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 1,
+   "hits": 13,
+   "swings": 9,
+   "swing_hits": 8,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:23:27Z",
+   "foe": "Writhan",
+   "title": "Скручень",
+   "grade": "против ×2",
+   "avg": 9,
+   "votes": 1,
+   "all": [
+    9
+   ],
+   "tactic_avg": 9,
+   "tactic_votes": 1,
+   "tactic_all": [
+    9
+   ]
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:23:12Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": false,
+   "dur": 61.804,
+   "died": false,
+   "hp_lost": 0,
+   "player_hp_lost": 0,
+   "my_max_hp": 72.115,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 1,
+   "hits": 12,
+   "shots": 4,
+   "weapon": "AxeBronze",
+   "enemies": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Writhan",
+     "title": "Скручень",
+     "variant": "отскок",
+     "forced": false,
+     "count": 2,
+     "stars": [
+      2
+     ],
+     "killed": 1,
+     "dealt": 1.343,
+     "taken": 0
+    }
+   ]
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:23:12Z",
+   "foe": "Writhan",
+   "title": "Скручень",
+   "biome": "Болота",
+   "pack": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Writhan",
+     "title": "Скручень",
+     "count": 2,
+     "stars": [
+      2
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 68.82,
+   "hp_left": 0.834,
+   "foe_hp_left": 0,
+   "weapon": "AxeBronze",
+   "build": "на выносливость",
+   "level": 21,
+   "series_bout": 1,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 1,
+   "hits": 12,
+   "swings": 10,
+   "swing_hits": 10,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:21:47Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": false,
+   "dur": 57.894,
+   "died": false,
+   "hp_lost": 2.074,
+   "player_hp_lost": 0,
+   "my_max_hp": 72.15,
+   "parries": 3,
+   "blocks": 0,
+   "dodges": 2,
+   "hits": 10,
+   "shots": 1,
+   "weapon": "AxeBronze",
+   "enemies": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Draugr_Elite",
+     "title": "Элитный драугр",
+     "variant": "щит",
+     "forced": false,
+     "count": 2,
+     "stars": [
+      2
+     ],
+     "killed": 1,
+     "dealt": 2.026,
+     "taken": 2.074
+    }
+   ]
+  },
+  {
+   "type": "grade",
+   "t": "2026-12-02T22:21:47Z",
+   "foe": "Draugr_Elite",
+   "title": "Элитный драугр",
+   "biome": "Болота",
+   "grade": 2,
+   "label": "против ×2",
+   "enemies": 2,
+   "stars": 0,
+   "status": "passed",
+   "losses": 0,
+   "dress": "Болота"
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:21:47Z",
+   "foe": "Draugr_Elite",
+   "title": "Элитный драугр",
+   "biome": "Болота",
+   "pack": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Draugr_Elite",
+     "title": "Элитный драугр",
+     "count": 2,
+     "stars": [
+      2
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 66.037,
+   "hp_left": 0.321,
+   "foe_hp_left": 0,
+   "weapon": "AxeBronze",
+   "build": "на выносливость",
+   "level": 20,
+   "series_bout": 1,
+   "parries": 3,
+   "blocks": 0,
+   "dodges": 2,
+   "hits": 10,
+   "swings": 11,
+   "swing_hits": 9,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:20:40Z",
+   "foe": "Draugr_Elite",
+   "title": "Элитный драугр",
+   "grade": "против ×2",
+   "avg": 7,
+   "votes": 1,
+   "all": [
+    7
+   ],
+   "tactic_avg": 9,
+   "tactic_votes": 1,
+   "tactic_all": [
+    9
+   ]
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:20:25Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": false,
+   "dur": 41.404,
+   "died": false,
+   "hp_lost": 1.601,
+   "player_hp_lost": 0,
+   "my_max_hp": 72.311,
+   "parries": 3,
+   "blocks": 0,
+   "dodges": 0,
+   "hits": 14,
+   "shots": 0,
+   "weapon": "AxeBronze",
+   "enemies": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Draugr_Elite",
+     "title": "Элитный драугр",
+     "variant": "щит",
+     "forced": false,
+     "count": 2,
+     "stars": [
+      2
+     ],
+     "killed": 1,
+     "dealt": 2.019,
+     "taken": 1.601
+    }
+   ]
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:20:25Z",
+   "foe": "Draugr_Elite",
+   "title": "Элитный драугр",
+   "biome": "Болота",
+   "pack": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "Draugr_Elite",
+     "title": "Элитный драугр",
+     "count": 2,
+     "stars": [
+      2
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 52.613,
+   "hp_left": 0.465,
+   "foe_hp_left": 0,
+   "weapon": "AxeBronze",
+   "build": "на выносливость",
+   "level": 20,
+   "series_bout": 1,
+   "parries": 3,
+   "blocks": 0,
+   "dodges": 0,
+   "hits": 14,
+   "swings": 16,
+   "swing_hits": 13,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:19:31Z",
+   "foe": "BlobElite",
+   "title": "Слизняк",
+   "grade": "против ×2",
+   "avg": 4,
+   "votes": 1,
+   "all": [
+    4
+   ],
+   "tactic_avg": 8,
+   "tactic_votes": 1,
+   "tactic_all": [
+    8
+   ]
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:19:16Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": false,
+   "dur": 77.393,
+   "died": false,
+   "hp_lost": 0.174,
+   "player_hp_lost": 0,
+   "my_max_hp": 71.835,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 0,
+   "hits": 27,
+   "shots": 1,
+   "weapon": "AxeBronze",
+   "enemies": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "BlobElite",
+     "title": "Слизняк",
+     "variant": "отскок",
+     "forced": true,
+     "count": 2,
+     "stars": [
+      2
+     ],
+     "killed": 1,
+     "dealt": 2.018,
+     "taken": 0.174
+    }
+   ]
+  },
+  {
+   "type": "grade",
+   "t": "2026-12-02T22:19:16Z",
+   "foe": "BlobElite",
+   "title": "Слизняк",
+   "biome": "Болота",
+   "grade": 2,
+   "label": "против ×2",
+   "enemies": 2,
+   "stars": 0,
+   "status": "passed",
+   "losses": 0,
+   "dress": "Болота"
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:19:16Z",
+   "foe": "BlobElite",
+   "title": "Слизняк",
+   "biome": "Болота",
+   "pack": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "BlobElite",
+     "title": "Слизняк",
+     "count": 2,
+     "stars": [
+      2
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 92.395,
+   "hp_left": 0.821,
+   "foe_hp_left": 0,
+   "weapon": "AxeBronze",
+   "build": "на выносливость",
+   "level": 19,
+   "series_bout": 1,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 0,
+   "hits": 27,
+   "swings": 24,
+   "swing_hits": 23,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:17:43Z",
+   "foe": "BlobElite",
+   "title": "Слизняк",
+   "grade": "против ×2",
+   "avg": 9,
+   "votes": 1,
+   "all": [
+    9
+   ],
+   "tactic_avg": 9,
+   "tactic_votes": 1,
+   "tactic_all": [
+    9
+   ]
+  },
+  {
+   "type": "fight",
+   "t": "2026-12-02T22:17:28Z",
+   "where": "arena",
+   "biome": "Болота",
+   "night": true,
+   "dur": 35.527,
+   "died": false,
+   "hp_lost": 0.063,
+   "player_hp_lost": 0,
+   "my_max_hp": 72.357,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 0,
+   "hits": 24,
+   "shots": 2,
+   "weapon": "AxeBronze",
+   "enemies": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "BlobElite",
+     "title": "Слизняк",
+     "variant": "отскок",
+     "forced": true,
+     "count": 2,
+     "stars": [
+      2
+     ],
+     "killed": 1,
+     "dealt": 2,
+     "taken": 0.063
+    }
+   ]
+  },
+  {
+   "type": "bout",
+   "t": "2026-12-02T22:17:28Z",
+   "foe": "BlobElite",
+   "title": "Слизняк",
+   "biome": "Болота",
+   "pack": 2,
+   "max_stars": 0,
+   "foes": [
+    {
+     "kind": "BlobElite",
+     "title": "Слизняк",
+     "count": 2,
+     "stars": [
+      2
+     ]
+    }
+   ],
+   "boss": false,
+   "party": false,
+   "result": "win",
+   "ko": false,
+   "why": "победа",
+   "took": 48.052,
+   "hp_left": 0.905,
+   "foe_hp_left": 0,
+   "weapon": "AxeBronze",
+   "build": "на выносливость",
+   "level": 19,
+   "series_bout": 1,
+   "parries": 0,
+   "blocks": 0,
+   "dodges": 0,
+   "hits": 24,
+   "swings": 17,
+   "swing_hits": 15,
+   "dress": "Болота",
+   "grade": 2
+  },
+  {
+   "type": "crowd",
+   "t": "2026-12-02T22:16:39Z",
+   "foe": "Wraith",
+   "title": "Призрак",
+   "grade": "против ×2",
+   "avg": 8,
+   "votes": 1,
+   "all": [
+    8
+   ],
+   "tactic_avg": 5,
+   "tactic_votes": 1,
+   "tactic_all": [
+    5
    ]
   }
  ],
