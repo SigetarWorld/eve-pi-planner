@@ -75,10 +75,14 @@
         .st-card.has-img > .st-card-body { padding: 14px 0; min-width: 0; }
         /* фон картинки — картинка биома, притемнённая; поверх — сам враг */
         .st-card-img { position: relative; overflow: hidden;
-            background: linear-gradient(180deg, hsl(var(--background) / .35), hsl(var(--background) / .75)), var(--bg1, none) center / cover no-repeat, hsl(var(--background) / .6);
+            /* фон — готовая маленькая затемнённая картинка биома (img/biomes/*-card.jpg): дёшево рисовать, не мигает на 60 Гц */
+            background: var(--bg1, none) center top / cover no-repeat, hsl(var(--background) / .6);
             border-right: 1px solid hsl(var(--border) / .6); }
-        .st-card-img img { position: absolute; inset: 0; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .6)); }
+        .st-card-img img { position: absolute; inset: 0; }
         .st-card-img { contain: paint; }
+        /* каждая карточка рисуется отдельно: при сворачивании биома соседние не перерисовываются */
+        .st-card { contain: layout paint; }
+        .st-group { contain: layout; }
         /* градация боёв: закладки над картинкой (×1 / ×2 / ×3, ★ / ★★) — меняют картинку и блоки «Арена» / «Мир» */
         .st-tabs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 6px 0; border-bottom: 1px solid hsl(var(--border) / .7); background: hsl(var(--background) / .5); }
         .st-card:not(.has-img) > .st-tabs { margin: -14px -14px 10px; }
@@ -205,7 +209,7 @@
             const fightsBlock = (ar, wo, type) => [ar && ar.n ? sec('Арена', fights(ar)) : '', wo && wo.n ? sec('Мир', fights(wo), type) : ''].filter(Boolean).join('<hr class="st-rule">');
             const panes = `<div class="st-panes"><div class="st-pane" data-g="all">${fightsBlock(a, w, w.type)}</div>` + grades.map((g) => `<div class="st-pane off" data-g="${g.key}">${fightsBlock(g.arena, g.world) || sec(esc(g.label), fights(g.all))}</div>`).join('') + '</div>';
             return `<div class="st-card${img ? ' has-img' : ''}${tabs ? ' has-tabs' : ''}" style="--rc:${rc(r.score, r.label)}">${tabs}
-                ${img ? `<div class="st-card-img"${bg ? ` style="--bg1:url('${bg.img}')"` : ''}>${tabs ? '<span class="st-stars"></span>' : ''}<img src="${img}"${fb(img, c.src)} alt="${esc(name)}" class="${c.wide ? 'wide' : ''}" decoding="async"></div><div class="st-card-body">` : ''}
+                ${img ? `<div class="st-card-img"${bg ? ` style="--bg1:url('${bg.img.replace('.png', '-card.jpg')}')"` : ''}>${tabs ? '<span class="st-stars"></span>' : ''}<img src="${img}"${fb(img, c.src)} alt="${esc(name)}" class="${c.wide ? 'wide' : ''}" decoding="async"></div><div class="st-card-body">` : ''}
                 <div class="st-card-head"><span class="st-card-name">${boss}${esc(name)}</span><span class="st-card-score">${r.score ?? '—'}<small>${r.label}</small></span></div>
                 ${[
                     a.n || w.n ? panes : '',
