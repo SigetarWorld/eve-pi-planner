@@ -469,14 +469,14 @@
         var light = event.target.closest('.card-light');
         if (light) {
             var cardName = cardNameOf(light);
-            if (cardName) {
-                var orig = document.querySelector('#accounts .card[data-name="' + cardName + '"] .card-light');
-                if (orig) orig.click();
-            }
-            // Переключаем и на клоне визуально
+            var orig = cardName ? document.querySelector('#accounts .card[data-name="' + cardName + '"] .card-light') : null;
+            if (orig) orig.click();      // оригинал переключает подсветку и сохраняет её
+            // Клон повторяет состояние оригинала (а не переключается сам — иначе могут разойтись)
             var p2card = light.closest('.p2-card');
             if (p2card) {
-                var lit = p2card.classList.toggle('is-lit');
+                var origCard = orig ? orig.closest('.card') : null;
+                var lit = origCard ? origCard.classList.contains('is-lit') : !p2card.classList.contains('is-lit');
+                p2card.classList.toggle('is-lit', lit);
                 light.setAttribute('aria-pressed', String(lit));
             }
             return;
