@@ -1679,9 +1679,11 @@ function handleCardClick(event) {
 
     const light = event.target.closest('.card-light');
     if (light) {
-        // Подсветка намеренно не сохраняется: это временное выделение, а не данные
-        const lit = light.closest('.card').classList.toggle('is-lit');
-        light.setAttribute('aria-pressed', String(lit));
+        // Подсветка запоминается вместе с карточкой (readCard → lit)
+        const card = light.closest('.card');
+        const lit = card.classList.toggle('is-lit');
+        card.querySelectorAll('.card-light').forEach((b) => b.setAttribute('aria-pressed', String(lit)));
+        saveAccounts();
         return;
     }
 
@@ -4323,8 +4325,7 @@ if (statsBody) {
    всё, что в ней выбрано. Тогда после обновления страницы возвращаются
    не только имена, но и системы, типы планет, P0, P1 и корабли.
 
-   Подсветка карточки (кнопка 💡) намеренно не сохраняется: это
-   временное выделение, а не данные. */
+   Подсветка карточки (кнопка 💡) тоже сохраняется (поле lit). */
 function saveAccounts() {
     // Карточка в окне редактирования — сохраним, когда окно закроется
     if (cardEditor) return;
@@ -4352,6 +4353,7 @@ function readCard(card) {
         level: card.dataset.level || 'P1',
         view: card.dataset.view === '1' || undefined,
         showTiers: card.dataset.showTiers ? card.dataset.showTiers.split(',') : undefined,
+        lit: card.classList.contains('is-lit') || undefined,      // подсветка 💡 — запоминается
         region: readValue(card, 'region'),
         // универсальная: система карточки — первая из строк (для карты и старых версий)
         system: isMixLevel(card.dataset.level)
@@ -5405,6 +5407,10 @@ function addCard(line, name, saved, level) {
 
     if (saved) {
         restoreCard(card, saved);
+        if (saved.lit) {
+            card.classList.add('is-lit');
+            card.querySelectorAll('.card-light').forEach((b) => b.setAttribute('aria-pressed', 'true'));
+        }
     } else {
         // Новая карточка: регион из списка вверху вкладки, если он выбран
         const defaults = defaultsForNewCard();

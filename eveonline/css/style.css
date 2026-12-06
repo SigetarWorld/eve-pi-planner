@@ -4365,9 +4365,20 @@ input.chain-amount:focus {
 
 /* 💡 в шапке просмотра — рядом с ✎; подсветка красит и просмотр */
 .uv-head .card-light { margin-left: 0; }
+/* Подсветка просмотра: раньше фон был полупрозрачным поверх тёмного —
+   почти не отличался от обычного. Теперь заметно: бирюзовый фон, рамка
+   и свечение, а кнопка 💡 горит. */
 .card.is-lit .uv {
-    background: hsl(var(--info) / 0.10);
-    border-color: hsl(var(--info) / 0.38);
+    background: color-mix(in srgb, var(--cyan) 13%, var(--bg-deep));
+    border-color: color-mix(in srgb, var(--cyan) 70%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cyan) 35%, transparent), 0 0 16px color-mix(in srgb, var(--cyan) 22%, transparent);
+}
+.card.is-lit .uv-colony + .uv-colony { border-top-color: color-mix(in srgb, var(--cyan) 30%, var(--eve-border)); }
+.card-light[aria-pressed="true"] {
+    color: var(--bg-deep);
+    background: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--cyan) 55%, transparent);
 }
 
 /* «+» перед первым ресурсом строки — размером с иконку ресурса */
