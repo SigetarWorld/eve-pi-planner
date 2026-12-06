@@ -4382,6 +4382,9 @@ input.chain-amount:focus {
 /* Подсветка включается нажатием на имя персонажа в шапке — лампочка не нужна */
 .uv-head .card-light { display: none; }
 .uv-head .ct-pilot-name { cursor: pointer; transition: color 0.16s; }
+/* кнопки — справа: раньше их прижимала вправо лампочка */
+.uv-head .ct-pilot-name,
+#planets2-cards .uv-head .ct-pilot-name { margin-right: auto; }
 .uv-head .ct-pilot-name:hover { color: var(--cyan); }
 .card.is-lit .uv-head .ct-pilot-name,
 .p2-card.is-lit .uv-head .ct-pilot-name { color: var(--cyan); }
