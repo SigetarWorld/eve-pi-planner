@@ -41,7 +41,9 @@
         .st-group-head small { margin-left: auto; color: hsl(var(--muted-foreground)); font-size: 12px; letter-spacing: .08em; }
         .st-group-head .st-chev { width: 16px; height: 16px; color: hsl(var(--muted-foreground)); transition: transform .2s; }
         .st-group.collapsed .st-chev { transform: rotate(-90deg); }
-        .st-group.collapsed .st-cards { display: none; }
+        /* свёрнутый биом: карточки не убираем из страницы (display:none заставлял браузер заново рисовать все картинки — мигало),
+           а схлопываем по высоте и прячем */
+        .st-group.collapsed .st-cards { height: 0; margin-top: 0; overflow: hidden; visibility: hidden; }
         .st-toggle-all { margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 14px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-family: var(--font-heading); }
         .st-toggle-all button { background: none; border: 0; padding: 0; color: hsl(var(--muted-foreground)); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
         .st-toggle-all button:hover { color: hsl(var(--primary)); }
@@ -75,7 +77,7 @@
         .st-card-img { position: relative; overflow: hidden;
             background: linear-gradient(180deg, hsl(var(--background) / .35), hsl(var(--background) / .75)), var(--bg1, none) center / cover no-repeat, hsl(var(--background) / .6);
             border-right: 1px solid hsl(var(--border) / .6); }
-        .st-card-img img { position: absolute; inset: 0; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .6)); transform: translateZ(0); backface-visibility: hidden; }
+        .st-card-img img { position: absolute; inset: 0; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .6)); }
         .st-card-img { contain: paint; }
         /* градация боёв: закладки над картинкой (×1 / ×2 / ×3, ★ / ★★) — меняют картинку и блоки «Арена» / «Мир» */
         .st-tabs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 6px 0; border-bottom: 1px solid hsl(var(--border) / .7); background: hsl(var(--background) / .5); }
