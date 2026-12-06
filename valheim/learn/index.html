@@ -73,9 +73,10 @@
         .st-card.has-img > .st-card-body { padding: 14px 0; min-width: 0; }
         /* фон картинки — картинка биома, притемнённая; поверх — сам враг */
         .st-card-img { position: relative; overflow: hidden;
-            background: linear-gradient(180deg, hsl(var(--background) / .35), hsl(var(--background) / .75)), var(--bg1, none) center / cover no-repeat, var(--bg2, none) center / cover no-repeat, hsl(var(--background) / .6);
+            background: linear-gradient(180deg, hsl(var(--background) / .35), hsl(var(--background) / .75)), var(--bg1, none) center / cover no-repeat, hsl(var(--background) / .6);
             border-right: 1px solid hsl(var(--border) / .6); }
-        .st-card-img img { position: absolute; inset: 0; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .6)); }
+        .st-card-img img { position: absolute; inset: 0; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .6)); transform: translateZ(0); backface-visibility: hidden; }
+        .st-card-img { contain: paint; }
         /* градация боёв: закладки над картинкой (×1 / ×2 / ×3, ★ / ★★) — меняют картинку и блоки «Арена» / «Мир» */
         .st-tabs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 6px 0; border-bottom: 1px solid hsl(var(--border) / .7); background: hsl(var(--background) / .5); }
         .st-card:not(.has-img) > .st-tabs { margin: -14px -14px 10px; }
@@ -194,15 +195,15 @@
             const fb = (local, src) => (src ? ` onerror="this.onerror=null;this.src='${esc(src)}'"` : '');
             // закладки градации: «Все» + ступени, где с этим врагом были бои
             const grades = (f.grades || []).filter((g) => g.all && g.all.n);
-            const starImg = (n) => (n && c.stars && c.stars[n] ? c.stars[n] : { img: c.img, src: c.src });
+            const starImg = (n) => (n && c.stars && c.stars[n] ? c.stars[n] : { img: c.img, src: c.src, wide: c.wide });
             const tabs = grades.length ? `<div class="st-tabs" role="tablist">
-                <button type="button" class="st-tab" role="tab" aria-selected="true" data-g="all" data-stars="0" data-img="${img || ''}" data-src="${esc(c.src || '')}">Все</button>
-                ${grades.map((g) => { const si = starImg(Math.min(g.stars, 2)); return `<button type="button" class="st-tab" role="tab" aria-selected="false" data-g="${g.key}" data-stars="${Math.min(g.stars, 2)}" data-img="${si.img || ''}" data-src="${esc(si.src || '')}" title="${esc(g.label)}">${gradeTab(g)}</button>`; }).join('')}
+                <button type="button" class="st-tab" role="tab" aria-selected="true" data-g="all" data-stars="0" data-wide="${c.wide ? 1 : 0}" data-img="${img || ''}" data-src="${esc(c.src || '')}">Все</button>
+                ${grades.map((g) => { const si = starImg(Math.min(g.stars, 2)); return `<button type="button" class="st-tab" role="tab" aria-selected="false" data-g="${g.key}" data-stars="${Math.min(g.stars, 2)}" data-wide="${si.wide ? 1 : 0}" data-img="${si.img || ''}" data-src="${esc(si.src || '')}" title="${esc(g.label)}">${gradeTab(g)}</button>`; }).join('')}
             </div>` : '';
             const fightsBlock = (ar, wo, type) => [ar && ar.n ? sec('Арена', fights(ar)) : '', wo && wo.n ? sec('Мир', fights(wo), type) : ''].filter(Boolean).join('<hr class="st-rule">');
             const panes = `<div class="st-panes"><div class="st-pane" data-g="all">${fightsBlock(a, w, w.type)}</div>` + grades.map((g) => `<div class="st-pane off" data-g="${g.key}">${fightsBlock(g.arena, g.world) || sec(esc(g.label), fights(g.all))}</div>`).join('') + '</div>';
             return `<div class="st-card${img ? ' has-img' : ''}${tabs ? ' has-tabs' : ''}" style="--rc:${rc(r.score, r.label)}">${tabs}
-                ${img ? `<div class="st-card-img"${bg ? ` style="--bg1:url('${bg.img}');--bg2:url('${esc(bg.src)}')"` : ''}>${tabs ? '<span class="st-stars"></span>' : ''}<img src="${img}"${fb(img, c.src)} alt="${esc(name)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*0.65)this.classList.add('wide')"></div><div class="st-card-body">` : ''}
+                ${img ? `<div class="st-card-img"${bg ? ` style="--bg1:url('${bg.img}')"` : ''}>${tabs ? '<span class="st-stars"></span>' : ''}<img src="${img}"${fb(img, c.src)} alt="${esc(name)}" class="${c.wide ? 'wide' : ''}" decoding="async"></div><div class="st-card-body">` : ''}
                 <div class="st-card-head"><span class="st-card-name">${boss}${esc(name)}</span><span class="st-card-score">${r.score ?? '—'}<small>${r.label}</small></span></div>
                 ${[
                     a.n || w.n ? panes : '',
@@ -249,7 +250,7 @@
                 // сначала грузим картинку в фоне и меняем её уже готовой — без скачка размера
                 const swap = (url, fallback) => {
                     const pre = new Image();
-                    pre.onload = () => { im.classList.toggle('wide', pre.naturalWidth > pre.naturalHeight * 0.65); im.onload = null; im.src = url; };
+                    pre.onload = () => { im.classList.toggle('wide', t.dataset.wide === '1'); im.src = url; };
                     pre.onerror = () => { if (fallback) swap(fallback); };
                     pre.src = url;
                 };

@@ -64,7 +64,8 @@
    "behavior": "Агрессивный",
    "img": "/valheim/img/foes/Eikthyr.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/b/b3/%D0%AD%D0%B9%D0%BA%D1%82%D1%8E%D1%80.png/revision/latest/scale-to-width-down/400?cb=20220601163851&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Эйктюр"
+   "page": "https://valheim.fandom.com/ru/wiki/Эйктюр",
+   "wide": 1
   },
   {
    "id": "Neck",
@@ -83,13 +84,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Neck_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/7/71/%D0%9D%D0%B8%D0%BA%D1%81_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523172057&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/7/71/%D0%9D%D0%B8%D0%BA%D1%81_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523172057&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Neck_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/4/4f/%D0%9D%D0%B8%D0%BA%D1%81_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523172111&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/4/4f/%D0%9D%D0%B8%D0%BA%D1%81_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523172111&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Boar",
@@ -108,13 +112,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Boar_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/f/f1/%D0%9A%D0%B0%D0%B1%D0%B0%D0%BD_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523170019&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/f/f1/%D0%9A%D0%B0%D0%B1%D0%B0%D0%BD_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523170019&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Boar_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/f/f0/%D0%9A%D0%B0%D0%B1%D0%B0%D0%BD_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523170033&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/f/f0/%D0%9A%D0%B0%D0%B1%D0%B0%D0%BD_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523170033&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Greyling",
@@ -129,7 +136,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Greyling.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/2/2e/%D0%93%D1%80%D0%B5%D0%B9%D0%BB%D0%B8%D0%BD%D0%B3.png/revision/latest/scale-to-width-down/400?cb=20240119090116&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Грейлинг"
+   "page": "https://valheim.fandom.com/ru/wiki/Грейлинг",
+   "wide": 0
   },
   {
    "id": "Seagal",
@@ -144,7 +152,8 @@
    "behavior": "Пассивное",
    "img": "/valheim/img/foes/Seagal.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/6/6a/%D0%A7%D0%B0%D0%B9%D0%BA%D0%B0.png/revision/latest/scale-to-width-down/400?cb=20220521110958&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Чайка"
+   "page": "https://valheim.fandom.com/ru/wiki/Чайка",
+   "wide": 1
   },
   {
    "id": "Deer",
@@ -163,13 +172,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Deer_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/7/78/%D0%9E%D0%BB%D0%B5%D0%BD%D1%8C_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220521111746&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/7/78/%D0%9E%D0%BB%D0%B5%D0%BD%D1%8C_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220521111746&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/Deer_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/a/ae/%D0%9E%D0%BB%D0%B5%D0%BD%D1%8C_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220521111805&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/a/ae/%D0%9E%D0%BB%D0%B5%D0%BD%D1%8C_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220521111805&path-prefix=ru",
+     "wide": 0
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Chicken",
@@ -184,7 +196,8 @@
    "behavior": "Избегают игрока",
    "img": "/valheim/img/foes/Chicken.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/1/1d/%D0%A6%D1%8B%D0%BF%D0%BB%D0%B5%D0%BD%D0%BE%D0%BA.png/revision/latest/scale-to-width-down/400?cb=20240120161027&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Цыпленок"
+   "page": "https://valheim.fandom.com/ru/wiki/Цыпленок",
+   "wide": 1
   },
   {
    "id": "Hen",
@@ -199,7 +212,8 @@
    "behavior": "Пассивное",
    "img": "/valheim/img/foes/Hen.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/3/34/%D0%9A%D1%83%D1%80%D0%B8%D1%86%D0%B0.png/revision/latest/scale-to-width-down/400?cb=20240119181215&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Курица"
+   "page": "https://valheim.fandom.com/ru/wiki/Курица",
+   "wide": 1
   },
   {
    "id": "gd_king",
@@ -214,7 +228,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/gd_king.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/c/cd/%D0%94%D1%80%D0%B5%D0%B2%D0%BD%D0%B8%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20220601163839&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Древний"
+   "page": "https://valheim.fandom.com/ru/wiki/Древний",
+   "wide": 0
   },
   {
    "id": "Skeleton_Hildir",
@@ -233,7 +248,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Skeleton_Hildir.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/6/65/%D0%91%D1%80%D0%B5%D0%BD%D0%BD%D0%B0.png/revision/latest/scale-to-width-down/400?cb=20250206172402&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Бренна"
+   "page": "https://valheim.fandom.com/ru/wiki/Бренна",
+   "wide": 0
   },
   {
    "id": "Greydwarf",
@@ -252,13 +268,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Greydwarf_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/1/1a/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20240119081253&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/1/1a/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20240119081253&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/Greydwarf_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/b/bf/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20240119081722&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/b/bf/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20240119081722&path-prefix=ru",
+     "wide": 0
     }
-   }
+   },
+   "wide": 0
   },
   {
    "id": "Skeleton",
@@ -281,13 +300,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Skeleton_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/4/4f/%D0%A1%D0%BA%D0%B5%D0%BB%D0%B5%D1%82_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523201750&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/4/4f/%D0%A1%D0%BA%D0%B5%D0%BB%D0%B5%D1%82_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523201750&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/Skeleton_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/9/9a/%D0%A1%D0%BA%D0%B5%D0%BB%D0%B5%D1%82_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523202010&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/9/9a/%D0%A1%D0%BA%D0%B5%D0%BB%D0%B5%D1%82_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523202010&path-prefix=ru",
+     "wide": 0
     }
-   }
+   },
+   "wide": 0
   },
   {
    "id": "Greydwarf_Shaman",
@@ -306,13 +328,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Greydwarf_Shaman_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/a/ad/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84-%D1%88%D0%B0%D0%BC%D0%B0%D0%BD_1.png/revision/latest/scale-to-width-down/400?cb=20240120172807&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/a/ad/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84-%D1%88%D0%B0%D0%BC%D0%B0%D0%BD_1.png/revision/latest/scale-to-width-down/400?cb=20240120172807&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Greydwarf_Shaman_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/4/4e/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84-%D1%88%D0%B0%D0%BC%D0%B0%D0%BD_2.png/revision/latest/scale-to-width-down/400?cb=20240120172914&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/4/4e/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84-%D1%88%D0%B0%D0%BC%D0%B0%D0%BD_2.png/revision/latest/scale-to-width-down/400?cb=20240120172914&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Ghost",
@@ -329,7 +354,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Ghost.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/b/b8/%D0%94%D1%83%D1%85.png/revision/latest/scale-to-width-down/400?cb=20250822151234&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Дух"
+   "page": "https://valheim.fandom.com/ru/wiki/Дух",
+   "wide": 1
   },
   {
    "id": "Greydwarf_Elite",
@@ -348,13 +374,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Greydwarf_Elite_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/5/56/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84-%D0%B4%D0%B8%D0%BA%D0%B0%D1%80%D1%8C_1.png/revision/latest/scale-to-width-down/400?cb=20240119162642&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/5/56/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84-%D0%B4%D0%B8%D0%BA%D0%B0%D1%80%D1%8C_1.png/revision/latest/scale-to-width-down/400?cb=20240119162642&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/Greydwarf_Elite_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/9/9f/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84-%D0%B4%D0%B8%D0%BA%D0%B0%D1%80%D1%8C_2.png/revision/latest/scale-to-width-down/400?cb=20240119162648&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/9/9f/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84-%D0%B4%D0%B8%D0%BA%D0%B0%D1%80%D1%8C_2.png/revision/latest/scale-to-width-down/400?cb=20240119162648&path-prefix=ru",
+     "wide": 0
     }
-   }
+   },
+   "wide": 0
   },
   {
    "id": "Troll",
@@ -373,13 +402,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Troll_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/b/b3/%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D1%8C_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523200153&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/b/b3/%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D1%8C_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523200153&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Troll_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/f/fa/%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D1%8C_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523200210&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/f/fa/%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D1%8C_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220523200210&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Bjorn",
@@ -400,13 +432,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Bjorn_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/d/d8/%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C_1.png/revision/latest/scale-to-width-down/400?cb=20250822080651&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/d/d8/%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C_1.png/revision/latest/scale-to-width-down/400?cb=20250822080651&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Bjorn_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/4/4b/%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C_2.png/revision/latest/scale-to-width-down/400?cb=20250822080701&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/4/4b/%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C_2.png/revision/latest/scale-to-width-down/400?cb=20250822080701&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Crow",
@@ -421,7 +456,8 @@
    "behavior": "Пассивное",
    "img": "/valheim/img/foes/Crow.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/9/91/%D0%92%D0%BE%D1%80%D0%BE%D0%BD.png/revision/latest/scale-to-width-down/400?cb=20220601163747&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Ворон"
+   "page": "https://valheim.fandom.com/ru/wiki/Ворон",
+   "wide": 1
   },
   {
    "id": "Bonemass",
@@ -436,7 +472,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/Bonemass.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/f/f7/%D0%9C%D0%B0%D1%81%D1%81%D0%B0_%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20240127101622&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Масса_костей"
+   "page": "https://valheim.fandom.com/ru/wiki/Масса_костей",
+   "wide": 1
   },
   {
    "id": "BogWitchKvastur",
@@ -453,7 +490,8 @@
    "behavior": "Пассивное",
    "img": "/valheim/img/foes/BogWitchKvastur.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/a/a1/%D0%9A%D0%B2%D0%B0%D1%81%D1%82%D1%83%D1%80.png/revision/latest/scale-to-width-down/400?cb=20250130085425&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Квастур"
+   "page": "https://valheim.fandom.com/ru/wiki/Квастур",
+   "wide": 1
   },
   {
    "id": "Surtling",
@@ -472,13 +510,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Surtling_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/c/cd/%D0%A1%D1%83%D1%80%D1%82%D0%BB%D0%B8%D0%BD%D0%B3_1.png/revision/latest/scale-to-width-down/400?cb=20240129084600&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/c/cd/%D0%A1%D1%83%D1%80%D1%82%D0%BB%D0%B8%D0%BD%D0%B3_1.png/revision/latest/scale-to-width-down/400?cb=20240129084600&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/Surtling_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/4/48/%D0%A1%D1%83%D1%80%D1%82%D0%BB%D0%B8%D0%BD%D0%B3_2.png/revision/latest/scale-to-width-down/400?cb=20240129084611&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/4/48/%D0%A1%D1%83%D1%80%D1%82%D0%BB%D0%B8%D0%BD%D0%B3_2.png/revision/latest/scale-to-width-down/400?cb=20240129084611&path-prefix=ru",
+     "wide": 0
     }
-   }
+   },
+   "wide": 0
   },
   {
    "id": "Blob",
@@ -493,7 +534,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Blob.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/f/fd/%D0%A1%D0%B3%D1%83%D1%81%D1%82%D0%B5%D0%BD%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20250130084422&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Сгустень"
+   "page": "https://valheim.fandom.com/ru/wiki/Сгустень",
+   "wide": 1
   },
   {
    "id": "Leech",
@@ -512,13 +554,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Leech_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/1/1a/%D0%9F%D0%B8%D1%8F%D0%B2%D0%BA%D0%B0_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524160205&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/1/1a/%D0%9F%D0%B8%D1%8F%D0%B2%D0%BA%D0%B0_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524160205&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Leech_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/6/61/%D0%9F%D0%B8%D1%8F%D0%B2%D0%BA%D0%B0_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524160245&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/6/61/%D0%9F%D0%B8%D1%8F%D0%B2%D0%BA%D0%B0_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524160245&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Draugr",
@@ -539,13 +584,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Draugr_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/9/9a/%D0%94%D1%80%D0%B0%D1%83%D0%B3%D1%80_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524153657&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/9/9a/%D0%94%D1%80%D0%B0%D1%83%D0%B3%D1%80_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524153657&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/Draugr_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/b/ba/%D0%94%D1%80%D0%B0%D1%83%D0%B3%D1%80_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524153709&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/b/ba/%D0%94%D1%80%D0%B0%D1%83%D0%B3%D1%80_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524153709&path-prefix=ru",
+     "wide": 0
     }
-   }
+   },
+   "wide": 0
   },
   {
    "id": "Wraith",
@@ -560,7 +608,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Wraith.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/0/0b/%D0%9F%D1%80%D0%B8%D0%B7%D1%80%D0%B0%D0%BA.png/revision/latest/scale-to-width-down/400?cb=20220524161326&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Призрак"
+   "page": "https://valheim.fandom.com/ru/wiki/Призрак",
+   "wide": 1
   },
   {
    "id": "Skeleton_Poison",
@@ -579,13 +628,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Skeleton_Poison_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/1/15/%D0%A1%D0%B3%D0%BD%D0%B8%D0%B2%D1%88%D0%B8%D0%B5_%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8_1.png/revision/latest/scale-to-width-down/400?cb=20240119175046&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/1/15/%D0%A1%D0%B3%D0%BD%D0%B8%D0%B2%D1%88%D0%B8%D0%B5_%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8_1.png/revision/latest/scale-to-width-down/400?cb=20240119175046&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Skeleton_Poison_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/7/7c/%D0%A1%D0%B3%D0%BD%D0%B8%D0%B2%D1%88%D0%B8%D0%B5_%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8_2.png/revision/latest/scale-to-width-down/400?cb=20240119175452&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/7/7c/%D0%A1%D0%B3%D0%BD%D0%B8%D0%B2%D1%88%D0%B8%D0%B5_%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8_2.png/revision/latest/scale-to-width-down/400?cb=20240119175452&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "BlobElite",
@@ -600,7 +652,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/BlobElite.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/a/ab/%D0%A1%D0%BB%D0%B8%D0%B7%D0%BD%D1%8F%D0%BA.png/revision/latest/scale-to-width-down/400?cb=20250130083819&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Слизняк"
+   "page": "https://valheim.fandom.com/ru/wiki/Слизняк",
+   "wide": 1
   },
   {
    "id": "Draugr_Elite",
@@ -619,13 +672,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Draugr_Elite_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/0/04/%D0%AD%D0%BB%D0%B8%D1%82%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D0%B0%D1%83%D0%B3%D1%80_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524154424&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/0/04/%D0%AD%D0%BB%D0%B8%D1%82%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D0%B0%D1%83%D0%B3%D1%80_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524154424&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/Draugr_Elite_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/1/13/%D0%AD%D0%BB%D0%B8%D1%82%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D0%B0%D1%83%D0%B3%D1%80_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524154441&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/1/13/%D0%AD%D0%BB%D0%B8%D1%82%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D0%B0%D1%83%D0%B3%D1%80_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524154441&path-prefix=ru",
+     "wide": 0
     }
-   }
+   },
+   "wide": 0
   },
   {
    "id": "Writhan",
@@ -640,7 +696,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Writhan.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/b/ba/%D0%A1%D0%BA%D1%80%D1%83%D1%87%D0%B5%D0%BD%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20260916152853&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Скручень"
+   "page": "https://valheim.fandom.com/ru/wiki/Скручень",
+   "wide": 0
   },
   {
    "id": "Abomination",
@@ -655,7 +712,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Abomination.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/1/16/%D0%9C%D0%B5%D1%80%D0%B7%D0%BE%D1%81%D1%82%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20220523173151&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Мерзость"
+   "page": "https://valheim.fandom.com/ru/wiki/Мерзость",
+   "wide": 1
   },
   {
    "id": "Dragon",
@@ -670,7 +728,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/Dragon.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/f/fa/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20220601170035&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Матерь"
+   "page": "https://valheim.fandom.com/ru/wiki/Матерь",
+   "wide": 1
   },
   {
    "id": "Fenring_Cultist_Hildir",
@@ -687,7 +746,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Fenring_Cultist_Hildir.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/b/ba/%D0%93%D0%B5%D0%B9%D1%80%D0%B0%D1%84%D0%B0.png/revision/latest/scale-to-width-down/400?cb=20250206174614&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Гейрафа"
+   "page": "https://valheim.fandom.com/ru/wiki/Гейрафа",
+   "wide": 1
   },
   {
    "id": "Bat",
@@ -707,7 +767,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Bat.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/1/11/%D0%9B%D0%B5%D1%82%D1%83%D1%87%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20250121091750&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Летучая_мышь"
+   "page": "https://valheim.fandom.com/ru/wiki/Летучая_мышь",
+   "wide": 1
   },
   {
    "id": "Wolf",
@@ -728,13 +789,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Wolf_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/3/33/%D0%92%D0%BE%D0%BB%D0%BA_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524190604&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/3/33/%D0%92%D0%BE%D0%BB%D0%BA_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524190604&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Wolf_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/c/ce/%D0%92%D0%BE%D0%BB%D0%BA_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524190631&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/c/ce/%D0%92%D0%BE%D0%BB%D0%BA_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220524190631&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Hatchling",
@@ -749,7 +813,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Hatchling.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/3/35/%D0%94%D1%80%D0%B0%D0%BA%D0%BE%D0%BD.png/revision/latest/scale-to-width-down/400?cb=20220524193056&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Дракон"
+   "page": "https://valheim.fandom.com/ru/wiki/Дракон",
+   "wide": 1
   },
   {
    "id": "Fenring_Cultist",
@@ -767,7 +832,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Fenring_Cultist.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/7/78/%D0%9A%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D1%81%D1%82.png/revision/latest/scale-to-width-down/400?cb=20250121091250&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Культист"
+   "page": "https://valheim.fandom.com/ru/wiki/Культист",
+   "wide": 1
   },
   {
    "id": "Ulv",
@@ -785,7 +851,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Ulv.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/2/2c/%D0%A3%D0%BB%D1%8C%D0%B2.png/revision/latest/scale-to-width-down/400?cb=20250121091619&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Ульв"
+   "page": "https://valheim.fandom.com/ru/wiki/Ульв",
+   "wide": 1
   },
   {
    "id": "Fenring",
@@ -800,7 +867,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Fenring.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/a/a8/%D0%A4%D0%B5%D0%BD%D1%80%D0%B8%D0%BD%D0%B3.png/revision/latest/scale-to-width-down/400?cb=20250121091931&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Фенринг"
+   "page": "https://valheim.fandom.com/ru/wiki/Фенринг",
+   "wide": 1
   },
   {
    "id": "StoneGolem",
@@ -815,7 +883,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/StoneGolem.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/7/74/%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B3%D0%BE%D0%BB%D0%B5%D0%BC.png/revision/latest/scale-to-width-down/400?cb=20220531171137&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Каменный_голем"
+   "page": "https://valheim.fandom.com/ru/wiki/Каменный_голем",
+   "wide": 1
   },
   {
    "id": "GoblinKing",
@@ -830,7 +899,8 @@
    "behavior": "Агрессивный",
    "img": "/valheim/img/foes/GoblinKing.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/d/d3/%D0%AF%D0%B3%D0%BB%D1%83%D1%82.png/revision/latest/scale-to-width-down/400?cb=20250130090411&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Яглут"
+   "page": "https://valheim.fandom.com/ru/wiki/Яглут",
+   "wide": 1
   },
   {
    "id": "GoblinBruteBros",
@@ -850,7 +920,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/GoblinBruteBros.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/8/8b/%D0%97%D0%B8%D0%BB.png/revision/latest/scale-to-width-down/320?cb=20250206174914&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Зил_и_Тангр"
+   "page": "https://valheim.fandom.com/ru/wiki/Зил_и_Тангр",
+   "wide": 0
   },
   {
    "id": "Deathsquito",
@@ -865,7 +936,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Deathsquito.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/9/9f/%D0%A1%D0%BC%D0%B5%D1%80%D1%82%D0%BE%D0%B6%D0%B0%D0%BB.png/revision/latest/scale-to-width-down/400?cb=20220531175026&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Смертожал"
+   "page": "https://valheim.fandom.com/ru/wiki/Смертожал",
+   "wide": 1
   },
   {
    "id": "BlobTar",
@@ -880,7 +952,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/BlobTar.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/f/f1/%D0%9F%D0%BE%D1%80%D0%BE%D1%81%D0%BB%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20250124075726&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Поросль"
+   "page": "https://valheim.fandom.com/ru/wiki/Поросль",
+   "wide": 1
   },
   {
    "id": "GoblinShaman",
@@ -897,7 +970,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/GoblinShaman.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/5/5c/%D0%A4%D1%83%D0%BB%D0%B8%D0%BD%D0%B3-%D1%88%D0%B0%D0%BC%D0%B0%D0%BD.png/revision/latest/scale-to-width-down/400?cb=20220531194052&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Фулинг-шаман"
+   "page": "https://valheim.fandom.com/ru/wiki/Фулинг-шаман",
+   "wide": 0
   },
   {
    "id": "Goblin",
@@ -920,13 +994,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Goblin_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/5/5e/%D0%A4%D1%83%D0%BB%D0%B8%D0%BD%D0%B3_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220531191548&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/5/5e/%D0%A4%D1%83%D0%BB%D0%B8%D0%BD%D0%B3_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220531191548&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Goblin_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/2/2f/%D0%A4%D1%83%D0%BB%D0%B8%D0%BD%D0%B3_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220531191616&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/2/2f/%D0%A4%D1%83%D0%BB%D0%B8%D0%BD%D0%B3_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220531191616&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "GoblinBrute",
@@ -947,13 +1024,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/GoblinBrute_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/c/c9/%D0%A4%D1%83%D0%BB%D0%B8%D0%BD%D0%B3-%D0%B1%D0%B5%D1%80%D1%81%D0%B5%D1%80%D0%BA_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220531192941&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/c/c9/%D0%A4%D1%83%D0%BB%D0%B8%D0%BD%D0%B3-%D0%B1%D0%B5%D1%80%D1%81%D0%B5%D1%80%D0%BA_%D0%BB%D0%BE%D0%B3%D0%BE_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220531192941&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/GoblinBrute_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/4/4d/%D0%A4%D1%83%D0%BB%D0%B8%D0%BD%D0%B3-%D0%B1%D0%B5%D1%80%D1%81%D0%B5%D1%80%D0%BA_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220531193007&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/4/4d/%D0%A4%D1%83%D0%BB%D0%B8%D0%BD%D0%B3-%D0%B1%D0%B5%D1%80%D1%81%D0%B5%D1%80%D0%BA_%D0%BB%D0%BE%D0%B3%D0%BE_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20220531193007&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Lox",
@@ -968,7 +1048,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/Lox.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/1/19/%D0%91%D1%8B%D0%BA%D0%BE%D1%8F%D1%89%D0%B5%D1%80.png/revision/latest/scale-to-width-down/400?cb=20220523164612&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Быкоящер"
+   "page": "https://valheim.fandom.com/ru/wiki/Быкоящер",
+   "wide": 1
   },
   {
    "id": "Unbjorn",
@@ -983,7 +1064,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Unbjorn.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/3/37/%D0%93%D0%BD%D0%B8%D0%BB%D0%BE%D0%BB%D0%B0%D0%BF.png/revision/latest/scale-to-width-down/400?cb=20250822131303&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Гнилолап"
+   "page": "https://valheim.fandom.com/ru/wiki/Гнилолап",
+   "wide": 1
   },
   {
    "id": "SeekerQueen",
@@ -998,7 +1080,8 @@
    "behavior": "Агрессивный",
    "img": "/valheim/img/foes/SeekerQueen.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/1/18/%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0.png/revision/latest/scale-to-width-down/400?cb=20250129111945&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Королева"
+   "page": "https://valheim.fandom.com/ru/wiki/Королева",
+   "wide": 1
   },
   {
    "id": "DvergerMage",
@@ -1020,13 +1103,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/DvergerMage_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/1/13/%D0%94%D0%B2%D0%B5%D1%80%D0%B3-%D0%BC%D0%B0%D0%B3_1.png/revision/latest/scale-to-width-down/400?cb=20250129112423&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/1/13/%D0%94%D0%B2%D0%B5%D1%80%D0%B3-%D0%BC%D0%B0%D0%B3_1.png/revision/latest/scale-to-width-down/400?cb=20250129112423&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/DvergerMage_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/9/97/%D0%94%D0%B2%D0%B5%D1%80%D0%B3-%D0%BC%D0%B0%D0%B3_2.png/revision/latest/scale-to-width-down/400?cb=20250129112450&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/9/97/%D0%94%D0%B2%D0%B5%D1%80%D0%B3-%D0%BC%D0%B0%D0%B3_2.png/revision/latest/scale-to-width-down/400?cb=20250129112450&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "SeekerBrood",
@@ -1041,7 +1127,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/SeekerBrood.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/d/d6/%D0%92%D1%8B%D0%B2%D0%BE%D0%B4%D0%BE%D0%BA_%D0%B8%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D0%BB%D1%8F.png/revision/latest/scale-to-width-down/400?cb=20250512110039&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Выводок_искателя"
+   "page": "https://valheim.fandom.com/ru/wiki/Выводок_искателя",
+   "wide": 1
   },
   {
    "id": "Tick",
@@ -1060,13 +1147,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Tick_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/6/6d/%D0%9A%D0%BB%D0%B5%D1%89_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250129114049&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/6/6d/%D0%9A%D0%BB%D0%B5%D1%89_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250129114049&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Tick_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/3/3a/%D0%9A%D0%BB%D0%B5%D1%89_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250129114100&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/3/3a/%D0%9A%D0%BB%D0%B5%D1%89_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250129114100&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Seeker",
@@ -1085,13 +1175,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Seeker_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/0/0c/%D0%98%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250124075522&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/0/0c/%D0%98%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250124075522&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Seeker_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/f/fe/%D0%98%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250124075530&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/f/fe/%D0%98%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250124075530&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Dverger",
@@ -1110,13 +1203,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Dverger_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/6/6f/%D0%94%D0%B2%D0%B5%D1%80%D0%B3-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D0%B9%D0%BD%D0%B8%D0%BA_2.png/revision/latest/scale-to-width-down/400?cb=20250129111702&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/6/6f/%D0%94%D0%B2%D0%B5%D1%80%D0%B3-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D0%B9%D0%BD%D0%B8%D0%BA_2.png/revision/latest/scale-to-width-down/400?cb=20250129111702&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Dverger_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/4/4e/%D0%94%D0%B2%D0%B5%D1%80%D0%B3-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D0%B9%D0%BD%D0%B8%D0%BA_3.png/revision/latest/scale-to-width-down/400?cb=20250129111700&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/4/4e/%D0%94%D0%B2%D0%B5%D1%80%D0%B3-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D0%B9%D0%BD%D0%B8%D0%BA_3.png/revision/latest/scale-to-width-down/400?cb=20250129111700&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Gjall",
@@ -1135,13 +1231,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Gjall_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/7/7f/%D0%93%D1%8C%D1%8F%D0%BB%D0%BB%D1%8C_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250129114559&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/7/7f/%D0%93%D1%8C%D1%8F%D0%BB%D0%BB%D1%8C_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250129114559&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Gjall_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/9/91/%D0%93%D1%8C%D1%8F%D0%BB%D0%BB%D1%8C_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250129114607&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/9/91/%D0%93%D1%8C%D1%8F%D0%BB%D0%BB%D1%8C_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250129114607&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "SeekerBrute",
@@ -1160,13 +1259,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/SeekerBrute_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/c/c7/%D0%98%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D1%81%D0%BE%D0%BB%D0%B4%D0%B0%D1%82_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250124074526&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/c/c7/%D0%98%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D1%81%D0%BE%D0%BB%D0%B4%D0%B0%D1%82_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250124074526&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/SeekerBrute_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/c/ce/%D0%98%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D1%81%D0%BE%D0%BB%D0%B4%D0%B0%D1%82_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250124074540&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/c/ce/%D0%98%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D1%81%D0%BE%D0%BB%D0%B4%D0%B0%D1%82_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250124074540&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "hare",
@@ -1185,13 +1287,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/hare_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/b/b2/%D0%97%D0%B0%D1%8F%D1%86_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20240120155815&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/b/b2/%D0%97%D0%B0%D1%8F%D1%86_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20240120155815&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/hare_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/6/6d/%D0%97%D0%B0%D1%8F%D1%86_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20240120155916&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/6/6d/%D0%97%D0%B0%D1%8F%D1%86_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20240120155916&path-prefix=ru",
+     "wide": 0
     }
-   }
+   },
+   "wide": 0
   },
   {
    "id": "fader",
@@ -1208,7 +1313,8 @@
    "behavior": "Агрессивный",
    "img": "/valheim/img/foes/fader.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/5/51/%D0%9F%D1%80%D0%B0%D1%80%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20250129115026&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Прародитель"
+   "page": "https://valheim.fandom.com/ru/wiki/Прародитель",
+   "wide": 1
   },
   {
    "id": "Spawner_Charred_Dyrnwyn",
@@ -1225,7 +1331,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Spawner_Charred_Dyrnwyn.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/4/45/%D0%92%D0%BB%D0%B0%D0%B4%D1%8B%D0%BA%D0%B0_%D0%A0%D0%B5%D1%82%D0%BE.png/revision/latest/scale-to-width-down/400?cb=20250204084009&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Владыка_Рето"
+   "page": "https://valheim.fandom.com/ru/wiki/Владыка_Рето",
+   "wide": 1
   },
   {
    "id": "Volture",
@@ -1240,7 +1347,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Volture.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/5/5a/%D0%A1%D1%82%D0%B5%D1%80%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%BD%D0%B8%D0%BA.png/revision/latest/scale-to-width-down/400?cb=20250204083802&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Стервулканник"
+   "page": "https://valheim.fandom.com/ru/wiki/Стервулканник",
+   "wide": 1
   },
   {
    "id": "Charred_Twitcher",
@@ -1261,13 +1369,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Charred_Twitcher_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/7/7e/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B5%D1%80%D0%B3%D1%83%D0%BD_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250516070100&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/7/7e/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B5%D1%80%D0%B3%D1%83%D0%BD_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250516070100&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Charred_Twitcher_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/1/15/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B5%D1%80%D0%B3%D1%83%D0%BD_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250516070111&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/1/15/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B5%D1%80%D0%B3%D1%83%D0%BD_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250516070111&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "BlobLava",
@@ -1282,7 +1393,8 @@
    "behavior": "Агрессивное.",
    "img": "/valheim/img/foes/BlobLava.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/3/3b/%D0%9B%D0%B0%D0%B2%D0%BE%D0%B2%D1%8B%D0%B9_%D1%81%D0%B3%D1%83%D1%81%D1%82%D0%B5%D0%BD%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20250130080528&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Лавовый_сгустень"
+   "page": "https://valheim.fandom.com/ru/wiki/Лавовый_сгустень",
+   "wide": 1
   },
   {
    "id": "Charred_Archer",
@@ -1303,13 +1415,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Charred_Archer_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/4/42/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BB%D1%83%D1%87%D0%BD%D0%B8%D0%BA_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250502070346&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/4/42/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BB%D1%83%D1%87%D0%BD%D0%B8%D0%BA_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250502070346&path-prefix=ru",
+     "wide": 0
     },
     "2": {
      "img": "/valheim/img/foes/Charred_Archer_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/2/27/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BB%D1%83%D1%87%D0%BD%D0%B8%D0%BA_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250502070355&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/2/27/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BB%D1%83%D1%87%D0%BD%D0%B8%D0%BA_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250502070355&path-prefix=ru",
+     "wide": 0
     }
-   }
+   },
+   "wide": 0
   },
   {
    "id": "piece_Charred_Balista",
@@ -1326,7 +1441,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/piece_Charred_Balista.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/7/7d/%D0%A1%D0%BA%D1%83%D0%B3%D0%B3.png/revision/latest/scale-to-width-down/400?cb=20240425133952&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Скугг"
+   "page": "https://valheim.fandom.com/ru/wiki/Скугг",
+   "wide": 1
   },
   {
    "id": "Charred_Melee",
@@ -1349,13 +1465,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Charred_Melee_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/4/40/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%BE%D0%B8%D0%BD_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250203161519&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/4/40/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%BE%D0%B8%D0%BD_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250203161519&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Charred_Melee_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/3/36/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%BE%D0%B8%D0%BD_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250203161525&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/3/36/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%BE%D0%B8%D0%BD_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250203161525&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 0
   },
   {
    "id": "Charred_Mage",
@@ -1376,13 +1495,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Charred_Mage_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/1/12/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%87%D0%B5%D1%80%D0%BD%D0%BE%D0%BA%D0%BD%D0%B8%D0%B6%D0%BD%D0%B8%D0%BA_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250502065955&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/1/12/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%87%D0%B5%D1%80%D0%BD%D0%BE%D0%BA%D0%BD%D0%B8%D0%B6%D0%BD%D0%B8%D0%BA_%D1%81_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250502065955&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Charred_Mage_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/3/3c/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%87%D0%B5%D1%80%D0%BD%D0%BE%D0%BA%D0%BD%D0%B8%D0%B6%D0%BD%D0%B8%D0%BA_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250502070010&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/3/3c/%D0%9E%D0%B1%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%87%D0%B5%D1%80%D0%BD%D0%BE%D0%BA%D0%BD%D0%B8%D0%B6%D0%BD%D0%B8%D0%BA_%D1%81_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250502070010&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Asksvin",
@@ -1401,13 +1523,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Asksvin_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/9/9f/%D0%9F%D0%B5%D0%BF%D0%BB%D0%BE%D0%B7%D0%B0%D0%B2%D1%80_c_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250204083004&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/9/9f/%D0%9F%D0%B5%D0%BF%D0%BB%D0%BE%D0%B7%D0%B0%D0%B2%D1%80_c_1_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250204083004&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Asksvin_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/2/22/%D0%9F%D0%B5%D0%BF%D0%BB%D0%BE%D0%B7%D0%B0%D0%B2%D1%80_c_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250204083011&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/2/22/%D0%9F%D0%B5%D0%BF%D0%BB%D0%BE%D0%B7%D0%B0%D0%B2%D1%80_c_2_%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0%D0%BC%D0%B8.png/revision/latest/scale-to-width-down/400?cb=20250204083011&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "DvergerAshlands",
@@ -1426,13 +1551,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/DvergerAshlands_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/0/0e/%D0%94%D0%B2%D0%B5%D1%80%D0%B3_%D0%BF%D0%B5%D0%BF%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85_%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C_2.png/revision/latest/scale-to-width-down/400?cb=20260530133200&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/0/0e/%D0%94%D0%B2%D0%B5%D1%80%D0%B3_%D0%BF%D0%B5%D0%BF%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85_%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C_2.png/revision/latest/scale-to-width-down/400?cb=20260530133200&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/DvergerAshlands_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/3/36/%D0%94%D0%B2%D0%B5%D1%80%D0%B3_%D0%BF%D0%B5%D0%BF%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85_%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C_3.png/revision/latest/scale-to-width-down/400?cb=20260530133202&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/3/36/%D0%94%D0%B2%D0%B5%D1%80%D0%B3_%D0%BF%D0%B5%D0%BF%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85_%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C_3.png/revision/latest/scale-to-width-down/400?cb=20260530133202&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "BonemawSerpent",
@@ -1447,7 +1575,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/BonemawSerpent.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/8/8f/%D0%9A%D0%BE%D1%81%D1%82%D0%B5%D0%BF%D0%B0%D1%81%D1%82%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20250130080745&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Костепасть"
+   "page": "https://valheim.fandom.com/ru/wiki/Костепасть",
+   "wide": 1
   },
   {
    "id": "FallenValkyrie",
@@ -1462,7 +1591,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/FallenValkyrie.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/f/f1/%D0%9F%D0%B0%D0%B4%D1%88%D0%B0%D1%8F_%D0%B2%D0%B0%D0%BB%D1%8C%D0%BA%D0%B8%D1%80%D0%B8%D1%8F.png/revision/latest/scale-to-width-down/400?cb=20240423192939&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Падшая_валькирия"
+   "page": "https://valheim.fandom.com/ru/wiki/Падшая_валькирия",
+   "wide": 1
   },
   {
    "id": "Morgen",
@@ -1479,7 +1609,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Morgen.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/a/aa/%D0%9C%D0%BE%D1%80%D0%B3%D0%B5%D0%BD.png/revision/latest/scale-to-width-down/400?cb=20240426151814&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Морген"
+   "page": "https://valheim.fandom.com/ru/wiki/Морген",
+   "wide": 1
   },
   {
    "id": "AshCrow",
@@ -1494,7 +1625,8 @@
    "behavior": "Пассивное",
    "img": "/valheim/img/foes/AshCrow.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/4/4c/%D0%9F%D0%B5%D0%BF%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%B2%D0%BE%D1%80%D0%BE%D0%BD.png/revision/latest?cb=20250515082720&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Пепельный_ворон"
+   "page": "https://valheim.fandom.com/ru/wiki/Пепельный_ворон",
+   "wide": 1
   },
   {
    "id": "Asksvin_hatchling",
@@ -1509,7 +1641,8 @@
    "behavior": "Избегают игрока, пассивное",
    "img": "/valheim/img/foes/Asksvin_hatchling.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/a/ad/%D0%94%D0%B5%D1%82%D0%B5%D0%BD%D1%8B%D1%88_%D0%BF%D0%B5%D0%BF%D0%BB%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%D0%B0.png/revision/latest/scale-to-width-down/400?cb=20250522085524&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Детеныш_пеплозавра"
+   "page": "https://valheim.fandom.com/ru/wiki/Детеныш_пеплозавра",
+   "wide": 1
   },
   {
    "id": "Charred_Twitcher_Summoned",
@@ -1526,7 +1659,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Charred_Twitcher_Summoned.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/f/fa/%D0%9F%D1%80%D0%B8%D0%B7%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D0%B5%D1%80%D0%B3%D1%83%D0%BD.png/revision/latest/scale-to-width-down/400?cb=20250516070515&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Призванный_дергун"
+   "page": "https://valheim.fandom.com/ru/wiki/Призванный_дергун",
+   "wide": 1
   },
   {
    "id": "FrozenKing_0",
@@ -1541,7 +1675,8 @@
    "behavior": "Агрессивный",
    "img": "/valheim/img/foes/FrozenKing_0.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/4/4d/%D0%9A%D0%B5%D0%BB%D0%BB_%D0%92%D0%B5%D1%81%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B8%D0%BC%D1%8B_%D1%84%D0%B0%D0%B7%D0%B0_2.png/revision/latest/scale-to-width-down/400?cb=20260916133636&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Келл_Фимбульвест"
+   "page": "https://valheim.fandom.com/ru/wiki/Келл_Фимбульвест",
+   "wide": 1
   },
   {
    "id": "BlobFrost",
@@ -1556,7 +1691,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/BlobFrost.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/4/41/%D0%9B%D0%B5%D0%B4%D1%8F%D0%BD%D0%BE%D0%B9_%D1%81%D0%B3%D1%83%D1%81%D1%82%D0%B5%D0%BD%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20250909122246&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Ледяной_сгустень"
+   "page": "https://valheim.fandom.com/ru/wiki/Ледяной_сгустень",
+   "wide": 1
   },
   {
    "id": "Greydwarf_Frozen",
@@ -1571,7 +1707,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Greydwarf_Frozen.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/5/51/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84_%28%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D1%81%D0%B5%D0%B2%D0%B5%D1%80%29.png/revision/latest/scale-to-width-down/400?cb=20260916211320&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Грейдворф_(Дальний_север)"
+   "page": "https://valheim.fandom.com/ru/wiki/Грейдворф_(Дальний_север)",
+   "wide": 0
   },
   {
    "id": "Greydwarf_Shaman_Frozen",
@@ -1586,7 +1723,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Greydwarf_Shaman_Frozen.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/8/8c/%D0%93%D1%80%D0%B5%D0%B9%D0%B4%D0%B2%D0%BE%D1%80%D1%84-%D1%88%D0%B0%D0%BC%D0%B0%D0%BD_%28%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D1%81%D0%B5%D0%B2%D0%B5%D1%80%29.png/revision/latest/scale-to-width-down/400?cb=20260916210726&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Грейдворф-шаман_(Дальний_север)"
+   "page": "https://valheim.fandom.com/ru/wiki/Грейдворф-шаман_(Дальний_север)",
+   "wide": 1
   },
   {
    "id": "JotunWitch",
@@ -1601,7 +1739,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/JotunWitch.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/6/69/%D0%A5%D0%B5%D0%BA%D1%81%D0%B5%D0%BD.png/revision/latest/scale-to-width-down/400?cb=20260916133636&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Хексен"
+   "page": "https://valheim.fandom.com/ru/wiki/Хексен",
+   "wide": 1
   },
   {
    "id": "Moose",
@@ -1620,13 +1759,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Moose_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/d/da/%D0%9B%D0%BE%D1%81%D1%8C_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20260916151840&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/d/da/%D0%9B%D0%BE%D1%81%D1%8C_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20260916151840&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Moose_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/6/60/%D0%9B%D0%BE%D1%81%D1%8C_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20260916151851&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/6/60/%D0%9B%D0%BE%D1%81%D1%8C_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20260916151851&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "JotunWarrior",
@@ -1641,7 +1783,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/JotunWarrior.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/2/2d/%D0%9A%D1%80%D0%B8%D0%B3%D0%B5%D0%BD.png/revision/latest/scale-to-width-down/400?cb=20260916133636&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Криген"
+   "page": "https://valheim.fandom.com/ru/wiki/Криген",
+   "wide": 0
   },
   {
    "id": "Barka",
@@ -1656,7 +1799,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Barka.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/a/a2/%D0%91%D0%B0%D1%80%D0%BA%D0%B0.png/revision/latest/scale-to-width-down/400?cb=20260916132950&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Барка"
+   "page": "https://valheim.fandom.com/ru/wiki/Барка",
+   "wide": 1
   },
   {
    "id": "Gammeltroll",
@@ -1671,7 +1815,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Gammeltroll.jpg",
    "src": "https://static.wikia.nocookie.net/valheim/images/a/a6/%D0%93%D0%B0%D0%BC%D0%BC%D0%B5%D0%BB%D1%8C%D1%82%D1%80%D0%BE%D0%BB%D1%8C.jpg/revision/latest/scale-to-width-down/400?cb=20261002144759&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Гаммельтролль"
+   "page": "https://valheim.fandom.com/ru/wiki/Гаммельтролль",
+   "wide": 1
   },
   {
    "id": "Seal",
@@ -1690,13 +1835,16 @@
    "stars": {
     "1": {
      "img": "/valheim/img/foes/Seal_1star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/e/ea/%D0%A2%D1%8E%D0%BB%D0%B5%D0%BD%D1%8C_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20260916133636&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/e/ea/%D0%A2%D1%8E%D0%BB%D0%B5%D0%BD%D1%8C_1%D0%97.png/revision/latest/scale-to-width-down/400?cb=20260916133636&path-prefix=ru",
+     "wide": 1
     },
     "2": {
      "img": "/valheim/img/foes/Seal_2star.png",
-     "src": "https://static.wikia.nocookie.net/valheim/images/c/c0/%D0%A2%D1%8E%D0%BB%D0%B5%D0%BD%D1%8C_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20260916133636&path-prefix=ru"
+     "src": "https://static.wikia.nocookie.net/valheim/images/c/c0/%D0%A2%D1%8E%D0%BB%D0%B5%D0%BD%D1%8C_2%D0%97.png/revision/latest/scale-to-width-down/400?cb=20260916133636&path-prefix=ru",
+     "wide": 1
     }
-   }
+   },
+   "wide": 1
   },
   {
    "id": "Serpent",
@@ -1711,7 +1859,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Serpent.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/8/8b/%D0%97%D0%BC%D0%B5%D0%B9.png/revision/latest/scale-to-width-down/400?cb=20250124080448&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Змей"
+   "page": "https://valheim.fandom.com/ru/wiki/Змей",
+   "wide": 0
   },
   {
    "id": "Leviathan",
@@ -1726,7 +1875,8 @@
    "behavior": "Пассивное",
    "img": "/valheim/img/foes/Leviathan.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/e/ec/%D0%9B%D0%B5%D0%B2%D0%B8%D0%B0%D1%84%D0%B0%D0%BD.png/revision/latest/scale-to-width-down/400?cb=20220521114840&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Левиафан"
+   "page": "https://valheim.fandom.com/ru/wiki/Левиафан",
+   "wide": 1
   },
   {
    "id": "staff_greenroots_tentaroot",
@@ -1743,7 +1893,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/staff_greenroots_tentaroot.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/7/7d/%D0%9F%D0%BE%D1%81%D0%BE%D1%85_%D0%B4%D0%B8%D0%BA%D0%BE%D0%B9_%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D1%8B.png/revision/latest?cb=20240423142518&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Посох_дикой_природы"
+   "page": "https://valheim.fandom.com/ru/wiki/Посох_дикой_природы",
+   "wide": 1
   },
   {
    "id": "Troll_Summoned",
@@ -1758,7 +1909,8 @@
    "behavior": "Агрессивное",
    "img": "/valheim/img/foes/Troll_Summoned.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/2/2a/%D0%9F%D1%80%D0%B8%D0%B7%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D1%8C.png/revision/latest/scale-to-width-down/400?cb=20250522151240&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Тролль-посох"
+   "page": "https://valheim.fandom.com/ru/wiki/Тролль-посох",
+   "wide": 1
   },
   {
    "id": "Valkyrie",
@@ -1773,7 +1925,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/Valkyrie.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/5/5b/%D0%92%D0%B0%D0%BB%D1%8C%D0%BA%D0%B8%D1%80%D0%B8%D1%8F.png/revision/latest/scale-to-width-down/400?cb=20250130081548&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Валькирия"
+   "page": "https://valheim.fandom.com/ru/wiki/Валькирия",
+   "wide": 1
   },
   {
    "id": "BogWitch",
@@ -1788,7 +1941,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/BogWitch.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/5/5e/%D0%91%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D0%B0%D1%8F_%D0%B2%D0%B5%D0%B4%D1%8C%D0%BC%D0%B0.png/revision/latest/scale-to-width-down/400?cb=20250130082848&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Болотная_ведьма"
+   "page": "https://valheim.fandom.com/ru/wiki/Болотная_ведьма",
+   "wide": 1
   },
   {
    "id": "Haldor",
@@ -1803,7 +1957,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/Haldor.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/5/52/%D0%A5%D0%B0%D0%BB%D1%8C%D0%B4%D0%BE%D1%80.png/revision/latest/scale-to-width-down/400?cb=20250130082305&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Хальдор"
+   "page": "https://valheim.fandom.com/ru/wiki/Хальдор",
+   "wide": 1
   },
   {
    "id": "Hildir",
@@ -1818,7 +1973,8 @@
    "behavior": null,
    "img": "/valheim/img/foes/Hildir.png",
    "src": "https://static.wikia.nocookie.net/valheim/images/5/50/%D0%A5%D0%B8%D0%BB%D1%8C%D0%B4%D0%B8%D1%80.png/revision/latest/scale-to-width-down/400?cb=20250130082705&path-prefix=ru",
-   "page": "https://valheim.fandom.com/ru/wiki/Хильдир"
+   "page": "https://valheim.fandom.com/ru/wiki/Хильдир",
+   "wide": 0
   }
  ]
 }
