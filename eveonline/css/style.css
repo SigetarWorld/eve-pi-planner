@@ -4379,6 +4379,12 @@ input.chain-amount:focus {
 }
 .card.is-lit .uv-colony + .uv-colony,
 .p2-card.is-lit .uv-colony + .uv-colony { border-top-color: color-mix(in srgb, var(--cyan) 30%, var(--eve-border)); }
+/* Подсветка включается нажатием на имя персонажа в шапке — лампочка не нужна */
+.uv-head .card-light { display: none; }
+.uv-head .ct-pilot-name { cursor: pointer; transition: color 0.16s; }
+.uv-head .ct-pilot-name:hover { color: var(--cyan); }
+.card.is-lit .uv-head .ct-pilot-name,
+.p2-card.is-lit .uv-head .ct-pilot-name { color: var(--cyan); }
 .card-light[aria-pressed="true"] {
     color: var(--bg-deep);
     background: var(--cyan);

@@ -462,7 +462,8 @@
     }
 
     dst.addEventListener('click', function (event) {
-        var light = event.target.closest('.card-light');
+        // подсветка — нажатием на имя персонажа (лампочка скрыта)
+        var light = event.target.closest('.card-light') || event.target.closest('.uv-head .ct-pilot-name');
         if (light) {
             var cardName = cardNameOf(light);
             var orig = cardName ? document.querySelector('#accounts .card[data-name="' + cardName + '"] .card-light') : null;
@@ -473,7 +474,7 @@
                 var origCard = orig ? orig.closest('.card') : null;
                 var lit = origCard ? origCard.classList.contains('is-lit') : !p2card.classList.contains('is-lit');
                 p2card.classList.toggle('is-lit', lit);
-                light.setAttribute('aria-pressed', String(lit));
+                p2card.querySelectorAll('.card-light').forEach(function (b) { b.setAttribute('aria-pressed', String(lit)); });
             }
             return;
         }

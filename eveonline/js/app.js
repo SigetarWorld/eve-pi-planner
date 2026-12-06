@@ -1677,7 +1677,8 @@ function handleCardClick(event) {
         return;
     }
 
-    const light = event.target.closest('.card-light');
+    // Подсветка — нажатием на имя персонажа в шапке карточки (кнопка 💡 скрыта, но тоже работает)
+    const light = event.target.closest('.card-light') || event.target.closest('.uv-head .ct-pilot-name');
     if (light) {
         // Подсветка запоминается вместе с карточкой (readCard → lit)
         const card = light.closest('.card');
@@ -4745,7 +4746,7 @@ function cardViewHtml(card) {
     return `
         <div class="uv">
             <div class="uv-head">
-                <h3 class="ct-pilot-name" title="${safe}">${safe}</h3>
+                <h3 class="ct-pilot-name" title="${safe} — нажмите, чтобы подсветить карточку">${safe}</h3>
                 <span class="uv-tiers" role="group" aria-label="Показывать уровни">
                     <button type="button" class="uv-top" data-role="uv-top" aria-pressed="true" title="Только главные товары колоний">TOP</button>
                     ${VIEW_TIERS.map((t) => `<button type="button" class="ct-tier ct-tier-${t.toLowerCase()} uv-tier" data-role="uv-tier" data-tier="${t}" aria-pressed="false" title="Показать все ${t}">${t}</button>`).join('')}
