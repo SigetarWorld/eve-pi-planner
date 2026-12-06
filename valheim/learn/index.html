@@ -133,6 +133,17 @@
     </div>
     </main>
     <script>
+    // ДИАГНОСТИКА мигания (временно): ?t=1 — без фона сайта, ?t=2 — без картинок, ?t=3 — без слоёв/contain, ?t=4 — карточки непрозрачные
+    (function () {
+        const t = new URLSearchParams(location.search).get('t');
+        const css = {
+            1: 'body::before, body::after { display: none !important; }',
+            2: '.st-card-img { background: none !important; } .st-card-img img { display: none !important; }',
+            3: '.st-group, .st-card, .st-card-img { will-change: auto !important; contain: none !important; }',
+            4: '.st-card { background: hsl(var(--card)) !important; } .st-group-head { background: hsl(var(--background)) !important; }',
+        }[t];
+        if (css) { const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
+    })();
     (async function () {
         const d = await fetch('/valheim/data/valera_stats.json').then((r) => r.json());
         const BIOMES = [['Луга','meadows'],['Чёрный лес','blackforest'],['Болота','swamp'],['Горы','mountains'],['Равнины','plains'],['Туманные земли','mistlands'],['Пепельные земли','ashlands'],['Глубокий Север','deepnorth']];
