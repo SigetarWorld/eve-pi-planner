@@ -69,7 +69,7 @@
         .st-kv dd { margin: 0; color: hsl(var(--foreground)); }
         .st-kv dd b { color: hsl(var(--primary)); font-weight: 600; }
         /* картинка врага — слева во всю высоту карточки, данные — справа */
-        .st-card.has-img { display: grid; grid-template-columns: 130px 1fr; gap: 0 14px; padding-left: 0; padding-top: 0; padding-bottom: 0; }
+        .st-card.has-img { display: grid; grid-template-columns: 170px 1fr; gap: 0 14px; padding-left: 0; padding-top: 0; padding-bottom: 0; }
         .st-card.has-img > .st-card-body { padding: 14px 0; min-width: 0; }
         /* фон картинки — картинка биома, притемнённая; поверх — сам враг */
         .st-card-img { position: relative; overflow: hidden;
@@ -95,8 +95,8 @@
         .st-pane { grid-area: 1 / 1; }
         .st-pane.off { visibility: hidden; }
         .st-card.has-img.has-tabs { grid-template-rows: auto 1fr; }
-        /* широкие картинки (кабан, медведь, пеплозавр) не обрезаем — показываем целиком по центру */
-        .st-card-img img.wide { object-fit: contain; object-position: 50% 50%; padding: 0 6px; }
+        /* картинки шире ~2:3 (кабан, медведь, тролль) не обрезаем — показываем целиком; узкие (скелет, шаман) заполняют столбец */
+        .st-card-img img.wide { object-fit: contain; object-position: 50% 45%; padding: 0 4px; }
         .st-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
         .st-skills { grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; }
         @media (max-width: 1000px) { .st-biomes { grid-template-columns: repeat(4, 1fr); } .st-hero { grid-template-columns: 1fr; } .st-tiles { grid-template-columns: repeat(2, 1fr); } }
@@ -167,7 +167,8 @@
         const VAR_BIOME = { Skeleton_Swamps: 'Болота', Bat_Swamp: 'Болота', Skeleton_Mountains: 'Горы' };
         foes.forEach((f) => { if (f.biome === 'Дальний север') f.biome = 'Глубокий Север'; const c = CAT[f.prefab]; if (!f.biome) f.biome = VAR_BIOME[f.prefab] || ''; if (!f.biome) f.biome = (BOSS[f.prefab] || [])[0] || (c && c.biome) || ''; if (f.biome === 'Дальний север') f.biome = 'Глубокий Север'; });
         // игровые коды предметов → русские названия (как в игре)
-        const ITEM_RU = { Club: 'Дубина', AxeFlint: 'Кремнёвый топор', SwordBronze: 'Бронзовый меч', SwordIron: 'Железный меч', SwordSilver: 'Серебряный меч',
+        const ITEM_RU = { Club: 'Дубина', KnifeFlint: 'Кремнёвый нож', AxeBronze: 'Бронзовый топор', MaceBronze: 'Бронзовая булава',
+            ArrowFire: 'Огненные стрелы', ArrowPoison: 'Отравленные стрелы', AxeFlint: 'Кремнёвый топор', SwordBronze: 'Бронзовый меч', SwordIron: 'Железный меч', SwordSilver: 'Серебряный меч',
             KnifeSilver: 'Серебряный нож', KnifeBlackMetal: 'Нож из чёрного металла', MaceIron: 'Железная булава', MaceSilver: 'Морозник', MaceNeedle: 'Дикобраз',
             SpearWolfFang: 'Копьё-клык', AxeJotunBane: 'Погибель йотунов', SwordMistwalker: 'Туманоход', SpearCarapace: 'Копьё из панциря',
             ArrowWood: 'Деревянные стрелы', ArrowFlint: 'Кремнёвые стрелы', ArrowBronze: 'Бронзовые стрелы', ArrowIron: 'Железные стрелы', ArrowSilver: 'Серебряные стрелы', ArrowNeedle: 'Игольчатые стрелы' };
@@ -201,7 +202,7 @@
             const fightsBlock = (ar, wo, type) => [ar && ar.n ? sec('Арена', fights(ar)) : '', wo && wo.n ? sec('Мир', fights(wo), type) : ''].filter(Boolean).join('<hr class="st-rule">');
             const panes = `<div class="st-panes"><div class="st-pane" data-g="all">${fightsBlock(a, w, w.type)}</div>` + grades.map((g) => `<div class="st-pane off" data-g="${g.key}">${fightsBlock(g.arena, g.world) || sec(esc(g.label), fights(g.all))}</div>`).join('') + '</div>';
             return `<div class="st-card${img ? ' has-img' : ''}${tabs ? ' has-tabs' : ''}" style="--rc:${rc(r.score, r.label)}">${tabs}
-                ${img ? `<div class="st-card-img"${bg ? ` style="--bg1:url('${bg.img}');--bg2:url('${esc(bg.src)}')"` : ''}>${tabs ? '<span class="st-stars"></span>' : ''}<img src="${img}"${fb(img, c.src)} alt="${esc(name)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*0.95)this.classList.add('wide')"></div><div class="st-card-body">` : ''}
+                ${img ? `<div class="st-card-img"${bg ? ` style="--bg1:url('${bg.img}');--bg2:url('${esc(bg.src)}')"` : ''}>${tabs ? '<span class="st-stars"></span>' : ''}<img src="${img}"${fb(img, c.src)} alt="${esc(name)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*0.65)this.classList.add('wide')"></div><div class="st-card-body">` : ''}
                 <div class="st-card-head"><span class="st-card-name">${boss}${esc(name)}</span><span class="st-card-score">${r.score ?? '—'}<small>${r.label}</small></span></div>
                 ${[
                     a.n || w.n ? panes : '',
@@ -245,10 +246,14 @@
             if (badge) { const n = +t.dataset.stars || 0; badge.innerHTML = starIcons(n); badge.classList.toggle('on', n > 0); }
             const im = cardEl.querySelector('.st-card-img img');
             if (im && t.dataset.img && !im.src.endsWith(t.dataset.img)) {
-                const src = t.dataset.src;
-                im.onerror = src ? () => { im.onerror = null; im.src = src; } : null;
-                im.classList.remove('wide');
-                im.src = t.dataset.img;
+                // сначала грузим картинку в фоне и меняем её уже готовой — без скачка размера
+                const swap = (url, fallback) => {
+                    const pre = new Image();
+                    pre.onload = () => { im.classList.toggle('wide', pre.naturalWidth > pre.naturalHeight * 0.65); im.onload = null; im.src = url; };
+                    pre.onerror = () => { if (fallback) swap(fallback); };
+                    pre.src = url;
+                };
+                swap(t.dataset.img, t.dataset.src);
             }
             fixSeps();
         });
