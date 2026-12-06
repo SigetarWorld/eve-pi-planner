@@ -5995,13 +5995,9 @@ input.eve-plex-input {
     opacity: 0.5;
 }
 
-/* Разделитель между группами аккаунтов */
-.p2-group-sep {
-    grid-column: 1 / -1;
-    height: 0;
-    border-top: 1px dashed var(--eve-border);
-    margin: 0.15rem 0;
-}
+/* Группа аккаунтов начинается с новой строки. Пунктирный разделитель
+   убран: он занимал отдельную строку сетки. */
+.p2-card.p2-group-start { grid-column-start: 1; }
 
 /* Всё внутри — без жирного */
 #planets2-cards * { font-weight: 400 !important; }

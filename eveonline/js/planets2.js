@@ -150,16 +150,12 @@
             var curGroup = groupMap.hasOwnProperty(item.name.toLowerCase())
                 ? groupMap[item.name.toLowerCase()] : -1;
 
-            /* Разделитель между группами */
-            if (prevGroup !== -1 && curGroup !== prevGroup) {
-                var sep = document.createElement('div');
-                sep.className = 'p2-group-sep';
-                dst.appendChild(sep);
-            }
+            /* Новая группа начинается с новой строки (без разделительной линии — бережём место) */
+            var newGroup = prevGroup !== -1 && curGroup !== prevGroup;
             prevGroup = curGroup;
 
             var wrap = document.createElement('div');
-            wrap.className = 'p2-card';
+            wrap.className = 'p2-card' + (newGroup ? ' p2-group-start' : '');
             if (curGroup >= 0) wrap.dataset.group = curGroup;
             // Переносим data-name с .card, чтобы прокси-кнопки нашли оригинал
             if (parentCard) {
