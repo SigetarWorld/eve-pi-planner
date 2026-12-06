@@ -1724,6 +1724,26 @@ function refreshRestoreBtn() {
     btn.disabled = !last;
     btn.title = last ? `Вернуть удалённую карточку «${last.card.name}» со всем планированием${trash.length > 1 ? ` (в корзине ${trash.length})` : ''}` : 'Удалённых карточек нет';
 }
+/* Вернуть из корзины карточку конкретного персонажа (последнюю удалённую). */
+function restoreCardFromTrash(name) {
+    const trash = cardTrashOf();
+    const low = String(name || '').toLowerCase();
+    let i = -1;
+    for (let k = trash.length - 1; k >= 0; k--) if (trash[k].card.name.toLowerCase() === low) { i = k; break; }
+    if (i < 0) return false;
+    const item = trash.splice(i, 1)[0];
+    store.set(CARD_TRASH_KEY, trash);
+    let line = Array.from(accounts.children).find((l) => l.dataset.account === item.account
+        && l.querySelector('[data-role="cards"]').children.length < CARDS_LIMIT);
+    if (!line) line = lineWithRoom();
+    addCard(line, item.card.name, item.card);
+    refreshLine(line);
+    refreshAccounts();
+    saveAccounts();
+    refreshRestoreBtn();
+    refreshPilotSelects();
+    return true;
+}
 function restoreLastCard() {
     const trash = cardTrashOf();
     const item = trash.pop();
@@ -5586,7 +5606,9 @@ if (pilotNew) pilotNew.addEventListener('change', () => pilotNew.classList.remov
    Каждый персонаж, подключённый через «LOG IN with EVE Online», один раз
    получает карточку. Кого уже обработали — помним в браузере
    (AUTO_CARDS_KEY, по characterId): удалённая карточка сама не вернётся,
-   её возвращает «Восстановить карточку». */
+   её возвращает «Вернуть карточку» — или повторный вход этим персонажем
+   («LOG IN with EVE Online»): тогда он снова получает карточку, а если она
+   лежит в корзине — возвращается оттуда со всем планированием. */
 const AUTO_CARDS_KEY = 'evepi.cards.auto';
 let autoCardsReady = false;          // ряды карточек уже прочитаны из хранилища
 let autoCardsBusy = false;
@@ -5603,6 +5625,7 @@ async function autoAddCards() {
         const taken = cardNamesTaken();
         for (const c of todo) {
             if (taken.has(c.characterName.toLowerCase())) continue;
+            if (restoreCardFromTrash(c.characterName)) continue;
             // eslint-disable-next-line no-await-in-loop
             await addPilotCard(c.characterName, true);
         }
@@ -6584,6 +6607,11 @@ async function initEveAuth() {
     try {
         const signedIn = await eveHandleCallback();
         if (signedIn) {
+            // повторный вход персонажем — его карточка (если её удалили) вернётся
+            if (signedIn.characterId) {
+                const done = (store.get(AUTO_CARDS_KEY, []) || []).map(String).filter((id) => id !== String(signedIn.characterId));
+                store.set(AUTO_CARDS_KEY, done);
+            }
             renderEveAuth(`${signedIn.characterName || 'Персонаж'} подключён`);
             return;
         }
