@@ -82,7 +82,9 @@
         .st-card-img { contain: paint; }
         /* каждая карточка рисуется отдельно: при сворачивании биома соседние не перерисовываются */
         .st-card { contain: layout paint; }
-        .st-group { contain: layout; }
+        /* каждый биом — свой слой видеокарты: при сворачивании соседние биомы только сдвигаются, а не перерисовываются заново
+           (в Chrome на 60 Гц перерисовка всей длинной страницы была видна как мигание) */
+        .st-group { contain: layout; will-change: transform; }
         /* градация боёв: закладки над картинкой (×1 / ×2 / ×3, ★ / ★★) — меняют картинку и блоки «Арена» / «Мир» */
         .st-tabs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 6px 0; border-bottom: 1px solid hsl(var(--border) / .7); background: hsl(var(--background) / .5); }
         .st-card:not(.has-img) > .st-tabs { margin: -14px -14px 10px; }
