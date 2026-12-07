@@ -110,7 +110,6 @@
             <span class="bd-name">${esc(n.name)}</span>
             <span class="bd-qty">× ${num(n.qty)}</span>
             ${depth > 0 ? haveHtml(n.id, n.qty) : ''}
-            ${n.bpId ? `<span class="bd-how">${ACT[n.act] || ''}, прогонов: ${num(n.runs)}</span>` : ''}
         </span>`;
         if (!n.kids.length) return `<li class="bd-leaf">${row}</li>`;
         return `<li><details${depth < 2 ? ' open' : ''}><summary>${row}</summary>
@@ -336,7 +335,7 @@
                 if (it.is_blueprint_copy) return;
                 const list = res.get(it.type_id) || [];
                 const row = list.find((r) => r.name === c.characterName);
-                if (row) row.qty += it.quantity; else list.push({ name: c.characterName, qty: it.quantity });
+                if (row) row.qty += it.quantity; else list.push({ name: c.characterName, id: Number(c.characterId), qty: it.quantity });
                 res.set(it.type_id, list);
             });
         }));
@@ -348,13 +347,15 @@
     }
     const haveOf = (id) => (have && have.get(id) ? have.get(id).reduce((s, r) => s + r.qty, 0) : 0);
     const haveTip = (id) => (have && have.get(id) ? have.get(id).map((r) => `${r.name}: ${num(r.qty)}`).join('\n') : '');
-    /* метка «есть N»: зелёная — хватает, жёлтая — часть, серая — нет */
+    /* у кого есть: портреты персонажей (без текста — строка не переносится);
+       при наведении — сколько у кого, всего и сколько ещё нужно */
     function haveHtml(id, need) {
         if (!have) return '';
+        const rows = have.get(id) || [];
+        if (!rows.length) return '';
         const n = haveOf(id);
-        const cls = n >= need ? 'ok' : n > 0 ? 'part' : 'none';
-        const txt = n >= need ? `есть ${num(n)}` : n > 0 ? `есть ${num(n)} · нужно ещё ${num(need - n)}` : 'нет';
-        return `<span class="bd-have bd-have-${cls}"${n ? ` data-tip="${esc(haveTip(id))}"` : ''}>${txt}</span>`;
+        const tip = `Есть у персонажей\n` + haveTip(id) + `\nВсего: ${num(n)} из ${num(need)}` + (n < need ? ` · нужно ещё ${num(need - n)}` : '');
+        return `<span class="bd-who ${n >= need ? 'ok' : 'part'}" data-tip="${esc(tip)}">${rows.map((r) => `<img src="https://images.evetech.net/characters/${r.id}/portrait?size=32" alt="${esc(r.name)}" width="18" height="18">`).join('')}</span>`;
     }
 
     /* строка «Чертёж: есть у …» в колонке сборки */

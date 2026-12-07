@@ -6696,3 +6696,10 @@ main { z-index: auto; }
 .bd-mark-craft.on { color: var(--bg-deep); background: var(--accent); border-color: var(--accent); }
 .bd-mark-na { border-color: transparent; color: var(--text-faint); }
 .bd-mark + .bd-mark { margin-left: -0.2rem; }
+/* у кого есть — портреты персонажей; при наведении — количества */
+.bd-who { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; padding: 1px; border-radius: 3px; cursor: default; }
+.bd-who img { width: 18px; height: 18px; border: 1px solid var(--eve-border); }
+.bd-who.ok img { border-color: hsl(var(--success) / 0.7); }
+.bd-who.part img { border-color: hsl(var(--attention) / 0.8); }
+.bd-raw-col li .bd-who { margin-left: 0.4rem; }
+.bd-col .bd-row { flex-wrap: nowrap; }
