@@ -510,37 +510,31 @@
             const el = host.querySelector(`[data-bd-pct="${picked.indexOf(p)}"]`);
             if (el && v !== null) { el.textContent = v + '%'; el.classList.toggle('is-full', v === 100); el.dataset.tip = `Готовность сборки\nСобрано этапов: ${v}%`; }
         });
-        const list = [cur];
+        // открытая вкладка: основная сборка и рядом все её этапы
+        const list = [cur, ...stagesOf(cur)];
         const out = host.querySelector('.bd-out');
         // в колонке — вся сборка или выбранный этап
-        const act = list.map((p) => (p.sel && stagesOf(p).find((q) => q.path === p.sel)) || p);
-        const roots = await Promise.all(act.map((q, k) => (q === list[k] ? mainRoots[mains.indexOf(q)] : buildRoot(q))));
+        const act = list;
+        const roots = await Promise.all(act.map((q) => (q.stage ? buildRoot(q) : mainRoots[mains.indexOf(q)])));
         const groups = await Promise.all(roots.map((r, k) => rawGroups(r, act[k])));
         if (my !== seq) return;                       // пока считали, выбор изменился
 
         /* колонка сборки: вверху этапы, затем свои вкладки «Сборка» / «Сырьё» и прогоны */
         out.innerHTML = `<div class="bd-cols">${roots.map((r, k) => {
-            const main = list[k];
-            const mi = picked.indexOf(main);
+            const main = cur;
             const p = act[k];
             const i = picked.indexOf(p);
-            const st = stagesOf(main);
             const v = p.view === 'raw' ? 'raw' : 'tree';
             const rawHtml = groups[k].map((g) => `<li class="bd-group"><span>${esc(g.name)}</span></li>`
                 + g.items.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span>${haveHtml(x.id, x.qty)}</li>`).join('')).join('');
-            const stagesBar = st.length ? `<div class="bd-stages">
-                <button type="button" class="bd-stg${p === main ? ' is-sel' : ''}" data-bd-stage="${mi}" data-path=""><small>сборка</small><span>${esc(shortName(main.name))}</span></button>
-                ${st.map((q, n) => `<span class="bd-stg${p === q ? ' is-sel' : ''}" data-bd-stage="${mi}" data-path="${esc(q.path)}" role="button" tabindex="0"><small>этап ${n + 1}</small><span>${esc(q.name)}</span>
-                    <button type="button" class="eve-char-drop" data-bd-del="${picked.indexOf(q)}" aria-label="Убрать этап">&times;</button></span>`).join('')}
-            </div>` : '';
             return `<div class="bd-col" data-bd-col="${i}" data-view="${v}">
-                ${stagesBar}
                 <div class="bd-col-head">
                     <button type="button" class="bd-tab" data-bd-view="tree" aria-selected="${v === 'tree'}">Сборка</button>
                     <button type="button" class="bd-tab" data-bd-view="raw" aria-selected="${v === 'raw'}">Сырьё</button>
                     <label class="bd-runs">прогонов <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>
                 </div>
-                ${p.stage ? `<div class="bd-stage-line"><span class="bd-stage-txt"><small>этап сборки ${esc(shortName(main.name))}</small><b>${esc(p.name)}</b></span>
+                ${p.stage ? `<div class="bd-stage-line"><span class="bd-stage-txt"><small>этап ${k} · ${esc(shortName(main.name))}</small><b>${esc(p.name)}</b></span>
+                    <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать этап" title="Убрать этап">&times;</button>
                     <button type="button" class="btn card-add bd-finish" data-bd-finish="${i}" title="Этап собран — отметить в основной сборке">✔ в сборку</button></div>` : ''}
                 ${bpLine(p.id)}
                 <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0, '', new Set(p.done || []), i)}</ul></div>
