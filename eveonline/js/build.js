@@ -100,10 +100,9 @@
         const inStock = haveOf(n.id) >= n.qty;
         const craftable = n.kids.length ? n.kids.every((k) => haveOf(k.id) >= k.qty) : null;
         return `<span class="bd-mark bd-mark-stock${inStock ? ' on' : ''}" data-tip="${inStock ? 'В наличии нужное количество' : 'В наличии не хватает'}">✓</span>`
-            + (craftable === null
-                ? '<span class="bd-mark bd-mark-na" data-tip="Сырьё — не изготавливается">·</span>'
+            + (craftable === null ? ''
                 : `<span class="bd-mark bd-mark-craft${craftable ? ' on' : ''}" data-tip="${craftable ? 'Все материалы для изготовления есть' : 'Для изготовления хватает не всех материалов'}">⚒</span>`)
-            + (n.bpId ? bpMark(n.bpId) : '<span class="bd-mark bd-mark-na"></span>');
+            + (n.bpId ? bpMark(n.bpId) : '');
     }
     /* третья пометка — чертёж ингредиента: есть у кого-то из отмеченных (где угодно) */
     function bpMark(bpId) {
