@@ -6786,7 +6786,7 @@ button.bd-stg:first-child.is-sel small { color: var(--accent); }
 #production .prod-tree.is-collapsed > :not(.prod-tree-toggle) { display: none; }
 #production .prod-tree.is-collapsed .prod-tree-toggle { right: 3px; border-radius: 3px; }
 /* колонки сборки шире, название не пропадает — переносится */
-.bd-cols { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
+.bd-cols { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
 .bd-col .bd-name { flex: 0 1 auto; min-width: auto; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
 .bd-col .bd-qty, .bd-col .bd-mark, .bd-col .bd-who, .bd-col .bd-stage { flex-shrink: 0; }
 .bd-finish { white-space: nowrap; flex-shrink: 0; }
@@ -6796,3 +6796,12 @@ button.bd-stg:first-child.is-sel small { color: var(--accent); }
 .bd-runs b { color: var(--cyan); font-weight: 500; }
 @keyframes bd-flash { 0%, 60% { box-shadow: 0 0 0 2px var(--cyan), 0 0 18px hsl(var(--foreground) / 0.15); } 100% { box-shadow: 0 0 0 0 transparent; } }
 .bd-col.is-flash { animation: bd-flash 1.6s ease-out; }
+
+/* кнопки этапа не занимают место в строке: поверх справа при наведении,
+   «⇱ этап» / «✔ собрано» видны всегда (под них оставлено место) */
+.bd-row.has-acts { position: relative; }
+.bd-row.has-on { padding-right: 5.2rem; }
+.bd-acts { position: absolute; right: 0.3rem; top: 50%; transform: translateY(-50%); display: flex; gap: 0.3rem; padding-left: 0.5rem; background: linear-gradient(90deg, transparent, var(--bg-deep) 0.5rem); }
+.bd-acts .bd-stage { margin-left: 0; display: none; opacity: 1; }
+.bd-acts .bd-stage.on, .bd-row:hover .bd-acts .bd-stage, .bd-acts .bd-stage:focus-visible { display: inline-block; }
+.bd-stage + .bd-stage { margin-left: 0; }

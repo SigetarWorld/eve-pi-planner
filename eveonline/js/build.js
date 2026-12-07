@@ -129,13 +129,13 @@
             ? (n.bpId && !isDone ? `<button type="button" class="bd-stage bd-split${split ? ' on' : ''}" data-bd-split="${col}" data-path="${esc(path)}" data-bp="${n.bpId}" data-runs="${n.runs || 1}" data-name="${esc(n.name)}" data-tip="${split ? 'Этап собирается отдельно — в выбранных чертежах' : 'Вынести этап в выбранные чертежи и собирать отдельно'}">${split ? '⇱ этап' : 'отдельно'}</button>` : '')
               + `<button type="button" class="bd-stage${isDone ? ' on' : ''}" data-bd-done="${col}" data-path="${esc(path)}" data-tip="${isDone ? 'Собрано — нажмите, чтобы вернуть в сборку' : 'Отметить этот этап как собранный'}">${isDone ? '✔ собрано' : 'собрать'}</button>`
             : '';
-        const row = `<span class="bd-row">
+        const row = `<span class="bd-row${stage ? ' has-acts' : ''}${split || isDone ? ' has-on' : ''}">
             ${depth > 0 && !isDone ? marksHtml(n, path, done) : ''}
             <img src="${icon(n.id)}" alt="" width="24" height="24" loading="lazy">
             <span class="bd-name">${esc(n.name)}</span>
             <span class="bd-qty">× ${num(n.qty)}</span>
             ${depth > 0 && !isDone ? haveHtml(n.id, n.qty) : ''}
-            ${stage}
+            ${stage ? `<span class="bd-acts">${stage}</span>` : ''}
         </span>`;
         if (!n.kids.length || isDone || split) return `<li class="bd-leaf${isDone ? ' is-done' : ''}${split ? ' is-split' : ''}">${row}</li>`;
         return `<li><details${depth < 2 ? ' open' : ''}><summary>${row}</summary>
