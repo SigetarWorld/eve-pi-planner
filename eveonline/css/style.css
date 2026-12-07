@@ -6668,3 +6668,18 @@ main { z-index: auto; }
 .bd-chip.bd-char { cursor: default; border-color: var(--eve-border); box-shadow: none; }
 .bd-chip.bd-char .bd-pick-name { color: var(--text); }
 .bd-chip.bd-char img { border: 1px solid var(--eve-border); }
+
+/* место сборки в панели «Производства»: регион + станция */
+.bd-place { display: flex; align-items: center; gap: 0.5rem; flex-wrap: nowrap; flex: 0 1 auto; min-width: 0; }
+.bd-place-label { font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.bd-place-select { height: 2rem; width: 12rem; min-width: 0; flex: 0 1 auto; }
+.bd-place-station { width: 22rem; }
+/* «есть на складах» у компонентов и сырья */
+.bd-have { font-size: 0.72rem; white-space: nowrap; padding: 0 0.35rem; border: 1px solid transparent; border-radius: var(--radius-sm); }
+.bd-have-ok { color: var(--green); border-color: hsl(var(--success) / 0.4); background: hsl(var(--success) / 0.08); }
+.bd-have-part { color: var(--yellow); border-color: hsl(var(--attention) / 0.4); background: hsl(var(--attention) / 0.08); }
+.bd-have-none { color: var(--text-faint); }
+.bd-raw-col li { flex-wrap: wrap; }
+.bd-raw-col li .bd-have { margin-left: auto; }
+.bd-raw-col li .bd-qty + .bd-have { margin-left: 0.4rem; }
+.bd-have-note { margin-left: 0.8rem; font-style: normal; font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 0.75rem; color: var(--text-faint); }

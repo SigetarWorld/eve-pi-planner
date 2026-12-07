@@ -95,6 +95,7 @@
             <img src="${icon(n.id)}" alt="" width="24" height="24" loading="lazy">
             <span class="bd-name">${esc(n.name)}</span>
             <span class="bd-qty">× ${num(n.qty)}</span>
+            ${depth > 0 ? haveHtml(n.id, n.qty) : ''}
             ${n.bpId ? `<span class="bd-how">${ACT[n.act] || ''}, прогонов: ${num(n.runs)}</span>` : ''}
         </span>`;
         if (!n.kids.length) return `<li class="bd-leaf">${row}</li>`;
@@ -147,11 +148,184 @@
             <img src="https://images.evetech.net/characters/${Number(c.characterId)}/portrait?size=32" alt="" width="24" height="24">
             <span class="bd-pick-name">${esc(c.characterName || 'Персонаж')}</span></span>`).join('');
         return `<div class="bd-panel">
-            <h3 class="bd-title">Персонажи <span>${list.length}</span></h3>
+            <h3 class="bd-title">Персонажи <span>${list.length}</span>${haveNote ? `<em class="bd-have-note">${esc(haveNote)}</em>` : ''}</h3>
             <div class="bd-chips">${chips || '<span class="bd-dim">Отметьте персонажей в списке «Персонажи» вверху вкладки.</span>'}</div>
         </div>`;
     }
-    document.addEventListener('evepi:prodchars', () => render());
+    document.addEventListener('evepi:prodchars', () => refreshHave());
+
+    /* ---------- Место сборки и поиск компонентов на складах ----------
+       Регион и станция сборки — в панели вкладки (#bd-region, #bd-station).
+       Склады отмеченных персонажей (ESI assets, всё: станции, структуры,
+       контейнеры, корабли) смотрим только в выбранном регионе: у каждого
+       предмета поднимаемся по контейнерам до станции/структуры/системы,
+       по ней узнаём систему и регион. Итог — have: typeId → [{имя, кол-во}].
+       Станции региона и регионы систем кэшируются в localStorage. */
+    const ESI = 'https://esi.evetech.net/latest';
+    const PLACE_KEY = 'evepi.prodPlace';
+    const regionSel = document.getElementById('bd-region');
+    const stationSel = document.getElementById('bd-station');
+    let place = {};
+    try { place = JSON.parse(localStorage.getItem(PLACE_KEY)) || {}; } catch (e) { place = {}; }
+    const savePlace = () => { try { localStorage.setItem(PLACE_KEY, JSON.stringify(place)); } catch (e) { /* */ } };
+    const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* */ } };
+    const esiGet = (path) => fetch(`${ESI}${path}${path.includes('?') ? '&' : '?'}datasource=tranquility`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+
+    let have = null;            // typeId → [{ name, qty }] в регионе сборки; null — ещё не считали
+    let haveNote = '';
+
+    async function regionIdByName(name) {
+        const map = lsGet('evepi.regionIds') || {};
+        if (map[name]) return map[name];
+        const r = await fetch(`${ESI}/universe/ids/?datasource=tranquility`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept-Language': 'en' }, body: JSON.stringify([name]) }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+        const id = r && r.regions && r.regions[0] && r.regions[0].id;
+        if (id) { map[name] = id; lsSet('evepi.regionIds', map); }
+        return id || 0;
+    }
+
+    /* станции NPC региона: регион → созвездия → системы → станции (+имена) */
+    async function regionStations(regionId) {
+        const key = 'evepi.regionStations.' + regionId;
+        const cached = lsGet(key);
+        if (cached && Date.now() - cached.at < 30 * 864e5) return cached.list;
+        const reg = await esiGet(`/universe/regions/${regionId}/`);
+        if (!reg) return [];
+        const cons = await Promise.all((reg.constellations || []).map((c) => esiGet(`/universe/constellations/${c}/`)));
+        const sysIds = cons.filter(Boolean).flatMap((c) => c.systems || []);
+        const ids = [];
+        for (let i = 0; i < sysIds.length; i += 40) {
+            // eslint-disable-next-line no-await-in-loop
+            const ss = await Promise.all(sysIds.slice(i, i + 40).map((id) => esiGet(`/universe/systems/${id}/`)));
+            ss.filter(Boolean).forEach((x) => (x.stations || []).forEach((st) => ids.push(st)));
+        }
+        const list = [];
+        for (let i = 0; i < ids.length; i += 900) {
+            // eslint-disable-next-line no-await-in-loop
+            const nm = await fetch(`${ESI}/universe/names/?datasource=tranquility`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ids.slice(i, i + 900)) }).then((x) => (x.ok ? x.json() : [])).catch(() => []);
+            nm.forEach((x) => list.push({ id: x.id, name: x.name }));
+        }
+        list.sort((a, b) => a.name.localeCompare(b.name));
+        lsSet(key, { at: Date.now(), list });
+        return list;
+    }
+
+    /* регион системы (кэш) */
+    const sysRegion = lsGet('evepi.sysRegion') || {};
+    async function regionOfSystem(sysId) {
+        if (sysRegion[sysId]) return sysRegion[sysId];
+        const sys = await esiGet(`/universe/systems/${sysId}/`);
+        const con = sys && await esiGet(`/universe/constellations/${sys.constellation_id}/`);
+        const rid = con && con.region_id;
+        if (rid) { sysRegion[sysId] = rid; lsSet('evepi.sysRegion', sysRegion); }
+        return rid || 0;
+    }
+    const locSystem = new Map();     // станция/структура → система (в памяти)
+    async function systemOfLocation(locId, type, charId) {
+        if (locSystem.has(locId)) return locSystem.get(locId);
+        let sys = 0;
+        if (type === 'solar_system') sys = locId;
+        else if (locId >= 60000000 && locId < 64000000) { const st = await esiGet(`/universe/stations/${locId}/`); sys = st ? st.system_id : 0; }
+        else if (locId > 1e12) {
+            try { const st = await eveFetchJson(`${ESI}/universe/structures/${locId}/?datasource=tranquility`, {}, charId); sys = st.solar_system_id; } catch (e) { sys = 0; }
+        }
+        locSystem.set(locId, sys);
+        return sys;
+    }
+
+    const assetCache = new Map();    // charId → { at, items }
+    async function charAssets(c) {
+        const id = Number(c.characterId);
+        const old = assetCache.get(id);
+        if (old && Date.now() - old.at < 10 * 60000) return old.items;
+        const items = [];
+        for (let page = 1; page <= 50; page++) {
+            // eslint-disable-next-line no-await-in-loop
+            const part = await eveFetchJson(`${ESI}/characters/${id}/assets/?datasource=tranquility&page=${page}`, {}, id);
+            items.push(...part);
+            if (part.length < 1000) break;
+        }
+        assetCache.set(id, { at: Date.now(), items });
+        return items;
+    }
+
+    let haveSeq = 0;
+    async function loadHave() {
+        const my = ++haveSeq;
+        if (!place.regionId) { have = null; haveNote = 'Выберите место сборки — регион, где искать компоненты на складах.'; return; }
+        const chars = prodChars();
+        if (!chars.length) { have = null; haveNote = 'Отметьте персонажей — по их складам ищем компоненты.'; return; }
+        haveNote = 'Ищу компоненты на складах…';
+        const res = new Map();
+        const fails = [];
+        await Promise.all(chars.map(async (c) => {
+            let items;
+            try { items = await charAssets(c); } catch (e) { fails.push(c.characterName); return; }
+            const byId = new Map(items.map((it) => [it.item_id, it]));
+            // корень предмета: поднимаемся по контейнерам/кораблям
+            const top = (it) => { let x = it; for (let k = 0; k < 10 && x.location_type === 'item' && byId.has(x.location_id); k++) x = byId.get(x.location_id); return x; };
+            const tops = new Map();
+            items.forEach((it) => { const t = top(it); tops.set(it.item_id, t); });
+            const regOfLoc = new Map();
+            await Promise.all([...new Set([...tops.values()].map((t) => t.location_id + '|' + t.location_type))].map(async (k) => {
+                const [loc, type] = k.split('|');
+                const sys = await systemOfLocation(Number(loc), type, Number(c.characterId));
+                regOfLoc.set(Number(loc), sys ? await regionOfSystem(sys) : 0);
+            }));
+            items.forEach((it) => {
+                const t = tops.get(it.item_id);
+                if (regOfLoc.get(t.location_id) !== place.regionId) return;
+                if (it.is_blueprint_copy) return;
+                const list = res.get(it.type_id) || [];
+                const row = list.find((r) => r.name === c.characterName);
+                if (row) row.qty += it.quantity; else list.push({ name: c.characterName, qty: it.quantity });
+                res.set(it.type_id, list);
+            });
+        }));
+        if (my !== haveSeq) return;
+        have = res;
+        haveNote = fails.length ? `Нет доступа к складам: ${fails.join(', ')} (нужен вход заново).` : '';
+    }
+    const haveOf = (id) => (have && have.get(id) ? have.get(id).reduce((s, r) => s + r.qty, 0) : 0);
+    const haveTip = (id) => (have && have.get(id) ? have.get(id).map((r) => `${r.name}: ${num(r.qty)}`).join('\n') : '');
+    /* метка «есть N»: зелёная — хватает, жёлтая — часть, серая — нет */
+    function haveHtml(id, need) {
+        if (!have) return '';
+        const n = haveOf(id);
+        const cls = n >= need ? 'ok' : n > 0 ? 'part' : 'none';
+        const txt = n >= need ? `есть ${num(n)}` : n > 0 ? `есть ${num(n)} · нужно ещё ${num(need - n)}` : 'нет';
+        return `<span class="bd-have bd-have-${cls}"${n ? ` data-tip="${esc(haveTip(id))}"` : ''}>${txt}</span>`;
+    }
+
+    /* списки региона и станции */
+    function fillRegions() {
+        const names = (typeof JUMP_REGIONS !== 'undefined' ? JUMP_REGIONS : []).filter((n) => !/^(A821-A|J7HZ-F|Pochven|UUA-F4)$/.test(n));
+        regionSel.innerHTML = '<option value="">— регион —</option>' + names.map((n) => `<option${n === place.regionName ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    }
+    async function fillStations() {
+        if (!place.regionId) { stationSel.innerHTML = '<option value="">— станция —</option>'; stationSel.disabled = true; return; }
+        stationSel.disabled = true;
+        stationSel.innerHTML = '<option value="">загрузка станций…</option>';
+        const list = await regionStations(place.regionId);
+        stationSel.innerHTML = '<option value="">— любая станция региона —</option>' + list.map((st) => `<option value="${st.id}"${st.id === place.stationId ? ' selected' : ''}>${esc(st.name)}</option>`).join('');
+        stationSel.disabled = false;
+    }
+    if (regionSel && stationSel) {
+        fillRegions();
+        regionSel.addEventListener('change', async () => {
+            place = { regionName: regionSel.value };
+            place.regionId = regionSel.value ? await regionIdByName(regionSel.value) : 0;
+            savePlace();
+            fillStations();
+            refreshHave();
+        });
+        stationSel.addEventListener('change', () => { place.stationId = Number(stationSel.value) || 0; savePlace(); });
+        fillStations();
+    }
+    async function refreshHave() {
+        await loadHave();
+        render();
+    }
 
     let seq = 0;
     async function render() {
@@ -191,7 +365,7 @@
             const i = picked.indexOf(p);
             const v = p.view === 'raw' ? 'raw' : 'tree';
             const rawHtml = groups[k].map((g) => `<li class="bd-group"><span>${esc(g.name)}</span></li>`
-                + g.items.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span></li>`).join('')).join('');
+                + g.items.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span>${haveHtml(x.id, x.qty)}</li>`).join('')).join('');
             return `<div class="bd-col" data-bd-col="${i}" data-view="${v}">
                 <div class="bd-col-head">
                     <button type="button" class="bd-tab" data-bd-view="tree" aria-selected="${v === 'tree'}">Сборка</button>
@@ -205,7 +379,7 @@
                 </div>
             </div>`;
         }).join('')}</div>
-            <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.</p>`;
+            <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.${have ? ` «Есть» — на складах отмеченных персонажей в регионе ${esc(place.regionName || '')}.` : ''}</p>`;
     }
 
     /* ---------- галочки в дереве слева ---------- */
@@ -272,4 +446,10 @@
     });
 
     render();
+    // склады — при первом открытии вкладки «Производство»
+    let haveStarted = false;
+    document.querySelectorAll('nav button[data-tab]').forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.tab === 'production' && !haveStarted) { haveStarted = true; refreshHave(); }
+    }));
+    if (document.getElementById('production')?.classList.contains('active')) { haveStarted = true; refreshHave(); }
 })();
