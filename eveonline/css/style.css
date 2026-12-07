@@ -6790,3 +6790,9 @@ button.bd-stg:first-child.is-sel small { color: var(--accent); }
 .bd-col .bd-name { flex: 0 1 auto; min-width: auto; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
 .bd-col .bd-qty, .bd-col .bd-mark, .bd-col .bd-who, .bd-col .bd-stage { flex-shrink: 0; }
 .bd-finish { white-space: nowrap; flex-shrink: 0; }
+
+/* вынесенный этап в основной сборке — оранжевый, без раскрытия */
+.bd-tree li.is-split > .bd-row .bd-name { color: var(--accent); }
+.bd-runs b { color: var(--cyan); font-weight: 500; }
+@keyframes bd-flash { 0%, 60% { box-shadow: 0 0 0 2px var(--cyan), 0 0 18px hsl(var(--foreground) / 0.15); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.bd-col.is-flash { animation: bd-flash 1.6s ease-out; }

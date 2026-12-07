@@ -137,7 +137,7 @@
             ${depth > 0 && !isDone ? haveHtml(n.id, n.qty) : ''}
             ${stage}
         </span>`;
-        if (!n.kids.length || isDone) return `<li class="bd-leaf${isDone ? ' is-done' : ''}">${row}</li>`;
+        if (!n.kids.length || isDone || split) return `<li class="bd-leaf${isDone ? ' is-done' : ''}${split ? ' is-split' : ''}">${row}</li>`;
         return `<li><details${depth < 2 ? ' open' : ''}><summary>${row}</summary>
             <ul class="bd-tree">${n.kids.map((k) => nodeHtml(k, depth + 1, kidPath(path, k), done, col)).join('')}</ul></details></li>`;
     }
@@ -515,6 +515,16 @@
         const out = host.querySelector('.bd-out');
         // в колонке — вся сборка или выбранный этап
         const act = list;
+        // прогоны этапа берём из основной сборки (зависят от её прогонов)
+        const nodeAt = (root, path) => path.split('>').reduce((n, id) => (n && n.kids.find((k) => String(k.id) === id)) || null, root);
+        const curRoot = mainRoots[mains.indexOf(cur)];
+        let changed = false;
+        act.forEach((q) => {
+            if (!q.stage) return;
+            const n = nodeAt(curRoot, q.path);
+            if (n && n.runs && n.runs !== q.runs) { q.runs = n.runs; changed = true; }
+        });
+        if (changed) save();
         const roots = await Promise.all(act.map((q) => (q.stage ? buildRoot(q) : mainRoots[mains.indexOf(q)])));
         const groups = await Promise.all(roots.map((r, k) => rawGroups(r, act[k])));
         if (my !== seq) return;                       // пока считали, выбор изменился
@@ -531,7 +541,8 @@
                 <div class="bd-col-head">
                     <button type="button" class="bd-tab" data-bd-view="tree" aria-selected="${v === 'tree'}">Сборка</button>
                     <button type="button" class="bd-tab" data-bd-view="raw" aria-selected="${v === 'raw'}">Сырьё</button>
-                    <label class="bd-runs">прогонов <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>
+                    ${p.stage ? `<span class="bd-runs" data-tip="Прогоны этапа считаются от основной сборки">прогонов <b>${num(p.runs || 1)}</b></span>`
+                        : `<label class="bd-runs">прогонов <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>`}
                 </div>
                 ${p.stage ? `<div class="bd-stage-line"><span class="bd-stage-txt"><small>этап ${k} · ${esc(shortName(main.name))}</small><b>${esc(p.name)}</b></span>
                     <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать этап" title="Убрать этап">&times;</button>
@@ -607,6 +618,14 @@
             let path = sp.dataset.path;
             if (par.stage && mainOf(par)) { path = par.path + '>' + path; par = mainOf(par); }
             const ex = picked.find((q) => q.stage && q.parent === par.id && q.path === path);
+            if (ex) {
+                const col = host.querySelector(`.bd-col[data-bd-col="${picked.indexOf(ex)}"]`);
+                if (col) {
+                    col.classList.remove('is-flash'); void col.offsetWidth; col.classList.add('is-flash');
+                    col.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+                }
+                return;
+            }
             par.sel = path;
             if (ex) ex.on = true;
             else picked.push({ id: Number(sp.dataset.bp), name: sp.dataset.name, runs: Number(sp.dataset.runs) || 1, on: true, stage: true, parent: par.id, parentName: shortName(par.name), path });
