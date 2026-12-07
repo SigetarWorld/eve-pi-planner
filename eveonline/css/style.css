@@ -6729,3 +6729,11 @@ p.bd-have-note { margin: 0 0 0.4rem; font-size: 0.78rem; font-style: italic; col
 .bd-bps-bar { display: inline-block; width: 34px; height: 4px; margin-right: 0.4rem; vertical-align: middle; background: linear-gradient(90deg, var(--cyan) calc(var(--p) * 100%), hsl(var(--foreground) / 0.12) 0); }
 .bd-bps-orig { color: var(--accent); }
 .bd-bps-copy { color: var(--cyan); white-space: nowrap; }
+
+.bd-bps-sys { white-space: nowrap; color: var(--text-dim); }
+/* этапы сборки: «собрать» / «✔ собрано» */
+.bd-stage { margin-left: auto; flex: 0 0 auto; padding: 0 0.4rem; font: inherit; font-size: 0.72rem; line-height: 1.4; color: var(--text-faint); background: none; border: 1px solid var(--eve-border); border-radius: 3px; cursor: pointer; opacity: 0; transition: opacity 0.12s; }
+.bd-row:hover .bd-stage, .bd-stage:focus-visible, .bd-stage.on { opacity: 1; }
+.bd-stage:hover { color: var(--accent); border-color: var(--accent); }
+.bd-stage.on { color: var(--green); border-color: hsl(var(--success) / 0.6); }
+.bd-tree li.is-done > .bd-row .bd-name, .bd-tree li.is-done > .bd-row .bd-qty { color: var(--text-faint); text-decoration: line-through; text-decoration-color: hsl(var(--success) / 0.6); }

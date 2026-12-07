@@ -95,10 +95,12 @@
        ⚒ — на его изготовление есть все прямые материалы (хоть одного не хватает — пусто);
        ▤ — чертёж этого ингредиента есть у кого-то из персонажей;
        у сырья (не делается по чертежу) второй и третьей пометки нет. */
-    function marksHtml(n) {
+    const kidPath = (path, k) => (path ? path + '>' : '') + k.id;
+    function marksHtml(n, path, done) {
         if (!have) return '';
         const inStock = haveOf(n.id) >= n.qty;
-        const craftable = n.kids.length ? n.kids.every((k) => haveOf(k.id) >= k.qty) : null;
+        // собранная часть считается имеющейся
+        const craftable = n.kids.length ? n.kids.every((k) => done.has(kidPath(path, k)) || haveOf(k.id) >= k.qty) : null;
         return `<span class="bd-mark bd-mark-stock${inStock ? ' on' : ''}" data-tip="${inStock ? 'В наличии нужное количество' : 'В наличии не хватает'}">✓</span>`
             + (craftable === null ? ''
                 : `<span class="bd-mark bd-mark-craft${craftable ? ' on' : ''}" data-tip="${craftable ? 'Все материалы для изготовления есть' : 'Для изготовления хватает не всех материалов'}">⚒</span>`)
@@ -112,21 +114,30 @@
             : 'Чертежа нет ни у кого из персонажей';
         return `<span class="bd-mark bd-mark-bp${list.length ? ' on' : ''}" data-tip="${esc(tip)}">▤</span>`;
     }
-    function nodeHtml(n, depth) {
+    /* Сборка по этапам: промежуточный ингредиент можно отметить «собрано».
+       Его ветка сворачивается, его сырьё не входит в «Сырьё», а у родителя
+       он считается имеющимся. Хранится в picked[i].done — пути от корня (id>id>…). */
+    function nodeHtml(n, depth, path, done, col) {
+        const isDone = depth > 0 && done.has(path);
+        const stage = depth > 0 && n.kids.length
+            ? `<button type="button" class="bd-stage${isDone ? ' on' : ''}" data-bd-done="${col}" data-path="${esc(path)}" data-tip="${isDone ? 'Собрано — нажмите, чтобы вернуть в сборку' : 'Отметить этот этап как собранный'}">${isDone ? '✔ собрано' : 'собрать'}</button>`
+            : '';
         const row = `<span class="bd-row">
-            ${depth > 0 ? marksHtml(n) : ''}
+            ${depth > 0 && !isDone ? marksHtml(n, path, done) : ''}
             <img src="${icon(n.id)}" alt="" width="24" height="24" loading="lazy">
             <span class="bd-name">${esc(n.name)}</span>
             <span class="bd-qty">× ${num(n.qty)}</span>
-            ${depth > 0 ? haveHtml(n.id, n.qty) : ''}
+            ${depth > 0 && !isDone ? haveHtml(n.id, n.qty) : ''}
+            ${stage}
         </span>`;
-        if (!n.kids.length) return `<li class="bd-leaf">${row}</li>`;
+        if (!n.kids.length || isDone) return `<li class="bd-leaf${isDone ? ' is-done' : ''}">${row}</li>`;
         return `<li><details${depth < 2 ? ' open' : ''}><summary>${row}</summary>
-            <ul class="bd-tree">${n.kids.map((k) => nodeHtml(k, depth + 1)).join('')}</ul></details></li>`;
+            <ul class="bd-tree">${n.kids.map((k) => nodeHtml(k, depth + 1, kidPath(path, k), done, col)).join('')}</ul></details></li>`;
     }
-    function leaves(n, acc) {
+    function leaves(n, acc, done, path) {
+        if (path && done && done.has(path)) return acc;
         if (!n.kids.length) { const a = acc.get(n.id) || { id: n.id, name: n.name, qty: 0 }; a.qty += n.qty; acc.set(n.id, a); }
-        n.kids.forEach((k) => leaves(k, acc));
+        n.kids.forEach((k) => leaves(k, acc, done, kidPath(path, k)));
         return acc;
     }
 
@@ -139,8 +150,8 @@
 
     /* сырьё чертежа по группам (Минералы, Лунные материалы, Планетарка…):
        внутри группы — по количеству, группы — по алфавиту */
-    async function rawGroups(root) {
-        const raw = [...(root.kids.length ? leaves(root, new Map()) : new Map()).values()];
+    async function rawGroups(root, p) {
+        const raw = [...(root.kids.length ? leaves(root, new Map(), new Set((p && p.done) || []), '') : new Map()).values()];
         const byGroup = new Map();
         await Promise.all(raw.map(async (x) => {
             const t = await typeOf(x.id);
@@ -466,7 +477,7 @@
         if (!list.length) { out.innerHTML = '<p class="bd-dim">Нажмите на плашку чертежа выше, чтобы показать его сборку.</p>'; return; }
         const my = ++seq;
         const roots = await Promise.all(list.map(buildRoot));
-        const groups = await Promise.all(roots.map(rawGroups));
+        const groups = await Promise.all(roots.map((r, k) => rawGroups(r, list[k])));
         if (my !== seq) return;                       // пока считали, выбор изменился
 
         /* колонка чертежа: свои вкладки «Сборка» / «Сырьё» и прогоны справа */
@@ -483,7 +494,7 @@
                     <label class="bd-runs">прогонов <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>
                 </div>
                 ${bpLine(p.id)}
-                <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0)}</ul></div>
+                <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0, '', new Set(p.done || []), i)}</ul></div>
                 <div class="bd-pane bd-pane-raw">
                     <div class="bd-row bd-col-title"><img src="${icon(r.id)}" alt="" width="24" height="24"><span class="bd-name">${esc(r.name)}</span><span class="bd-qty">× ${num(r.qty)}</span></div>
                     <ul class="bd-raw bd-raw-col">${rawHtml}</ul>
@@ -545,6 +556,18 @@
             col.querySelectorAll('[data-bd-view]').forEach((b) => b.setAttribute('aria-selected', String(b === tab)));
             return;
         }
+        const st = e.target.closest('[data-bd-done]');
+        if (st) {
+            e.preventDefault();                 // кнопка в summary — не сворачивать ветку
+            const p = picked[Number(st.dataset.bdDone)];
+            if (p) {
+                const set = new Set(p.done || []);
+                if (set.has(st.dataset.path)) set.delete(st.dataset.path); else set.add(st.dataset.path);
+                p.done = [...set];
+                save(); render();
+            }
+            return;
+        }
         if (e.target.closest('[data-bd-all]')) { picked.forEach((p) => { p.on = true; }); save(); render(); return; }
         const chip = e.target.closest('[data-bd-chip]');
         if (chip && !e.target.closest('[data-bd-del]')) {
@@ -602,6 +625,29 @@
         bpCache.set(id, rec);
         return rec;
     }
+    /* система, где лежит чертёж: чертёж в контейнере/корабле — поднимаемся по активам
+       персонажа до станции/структуры, по ней узнаём систему */
+    const sysNames = new Map();
+    async function sysName(id) {
+        if (!id) return '';
+        if (!sysNames.has(id)) sysNames.set(id, esiGet(`/universe/systems/${id}/`).then((x) => (x && x.name) || `#${id}`));
+        return sysNames.get(id);
+    }
+    async function bpSystems(chars, rows) {
+        const byChar = new Map();
+        await Promise.all(chars.map(async (c) => {
+            let items = [];
+            try { items = await charAssets(c, false); } catch (e) { items = []; }
+            byChar.set(Number(c.characterId), new Map(items.map((it) => [it.item_id, it])));
+        }));
+        await Promise.all(rows.map(async (r) => {
+            const byId = byChar.get(r.charId) || new Map();
+            let loc = r.loc; let type = '';
+            for (let k = 0; k < 10 && byId.has(loc); k++) { const it = byId.get(loc); loc = it.location_id; type = it.location_type; }
+            const sys = await systemOfLocation(loc, type, r.charId).catch(() => 0);
+            r.system = await sysName(sys);
+        }));
+    }
     async function loadBlueprints(force) {
         const chars = prodChars();
         if (!chars.length) { bpBody.innerHTML = '<p class="bd-dim">Отметьте персонажей в списке «Персонажи».</p>'; return; }
@@ -613,12 +659,13 @@
         const map = new Map();
         chars.forEach((c, k) => (recs[k].list || []).forEach((b) => {
             const copy = b.quantity === -2;
-            const key = [c.characterId, b.type_id, b.material_efficiency, b.time_efficiency, copy, copy ? b.runs : 0].join('|');
+            const key = [c.characterId, b.type_id, b.material_efficiency, b.time_efficiency, copy, copy ? b.runs : 0, b.location_id].join('|');
             const r = map.get(key);
             if (r) r.count += b.quantity > 0 ? b.quantity : 1;
-            else map.set(key, { charId: Number(c.characterId), char: c.characterName, typeId: b.type_id, me: b.material_efficiency, te: b.time_efficiency, copy, runs: b.runs, count: b.quantity > 0 ? b.quantity : 1 });
+            else map.set(key, { charId: Number(c.characterId), char: c.characterName, typeId: b.type_id, me: b.material_efficiency, te: b.time_efficiency, copy, runs: b.runs, count: b.quantity > 0 ? b.quantity : 1, loc: b.location_id });
         }));
         bpRows = [...map.values()];
+        await bpSystems(chars, bpRows);
         const ids = [...new Set(bpRows.map((r) => r.typeId))];
         for (let i = 0; i < ids.length; i += 10) {
             // eslint-disable-next-line no-await-in-loop
@@ -635,15 +682,16 @@
     }
     function drawBlueprints() {
         const q = (bpFind.value || '').trim().toLowerCase();
-        const rows = q ? bpRows.filter((r) => r.name.toLowerCase().includes(q) || r.char.toLowerCase().includes(q)) : bpRows;
+        const rows = q ? bpRows.filter((r) => r.name.toLowerCase().includes(q) || r.char.toLowerCase().includes(q) || (r.system || '').toLowerCase().includes(q)) : bpRows;
         const pct = (v, max) => `<span class="bd-bps-bar" style="--p:${Math.max(0, Math.min(1, v / max))}"></span>${v}`;
         bpBody.innerHTML = bpNote + (rows.length ? `<table class="bd-bps-table">
-            <thead><tr><th></th><th>Чертёж</th><th>Персонаж</th><th>Тип</th><th>ME</th><th>TE</th><th>Шт.</th><th></th></tr></thead>
+            <thead><tr><th></th><th>Чертёж</th><th>Персонаж</th><th>Тип</th><th>Система</th><th>ME</th><th>TE</th><th>Шт.</th><th></th></tr></thead>
             <tbody>${rows.map((r) => `<tr${isPicked(r.typeId) ? ' class="is-picked"' : ''}>
-                <td><img src="${icon(r.typeId, !r.copy)}" alt="" width="24" height="24" loading="lazy"></td>
+                <td><img src="https://images.evetech.net/types/${r.typeId}/${r.copy ? 'bpc' : 'bp'}?size=32" alt="" width="24" height="24" data-fallback="${r.typeId}"></td>
                 <td class="bd-bps-name">${esc(r.name)}</td>
                 <td class="bd-bps-char"><img src="https://images.evetech.net/characters/${r.charId}/portrait?size=32" alt="" width="18" height="18">${esc(r.char)}</td>
                 <td>${r.copy ? `<span class="bd-bps-copy">копия · ${num(r.runs)} прог.</span>` : '<span class="bd-bps-orig">оригинал</span>'}</td>
+                <td class="bd-bps-sys">${esc(r.system || '—')}</td>
                 <td class="bd-bps-num">${pct(r.me, 10)}</td>
                 <td class="bd-bps-num">${pct(r.te, 20)}</td>
                 <td class="bd-bps-num">${num(r.count)}</td>
@@ -659,6 +707,12 @@
         bpMod.addEventListener('click', (e) => { if (e.target === bpMod) close(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bpMod.hidden) close(); });
         bpFind.addEventListener('input', drawBlueprints);
+        bpBody.addEventListener('error', (e) => {
+            const img = e.target;
+            if (!img.dataset || !img.dataset.fallback || img.dataset.tried) return;
+            img.dataset.tried = '1';
+            img.src = `https://images.evetech.net/types/${img.dataset.fallback}/icon?size=32`;
+        }, true);
         bpMod.querySelector('[data-bps-refresh]').addEventListener('click', () => loadBlueprints(true));
         bpBody.addEventListener('click', (e) => {
             if (e.target.closest('[data-bps-grant]') && typeof eveLogin === 'function') {
