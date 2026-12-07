@@ -6022,7 +6022,7 @@ input.eve-plex-input {
 #planets2-cards .ct-pilot-name {
     flex: 1 1 auto;
     margin: 0;
-    font-size: 12px;
+    font-size: 13.5px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -6561,7 +6561,7 @@ main { z-index: auto; }
     color: var(--text-dim);
     cursor: default;
 }
-#planets2-cards .uv-head .pi-ship { font-size: 12px; }
+#planets2-cards .uv-head .pi-ship { font-size: 13.5px; }
 .uv-head .pi-ship.is-near { color: var(--accent); }
 /* имя не сжимается из‑за метки — сжимается (с многоточием) сама метка */
 .uv-head .ct-pilot-name:has(+ .pi-ship),
