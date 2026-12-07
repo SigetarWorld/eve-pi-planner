@@ -430,6 +430,7 @@
             <div class="bd-panel">
                 <h3 class="bd-title">Сборка
                     <button type="button" class="bd-link" data-bd-open="1">раскрыть всё</button>
+                    <button type="button" class="bd-link" data-bd-open="main" title="Свернуть всё, кроме главных ингредиентов сборки">только ингредиенты</button>
                     <button type="button" class="bd-link" data-bd-open="0">свернуть</button></h3>
                 <div class="bd-out"><p class="bd-dim">Считаю сборку…</p></div>
             </div>`;
@@ -528,7 +529,10 @@
         if (del) { picked.splice(Number(del.dataset.bdDel), 1); save(); render(); return; }
         if (e.target.closest('[data-bd-clear]')) { picked = []; save(); render(); return; }
         const op = e.target.closest('[data-bd-open]');
-        if (op) host.querySelectorAll('.bd-out details').forEach((d) => { d.open = op.dataset.bdOpen === '1'; });
+        // «только ингредиенты»: всё свёрнуто, у продукта видны его прямые материалы
+        if (op) host.querySelectorAll('.bd-out details').forEach((d) => {
+            d.open = op.dataset.bdOpen === '1' || (op.dataset.bdOpen === 'main' && !!d.parentElement.parentElement.classList.contains('bd-root'));
+        });
     });
 
     render();
