@@ -619,10 +619,11 @@
             let colCost = 0; let colCostAll = 0;
             const rawHtml = groups[k].map((g) => `<li class="bd-group"><span>${esc(g.name)}</span></li>`
                 + g.items.map((x) => {
+                    const own = ownOf(main, x.id);
                     const pr = priceOf(x.id);
-                    colCost += (pr || 0) * x.qty; colCostAll += (pr || 0) * (x.qty + (x.inStages || 0));
-                    return `<li>${buyMark(main, x.id, x.name, x.qty + (x.inStages || 0))}<img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${x.qty ? num(x.qty) : '—'}</span>${x.inStages ? `<span class="bd-in-stages" data-tip="Ещё нужно в вынесенных этапах
-Всего на сборку: ${num(x.qty + x.inStages)}">+${num(x.inStages)}</span>` : ''}${haveHtml(x.id, x.qty + (x.inStages || 0))}<span class="bd-cost" data-tip="${pr ? `${hub().name}, мин. продажа\n${isk(pr)} ISK × ${num(x.qty)}` : 'Цены нет'}">${pr && x.qty ? iskShort(pr * x.qty) : ''}</span></li>`;
+                    if (!own) { colCost += (pr || 0) * x.qty; colCostAll += (pr || 0) * (x.qty + (x.inStages || 0)); }
+                    return `<li${own ? ' class="is-own"' : ''}>${buyMark(main, x.id, x.name, x.qty + (x.inStages || 0))}${ownMark(main, x.id)}<img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${x.qty ? num(x.qty) : '—'}</span>${x.inStages ? `<span class="bd-in-stages" data-tip="Ещё нужно в вынесенных этапах
+Всего на сборку: ${num(x.qty + x.inStages)}">+${num(x.inStages)}</span>` : ''}${haveHtml(x.id, x.qty + (x.inStages || 0))}<span class="bd-cost" data-tip="${own ? `Своё — в оценку не входит\nпо рынку было бы ${pr ? iskShort(pr * x.qty) + ' ISK' : '—'}` : pr ? `${hub().name}, мин. продажа\n${isk(pr)} ISK × ${num(x.qty)}` : 'Цены нет'}">${own ? 'своё' : pr && x.qty ? iskShort(pr * x.qty) : ''}</span></li>`;
                 }).join('')).join('');
             return `<div class="bd-col" data-bd-col="${i}" data-view="${v}">
                 <div class="bd-col-head">
@@ -697,6 +698,13 @@
             save();
             col.dataset.view = p.view;
             col.querySelectorAll('[data-bd-view]').forEach((b) => b.setAttribute('aria-selected', String(b === tab)));
+            return;
+        }
+        const own = e.target.closest('[data-bd-own]');
+        if (own) {
+            const m = picked[Number(own.dataset.bdOwn)];
+            const id = Number(own.dataset.type);
+            if (m) { const set = new Set(m.own || []); if (set.has(id)) set.delete(id); else set.add(id); m.own = [...set]; save(); render(); }
             return;
         }
         const buy = e.target.closest('[data-bd-buy]');
@@ -1000,6 +1008,13 @@
             ${pr && raw ? `<span class="${diff >= 0 ? 'bd-good' : 'bd-bad'}" data-tip="Без учёта стоимости запуска работ">${diff >= 0 ? 'сборка дешевле на ' + iskShort(diff) : 'дороже на ' + iskShort(-diff)}</span>` : ''}
         </div>`;
     }
+    /* «своё» — добываю/делаю сам (планетарка и т.п.): в оценку не входит.
+       Хранится у основной сборки: picked[i].own = [typeId…] */
+    const ownOf = (main, id) => !!(main && main.own && main.own.includes(id));
+    function ownMark(main, id) {
+        const on = ownOf(main, id);
+        return `<button type="button" class="bd-mark bd-mark-btn bd-mark-own${on ? ' on' : ''}" data-bd-own="${picked.indexOf(main)}" data-type="${id}" data-tip="${on ? 'Своё — добываю / делаю сам\nНе входит в оценку. Нажмите, чтобы снять' : 'Своё?\nДобываю / делаю сам — не считать в оценке'}">⛏</button>`;
+    }
     const boughtOf = (main, id) => ((main && main.buys && main.buys[id]) || []).reduce((s2, b) => s2 + b.qty, 0);
     function buyMark(main, id, name, need) {
         const got = boughtOf(main, id);
@@ -1135,7 +1150,7 @@
         const jobNames = new Map(await Promise.all([...new Set(jobs.map((j) => j.blueprint_type_id))].map(async (id) => [id, nameOf(await typeOf(id), id)])));
         const nm = new Map(await Promise.all([...new Set([...need.keys(), ...Object.keys(main.buys || {}).map(Number)])].map(async (id) => [id, nameOf(await typeOf(id), id)])));
 
-        let est = 0; let buyV = 0; let stockV = 0;
+        let est = 0; let buyV = 0; let stockV = 0; let ownV = 0;
         const rows = [...new Set([...need.keys(), ...Object.keys(main.buys || {}).map(Number)])].map((id) => {
             const q = need.get(id) ? need.get(id).qty : 0;
             const pr = priceOf(id) || 0;
@@ -1143,9 +1158,12 @@
             const bq = b.reduce((a, x) => a + x.qty, 0);
             const bv = b.reduce((a, x) => a + x.qty * x.price, 0);
             const rest = Math.max(0, q - bq);
-            est += q * pr; buyV += bv; stockV += rest * pr;
+            const own = ownOf(main, id);
+            if (own) ownV += rest * pr;
+            else { est += q * pr; stockV += rest * pr; }
+            buyV += bv;
             const who = [...new Set(b.map((x) => x.char))].join(', ');
-            return { id, name: nm.get(id), q, pr, bq, bv, rest, who };
+            return { id, name: nm.get(id), q, pr, bq, bv, rest, who, own };
         }).sort((a, b) => (b.bv + b.rest * b.pr) - (a.bv + a.rest * a.pr));
         const jobV = jobs.reduce((a, j) => a + (j.cost || 0), 0);
         const total = buyV + stockV + jobV;
@@ -1157,6 +1175,7 @@
                 <div><small>Оценка сырья</small><b>${iskShort(est)} ISK</b></div>
                 <div><small>Куплено</small><b>${iskShort(buyV)} ISK</b></div>
                 <div><small>Из запасов (по рынку)</small><b>${iskShort(stockV)} ISK</b></div>
+                ${ownV ? `<div><small>Своё (не в счёт)</small><b class="bd-good">${iskShort(ownV)} ISK</b><span>экономия по рынку</span></div>` : ''}
                 <div><small>Запуск работ</small><b>${iskShort(jobV)} ISK</b></div>
                 <div class="is-total"><small>Себестоимость</small><b>${iskShort(total)} ISK</b><span>${root.qty ? iskShort(total / root.qty) + ' ISK / шт.' : ''}</span></div>
             </div>
@@ -1165,7 +1184,7 @@
             <table class="bd-bps-table"><thead><tr><th>Товар</th><th>Нужно</th><th>Куплено</th><th>Потрачено</th><th>Ср. цена</th><th>Из запасов</th><th>${esc(hub().name)}</th><th>Кто купил</th></tr></thead><tbody>
             ${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="bd-bps-num">${num(r.q)}</td><td class="bd-bps-num">${r.bq ? num(r.bq) : '—'}</td>
                 <td class="bd-bps-num">${r.bv ? iskShort(r.bv) : '—'}</td><td class="bd-bps-num">${r.bq ? isk(r.bv / r.bq) : '—'}</td>
-                <td class="bd-bps-num">${r.rest ? num(r.rest) + ' · ' + iskShort(r.rest * r.pr) : '—'}</td><td class="bd-bps-num">${r.pr ? isk(r.pr) : '—'}</td><td class="bd-bps-char">${esc(r.who)}</td></tr>`).join('')}
+                <td class="bd-bps-num">${r.rest ? num(r.rest) + ' · ' + (r.own ? '<span class="bd-good">своё</span>' : iskShort(r.rest * r.pr)) : '—'}</td><td class="bd-bps-num">${r.pr ? isk(r.pr) : '—'}</td><td class="bd-bps-char">${esc(r.who)}</td></tr>`).join('')}
             </tbody></table>
             <h4 class="bd-dlg-h">Работы на производство <span class="bd-dim">— начатые после ${dateRu(main.created || 0)}</span></h4>
             ${jobs.length ? `<table class="bd-bps-table"><thead><tr><th>Чертёж</th><th>Персонаж</th><th>Прогонов</th><th>Начато</th><th>Статус</th><th>Стоимость</th></tr></thead><tbody>

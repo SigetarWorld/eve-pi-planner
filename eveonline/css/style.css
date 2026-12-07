@@ -6869,3 +6869,9 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .bd-good { color: var(--green); }
 .bd-bad { color: hsl(var(--attention)); }
 .bd-ready .bd-good, .bd-ready .bd-bad { margin-left: auto; font-size: 0.76rem; }
+
+/* «своё» в сырье */
+.bd-mark-own { font-size: 10px; }
+.bd-mark-own.on { color: var(--bg-deep); background: var(--green); border-color: var(--green); }
+.bd-raw li.is-own .bd-cost { color: var(--green); }
+.bd-raw li .bd-mark-own { order: -1; }
