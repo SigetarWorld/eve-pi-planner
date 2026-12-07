@@ -111,9 +111,26 @@
        карточки рядом — можно сравнивать 2 и больше) и «Итого сырьё»
        (сумма по показанным чертежам). Выбранные чертежи — плашками в
        строку: нажатие на плашку показывает/скрывает её сборку. */
-    let view = 'tree';
-    try { view = localStorage.getItem(KEY + '.view') === 'raw' ? 'raw' : 'tree'; } catch (e) { /* */ }
     const shown = () => picked.filter((p) => p.on !== false);
+    const groupOf = (id) => getJson(`/groups/${id}`);
+
+    /* сырьё чертежа по группам (Минералы, Лунные материалы, Планетарка…):
+       внутри группы — по количеству, группы — по алфавиту */
+    async function rawGroups(root) {
+        const raw = [...(root.kids.length ? leaves(root, new Map()) : new Map()).values()];
+        const byGroup = new Map();
+        await Promise.all(raw.map(async (x) => {
+            const t = await typeOf(x.id);
+            const gid = t && t.group_id;
+            const g = gid ? await groupOf(gid) : null;
+            const gname = (g && g.name && (g.name.ru || g.name.en)) || 'Прочее';
+            if (!byGroup.has(gname)) byGroup.set(gname, []);
+            byGroup.get(gname).push(x);
+        }));
+        return [...byGroup.entries()]
+            .sort((a, b) => a[0].localeCompare(b[0], 'ru'))
+            .map(([name, items]) => ({ name, items: items.sort((a, b) => b.qty - a.qty) }));
+    }
 
     let seq = 0;
     async function render() {
@@ -134,38 +151,40 @@
                 <div class="bd-chips">${chips}</div>
             </div>
             <div class="bd-panel">
-                <div class="bd-tabs" role="tablist">
-                    <button type="button" role="tab" class="bd-tab" data-bd-view="tree" aria-selected="${view === 'tree'}">Сборка</button>
-                    <button type="button" role="tab" class="bd-tab" data-bd-view="raw" aria-selected="${view === 'raw'}">Итого сырьё</button>
-                    ${view === 'tree' ? `<span class="bd-tabs-tools">
-                        <button type="button" class="bd-link" data-bd-open="1">раскрыть всё</button>
-                        <button type="button" class="bd-link" data-bd-open="0">свернуть</button></span>` : ''}
-                </div>
+                <h3 class="bd-title">Сборка
+                    <button type="button" class="bd-link" data-bd-open="1">раскрыть всё</button>
+                    <button type="button" class="bd-link" data-bd-open="0">свернуть</button></h3>
                 <div class="bd-out"><p class="bd-dim">Считаю сборку…</p></div>
             </div>`;
         const list = shown();
-        const idx = list.map((p) => picked.indexOf(p));
         const out = host.querySelector('.bd-out');
-        // над заголовком каждой колонки — число прогонов этого чертежа
-        const colHead = (k) => `<div class="bd-col-head"><label class="bd-runs">прогонов
-            <input type="number" min="1" step="1" value="${list[k].runs || 1}" data-bd-runs="${idx[k]}" class="ct-input"></label></div>`;
         if (!list.length) { out.innerHTML = '<p class="bd-dim">Нажмите на плашку чертежа выше, чтобы показать его сборку.</p>'; return; }
         const my = ++seq;
         const roots = await Promise.all(list.map(buildRoot));
+        const groups = await Promise.all(roots.map(rawGroups));
         if (my !== seq) return;                       // пока считали, выбор изменился
-        if (view === 'raw') {
-            // итого сырьё — у каждого чертежа своё, колонками рядом
-            out.innerHTML = `<div class="bd-cols">${roots.map((r, k) => {
-                const raw = [...(r.kids.length ? leaves(r, new Map()) : new Map()).values()].sort((a, b) => b.qty - a.qty);
-                return `<div class="bd-col">${colHead(k)}
+
+        /* колонка чертежа: свои вкладки «Сборка» / «Сырьё» и прогоны справа */
+        out.innerHTML = `<div class="bd-cols">${roots.map((r, k) => {
+            const p = list[k];
+            const i = picked.indexOf(p);
+            const v = p.view === 'raw' ? 'raw' : 'tree';
+            const rawHtml = groups[k].map((g) => `<li class="bd-group"><span>${esc(g.name)}</span></li>`
+                + g.items.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span></li>`).join('')).join('');
+            return `<div class="bd-col" data-bd-col="${i}" data-view="${v}">
+                <div class="bd-col-head">
+                    <button type="button" class="bd-tab" data-bd-view="tree" aria-selected="${v === 'tree'}">Сборка</button>
+                    <button type="button" class="bd-tab" data-bd-view="raw" aria-selected="${v === 'raw'}">Сырьё</button>
+                    <label class="bd-runs">прогонов <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>
+                </div>
+                <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0)}</ul></div>
+                <div class="bd-pane bd-pane-raw">
                     <div class="bd-row bd-col-title"><img src="${icon(r.id)}" alt="" width="24" height="24"><span class="bd-name">${esc(r.name)}</span><span class="bd-qty">× ${num(r.qty)}</span></div>
-                    <ul class="bd-raw bd-raw-col">${raw.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span></li>`).join('')}</ul></div>`;
-            }).join('')}</div>
-                <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.</p>`;
-        } else {
-            out.innerHTML = `<div class="bd-cols">${roots.map((r, k) => `<div class="bd-col">${colHead(k)}<ul class="bd-tree bd-root">${nodeHtml(r, 0)}</ul></div>`).join('')}</div>
-                <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.</p>`;
-        }
+                    <ul class="bd-raw bd-raw-col">${rawHtml}</ul>
+                </div>
+            </div>`;
+        }).join('')}</div>
+            <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.</p>`;
     }
 
     /* ---------- галочки в дереве слева ---------- */
@@ -205,8 +224,18 @@
         render();
     });
     host.addEventListener('click', (e) => {
+        // вкладка в колонке: переключаем без пересчёта (раскрытые ветки сохраняются)
         const tab = e.target.closest('[data-bd-view]');
-        if (tab) { view = tab.dataset.bdView; try { localStorage.setItem(KEY + '.view', view); } catch (err) { /* */ } render(); return; }
+        if (tab) {
+            const col = tab.closest('[data-bd-col]');
+            const p = col && picked[Number(col.dataset.bdCol)];
+            if (!p) return;
+            p.view = tab.dataset.bdView;
+            save();
+            col.dataset.view = p.view;
+            col.querySelectorAll('[data-bd-view]').forEach((b) => b.setAttribute('aria-selected', String(b === tab)));
+            return;
+        }
         if (e.target.closest('[data-bd-all]')) { picked.forEach((p) => { p.on = true; }); save(); render(); return; }
         const chip = e.target.closest('[data-bd-chip]');
         if (chip && !e.target.closest('[data-bd-del]')) {

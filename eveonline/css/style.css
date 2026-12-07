@@ -6654,3 +6654,13 @@ main { z-index: auto; }
 .bd-col-title { padding-bottom: 0.3rem; }
 .bd-col-title .bd-name { color: var(--accent); font-weight: 600; }
 .bd-raw.bd-raw-col { grid-template-columns: 1fr; padding: 0 0.2rem; }
+/* у каждой колонки свои вкладки «Сборка» / «Сырьё», прогоны справа */
+.bd-col-head { justify-content: flex-start; align-items: flex-end; gap: 0.15rem; padding: 0.1rem 0.2rem 0; margin: -0.35rem -0.4rem 0.4rem; border-bottom: 1px solid var(--eve-border); }
+.bd-col-head .bd-tab { padding: 0.3rem 0.65rem; font-size: 0.7rem; }
+.bd-col-head .bd-tab[aria-selected="true"] { background: var(--bg-panel); }
+.bd-col-head .bd-runs { margin-left: auto; padding-bottom: 0.3rem; padding-right: 0.3rem; }
+.bd-col[data-view="tree"] .bd-pane-raw,
+.bd-col[data-view="raw"] .bd-pane-tree { display: none; }
+/* сырьё по группам */
+.bd-raw-col .bd-group { padding: 0.45rem 0.2rem 0.15rem; font-family: var(--font-heading); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); border-bottom: 1px solid hsl(var(--border) / 0.5); margin-bottom: 0.1rem; }
+.bd-raw-col .bd-group:first-child { padding-top: 0.1rem; }
