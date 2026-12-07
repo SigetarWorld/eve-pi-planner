@@ -6844,3 +6844,9 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .bd-rep-sum .is-total { border-color: var(--accent); }
 .bd-rep-sum .is-total b { color: var(--accent); }
 .bd-rep-sum span { font-size: 0.76rem; color: var(--text-dim); }
+/* колонки сборки и этапов — по своему содержимому, без растяжения при добавлении этапов */
+.bd-cols { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.bd-col { flex: 0 0 auto; width: max-content; min-width: 420px; max-width: 100%; }
+.bd-col .bd-raw { grid-template-columns: 1fr; }
+/* строки «Сырья» подсвечиваются при наведении, как в сборке */
+.bd-raw li:not(.bd-group):hover { background: hsl(var(--foreground) / 0.04); }
