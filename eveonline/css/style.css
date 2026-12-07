@@ -6544,3 +6544,19 @@ main { z-index: auto; }
 .eve-appbar .home-box { position: absolute; left: 1.5rem; top: 0.75rem; }
 .eve-appbar nav.tabs { flex: 0 0 100%; justify-content: center; }
 @media (max-width: 900px) { .eve-appbar .home-box { position: static; flex: 0 0 100%; align-items: center; } }
+
+/* Корабль для планетарки у ника (js/pihauler.js): серый — по навыкам,
+   оранжевый — сидит на нём или он в ангаре там, где персонаж */
+.uv-head .pi-ship {
+    flex: 0 0 auto;
+    margin-right: auto;
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: var(--text-faint);
+    cursor: default;
+}
+.uv-head .pi-ship.is-near { color: var(--accent); text-shadow: 0 0 8px hsl(var(--primary) / 0.45); }
+.uv-head .ct-pilot-name:has(+ .pi-ship),
+#planets2-cards .uv-head .ct-pilot-name:has(+ .pi-ship) { margin-right: 0; flex: 0 1 auto; }
