@@ -6626,3 +6626,25 @@ main { z-index: auto; }
 .bd-raw .bd-qty { margin-left: auto; }
 .bd-dim { color: var(--text-faint); font-size: 0.8rem; }
 .bd-note { margin: 0.6rem 0 0; font-size: 0.72rem; }
+/* выбранные чертежи — плашками в строку; нажатие показывает/скрывает сборку */
+.bd-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.bd-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.35rem 0.2rem 0.3rem; border: 1px solid var(--eve-border); border-radius: var(--radius-sm); background: var(--bg-deep); color: var(--text-dim); cursor: pointer; max-width: 100%; }
+.bd-chip:hover { border-color: var(--border-lit); }
+.bd-chip.is-on { border-color: var(--accent); color: var(--text); box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.25); }
+.bd-chip:not(.is-on) img { opacity: 0.45; }
+.bd-chip .bd-pick-name { max-width: 14rem; }
+.bd-chip.is-on .bd-pick-name { color: var(--accent); }
+.bd-chip .bd-runs input { width: 3.4rem; min-width: 0; max-width: 3.4rem; height: 1.5rem; padding: 0 0.3rem; flex: none; }
+.bd-title > .bd-link:first-of-type { margin-left: auto; }
+/* вкладки «Сборка» / «Итого сырьё» */
+.bd-tabs { display: flex; align-items: center; gap: 0.2rem; margin: -0.1rem 0 0.6rem; border-bottom: 1px solid var(--eve-border); }
+.bd-tab { padding: 0.35rem 0.8rem; margin-bottom: -1px; background: none; border: 1px solid transparent; border-bottom: 0; color: var(--text-dim); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.bd-tab:hover { color: var(--text); }
+.bd-tab[aria-selected="true"] { color: var(--accent); background: var(--bg-deep); border-color: var(--eve-border); border-top: 2px solid var(--accent); }
+.bd-tabs-tools { margin-left: auto; display: inline-flex; gap: 0.6rem; }
+.bd-tabs-tools .bd-link { margin-left: 0; }
+/* сборки показанных чертежей — узкими колонками рядом */
+.bd-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0.6rem; align-items: start; }
+.bd-col { min-width: 0; padding: 0.35rem 0.4rem; background: var(--bg-deep); border: 1px solid var(--eve-border); border-radius: var(--radius-sm); }
+.bd-col .bd-row { flex-wrap: wrap; row-gap: 0; }
+.bd-col .bd-how { flex-basis: 100%; margin-left: 2.2rem; order: 5; }

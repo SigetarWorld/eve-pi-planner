@@ -107,6 +107,14 @@
         return acc;
     }
 
+    /* Вкладки справа: «Сборка» (дерево по каждому показанному чертежу,
+       карточки рядом — можно сравнивать 2 и больше) и «Итого сырьё»
+       (сумма по показанным чертежам). Выбранные чертежи — плашками в
+       строку: нажатие на плашку показывает/скрывает её сборку. */
+    let view = 'tree';
+    try { view = localStorage.getItem(KEY + '.view') === 'raw' ? 'raw' : 'tree'; } catch (e) { /* */ }
+    const shown = () => picked.filter((p) => p.on !== false);
+
     let seq = 0;
     async function render() {
         syncChecks();
@@ -114,33 +122,43 @@
             host.innerHTML = `<div class="bd-panel bd-empty">Отметьте галочкой чертежи в дереве слева — они появятся здесь, а ниже их сборка.</div>`;
             return;
         }
-        const list = picked.map((p, i) => `<div class="bd-pick">
-            <img src="${icon(p.id, true)}" alt="" width="28" height="28">
-            <span class="bd-pick-name">${esc(p.name)}</span>
-            <label class="bd-runs">прогонов <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>
+        const chips = picked.map((p, i) => `<div class="bd-chip${p.on === false ? '' : ' is-on'}" data-bd-chip="${i}" title="Показать / скрыть сборку">
+            <img src="${icon(p.id, true)}" alt="" width="24" height="24">
+            <span class="bd-pick-name">${esc(p.name.replace(/ Blueprint$| Reaction Formula$/, ''))}</span>
+            <label class="bd-runs" title="Прогонов">× <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>
             <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать">&times;</button>
         </div>`).join('');
         host.innerHTML = `<div class="bd-panel">
-                <h3 class="bd-title">Выбранные чертежи <span>${picked.length}</span>
+                <h3 class="bd-title">Выбранные чертежи <span>${shown().length} из ${picked.length}</span>
+                    <button type="button" class="bd-link" data-bd-all="1">показать все</button>
                     <button type="button" class="bd-link" data-bd-clear>очистить</button></h3>
-                <div class="bd-picks">${list}</div>
+                <div class="bd-chips">${chips}</div>
             </div>
-            <div class="bd-panel"><h3 class="bd-title">Сборка
-                    <button type="button" class="bd-link" data-bd-open="1">раскрыть всё</button>
-                    <button type="button" class="bd-link" data-bd-open="0">свернуть</button></h3>
+            <div class="bd-panel">
+                <div class="bd-tabs" role="tablist">
+                    <button type="button" role="tab" class="bd-tab" data-bd-view="tree" aria-selected="${view === 'tree'}">Сборка</button>
+                    <button type="button" role="tab" class="bd-tab" data-bd-view="raw" aria-selected="${view === 'raw'}">Итого сырьё</button>
+                    ${view === 'tree' ? `<span class="bd-tabs-tools">
+                        <button type="button" class="bd-link" data-bd-open="1">раскрыть всё</button>
+                        <button type="button" class="bd-link" data-bd-open="0">свернуть</button></span>` : ''}
+                </div>
                 <div class="bd-out"><p class="bd-dim">Считаю сборку…</p></div>
             </div>`;
-        const my = ++seq;
-        const roots = await Promise.all(picked.map(buildRoot));
-        if (my !== seq) return;                       // пока считали, выбор изменился
-        const raw = [...roots.reduce((acc, r) => leaves(r, acc), new Map()).values()]
-            .filter((x) => !roots.some((r) => r.id === x.id && !r.kids.length))
-            .sort((a, b) => b.qty - a.qty);
+        const list = shown();
         const out = host.querySelector('.bd-out');
-        out.innerHTML = `<ul class="bd-tree bd-root">${roots.map((r) => nodeHtml(r, 0)).join('')}</ul>
-            <h4 class="bd-sub">Итого сырьё <span>${raw.length}</span></h4>
-            <ul class="bd-raw">${raw.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span></li>`).join('')}</ul>
-            <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.</p>`;
+        if (!list.length) { out.innerHTML = '<p class="bd-dim">Нажмите на плашку чертежа выше, чтобы показать его сборку.</p>'; return; }
+        const my = ++seq;
+        const roots = await Promise.all(list.map(buildRoot));
+        if (my !== seq) return;                       // пока считали, выбор изменился
+        if (view === 'raw') {
+            const raw = [...roots.reduce((acc, r) => (r.kids.length ? leaves(r, acc) : acc), new Map()).values()].sort((a, b) => b.qty - a.qty);
+            out.innerHTML = `<p class="bd-dim">Сумма по ${list.length === 1 ? 'чертежу' : list.length + ' показанным чертежам'}: ${list.map((p) => esc(p.name.replace(/ Blueprint$| Reaction Formula$/, '')) + ' ×' + (p.runs || 1)).join(', ')}</p>
+                <ul class="bd-raw">${raw.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span></li>`).join('')}</ul>
+                <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.</p>`;
+        } else {
+            out.innerHTML = `<div class="bd-cols">${roots.map((r) => `<div class="bd-col"><ul class="bd-tree bd-root">${nodeHtml(r, 0)}</ul></div>`).join('')}</div>
+                <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.</p>`;
+        }
     }
 
     /* ---------- галочки в дереве слева ---------- */
@@ -165,7 +183,7 @@
     /* переключение чертежа (вызывает клик по строке дерева в app.js) */
     window.prodBuildToggle = function (id, name) {
         const i = picked.findIndex((p) => p.id === id);
-        if (i >= 0) picked.splice(i, 1); else picked.push({ id, name: name || `#${id}`, runs: 1 });
+        if (i >= 0) picked.splice(i, 1); else picked.push({ id, name: name || `#${id}`, runs: 1, on: true });
         save();
         render();
     };
@@ -180,6 +198,15 @@
         render();
     });
     host.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-bd-view]');
+        if (tab) { view = tab.dataset.bdView; try { localStorage.setItem(KEY + '.view', view); } catch (err) { /* */ } render(); return; }
+        if (e.target.closest('[data-bd-all]')) { picked.forEach((p) => { p.on = true; }); save(); render(); return; }
+        const chip = e.target.closest('[data-bd-chip]');
+        if (chip && !e.target.closest('[data-bd-del], .bd-runs')) {
+            const p = picked[Number(chip.dataset.bdChip)];
+            if (p) { p.on = p.on === false; save(); render(); }
+            return;
+        }
         const del = e.target.closest('[data-bd-del]');
         if (del) { picked.splice(Number(del.dataset.bdDel), 1); save(); render(); return; }
         if (e.target.closest('[data-bd-clear]')) { picked = []; save(); render(); return; }
