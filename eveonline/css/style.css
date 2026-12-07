@@ -6704,3 +6704,28 @@ main { z-index: auto; }
 .bd-who.part img { border-color: hsl(var(--attention) / 0.8); }
 .bd-raw-col li .bd-who { margin-left: 0.4rem; }
 .bd-col .bd-row { flex-wrap: nowrap; }
+
+/* кнопка «Чертежи» рядом с поиском и окно со всеми чертежами персонажей */
+.prod-tree-head { display: flex; gap: 0.4rem; align-items: center; }
+.prod-tree-head .prod-tree-input { flex: 1 1 auto; min-width: 0; width: auto; }
+.prod-bps-btn { flex: 0 0 auto; padding: 0.3rem 0.6rem; font-size: 0.78rem; }
+.bd-chip-tools { display: inline-flex; gap: 0.6rem; margin-left: auto; align-self: center; }
+p.bd-have-note { margin: 0 0 0.4rem; font-size: 0.78rem; font-style: italic; color: var(--text-dim); }
+.ct-modal-box.bd-bps-box { width: min(1000px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); display: flex; flex-direction: column; }
+.bd-bps-tools { display: flex; gap: 0.5rem; margin: 0.3rem 0 0.6rem; }
+.bd-bps-tools .ct-input { flex: 1 1 auto; }
+.bd-bps-body { overflow: auto; min-height: 120px; }
+.bd-bps-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.5rem 0.6rem; margin-bottom: 0.6rem; border: 1px solid var(--eve-border); font-size: 0.85rem; }
+.bd-bps-err { color: hsl(var(--attention)); }
+.bd-bps-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.bd-bps-table th { position: sticky; top: 0; z-index: 1; background: var(--bg-panel); text-align: left; padding: 0.35rem 0.45rem; font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--eve-border); }
+.bd-bps-table td { padding: 0.22rem 0.45rem; border-bottom: 1px solid hsl(var(--foreground) / 0.06); vertical-align: middle; }
+.bd-bps-table tr:hover td { background: hsl(var(--foreground) / 0.04); }
+.bd-bps-table tr.is-picked td { background: hsl(var(--foreground) / 0.06); }
+.bd-bps-table td img { display: block; }
+.bd-bps-char { white-space: nowrap; }
+.bd-bps-char img { display: inline-block !important; vertical-align: middle; margin-right: 0.35rem; border: 1px solid var(--eve-border); }
+.bd-bps-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bd-bps-bar { display: inline-block; width: 34px; height: 4px; margin-right: 0.4rem; vertical-align: middle; background: linear-gradient(90deg, var(--cyan) calc(var(--p) * 100%), hsl(var(--foreground) / 0.12) 0); }
+.bd-bps-orig { color: var(--accent); }
+.bd-bps-copy { color: var(--cyan); white-space: nowrap; }

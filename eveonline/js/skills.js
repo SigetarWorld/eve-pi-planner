@@ -19,7 +19,7 @@
     if (!root) return;
 
     // вместе с навыками — где персонаж и на чём сидит: для метки [Deluge]/[Epithal] у ника (pihauler.js)
-    const SKILL_SCOPES = 'esi-skills.read_skillqueue.v1 esi-skills.read_skills.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1';
+    const SKILL_SCOPES = 'esi-characters.read_blueprints.v1 esi-skills.read_skillqueue.v1 esi-skills.read_skills.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1';
     const HIDDEN_KEY = 'evepi.skillsHidden';
     const NAMES_KEY = 'evepi.skillNames';
     const ESI = 'https://esi.evetech.net/latest';

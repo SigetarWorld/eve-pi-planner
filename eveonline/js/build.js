@@ -173,7 +173,7 @@
             <span class="bd-pick-name">${esc(c.characterName || 'Персонаж')}</span>${far ? '<span class="bd-away">только чертежи</span>' : ''}</span>`;
         }).join('');
         return `<div class="bd-panel">
-            <h3 class="bd-title">Персонажи <span>${list.length}</span>${haveNote ? `<em class="bd-have-note">${esc(haveNote)}</em>` : ''}</h3>
+            ${haveNote ? `<p class="bd-have-note">${esc(haveNote)}</p>` : ''}
             <div class="bd-chips">${chips || '<span class="bd-dim">Отметьте персонажей в списке «Персонажи» вверху вкладки.</span>'}</div>
         </div>`;
     }
@@ -450,10 +450,9 @@
             <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать">&times;</button>
         </div>`).join('');
         host.innerHTML = charsRow() + `<div class="bd-panel">
-                <h3 class="bd-title">Выбранные чертежи <span>${shown().length} из ${picked.length}</span>
-                    <button type="button" class="bd-link" data-bd-all="1">показать все</button>
-                    <button type="button" class="bd-link" data-bd-clear>очистить</button></h3>
-                <div class="bd-chips">${chips}</div>
+                <div class="bd-chips">${chips || '<span class="bd-dim">Отметьте чертёж в списке слева или выберите в «Чертежи».</span>'}
+                    ${picked.length ? `<span class="bd-chip-tools"><button type="button" class="bd-link" data-bd-all="1">показать все</button>
+                    <button type="button" class="bd-link" data-bd-clear>очистить</button></span>` : ''}</div>
             </div>
             <div class="bd-panel">
                 <h3 class="bd-title">Сборка
@@ -562,6 +561,115 @@
             d.open = op.dataset.bdOpen === '1' || (op.dataset.bdOpen === 'main' && !!d.parentElement.parentElement.classList.contains('bd-root'));
         });
     });
+
+    /* ---------- окно «Чертежи»: все чертежи отмеченных персонажей ----------
+       ESI /characters/{id}/blueprints/ (право esi-characters.read_blueprints.v1):
+       оригинал/копия, прогоны копии, ME/TE, количество. «+» — в выбранные. */
+    const BP_SCOPE = 'esi-characters.read_blueprints.v1';
+    const GRANT_SCOPES = BP_SCOPE + ' esi-skills.read_skillqueue.v1 esi-skills.read_skills.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1';
+    const bpBtn = document.getElementById('prod-bps-btn');
+    const bpMod = document.getElementById('prod-bps-modal');
+    const bpBody = document.getElementById('prod-bps-body');
+    const bpFind = document.getElementById('prod-bps-search');
+    const bpCache = new Map();          // персонаж → { at, list | error }
+    let bpRows = [];
+    let bpNote = '';
+    const hasBpScope = (c) => {
+        const sc = c && c.scopes;
+        if (!Array.isArray(sc) && typeof sc !== 'string') return true;
+        return (Array.isArray(sc) ? sc : sc.split(/\s+/)).includes(BP_SCOPE);
+    };
+    async function charBlueprints(c, force) {
+        const id = Number(c.characterId);
+        const old = bpCache.get(id);
+        if (!force && old && Date.now() - old.at < 10 * 60000) return old;
+        let rec;
+        if (!hasBpScope(c)) rec = { at: Date.now(), error: 'scope' };
+        else {
+            try {
+                const list = [];
+                for (let page = 1; page <= 20; page++) {
+                    // eslint-disable-next-line no-await-in-loop
+                    const part = await eveFetchJson(`${ESI}/characters/${id}/blueprints/?datasource=tranquility&page=${page}`, {}, id);
+                    list.push(...part);
+                    if (part.length < 1000) break;
+                }
+                rec = { at: Date.now(), list };
+            } catch (e) {
+                rec = { at: Date.now(), error: /403|scope|forbidden/i.test(String(e && e.message)) ? 'scope' : String(e && e.message || e) };
+            }
+        }
+        bpCache.set(id, rec);
+        return rec;
+    }
+    async function loadBlueprints(force) {
+        const chars = prodChars();
+        if (!chars.length) { bpBody.innerHTML = '<p class="bd-dim">Отметьте персонажей в списке «Персонажи».</p>'; return; }
+        bpBody.innerHTML = '<p class="bd-dim">Загружаю чертежи…</p>';
+        const recs = await Promise.all(chars.map((c) => charBlueprints(c, force)));
+        const noScope = chars.filter((c, k) => recs[k].error === 'scope');
+        const errs = chars.map((c, k) => (recs[k].error && recs[k].error !== 'scope' ? `${c.characterName}: ${recs[k].error}` : '')).filter(Boolean);
+        // одинаковые чертежи персонажа (тип, ME, TE, оригинал/копия, прогоны) — одной строкой
+        const map = new Map();
+        chars.forEach((c, k) => (recs[k].list || []).forEach((b) => {
+            const copy = b.quantity === -2;
+            const key = [c.characterId, b.type_id, b.material_efficiency, b.time_efficiency, copy, copy ? b.runs : 0].join('|');
+            const r = map.get(key);
+            if (r) r.count += b.quantity > 0 ? b.quantity : 1;
+            else map.set(key, { charId: Number(c.characterId), char: c.characterName, typeId: b.type_id, me: b.material_efficiency, te: b.time_efficiency, copy, runs: b.runs, count: b.quantity > 0 ? b.quantity : 1 });
+        }));
+        bpRows = [...map.values()];
+        const ids = [...new Set(bpRows.map((r) => r.typeId))];
+        for (let i = 0; i < ids.length; i += 10) {
+            // eslint-disable-next-line no-await-in-loop
+            await Promise.all(ids.slice(i, i + 10).map(typeOf));
+        }
+        const names = new Map(await Promise.all(ids.map(async (id) => [id, nameOf(await typeOf(id), id)])));
+        bpRows.forEach((r) => { r.name = names.get(r.typeId); });
+        bpRows.sort((a, b) => a.name.localeCompare(b.name, 'ru') || a.char.localeCompare(b.char, 'ru') || b.me - a.me);
+        bpNote = (noScope.length ? `<div class="bd-bps-note">Нет доступа к чертежам: ${noScope.map((c) => esc(c.characterName)).join(', ')}
+            <button type="button" class="btn card-add" data-bps-grant>Дать доступ к чертежам</button>
+            <span class="bd-dim">Откроется вход EVE — выберите там этого персонажа.</span></div>` : '')
+            + (errs.length ? `<div class="bd-bps-note bd-bps-err">Ошибка: ${esc(errs.join('; '))}</div>` : '');
+        drawBlueprints();
+    }
+    function drawBlueprints() {
+        const q = (bpFind.value || '').trim().toLowerCase();
+        const rows = q ? bpRows.filter((r) => r.name.toLowerCase().includes(q) || r.char.toLowerCase().includes(q)) : bpRows;
+        const pct = (v, max) => `<span class="bd-bps-bar" style="--p:${Math.max(0, Math.min(1, v / max))}"></span>${v}`;
+        bpBody.innerHTML = bpNote + (rows.length ? `<table class="bd-bps-table">
+            <thead><tr><th></th><th>Чертёж</th><th>Персонаж</th><th>Тип</th><th>ME</th><th>TE</th><th>Шт.</th><th></th></tr></thead>
+            <tbody>${rows.map((r) => `<tr${isPicked(r.typeId) ? ' class="is-picked"' : ''}>
+                <td><img src="${icon(r.typeId, !r.copy)}" alt="" width="24" height="24" loading="lazy"></td>
+                <td class="bd-bps-name">${esc(r.name)}</td>
+                <td class="bd-bps-char"><img src="https://images.evetech.net/characters/${r.charId}/portrait?size=32" alt="" width="18" height="18">${esc(r.char)}</td>
+                <td>${r.copy ? `<span class="bd-bps-copy">копия · ${num(r.runs)} прог.</span>` : '<span class="bd-bps-orig">оригинал</span>'}</td>
+                <td class="bd-bps-num">${pct(r.me, 10)}</td>
+                <td class="bd-bps-num">${pct(r.te, 20)}</td>
+                <td class="bd-bps-num">${num(r.count)}</td>
+                <td><button type="button" class="bd-link" data-bps-add="${r.typeId}" data-name="${esc(r.name)}">${isPicked(r.typeId) ? 'убрать' : 'в сборку'}</button></td>
+            </tr>`).join('')}</tbody></table>`
+            : `<p class="bd-dim">${bpRows.length ? 'Ничего не найдено' : 'Чертежей нет'}</p>`);
+    }
+    if (bpBtn && bpMod) {
+        document.body.appendChild(bpMod);
+        const close = () => { bpMod.hidden = true; bpBtn.focus(); };
+        bpBtn.addEventListener('click', () => { bpMod.hidden = false; bpFind.focus(); loadBlueprints(false); });
+        bpMod.querySelector('.ct-modal-close').addEventListener('click', close);
+        bpMod.addEventListener('click', (e) => { if (e.target === bpMod) close(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bpMod.hidden) close(); });
+        bpFind.addEventListener('input', drawBlueprints);
+        bpMod.querySelector('[data-bps-refresh]').addEventListener('click', () => loadBlueprints(true));
+        bpBody.addEventListener('click', (e) => {
+            if (e.target.closest('[data-bps-grant]') && typeof eveLogin === 'function') {
+                try { sessionStorage.setItem('evepi.returnTab', 'production'); } catch (err) { /* */ }
+                eveLogin(GRANT_SCOPES);
+                return;
+            }
+            const add = e.target.closest('[data-bps-add]');
+            if (add) { window.prodBuildToggle(Number(add.dataset.bpsAdd), add.dataset.name); drawBlueprints(); }
+        });
+    }
 
     render();
     // склады — при первом открытии вкладки «Производство»
