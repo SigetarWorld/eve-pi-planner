@@ -251,10 +251,10 @@
     }
 
     const assetCache = new Map();    // charId → { at, items }
-    async function charAssets(c) {
+    async function charAssets(c, force) {
         const id = Number(c.characterId);
         const old = assetCache.get(id);
-        if (old && Date.now() - old.at < 10 * 60000) return old.items;
+        if (!force && old && Date.now() - old.at < 10 * 60000) return old.items;
         const items = [];
         for (let page = 1; page <= 50; page++) {
             // eslint-disable-next-line no-await-in-loop
@@ -267,7 +267,7 @@
     }
 
     let haveSeq = 0;
-    async function loadHave() {
+    async function loadHave(force) {
         const my = ++haveSeq;
         if (!place.regionId) { have = null; haveNote = 'Выберите место сборки — регион, где искать компоненты на складах.'; return; }
         const chars = prodChars();
@@ -277,7 +277,7 @@
         const fails = [];
         await Promise.all(chars.map(async (c) => {
             let items;
-            try { items = await charAssets(c); } catch (e) { fails.push(c.characterName); return; }
+            try { items = await charAssets(c, force); } catch (e) { fails.push(c.characterName); return; }
             const byId = new Map(items.map((it) => [it.item_id, it]));
             // корень предмета: поднимаемся по контейнерам/кораблям
             const top = (it) => { let x = it; for (let k = 0; k < 10 && x.location_type === 'item' && byId.has(x.location_id); k++) x = byId.get(x.location_id); return x; };
@@ -362,8 +362,11 @@
         fillSystems();
         fillStations();
     }
-    async function refreshHave() {
-        await loadHave();
+    async function refreshHave(force) {
+        if (force && typeof eveForceFresh === 'function') eveForceFresh();   // мимо кэша браузера
+        const loading = loadHave(force);
+        render();                          // сразу показать (с пометкой «ищу на складах…»), метки — после проверки
+        await loading;
         if (place.systemId && stationSel) fillStations();     // структуры со складами — в список заводов
         render();
     }
@@ -445,9 +448,12 @@
     /* переключение чертежа (вызывает клик по строке дерева в app.js) */
     window.prodBuildToggle = function (id, name) {
         const i = picked.findIndex((p) => p.id === id);
+        const added = i < 0;
         if (i >= 0) picked.splice(i, 1); else picked.push({ id, name: name || `#${id}`, runs: 1, on: true });
         save();
-        render();
+        // добавили чертёж — заново проверяем склады персонажей (свежие данные, без 10‑минутного кэша)
+        if (added && place.regionId && prodChars().length) refreshHave(true);
+        else render();
     };
 
     host.addEventListener('change', (e) => {
