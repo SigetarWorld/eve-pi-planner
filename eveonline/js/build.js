@@ -90,8 +90,22 @@
 
     /* ---------- вывод ---------- */
     const ACT = { manufacturing: 'производство', reaction: 'реакция' };
+    /* две пометки слева от ингредиента (когда склады проверены):
+       ✓ — в наличии нужное количество на все прогоны;
+       ⚒ — на его изготовление есть все прямые материалы (хоть одного не хватает — пусто);
+       у сырья (не делается по чертежу) второй пометки нет. */
+    function marksHtml(n) {
+        if (!have) return '';
+        const inStock = haveOf(n.id) >= n.qty;
+        const craftable = n.kids.length ? n.kids.every((k) => haveOf(k.id) >= k.qty) : null;
+        return `<span class="bd-mark bd-mark-stock${inStock ? ' on' : ''}" data-tip="${inStock ? 'В наличии нужное количество' : 'В наличии не хватает'}">✓</span>`
+            + (craftable === null
+                ? '<span class="bd-mark bd-mark-na" data-tip="Сырьё — не изготавливается">·</span>'
+                : `<span class="bd-mark bd-mark-craft${craftable ? ' on' : ''}" data-tip="${craftable ? 'Все материалы для изготовления есть' : 'Для изготовления хватает не всех материалов'}">⚒</span>`);
+    }
     function nodeHtml(n, depth) {
         const row = `<span class="bd-row">
+            ${depth > 0 ? marksHtml(n) : ''}
             <img src="${icon(n.id)}" alt="" width="24" height="24" loading="lazy">
             <span class="bd-name">${esc(n.name)}</span>
             <span class="bd-qty">× ${num(n.qty)}</span>
