@@ -5,7 +5,7 @@
     <title>EVE Planner</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style/app.css?v=2">
-    <link rel="stylesheet" href="css/style.css?v=316">
+    <link rel="stylesheet" href="css/style.css?v=317">
 </head>
 <body>
     <script src="/style/layout.js?v=1"></script>
@@ -212,7 +212,8 @@
                 <div class="bd-place" id="bd-place">
                     <span class="bd-place-label">Место сборки</span>
                     <select id="bd-region" class="ct-input bd-place-select" aria-label="Регион сборки"></select>
-                    <select id="bd-station" class="ct-input bd-place-select bd-place-station" aria-label="Станция сборки" disabled></select>
+                    <select id="bd-system" class="ct-input bd-place-select" aria-label="Система сборки" disabled></select>
+                    <select id="bd-station" class="ct-input bd-place-select bd-place-station" aria-label="Завод сборки" disabled></select>
                 </div>
                 <!-- выбор персонажей — как на «Прокачке»: стоит галочка — задания персонажа показываются -->
                 <div class="eve-chars-wrap">
@@ -280,7 +281,7 @@
     <script src="js/planets2.js?v=29"></script>
     <script src="js/skills.js?v=3"></script>
     <script src="js/pihauler.js?v=1"></script>
-    <script src="js/build.js?v=6"></script>
+    <script src="js/build.js?v=7"></script>
     <script>
         /* С диска (file://) ссылки вида /... не работают — подставляем data-local */
         if (location.protocol === "file:") {

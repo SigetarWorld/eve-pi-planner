@@ -155,7 +155,7 @@
     document.addEventListener('evepi:prodchars', () => refreshHave());
 
     /* ---------- Место сборки и поиск компонентов на складах ----------
-       Регион и станция сборки — в панели вкладки (#bd-region, #bd-station).
+       Регион, система и завод сборки — в панели вкладки (#bd-region, #bd-system, #bd-station).
        Склады отмеченных персонажей (ESI assets, всё: станции, структуры,
        контейнеры, корабли) смотрим только в выбранном регионе: у каждого
        предмета поднимаемся по контейнерам до станции/структуры/системы,
@@ -184,21 +184,15 @@
         return id || 0;
     }
 
-    /* станции NPC региона: регион → созвездия → системы → станции (+имена) */
-    async function regionStations(regionId) {
-        const key = 'evepi.regionStations.' + regionId;
+    /* системы региона: регион → созвездия → системы (+имена), кэш 30 дней */
+    async function regionSystems(regionId) {
+        const key = 'evepi.regionSystems.' + regionId;
         const cached = lsGet(key);
         if (cached && Date.now() - cached.at < 30 * 864e5) return cached.list;
         const reg = await esiGet(`/universe/regions/${regionId}/`);
         if (!reg) return [];
         const cons = await Promise.all((reg.constellations || []).map((c) => esiGet(`/universe/constellations/${c}/`)));
-        const sysIds = cons.filter(Boolean).flatMap((c) => c.systems || []);
-        const ids = [];
-        for (let i = 0; i < sysIds.length; i += 40) {
-            // eslint-disable-next-line no-await-in-loop
-            const ss = await Promise.all(sysIds.slice(i, i + 40).map((id) => esiGet(`/universe/systems/${id}/`)));
-            ss.filter(Boolean).forEach((x) => (x.stations || []).forEach((st) => ids.push(st)));
-        }
+        const ids = cons.filter(Boolean).flatMap((c) => c.systems || []);
         const list = [];
         for (let i = 0; i < ids.length; i += 900) {
             // eslint-disable-next-line no-await-in-loop
@@ -208,6 +202,25 @@
         list.sort((a, b) => a.name.localeCompare(b.name));
         lsSet(key, { at: Date.now(), list });
         return list;
+    }
+
+    /* заводы системы: станции NPC с производством (услуга factory) + структуры,
+       где у отмеченных персонажей лежат вещи (их знаем по складам) */
+    const knownStructures = new Map();    // id → { name, system }
+    async function systemFactories(systemId) {
+        const key = 'evepi.sysFactories.' + systemId;
+        let npc = null;
+        const cached = lsGet(key);
+        if (cached && Date.now() - cached.at < 30 * 864e5) npc = cached.list;
+        if (!npc) {
+            const sys = await esiGet(`/universe/systems/${systemId}/`);
+            const sts = await Promise.all(((sys && sys.stations) || []).map((id) => esiGet(`/universe/stations/${id}/`)));
+            npc = sts.filter(Boolean).map((st) => ({ id: st.station_id, name: st.name, factory: (st.services || []).includes('factory') }));
+            npc.sort((a, b) => a.name.localeCompare(b.name));
+            lsSet(key, { at: Date.now(), list: npc });
+        }
+        const own = [...knownStructures.entries()].filter(([, v]) => v.system === systemId).map(([id, v]) => ({ id, name: v.name, factory: true, structure: true }));
+        return own.concat(npc);
     }
 
     /* регион системы (кэш) */
@@ -227,7 +240,11 @@
         if (type === 'solar_system') sys = locId;
         else if (locId >= 60000000 && locId < 64000000) { const st = await esiGet(`/universe/stations/${locId}/`); sys = st ? st.system_id : 0; }
         else if (locId > 1e12) {
-            try { const st = await eveFetchJson(`${ESI}/universe/structures/${locId}/?datasource=tranquility`, {}, charId); sys = st.solar_system_id; } catch (e) { sys = 0; }
+            try {
+                const st = await eveFetchJson(`${ESI}/universe/structures/${locId}/?datasource=tranquility`, {}, charId);
+                sys = st.solar_system_id;
+                knownStructures.set(locId, { name: st.name, system: sys });
+            } catch (e) { sys = 0; }
         }
         locSystem.set(locId, sys);
         return sys;
@@ -302,28 +319,52 @@
         const names = (typeof JUMP_REGIONS !== 'undefined' ? JUMP_REGIONS : []).filter((n) => !/^(A821-A|J7HZ-F|Pochven|UUA-F4)$/.test(n));
         regionSel.innerHTML = '<option value="">— регион —</option>' + names.map((n) => `<option${n === place.regionName ? ' selected' : ''}>${esc(n)}</option>`).join('');
     }
-    async function fillStations() {
-        if (!place.regionId) { stationSel.innerHTML = '<option value="">— станция —</option>'; stationSel.disabled = true; return; }
-        stationSel.disabled = true;
-        stationSel.innerHTML = '<option value="">загрузка станций…</option>';
-        const list = await regionStations(place.regionId);
-        stationSel.innerHTML = '<option value="">— любая станция региона —</option>' + list.map((st) => `<option value="${st.id}"${st.id === place.stationId ? ' selected' : ''}>${esc(st.name)}</option>`).join('');
-        stationSel.disabled = false;
+    const systemSel = document.getElementById('bd-system');
+    async function fillSystems() {
+        if (!place.regionId) { systemSel.innerHTML = '<option value="">— система —</option>'; systemSel.disabled = true; return; }
+        systemSel.disabled = true;
+        systemSel.innerHTML = '<option value="">загрузка систем…</option>';
+        const list = await regionSystems(place.regionId);
+        systemSel.innerHTML = '<option value="">— система —</option>' + list.map((x) => `<option value="${x.id}"${x.id === place.systemId ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
+        systemSel.disabled = false;
     }
-    if (regionSel && stationSel) {
+    async function fillStations() {
+        if (!place.systemId) { stationSel.innerHTML = '<option value="">— завод —</option>'; stationSel.disabled = true; return; }
+        stationSel.disabled = true;
+        stationSel.innerHTML = '<option value="">загрузка заводов…</option>';
+        const list = await systemFactories(place.systemId);
+        const fac = list.filter((x) => x.factory);
+        const other = list.filter((x) => !x.factory);
+        const opt = (x) => `<option value="${x.id}"${x.id === place.stationId ? ' selected' : ''}>${x.structure ? '◆ ' : ''}${esc(x.name)}</option>`;
+        stationSel.innerHTML = (list.length ? '<option value="">— завод —</option>' : '<option value="">в системе нет станций</option>')
+            + (fac.length ? `<optgroup label="С производством">${fac.map(opt).join('')}</optgroup>` : '')
+            + (other.length ? `<optgroup label="Без производства">${other.map(opt).join('')}</optgroup>` : '');
+        stationSel.disabled = !list.length;
+    }
+    if (regionSel && stationSel && systemSel) {
         fillRegions();
         regionSel.addEventListener('change', async () => {
             place = { regionName: regionSel.value };
             place.regionId = regionSel.value ? await regionIdByName(regionSel.value) : 0;
             savePlace();
+            fillSystems();
             fillStations();
             refreshHave();
         });
+        systemSel.addEventListener('change', () => {
+            place.systemId = Number(systemSel.value) || 0;
+            place.systemName = systemSel.value ? systemSel.selectedOptions[0].textContent : '';
+            place.stationId = 0;
+            savePlace();
+            fillStations();
+        });
         stationSel.addEventListener('change', () => { place.stationId = Number(stationSel.value) || 0; savePlace(); });
+        fillSystems();
         fillStations();
     }
     async function refreshHave() {
         await loadHave();
+        if (place.systemId && stationSel) fillStations();     // структуры со складами — в список заводов
         render();
     }
 

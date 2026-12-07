@@ -6672,8 +6672,8 @@ main { z-index: auto; }
 /* место сборки в панели «Производства»: регион + станция */
 .bd-place { display: flex; align-items: center; gap: 0.5rem; flex-wrap: nowrap; flex: 0 1 auto; min-width: 0; }
 .bd-place-label { font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
-.bd-place-select { height: 2rem; width: 12rem; min-width: 0; flex: 0 1 auto; }
-.bd-place-station { width: 22rem; }
+.bd-place-select { height: 2rem; width: 11rem; min-width: 0; flex: 0 1 auto; }
+.bd-place-station { width: 20rem; }
 /* «есть на складах» у компонентов и сырья */
 .bd-have { font-size: 0.72rem; white-space: nowrap; padding: 0 0.35rem; border: 1px solid transparent; border-radius: var(--radius-sm); }
 .bd-have-ok { color: var(--green); border-color: hsl(var(--success) / 0.4); background: hsl(var(--success) / 0.08); }
