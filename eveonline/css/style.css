@@ -6547,16 +6547,22 @@ main { z-index: auto; }
 
 /* Корабль для планетарки у ника (js/pihauler.js): серый — по навыкам,
    оранжевый — сидит на нём или он в ангаре там, где персонаж */
+/* тем же шрифтом и размером, что имя, и на одной линии с ним */
 .uv-head .pi-ship {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     margin-right: auto;
-    font-family: var(--font-heading);
-    font-size: 0.68rem;
-    letter-spacing: 0.04em;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: inherit;
     white-space: nowrap;
-    color: var(--text-faint);
+    color: var(--text-dim);
     cursor: default;
 }
-.uv-head .pi-ship.is-near { color: var(--accent); text-shadow: 0 0 8px hsl(var(--primary) / 0.45); }
+#planets2-cards .uv-head .pi-ship { font-size: 12px; }
+.uv-head .pi-ship.is-near { color: var(--accent); }
+/* имя не сжимается из‑за метки — сжимается (с многоточием) сама метка */
 .uv-head .ct-pilot-name:has(+ .pi-ship),
-#planets2-cards .uv-head .ct-pilot-name:has(+ .pi-ship) { margin-right: 0; flex: 0 1 auto; }
+#planets2-cards .uv-head .ct-pilot-name:has(+ .pi-ship) { margin-right: 0; flex: 0 0 auto; }
