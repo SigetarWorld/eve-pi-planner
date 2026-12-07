@@ -6621,7 +6621,7 @@ main { z-index: auto; }
 .bd-how { margin-left: auto; color: var(--text-faint); font-size: 0.72rem; white-space: nowrap; }
 .bd-sub { display: flex; gap: 0.5rem; margin: 1rem 0 0.4rem; padding-top: 0.6rem; border-top: 1px solid var(--eve-border); font-size: 0.78rem; font-family: var(--font-heading); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
 .bd-sub span { color: var(--accent); }
-.bd-raw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.1rem 1rem; }
+.bd-raw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0.1rem 1rem; }
 .bd-raw li { display: flex; align-items: center; gap: 0.45rem; padding: 0.15rem 0.2rem; font-size: 0.82rem; }
 .bd-raw .bd-qty { margin-left: auto; }
 .bd-dim { color: var(--text-faint); font-size: 0.8rem; }
@@ -6817,3 +6817,30 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .bd-finish { width: 22px; height: 22px; font-size: 14px; color: var(--accent); border-color: var(--accent); }
 .bd-finish:hover { color: var(--bg-deep); background: var(--accent); }
 .bd-in-stages { font-size: 0.74rem; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* стоимость сырья, «куплено», отчёт */
+.bd-raw li .bd-mark-buy { order: -1; }
+.bd-mark-buy { font-size: 12px; }
+.bd-mark-buy.on { color: var(--bg-deep); background: var(--cyan); border-color: var(--cyan); }
+.bd-mark-buy.part { color: var(--cyan); border-color: var(--cyan); }
+.bd-cost { min-width: 4.2rem; text-align: right; font-size: 0.76rem; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bd-cost-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid var(--eve-border); font-size: 0.82rem; color: var(--text-dim); }
+.bd-cost-total b { color: var(--accent); font-weight: 600; }
+.bd-cost-total small { margin-left: auto; font-size: 0.7rem; color: var(--text-faint); }
+.bd-report-btn { margin-left: 0.6rem; padding: 0.2rem 0.7rem; font-size: 0.74rem; }
+.ct-modal-box.bd-dlg-box { width: min(1000px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; }
+.bd-dlg-h { margin: 1rem 0 0.4rem; font-family: var(--font-heading); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
+.bd-buy-need { margin: 0 0 0.6rem; font-size: 0.84rem; color: var(--text-dim); }
+.bd-buy-need b { color: var(--cyan); }
+.bd-manual { display: flex; flex-direction: column; gap: 0.3rem; }
+.bd-manual-row { display: flex; gap: 0.8rem; align-items: center; font-size: 0.84rem; }
+.bd-manual-add { display: flex; gap: 0.4rem; align-items: center; }
+.bd-manual-add .ct-input { width: 9rem; }
+.bd-dlg-foot { display: flex; align-items: center; gap: 0.8rem; justify-content: flex-end; margin-top: 0.8rem; }
+.bd-rep-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem; }
+.bd-rep-sum > div { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.45rem 0.6rem; border: 1px solid var(--eve-border); background: var(--bg-deep); }
+.bd-rep-sum small { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+.bd-rep-sum b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.bd-rep-sum .is-total { border-color: var(--accent); }
+.bd-rep-sum .is-total b { color: var(--accent); }
+.bd-rep-sum span { font-size: 0.76rem; color: var(--text-dim); }

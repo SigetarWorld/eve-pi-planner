@@ -574,7 +574,8 @@
                     <button type="button" class="bd-link" data-bd-open="1">раскрыть всё</button>
                     <button type="button" class="bd-link" data-bd-open="main" title="Свернуть всё, кроме главных ингредиентов сборки">только ингредиенты</button>
                     <button type="button" class="bd-link" data-bd-open="0">свернуть</button>
-                    <button type="button" class="bd-link" data-bd-clear>очистить всё</button></div>
+                    <button type="button" class="bd-link" data-bd-clear>очистить всё</button>
+                    <button type="button" class="btn card-add bd-report-btn" data-bd-report="${picked.indexOf(cur)}">Отчёт</button></div>
                 <div class="bd-out"><p class="bd-dim">Считаю сборку…</p></div>
             </div>`;
         const my = ++seq;
@@ -604,6 +605,9 @@
         const roots = await Promise.all(act.map((q) => (q.stage ? buildRoot(q) : mainRoots[mains.indexOf(q)])));
         const groups = await Promise.all(roots.map((r, k) => rawGroups(r, act[k])));
         if (my !== seq) return;                       // пока считали, выбор изменился
+        await loadPrices(groups.flatMap((g) => g.flatMap((x) => x.items.map((y) => y.id))));
+        if (my !== seq) return;
+        if (!cur.created) { cur.created = Date.now() - 7 * 864e5; save(); }
         allocate(act.map((q, k) => ({ col: picked.indexOf(q), root: roots[k], done: new Set(q.done || []), skip: splitSet(q) })));
 
         /* колонка сборки: вверху этапы, затем свои вкладки «Сборка» / «Сырьё» и прогоны */
@@ -612,9 +616,14 @@
             const p = act[k];
             const i = picked.indexOf(p);
             const v = p.view === 'raw' ? 'raw' : 'tree';
+            let colCost = 0; let colCostAll = 0;
             const rawHtml = groups[k].map((g) => `<li class="bd-group"><span>${esc(g.name)}</span></li>`
-                + g.items.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${x.qty ? num(x.qty) : '—'}</span>${x.inStages ? `<span class="bd-in-stages" data-tip="Ещё нужно в вынесенных этапах
-Всего на сборку: ${num(x.qty + x.inStages)}">+${num(x.inStages)}</span>` : ''}${haveHtml(x.id, x.qty + (x.inStages || 0))}</li>`).join('')).join('');
+                + g.items.map((x) => {
+                    const pr = priceOf(x.id);
+                    colCost += (pr || 0) * x.qty; colCostAll += (pr || 0) * (x.qty + (x.inStages || 0));
+                    return `<li>${buyMark(main, x.id, x.name, x.qty + (x.inStages || 0))}<img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${x.qty ? num(x.qty) : '—'}</span>${x.inStages ? `<span class="bd-in-stages" data-tip="Ещё нужно в вынесенных этапах
+Всего на сборку: ${num(x.qty + x.inStages)}">+${num(x.inStages)}</span>` : ''}${haveHtml(x.id, x.qty + (x.inStages || 0))}<span class="bd-cost" data-tip="${pr ? `Jita, мин. продажа\n${isk(pr)} ISK × ${num(x.qty)}` : 'Цены нет'}">${pr && x.qty ? iskShort(pr * x.qty) : ''}</span></li>`;
+                }).join('')).join('');
             return `<div class="bd-col" data-bd-col="${i}" data-view="${v}">
                 <div class="bd-col-head">
                     <button type="button" class="bd-tab" data-bd-view="tree" aria-selected="${v === 'tree'}">Сборка</button>
@@ -630,6 +639,7 @@
                 <div class="bd-pane bd-pane-raw">
                     <div class="bd-row bd-col-title"><img src="${icon(r.id)}" alt="" width="24" height="24"><span class="bd-name">${esc(r.name)}</span><span class="bd-qty">× ${num(r.qty)}</span></div>
                     <ul class="bd-raw bd-raw-col">${rawHtml}</ul>
+                    <div class="bd-cost-total">Оценка сырья: <b>${iskShort(colCost)} ISK</b>${colCostAll > colCost ? ` <span data-tip="Вместе с вынесенными этапами">· со всеми этапами ${iskShort(colCostAll)} ISK</span>` : ''}<small>Jita, мин. цена продажи</small></div>
                 </div>
             </div>`;
         }).join('')}</div>
@@ -659,7 +669,7 @@
     window.prodBuildToggle = function (id, name) {
         const i = picked.findIndex((p) => p.id === id && !p.stage);
         const added = i < 0;
-        if (i >= 0) picked.splice(i, 1); else { picked.forEach((x) => { if (!x.stage) x.on = false; }); picked.push({ id, name: name || `#${id}`, runs: 1, on: true }); }
+        if (i >= 0) picked.splice(i, 1); else { picked.forEach((x) => { if (!x.stage) x.on = false; }); picked.push({ id, name: name || `#${id}`, runs: 1, on: true, created: Date.now() }); }
         save();
         // добавили чертёж — заново проверяем склады персонажей (свежие данные, без 10‑минутного кэша)
         if (added && place.regionId && prodChars().length) refreshHave(true);
@@ -688,6 +698,10 @@
             col.querySelectorAll('[data-bd-view]').forEach((b) => b.setAttribute('aria-selected', String(b === tab)));
             return;
         }
+        const buy = e.target.closest('[data-bd-buy]');
+        if (buy) { openBuys(picked[Number(buy.dataset.bdBuy)], Number(buy.dataset.type), buy.dataset.name, Number(buy.dataset.need)); return; }
+        const rep = e.target.closest('[data-bd-report]');
+        if (rep) { openReport(picked[Number(rep.dataset.bdReport)]); return; }
         const sp = e.target.closest('[data-bd-split]');
         if (sp) {
             e.preventDefault();
@@ -918,6 +932,217 @@
             lsSet('evepi.prodTreeHidden', hide);
         });
     }
+
+    /* ================= Стоимость, покупки, отчёт =================
+       Цена — минимальная цена продажи в Jita (ESI orders The Forge, система
+       30000142), запас — средняя цена ESI. Кэш на час (evepi.jitaSell).
+       Покупки — история кошелька отмеченных персонажей (ESI
+       wallet/transactions, ~месяц): что отмечено «в сборку» — хранится
+       у основной сборки: picked[i].buys[typeId] = [{ tid, char, qty, price, date, sys }]. */
+    const PRICE_KEY = 'evepi.jitaSell';
+    const PRICE_TTL = 3600e3;
+    let priceCache = lsGet(PRICE_KEY) || {};
+    let avgPrices = null;
+    const isk = (v) => Number(v || 0).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+    const iskShort = (v) => (typeof eveIskShort === 'function' ? eveIskShort(v) : num(v));
+    const priceOf = (id) => (priceCache[id] ? priceCache[id].p : null);
+    function avgPriceMap() {
+        if (!avgPrices) avgPrices = esiGet('/markets/prices/').then((a) => new Map((a || []).map((x) => [x.type_id, x.average_price || x.adjusted_price || 0])));
+        return avgPrices;
+    }
+    async function jitaSell(id) {
+        const list = await esiGet(`/markets/10000002/orders/?order_type=sell&type_id=${id}`);
+        let pr = null;
+        (list || []).forEach((o) => { if (o.system_id === 30000142 && (pr === null || o.price < pr)) pr = o.price; });
+        if (pr === null) pr = (await avgPriceMap()).get(id) || 0;
+        priceCache[id] = { p: pr, at: Date.now() };
+    }
+    async function loadPrices(ids) {
+        const need = [...new Set(ids)].filter((id) => !(priceCache[id] && Date.now() - priceCache[id].at < PRICE_TTL));
+        if (!need.length) return;
+        for (let i = 0; i < need.length; i += 8) {
+            // eslint-disable-next-line no-await-in-loop
+            await Promise.all(need.slice(i, i + 8).map((id) => jitaSell(id).catch(() => {})));
+        }
+        lsSet(PRICE_KEY, priceCache);
+    }
+
+    const boughtOf = (main, id) => ((main && main.buys && main.buys[id]) || []).reduce((s2, b) => s2 + b.qty, 0);
+    function buyMark(main, id, name, need) {
+        const got = boughtOf(main, id);
+        const st = got >= need && need > 0 ? ' on' : got ? ' part' : '';
+        const tip = got ? `Куплено: ${num(got)} из ${num(need)}\nНажмите — выбрать покупки` : 'Куплено?\nНажмите — найти покупки в кошельке';
+        return `<button type="button" class="bd-mark bd-mark-btn bd-mark-buy${st}" data-bd-buy="${picked.indexOf(main)}" data-type="${id}" data-name="${esc(name)}" data-need="${need}" data-tip="${esc(tip)}">¤</button>`;
+    }
+
+    /* история покупок персонажа (кэш 5 минут) */
+    const txCache = new Map();
+    async function charBuys(c) {
+        const id = Number(c.characterId);
+        const old = txCache.get(id);
+        if (old && Date.now() - old.at < 5 * 60000) return old.list;
+        const list = (await eveFetchJson(`${ESI}/characters/${id}/wallet/transactions/?datasource=tranquility`, {}, id)) || [];
+        const rec = { at: Date.now(), list: list.filter((t) => t.is_buy).map((t) => ({ ...t, char: c.characterName, charId: id })) };
+        txCache.set(id, rec);
+        return rec.list;
+    }
+
+    /* общее окно (покупки и отчёт) */
+    let dlg = null;
+    function dialog(title, html) {
+        if (!dlg) {
+            dlg = document.createElement('div');
+            dlg.className = 'ct-modal';
+            dlg.setAttribute('role', 'dialog');
+            dlg.setAttribute('aria-modal', 'true');
+            dlg.innerHTML = '<div class="ct-modal-box bd-dlg-box"><h3 class="ct-modal-title"></h3><div class="bd-dlg-body"></div><button type="button" class="ct-modal-close" aria-label="Закрыть">×</button></div>';
+            document.body.appendChild(dlg);
+            dlg.querySelector('.ct-modal-close').addEventListener('click', () => { dlg.hidden = true; });
+            dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.hidden = true; });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dlg && !dlg.hidden) dlg.hidden = true; });
+        }
+        dlg.querySelector('.ct-modal-title').textContent = title;
+        dlg.querySelector('.bd-dlg-body').innerHTML = html;
+        dlg.hidden = false;
+        return dlg.querySelector('.bd-dlg-body');
+    }
+    const dateRu = (d) => new Date(d).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+    /* «Куплено»: покупки этого товара у отмеченных персонажей — галочками */
+    async function openBuys(main, typeId, name, need) {
+        if (!main) return;
+        const body = dialog(`Покупки: ${name}`, '<p class="bd-dim">Смотрю историю кошелька…</p>');
+        const chars = prodChars();
+        const fails = [];
+        const all = [];
+        await Promise.all(chars.map(async (c) => {
+            try { all.push(...(await charBuys(c)).filter((t) => t.type_id === typeId)); } catch (e) { fails.push(c.characterName); }
+        }));
+        all.sort((a, b) => new Date(b.date) - new Date(a.date));
+        await Promise.all(all.map(async (t) => { t.sys = await sysName(await systemOfLocation(t.location_id, '', t.charId).catch(() => 0)); }));
+        const saved = (main.buys && main.buys[typeId]) || [];
+        const savedIds = new Set(saved.filter((b) => b.tid).map((b) => b.tid));
+        // в какой другой сборке уже учтена покупка
+        const usedIn = new Map();
+        picked.forEach((q) => { if (q !== main && q.buys && q.buys[typeId]) q.buys[typeId].forEach((b) => { if (b.tid) usedIn.set(b.tid, shortName(q.name)); }); });
+        const fresh = !main.buys || !main.buys[typeId];
+        const rows = all.map((t) => {
+            const on = savedIds.has(t.transaction_id) || (fresh && !usedIn.has(t.transaction_id) && new Date(t.date).getTime() >= (main.created || 0));
+            return `<tr><td><input type="checkbox" class="eve-char-check" data-tx="${t.transaction_id}"${on ? ' checked' : ''}></td>
+                <td>${dateRu(t.date)}</td><td>${esc(t.char)}</td><td class="bd-bps-num">${num(t.quantity)}</td>
+                <td class="bd-bps-num">${isk(t.unit_price)}</td><td class="bd-bps-num">${iskShort(t.unit_price * t.quantity)}</td>
+                <td class="bd-bps-sys">${esc(t.sys || '—')}</td><td class="bd-dim">${usedIn.has(t.transaction_id) ? 'в сборке ' + esc(usedIn.get(t.transaction_id)) : ''}</td></tr>`;
+        }).join('');
+        const manual = saved.filter((b) => !b.tid);
+        body.innerHTML = `<p class="bd-buy-need">Нужно на сборку: <b>${num(need)}</b> · цена Jita ${priceOf(typeId) ? isk(priceOf(typeId)) + ' ISK' : '—'}
+                · сборка начата ${dateRu(main.created || Date.now())}</p>
+            ${fails.length ? `<div class="bd-bps-note bd-bps-err">Нет доступа к кошельку: ${esc(fails.join(', '))}</div>` : ''}
+            ${all.length ? `<table class="bd-bps-table"><thead><tr><th></th><th>Когда</th><th>Персонаж</th><th>Шт.</th><th>Цена</th><th>Сумма</th><th>Система</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
+                : '<p class="bd-dim">Покупок этого товара за последний месяц не найдено (кошелёк обновляется с задержкой до часа).</p>'}
+            <h4 class="bd-dlg-h">Вручную (контракт, обмен…)</h4>
+            <div class="bd-manual">${manual.map((b, n) => `<div class="bd-manual-row"><span>${esc(b.char || 'вручную')}</span><span>${num(b.qty)} × ${isk(b.price)} ISK</span><button type="button" class="eve-char-drop" data-man-del="${n}" aria-label="Убрать">&times;</button></div>`).join('')}
+                <div class="bd-manual-add"><input type="number" min="1" class="ct-input" placeholder="Шт." data-man-qty><input type="number" min="0" step="0.01" class="ct-input" placeholder="Цена за шт." data-man-price value="${priceOf(typeId) || ''}"><button type="button" class="bd-link" data-man-add>добавить</button></div></div>
+            <div class="bd-dlg-foot"><span class="bd-dim" data-sum></span><button type="button" class="btn card-add" data-buys-save>Сохранить</button></div>`;
+        let man = manual.slice();
+        const sum = () => {
+            const ch = [...body.querySelectorAll('[data-tx]:checked')].map((cb) => all.find((t) => String(t.transaction_id) === cb.dataset.tx));
+            const q = ch.reduce((a, t) => a + t.quantity, 0) + man.reduce((a, b) => a + b.qty, 0);
+            const v = ch.reduce((a, t) => a + t.quantity * t.unit_price, 0) + man.reduce((a, b) => a + b.qty * b.price, 0);
+            body.querySelector('[data-sum]').textContent = `Отмечено: ${num(q)} из ${num(need)} · ${iskShort(v)} ISK`;
+            return ch;
+        };
+        sum();
+        body.onchange = sum;
+        body.onclick = (e) => {
+            if (e.target.closest('[data-man-add]')) {
+                const q = Number(body.querySelector('[data-man-qty]').value);
+                const pr = Number(body.querySelector('[data-man-price]').value);
+                if (q > 0 && pr >= 0) { man.push({ qty: q, price: pr, char: 'вручную', date: new Date().toISOString() }); openManualRedraw(); }
+                return;
+            }
+            const d = e.target.closest('[data-man-del]');
+            if (d) { man.splice(Number(d.dataset.manDel), 1); openManualRedraw(); return; }
+            if (e.target.closest('[data-buys-save]')) {
+                const ch = sum();
+                main.buys = main.buys || {};
+                main.buys[typeId] = ch.map((t) => ({ tid: t.transaction_id, char: t.char, qty: t.quantity, price: t.unit_price, date: t.date, sys: t.sys }))
+                    .concat(man);
+                if (!main.buys[typeId].length) delete main.buys[typeId];
+                save(); dlg.hidden = true; render();
+            }
+        };
+        function openManualRedraw() {
+            body.querySelector('.bd-manual').querySelectorAll('.bd-manual-row').forEach((r) => r.remove());
+            body.querySelector('.bd-manual-add').insertAdjacentHTML('beforebegin', man.map((b, n) => `<div class="bd-manual-row"><span>${esc(b.char || 'вручную')}</span><span>${num(b.qty)} × ${isk(b.price)} ISK</span><button type="button" class="eve-char-drop" data-man-del="${n}" aria-label="Убрать">&times;</button></div>`).join(''));
+            sum();
+        }
+    }
+
+    /* Отчёт по сборке: оценка, покупки, из запасов (по рынку), работы, итог */
+    async function openReport(main) {
+        if (!main) return;
+        const body = dialog(`Отчёт: ${shortName(main.name)}`, '<p class="bd-dim">Считаю…</p>');
+        const root = await buildRoot(main);
+        const need = leaves(root, new Map(), null, '', null);         // всё сырьё полной сборки
+        await loadPrices([...need.keys()].concat(Object.keys(main.buys || {}).map(Number)));
+        const bpIds = new Set();
+        const walk = (n) => { if (n.bpId) bpIds.add(n.bpId); n.kids.forEach(walk); };
+        walk(root);
+        // работы на производство: начаты после старта сборки, по чертежам из дерева
+        const jobs = [];
+        const fails = [];
+        await Promise.all(prodChars().map(async (c) => {
+            try {
+                const list = await eveFetchJson(`${ESI}/characters/${Number(c.characterId)}/industry/jobs/?datasource=tranquility&include_completed=true`, {}, Number(c.characterId));
+                (list || []).forEach((j) => {
+                    if (bpIds.has(j.blueprint_type_id) && new Date(j.start_date).getTime() >= (main.created || 0)) jobs.push({ ...j, char: c.characterName });
+                });
+            } catch (e) { fails.push(c.characterName); }
+        }));
+        const jobNames = new Map(await Promise.all([...new Set(jobs.map((j) => j.blueprint_type_id))].map(async (id) => [id, nameOf(await typeOf(id), id)])));
+        const nm = new Map(await Promise.all([...new Set([...need.keys(), ...Object.keys(main.buys || {}).map(Number)])].map(async (id) => [id, nameOf(await typeOf(id), id)])));
+
+        let est = 0; let buyV = 0; let stockV = 0;
+        const rows = [...new Set([...need.keys(), ...Object.keys(main.buys || {}).map(Number)])].map((id) => {
+            const q = need.get(id) ? need.get(id).qty : 0;
+            const pr = priceOf(id) || 0;
+            const b = (main.buys && main.buys[id]) || [];
+            const bq = b.reduce((a, x) => a + x.qty, 0);
+            const bv = b.reduce((a, x) => a + x.qty * x.price, 0);
+            const rest = Math.max(0, q - bq);
+            est += q * pr; buyV += bv; stockV += rest * pr;
+            const who = [...new Set(b.map((x) => x.char))].join(', ');
+            return { id, name: nm.get(id), q, pr, bq, bv, rest, who };
+        }).sort((a, b) => (b.bv + b.rest * b.pr) - (a.bv + a.rest * a.pr));
+        const jobV = jobs.reduce((a, j) => a + (j.cost || 0), 0);
+        const total = buyV + stockV + jobV;
+        body.innerHTML = `<div class="bd-rep-sum">
+                <div><small>Продукт</small><b>${esc(root.name)} × ${num(root.qty)}</b></div>
+                <div><small>Оценка сырья</small><b>${iskShort(est)} ISK</b></div>
+                <div><small>Куплено</small><b>${iskShort(buyV)} ISK</b></div>
+                <div><small>Из запасов (по рынку)</small><b>${iskShort(stockV)} ISK</b></div>
+                <div><small>Запуск работ</small><b>${iskShort(jobV)} ISK</b></div>
+                <div class="is-total"><small>Себестоимость</small><b>${iskShort(total)} ISK</b><span>${root.qty ? iskShort(total / root.qty) + ' ISK / шт.' : ''}</span></div>
+            </div>
+            ${fails.length ? `<div class="bd-bps-note bd-bps-err">Нет доступа к работам: ${esc(fails.join(', '))}</div>` : ''}
+            <h4 class="bd-dlg-h">Сырьё</h4>
+            <table class="bd-bps-table"><thead><tr><th>Товар</th><th>Нужно</th><th>Куплено</th><th>Потрачено</th><th>Ср. цена</th><th>Из запасов</th><th>Jita</th><th>Кто купил</th></tr></thead><tbody>
+            ${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="bd-bps-num">${num(r.q)}</td><td class="bd-bps-num">${r.bq ? num(r.bq) : '—'}</td>
+                <td class="bd-bps-num">${r.bv ? iskShort(r.bv) : '—'}</td><td class="bd-bps-num">${r.bq ? isk(r.bv / r.bq) : '—'}</td>
+                <td class="bd-bps-num">${r.rest ? num(r.rest) + ' · ' + iskShort(r.rest * r.pr) : '—'}</td><td class="bd-bps-num">${r.pr ? isk(r.pr) : '—'}</td><td class="bd-bps-char">${esc(r.who)}</td></tr>`).join('')}
+            </tbody></table>
+            <h4 class="bd-dlg-h">Работы на производство <span class="bd-dim">— начатые после ${dateRu(main.created || 0)}</span></h4>
+            ${jobs.length ? `<table class="bd-bps-table"><thead><tr><th>Чертёж</th><th>Персонаж</th><th>Прогонов</th><th>Начато</th><th>Статус</th><th>Стоимость</th></tr></thead><tbody>
+                ${jobs.map((j) => `<tr><td>${esc(jobNames.get(j.blueprint_type_id))}</td><td>${esc(j.char)}</td><td class="bd-bps-num">${num(j.runs)}</td><td>${dateRu(j.start_date)}</td><td>${esc(j.status)}</td><td class="bd-bps-num">${iskShort(j.cost || 0)}</td></tr>`).join('')}
+            </tbody></table>` : '<p class="bd-dim">Работ по чертежам этой сборки пока нет.</p>'}
+            <p class="bd-dim bd-note">Количества — без ME чертежей и бонусов структур. «Из запасов» — то, что не отмечено купленным, по цене Jita.
+                <button type="button" class="bd-link" data-rep-start>начать сборку заново с этого момента</button></p>`;
+        body.onclick = (e) => {
+            if (e.target.closest('[data-rep-start]')) { main.created = Date.now(); save(); openReport(main); }
+        };
+        body.onchange = null;
+    }
+
 
     render();
     // склады — при первом открытии вкладки «Производство»
