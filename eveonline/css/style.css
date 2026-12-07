@@ -6768,3 +6768,12 @@ button.bd-stg:first-child.is-sel small { color: var(--accent); }
 .bd-stage-txt { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .bd-stage-txt small { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
 .bd-stage-txt b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* выбранные чертежи — вкладки над единственной сборкой */
+.bd-ptabs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: -0.6rem -0.8rem 0; padding: 0.5rem 0.8rem 0; border-bottom: 1px solid var(--eve-border); }
+.bd-chip.bd-ptab { margin-bottom: -1px; border-radius: var(--radius-sm) var(--radius-sm) 0 0; border-bottom-color: transparent; background: var(--bg-deep); }
+.bd-chip.bd-ptab:not(.is-on) { border-color: transparent; background: none; }
+.bd-chip.bd-ptab:not(.is-on):hover { color: var(--text); }
+.bd-chip.bd-ptab.is-on { border-color: var(--eve-border); border-bottom-color: var(--bg-panel); background: var(--bg-panel); box-shadow: inset 0 2px 0 var(--accent); }
+.bd-tools { justify-content: flex-end; margin: 0.4rem 0; }
+.bd-tabs-panel .bd-cols { grid-template-columns: 1fr; }

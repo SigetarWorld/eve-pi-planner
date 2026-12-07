@@ -483,22 +483,22 @@
             host.innerHTML = charsRow() + `<div class="bd-panel bd-empty">Отметьте галочкой чертежи в дереве слева — они появятся здесь, а ниже их сборка.</div>`;
             return;
         }
-        const chips = mains.map((p) => { const i = picked.indexOf(p); return `<div class="bd-chip${p.on === false ? '' : ' is-on'}" data-bd-chip="${i}" title="Показать / скрыть сборку">
+        // выбранные чертежи — вкладки: открыта одна сборка
+        let cur = mains.find((p) => p.on !== false) || mains[0];
+        mains.forEach((p) => { p.on = p === cur; });
+        const chips = mains.map((p) => { const i = picked.indexOf(p); return `<div class="bd-chip bd-ptab${p === cur ? ' is-on' : ''}" data-bd-chip="${i}" role="tab" aria-selected="${p === cur}">
             <img src="${icon(p.id, true)}" alt="" width="24" height="24">
             <span class="bd-pick-name">${esc(shortName(p.name))}</span>
             <span class="bd-pct" data-bd-pct="${i}"></span>
             <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать">&times;</button>
         </div>`; }).join('');
-        host.innerHTML = charsRow() + `<div class="bd-panel">
-                <div class="bd-chips">${chips}
-                    <span class="bd-chip-tools"><button type="button" class="bd-link" data-bd-all="1">показать все</button>
-                    <button type="button" class="bd-link" data-bd-clear>очистить</button></span></div>
-            </div>
-            <div class="bd-panel">
-                <h3 class="bd-title">Сборка
+        host.innerHTML = charsRow() + `<div class="bd-panel bd-tabs-panel">
+                <div class="bd-ptabs" role="tablist">${chips}</div>
+                <div class="bd-title bd-tools">
                     <button type="button" class="bd-link" data-bd-open="1">раскрыть всё</button>
                     <button type="button" class="bd-link" data-bd-open="main" title="Свернуть всё, кроме главных ингредиентов сборки">только ингредиенты</button>
-                    <button type="button" class="bd-link" data-bd-open="0">свернуть</button></h3>
+                    <button type="button" class="bd-link" data-bd-open="0">свернуть</button>
+                    <button type="button" class="bd-link" data-bd-clear>очистить всё</button></div>
                 <div class="bd-out"><p class="bd-dim">Считаю сборку…</p></div>
             </div>`;
         const my = ++seq;
@@ -510,9 +510,8 @@
             const el = host.querySelector(`[data-bd-pct="${picked.indexOf(p)}"]`);
             if (el && v !== null) { el.textContent = v + '%'; el.classList.toggle('is-full', v === 100); el.dataset.tip = `Готовность сборки\nСобрано этапов: ${v}%`; }
         });
-        const list = mains.filter((p) => p.on !== false);
+        const list = [cur];
         const out = host.querySelector('.bd-out');
-        if (!list.length) { out.innerHTML = '<p class="bd-dim">Нажмите на плашку чертежа выше, чтобы показать его сборку.</p>'; return; }
         // в колонке — вся сборка или выбранный этап
         const act = list.map((p) => (p.sel && stagesOf(p).find((q) => q.path === p.sel)) || p);
         const roots = await Promise.all(act.map((q, k) => (q === list[k] ? mainRoots[mains.indexOf(q)] : buildRoot(q))));
@@ -577,7 +576,7 @@
     window.prodBuildToggle = function (id, name) {
         const i = picked.findIndex((p) => p.id === id && !p.stage);
         const added = i < 0;
-        if (i >= 0) picked.splice(i, 1); else picked.push({ id, name: name || `#${id}`, runs: 1, on: true });
+        if (i >= 0) picked.splice(i, 1); else { picked.forEach((x) => { if (!x.stage) x.on = false; }); picked.push({ id, name: name || `#${id}`, runs: 1, on: true }); }
         save();
         // добавили чертёж — заново проверяем склады персонажей (свежие данные, без 10‑минутного кэша)
         if (added && place.regionId && prodChars().length) refreshHave(true);
@@ -651,7 +650,7 @@
         const chip = e.target.closest('[data-bd-chip]');
         if (chip && !e.target.closest('[data-bd-del]')) {
             const p = picked[Number(chip.dataset.bdChip)];
-            if (p) { p.on = p.on === false; save(); render(); }
+            if (p) { picked.forEach((x) => { if (!x.stage) x.on = x === p; }); save(); render(); }
             return;
         }
         const del = e.target.closest('[data-bd-del]');
