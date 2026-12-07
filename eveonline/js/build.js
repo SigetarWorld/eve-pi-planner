@@ -558,9 +558,8 @@
                         : `<label class="bd-runs">прогонов <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>`}
                 </div>
                 ${p.stage ? `<div class="bd-stage-line"><span class="bd-stage-txt"><small>этап ${k} · ${esc(shortName(main.name))}</small><b>${esc(p.name)}</b></span>
-                    <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать этап" title="Убрать этап">&times;</button>
-                    <button type="button" class="bd-mark bd-mark-btn bd-finish" data-bd-finish="${i}" data-tip="В сборку
-Этап собран — отметить в основной сборке">↩</button></div>` : ''}
+                    <button type="button" class="bd-mark bd-mark-btn bd-finish" data-bd-finish="${i}" data-tip="Вернуть в сборку
+Убрать этап — он снова собирается в основной сборке">↩</button></div>` : ''}
                 ${bpLine(p.id)}
                 <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0, '', new Set(p.done || []), i)}</ul></div>
                 <div class="bd-pane bd-pane-raw">
@@ -647,16 +646,13 @@
             if (!ex && place.regionId && prodChars().length) refreshHave(true); else render();
             return;
         }
+        // ↩ — просто убрать этап (собранным он отмечается только ✓ при наличии)
         const fin = e.target.closest('[data-bd-finish]');
         if (fin) {
             const q = picked[Number(fin.dataset.bdFinish)];
             if (!q) return;
-            const par = picked.find((x) => !x.stage && x.id === q.parent) || picked.find((x) => x.id === q.parent);
-            const mark = (x, path) => { const set = new Set(x.done || []); set.add(path); x.done = [...set]; };
-            if (par) { mark(par, q.path); par.on = true; par.sel = ''; }
-            // этап внутри этапа — отмечаем и в том этапе
-            picked.filter((x) => x.stage && x !== q && x.parent === q.parent && q.path.startsWith(x.path + '>'))
-                .forEach((x) => mark(x, q.path.slice(x.path.length + 1)));
+            const par = mainOf(q);
+            if (par) par.sel = '';
             picked.splice(picked.indexOf(q), 1);
             save(); render();
             return;
