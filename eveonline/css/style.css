@@ -6854,3 +6854,18 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
    при переключении колонка не прыгает */
 .bd-col[data-view="tree"] .bd-pane-raw,
 .bd-col[data-view="raw"] .bd-pane-tree { display: block; visibility: hidden; height: 0; overflow: hidden; }
+
+/* верхняя панель «Производства»: всё одной высоты и по центру строки */
+#production .prod-bar { align-items: center; }
+#production .prod-bar .bd-place-select,
+#production .prod-bar .eve-chars-select,
+#production .prod-bar > .btn { height: 2.25rem; box-sizing: border-box; }
+#production .prod-bar > .btn { display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+#production .prod-bar .eve-chars-select { display: inline-flex; align-items: center; }
+.bd-hub-select { width: 7.5rem; }
+/* цена готового изделия вверху колонки */
+.bd-ready { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; align-items: baseline; margin: 0 0 0.4rem; padding: 0.3rem 0.5rem; border: 1px solid var(--eve-border); font-size: 0.8rem; color: var(--text-dim); }
+.bd-ready b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bd-good { color: var(--green); }
+.bd-bad { color: hsl(var(--attention)); }
+.bd-ready .bd-good, .bd-ready .bd-bad { margin-left: auto; font-size: 0.76rem; }

@@ -605,7 +605,7 @@
         const roots = await Promise.all(act.map((q) => (q.stage ? buildRoot(q) : mainRoots[mains.indexOf(q)])));
         const groups = await Promise.all(roots.map((r, k) => rawGroups(r, act[k])));
         if (my !== seq) return;                       // пока считали, выбор изменился
-        await loadPrices(groups.flatMap((g) => g.flatMap((x) => x.items.map((y) => y.id))));
+        await loadPrices(groups.flatMap((g) => g.flatMap((x) => x.items.map((y) => y.id))).concat(roots.map((r) => r.id)));
         if (my !== seq) return;
         if (!cur.created) { cur.created = Date.now() - 7 * 864e5; save(); }
         allocate(act.map((q, k) => ({ col: picked.indexOf(q), root: roots[k], done: new Set(q.done || []), skip: splitSet(q) })));
@@ -622,7 +622,7 @@
                     const pr = priceOf(x.id);
                     colCost += (pr || 0) * x.qty; colCostAll += (pr || 0) * (x.qty + (x.inStages || 0));
                     return `<li>${buyMark(main, x.id, x.name, x.qty + (x.inStages || 0))}<img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${x.qty ? num(x.qty) : '—'}</span>${x.inStages ? `<span class="bd-in-stages" data-tip="Ещё нужно в вынесенных этапах
-Всего на сборку: ${num(x.qty + x.inStages)}">+${num(x.inStages)}</span>` : ''}${haveHtml(x.id, x.qty + (x.inStages || 0))}<span class="bd-cost" data-tip="${pr ? `Jita, мин. продажа\n${isk(pr)} ISK × ${num(x.qty)}` : 'Цены нет'}">${pr && x.qty ? iskShort(pr * x.qty) : ''}</span></li>`;
+Всего на сборку: ${num(x.qty + x.inStages)}">+${num(x.inStages)}</span>` : ''}${haveHtml(x.id, x.qty + (x.inStages || 0))}<span class="bd-cost" data-tip="${pr ? `${hub().name}, мин. продажа\n${isk(pr)} ISK × ${num(x.qty)}` : 'Цены нет'}">${pr && x.qty ? iskShort(pr * x.qty) : ''}</span></li>`;
                 }).join('')).join('');
             return `<div class="bd-col" data-bd-col="${i}" data-view="${v}">
                 <div class="bd-col-head">
@@ -634,12 +634,13 @@
                 ${p.stage ? `<div class="bd-stage-line"><span class="bd-stage-txt"><small>этап ${k} · ${esc(shortName(main.name))}</small><b>${esc(p.name)}</b></span>
                     <button type="button" class="bd-mark bd-mark-btn bd-finish" data-bd-finish="${i}" data-tip="Вернуть в сборку
 Убрать этап — он снова собирается в основной сборке">↩</button></div>` : ''}
+                ${readyLine(r, p === main ? colCostAll : colCost)}
                 ${bpLine(p.id)}
                 <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0, '', new Set(p.done || []), i)}</ul></div>
                 <div class="bd-pane bd-pane-raw">
                     <div class="bd-row bd-col-title"><img src="${icon(r.id)}" alt="" width="24" height="24"><span class="bd-name">${esc(r.name)}</span><span class="bd-qty">× ${num(r.qty)}</span></div>
                     <ul class="bd-raw bd-raw-col">${rawHtml}</ul>
-                    <div class="bd-cost-total">Оценка сырья: <b>${iskShort(colCost)} ISK</b>${colCostAll > colCost ? ` <span data-tip="Вместе с вынесенными этапами">· со всеми этапами ${iskShort(colCostAll)} ISK</span>` : ''}<small>Jita, мин. цена продажи</small></div>
+                    <div class="bd-cost-total">Оценка сырья: <b>${iskShort(colCost)} ISK</b>${colCostAll > colCost ? ` <span data-tip="Вместе с вынесенными этапами">· со всеми этапами ${iskShort(colCostAll)} ISK</span>` : ''}<small>${esc(hub().name)}, мин. цена продажи</small></div>
                 </div>
             </div>`;
         }).join('')}</div>
@@ -939,34 +940,66 @@
        Покупки — история кошелька отмеченных персонажей (ESI
        wallet/transactions, ~месяц): что отмечено «в сборку» — хранится
        у основной сборки: picked[i].buys[typeId] = [{ tid, char, qty, price, date, sys }]. */
-    const PRICE_KEY = 'evepi.jitaSell';
+    const PRICE_KEY = 'evepi.hubSell';
     const PRICE_TTL = 3600e3;
-    let priceCache = lsGet(PRICE_KEY) || {};
+    const HUBS = typeof PI_PRICE_HUBS !== 'undefined' ? PI_PRICE_HUBS
+        : [{ name: 'Jita', regionId: 10000002, systemId: 30000142 }];
+    const HUB_KEY = 'eve-pi-hub';                     // общий с «Цепочками производства»
+    let hubName = '';
+    try { hubName = localStorage.getItem(HUB_KEY) || ''; } catch (e) { hubName = ''; }
+    const hub = () => HUBS.find((h) => h.name === hubName) || HUBS.find((h) => h.name === 'Jita') || HUBS[0];
+    let priceAll = lsGet(PRICE_KEY) || {};            // хаб → typeId → { p, at }
+    const hubCache = () => (priceAll[hub().name] = priceAll[hub().name] || {});
+    let priceCache = hubCache();
     let avgPrices = null;
     const isk = (v) => Number(v || 0).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
     const iskShort = (v) => (typeof eveIskShort === 'function' ? eveIskShort(v) : num(v));
-    const priceOf = (id) => (priceCache[id] ? priceCache[id].p : null);
+    const priceOf = (id) => { const c = hubCache()[id]; return c ? c.p : null; };
     function avgPriceMap() {
         if (!avgPrices) avgPrices = esiGet('/markets/prices/').then((a) => new Map((a || []).map((x) => [x.type_id, x.average_price || x.adjusted_price || 0])));
         return avgPrices;
     }
-    async function jitaSell(id) {
-        const list = await esiGet(`/markets/10000002/orders/?order_type=sell&type_id=${id}`);
+    async function hubSell(id, h, cache) {
+        const list = await esiGet(`/markets/${h.regionId}/orders/?order_type=sell&type_id=${id}`);
         let pr = null;
-        (list || []).forEach((o) => { if (o.system_id === 30000142 && (pr === null || o.price < pr)) pr = o.price; });
+        (list || []).forEach((o) => { if (o.system_id === h.systemId && (pr === null || o.price < pr)) pr = o.price; });
         if (pr === null) pr = (await avgPriceMap()).get(id) || 0;
-        priceCache[id] = { p: pr, at: Date.now() };
+        cache[id] = { p: pr, at: Date.now() };
     }
     async function loadPrices(ids) {
-        const need = [...new Set(ids)].filter((id) => !(priceCache[id] && Date.now() - priceCache[id].at < PRICE_TTL));
+        const h = hub();
+        const cache = hubCache();
+        const need = [...new Set(ids)].filter((id) => id && !(cache[id] && Date.now() - cache[id].at < PRICE_TTL));
         if (!need.length) return;
         for (let i = 0; i < need.length; i += 8) {
             // eslint-disable-next-line no-await-in-loop
-            await Promise.all(need.slice(i, i + 8).map((id) => jitaSell(id).catch(() => {})));
+            await Promise.all(need.slice(i, i + 8).map((id) => hubSell(id, h, cache).catch(() => {})));
         }
-        lsSet(PRICE_KEY, priceCache);
+        lsSet(PRICE_KEY, priceAll);
+    }
+    /* выбор торгового хаба слева от места сборки */
+    const hubSel = document.getElementById('bd-hub');
+    if (hubSel) {
+        hubSel.innerHTML = HUBS.map((h) => `<option${h.name === hub().name ? ' selected' : ''}>${esc(h.name)}</option>`).join('');
+        hubSel.addEventListener('change', () => {
+            hubName = hubSel.value;
+            try { localStorage.setItem(HUB_KEY, hubName); } catch (e) { /* */ }
+            render();
+        });
     }
 
+    /* вверху колонки: цена готового изделия против оценки сырья */
+    function readyLine(r, raw) {
+        const pr = priceOf(r.id);
+        if (!pr && !raw) return '';
+        const ready = (pr || 0) * r.qty;
+        const diff = ready - raw;
+        return `<div class="bd-ready">
+            <span data-tip="${esc(hub().name)}, мин. цена продажи\n${pr ? isk(pr) + ' ISK × ' + num(r.qty) : 'Цены нет'}">Готовым: <b>${pr ? iskShort(ready) + ' ISK' : '—'}</b></span>
+            <span data-tip="Оценка сырья по ${esc(hub().name)}${r.kids.length ? '' : ''}">Сырьё: <b>${iskShort(raw)} ISK</b></span>
+            ${pr && raw ? `<span class="${diff >= 0 ? 'bd-good' : 'bd-bad'}" data-tip="Без учёта стоимости запуска работ">${diff >= 0 ? 'сборка дешевле на ' + iskShort(diff) : 'дороже на ' + iskShort(-diff)}</span>` : ''}
+        </div>`;
+    }
     const boughtOf = (main, id) => ((main && main.buys && main.buys[id]) || []).reduce((s2, b) => s2 + b.qty, 0);
     function buyMark(main, id, name, need) {
         const got = boughtOf(main, id);
@@ -1034,7 +1067,7 @@
                 <td class="bd-bps-sys">${esc(t.sys || '—')}</td><td class="bd-dim">${usedIn.has(t.transaction_id) ? 'в сборке ' + esc(usedIn.get(t.transaction_id)) : ''}</td></tr>`;
         }).join('');
         const manual = saved.filter((b) => !b.tid);
-        body.innerHTML = `<p class="bd-buy-need">Нужно на сборку: <b>${num(need)}</b> · цена Jita ${priceOf(typeId) ? isk(priceOf(typeId)) + ' ISK' : '—'}
+        body.innerHTML = `<p class="bd-buy-need">Нужно на сборку: <b>${num(need)}</b> · цена ${esc(hub().name)} ${priceOf(typeId) ? isk(priceOf(typeId)) + ' ISK' : '—'}
                 · сборка начата ${dateRu(main.created || Date.now())}</p>
             ${fails.length ? `<div class="bd-bps-note bd-bps-err">Нет доступа к кошельку: ${esc(fails.join(', '))}</div>` : ''}
             ${all.length ? `<table class="bd-bps-table"><thead><tr><th></th><th>Когда</th><th>Персонаж</th><th>Шт.</th><th>Цена</th><th>Сумма</th><th>Система</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
@@ -1116,8 +1149,11 @@
         }).sort((a, b) => (b.bv + b.rest * b.pr) - (a.bv + a.rest * a.pr));
         const jobV = jobs.reduce((a, j) => a + (j.cost || 0), 0);
         const total = buyV + stockV + jobV;
+        await loadPrices([root.id]);
+        const ready = (priceOf(root.id) || 0) * root.qty;
         body.innerHTML = `<div class="bd-rep-sum">
                 <div><small>Продукт</small><b>${esc(root.name)} × ${num(root.qty)}</b></div>
+                <div><small>Купить готовым · ${esc(hub().name)}</small><b>${ready ? iskShort(ready) + ' ISK' : '—'}</b>${ready ? `<span class="${total <= ready ? 'bd-good' : 'bd-bad'}">${total <= ready ? 'сборка дешевле на ' + iskShort(ready - total) : 'сборка дороже на ' + iskShort(total - ready)}</span>` : ''}</div>
                 <div><small>Оценка сырья</small><b>${iskShort(est)} ISK</b></div>
                 <div><small>Куплено</small><b>${iskShort(buyV)} ISK</b></div>
                 <div><small>Из запасов (по рынку)</small><b>${iskShort(stockV)} ISK</b></div>
@@ -1126,7 +1162,7 @@
             </div>
             ${fails.length ? `<div class="bd-bps-note bd-bps-err">Нет доступа к работам: ${esc(fails.join(', '))}</div>` : ''}
             <h4 class="bd-dlg-h">Сырьё</h4>
-            <table class="bd-bps-table"><thead><tr><th>Товар</th><th>Нужно</th><th>Куплено</th><th>Потрачено</th><th>Ср. цена</th><th>Из запасов</th><th>Jita</th><th>Кто купил</th></tr></thead><tbody>
+            <table class="bd-bps-table"><thead><tr><th>Товар</th><th>Нужно</th><th>Куплено</th><th>Потрачено</th><th>Ср. цена</th><th>Из запасов</th><th>${esc(hub().name)}</th><th>Кто купил</th></tr></thead><tbody>
             ${rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="bd-bps-num">${num(r.q)}</td><td class="bd-bps-num">${r.bq ? num(r.bq) : '—'}</td>
                 <td class="bd-bps-num">${r.bv ? iskShort(r.bv) : '—'}</td><td class="bd-bps-num">${r.bq ? isk(r.bv / r.bq) : '—'}</td>
                 <td class="bd-bps-num">${r.rest ? num(r.rest) + ' · ' + iskShort(r.rest * r.pr) : '—'}</td><td class="bd-bps-num">${r.pr ? isk(r.pr) : '—'}</td><td class="bd-bps-char">${esc(r.who)}</td></tr>`).join('')}
@@ -1135,7 +1171,7 @@
             ${jobs.length ? `<table class="bd-bps-table"><thead><tr><th>Чертёж</th><th>Персонаж</th><th>Прогонов</th><th>Начато</th><th>Статус</th><th>Стоимость</th></tr></thead><tbody>
                 ${jobs.map((j) => `<tr><td>${esc(jobNames.get(j.blueprint_type_id))}</td><td>${esc(j.char)}</td><td class="bd-bps-num">${num(j.runs)}</td><td>${dateRu(j.start_date)}</td><td>${esc(j.status)}</td><td class="bd-bps-num">${iskShort(j.cost || 0)}</td></tr>`).join('')}
             </tbody></table>` : '<p class="bd-dim">Работ по чертежам этой сборки пока нет.</p>'}
-            <p class="bd-dim bd-note">Количества — без ME чертежей и бонусов структур. «Из запасов» — то, что не отмечено купленным, по цене Jita.
+            <p class="bd-dim bd-note">Количества — без ME чертежей и бонусов структур. «Из запасов» — то, что не отмечено купленным, по цене ${esc(hub().name)}.
                 <button type="button" class="bd-link" data-rep-start>начать сборку заново с этого момента</button></p>`;
         body.onclick = (e) => {
             if (e.target.closest('[data-rep-start]')) { main.created = Date.now(); save(); openReport(main); }
