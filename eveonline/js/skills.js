@@ -200,7 +200,11 @@
     }
 
     body.addEventListener('click', (e) => {
-        if (e.target.closest('[data-sk-grant]') && typeof eveLogin === 'function') eveLogin(SKILL_SCOPES);
+        if (e.target.closest('[data-sk-grant]') && typeof eveLogin === 'function') {
+            // после входа вернуться сюда, на «Прокачку», а не на «Планеты»
+            try { sessionStorage.setItem('evepi.returnTab', 'skills'); } catch (err) { /* */ }
+            eveLogin(SKILL_SCOPES);
+        }
     });
     refreshBtn.addEventListener('click', () => loadAll(true));
 

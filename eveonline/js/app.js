@@ -6620,6 +6620,14 @@ async function initEveAuth() {
                 store.set(AUTO_CARDS_KEY, done);
             }
             renderEveAuth(`${signedIn.characterName || 'Персонаж'} подключён`);
+            // сообщение «подключён» само исчезает через 10 секунд
+            const okMsg = eveHint.textContent;
+            setTimeout(() => { if (eveHint.textContent === okMsg) eveHint.textContent = ''; }, 10000);
+            // вход начинали с другой вкладки (например «Прокачка» → доступ к навыкам) — возвращаемся на неё
+            let back = '';
+            try { back = sessionStorage.getItem('evepi.returnTab') || ''; sessionStorage.removeItem('evepi.returnTab'); } catch { /* */ }
+            const backBtn = back && document.querySelector(`nav button[data-tab="${CSS.escape(back)}"]`);
+            if (backBtn) backBtn.click();
             return;
         }
     } catch (e) {
