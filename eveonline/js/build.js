@@ -96,15 +96,33 @@
        ▤ — чертёж этого ингредиента есть у кого-то из персонажей;
        у сырья (не делается по чертежу) второй и третьей пометки нет. */
     const kidPath = (path, k) => (path ? path + '>' : '') + k.id;
-    function marksHtml(n, path, done) {
-        if (!have) return '';
-        const inStock = haveOf(n.id) >= n.qty;
-        // собранная часть считается имеющейся
-        const craftable = n.kids.length ? n.kids.every((k) => done.has(kidPath(path, k)) || haveOf(k.id) >= k.qty) : null;
-        return `<span class="bd-mark bd-mark-stock${inStock ? ' on' : ''}" data-tip="${inStock ? 'В наличии нужное количество' : 'В наличии не хватает'}">✓</span>`
-            + (craftable === null ? ''
-                : `<span class="bd-mark bd-mark-craft${craftable ? ' on' : ''}" data-tip="${craftable ? 'Все материалы для изготовления есть' : 'Для изготовления хватает не всех материалов'}">⚒</span>`)
-            + (n.bpId ? bpMark(n.bpId) : '');
+    /* Пометки слева от ингредиента:
+       ✓ — в наличии нужное количество; нажатие = «собрано» (только когда в наличии хватает;
+           у собранного — снять отметку); ⚒ — хватает материалов; ▤ — есть чертёж;
+       → — вынести этап отдельно (у сборного ингредиента с чертежом). */
+    function marksHtml(n, path, done, col, isDone, split) {
+        const canCollect = n.kids.length > 0;
+        if (isDone) {
+            return `<button type="button" class="bd-mark bd-mark-stock bd-mark-btn on is-done" data-bd-done="${col}" data-path="${esc(path)}" data-tip="Собрано\nНажмите, чтобы вернуть в сборку">✓</button>`;
+        }
+        let out = '';
+        if (have) {
+            const inStock = haveOf(n.id) >= n.qty;
+            const tip = inStock ? (canCollect ? 'В наличии нужное количество\nНажмите — отметить собранным' : 'В наличии нужное количество') : 'В наличии не хватает';
+            out += canCollect && inStock
+                ? `<button type="button" class="bd-mark bd-mark-stock bd-mark-btn on" data-bd-done="${col}" data-path="${esc(path)}" data-tip="${tip}">✓</button>`
+                : `<span class="bd-mark bd-mark-stock${inStock ? ' on' : ''}" data-tip="${tip}">✓</span>`;
+            // собранная часть считается имеющейся
+            if (canCollect) {
+                const craftable = n.kids.every((k) => done.has(kidPath(path, k)) || haveOf(k.id) >= k.qty);
+                out += `<span class="bd-mark bd-mark-craft${craftable ? ' on' : ''}" data-tip="${craftable ? 'Все материалы для изготовления есть' : 'Для изготовления хватает не всех материалов'}">⚒</span>`;
+            }
+            if (n.bpId) out += bpMark(n.bpId);
+        }
+        if (canCollect && n.bpId) {
+            out += `<button type="button" class="bd-mark bd-mark-btn bd-mark-split${split ? ' on' : ''}" data-bd-split="${col}" data-path="${esc(path)}" data-bp="${n.bpId}" data-runs="${n.runs || 1}" data-name="${esc(n.name)}" data-tip="${split ? 'Этап собирается отдельно\nНажмите — подсветить его колонку' : 'Вынести этап и собирать отдельно'}">→</button>`;
+        }
+        return out;
     }
     /* третья пометка — чертёж ингредиента: есть у кого-то из отмеченных (где угодно) */
     function bpMark(bpId) {
@@ -125,17 +143,12 @@
         const full = cur && cur !== parent ? cur.path + '>' + path : path;
         const split = depth > 0 && n.kids.length && n.bpId && !isDone && parent
             && picked.some((q) => q.stage && q.parent === parent.id && q.path === full);
-        const stage = depth > 0 && n.kids.length
-            ? (n.bpId && !isDone ? `<button type="button" class="bd-stage bd-split${split ? ' on' : ''}" data-bd-split="${col}" data-path="${esc(path)}" data-bp="${n.bpId}" data-runs="${n.runs || 1}" data-name="${esc(n.name)}" data-tip="${split ? 'Этап собирается отдельно — в выбранных чертежах' : 'Вынести этап в выбранные чертежи и собирать отдельно'}">${split ? '⇱ этап' : 'отдельно'}</button>` : '')
-              + `<button type="button" class="bd-stage${isDone ? ' on' : ''}" data-bd-done="${col}" data-path="${esc(path)}" data-tip="${isDone ? 'Собрано — нажмите, чтобы вернуть в сборку' : 'Отметить этот этап как собранный'}">${isDone ? '✔ собрано' : 'собрать'}</button>`
-            : '';
-        const row = `<span class="bd-row${stage ? ' has-acts' : ''}${split || isDone ? ' has-on' : ''}">
-            ${depth > 0 && !isDone ? marksHtml(n, path, done) : ''}
+        const row = `<span class="bd-row">
+            ${depth > 0 ? marksHtml(n, path, done, col, isDone, split) : ''}
             <img src="${icon(n.id)}" alt="" width="24" height="24" loading="lazy">
             <span class="bd-name">${esc(n.name)}</span>
             <span class="bd-qty">× ${num(n.qty)}</span>
             ${depth > 0 && !isDone ? haveHtml(n.id, n.qty) : ''}
-            ${stage ? `<span class="bd-acts">${stage}</span>` : ''}
         </span>`;
         if (!n.kids.length || isDone || split) return `<li class="bd-leaf${isDone ? ' is-done' : ''}${split ? ' is-split' : ''}">${row}</li>`;
         return `<li><details${depth < 2 ? ' open' : ''}><summary>${row}</summary>
@@ -546,7 +559,8 @@
                 </div>
                 ${p.stage ? `<div class="bd-stage-line"><span class="bd-stage-txt"><small>этап ${k} · ${esc(shortName(main.name))}</small><b>${esc(p.name)}</b></span>
                     <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать этап" title="Убрать этап">&times;</button>
-                    <button type="button" class="btn card-add bd-finish" data-bd-finish="${i}" title="Этап собран — отметить в основной сборке">✔ в сборку</button></div>` : ''}
+                    <button type="button" class="bd-mark bd-mark-btn bd-finish" data-bd-finish="${i}" data-tip="В сборку
+Этап собран — отметить в основной сборке">↩</button></div>` : ''}
                 ${bpLine(p.id)}
                 <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0, '', new Set(p.done || []), i)}</ul></div>
                 <div class="bd-pane bd-pane-raw">
