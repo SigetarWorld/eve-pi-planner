@@ -125,7 +125,6 @@
         const chips = picked.map((p, i) => `<div class="bd-chip${p.on === false ? '' : ' is-on'}" data-bd-chip="${i}" title="Показать / скрыть сборку">
             <img src="${icon(p.id, true)}" alt="" width="24" height="24">
             <span class="bd-pick-name">${esc(p.name.replace(/ Blueprint$| Reaction Formula$/, ''))}</span>
-            <label class="bd-runs" title="Прогонов">× <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>
             <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать">&times;</button>
         </div>`).join('');
         host.innerHTML = `<div class="bd-panel">
@@ -145,18 +144,26 @@
                 <div class="bd-out"><p class="bd-dim">Считаю сборку…</p></div>
             </div>`;
         const list = shown();
+        const idx = list.map((p) => picked.indexOf(p));
         const out = host.querySelector('.bd-out');
+        // над заголовком каждой колонки — число прогонов этого чертежа
+        const colHead = (k) => `<div class="bd-col-head"><label class="bd-runs">прогонов
+            <input type="number" min="1" step="1" value="${list[k].runs || 1}" data-bd-runs="${idx[k]}" class="ct-input"></label></div>`;
         if (!list.length) { out.innerHTML = '<p class="bd-dim">Нажмите на плашку чертежа выше, чтобы показать его сборку.</p>'; return; }
         const my = ++seq;
         const roots = await Promise.all(list.map(buildRoot));
         if (my !== seq) return;                       // пока считали, выбор изменился
         if (view === 'raw') {
-            const raw = [...roots.reduce((acc, r) => (r.kids.length ? leaves(r, acc) : acc), new Map()).values()].sort((a, b) => b.qty - a.qty);
-            out.innerHTML = `<p class="bd-dim">Сумма по ${list.length === 1 ? 'чертежу' : list.length + ' показанным чертежам'}: ${list.map((p) => esc(p.name.replace(/ Blueprint$| Reaction Formula$/, '')) + ' ×' + (p.runs || 1)).join(', ')}</p>
-                <ul class="bd-raw">${raw.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span></li>`).join('')}</ul>
+            // итого сырьё — у каждого чертежа своё, колонками рядом
+            out.innerHTML = `<div class="bd-cols">${roots.map((r, k) => {
+                const raw = [...(r.kids.length ? leaves(r, new Map()) : new Map()).values()].sort((a, b) => b.qty - a.qty);
+                return `<div class="bd-col">${colHead(k)}
+                    <div class="bd-row bd-col-title"><img src="${icon(r.id)}" alt="" width="24" height="24"><span class="bd-name">${esc(r.name)}</span><span class="bd-qty">× ${num(r.qty)}</span></div>
+                    <ul class="bd-raw bd-raw-col">${raw.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span></li>`).join('')}</ul></div>`;
+            }).join('')}</div>
                 <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.</p>`;
         } else {
-            out.innerHTML = `<div class="bd-cols">${roots.map((r) => `<div class="bd-col"><ul class="bd-tree bd-root">${nodeHtml(r, 0)}</ul></div>`).join('')}</div>
+            out.innerHTML = `<div class="bd-cols">${roots.map((r, k) => `<div class="bd-col">${colHead(k)}<ul class="bd-tree bd-root">${nodeHtml(r, 0)}</ul></div>`).join('')}</div>
                 <p class="bd-dim bd-note">Количества без учёта эффективности чертежей (ME) и бонусов структур.</p>`;
         }
     }
@@ -202,7 +209,7 @@
         if (tab) { view = tab.dataset.bdView; try { localStorage.setItem(KEY + '.view', view); } catch (err) { /* */ } render(); return; }
         if (e.target.closest('[data-bd-all]')) { picked.forEach((p) => { p.on = true; }); save(); render(); return; }
         const chip = e.target.closest('[data-bd-chip]');
-        if (chip && !e.target.closest('[data-bd-del], .bd-runs')) {
+        if (chip && !e.target.closest('[data-bd-del]')) {
             const p = picked[Number(chip.dataset.bdChip)];
             if (p) { p.on = p.on === false; save(); render(); }
             return;

@@ -6648,3 +6648,9 @@ main { z-index: auto; }
 .bd-col { min-width: 0; padding: 0.35rem 0.4rem; background: var(--bg-deep); border: 1px solid var(--eve-border); border-radius: var(--radius-sm); }
 .bd-col .bd-row { flex-wrap: wrap; row-gap: 0; }
 .bd-col .bd-how { flex-basis: 100%; margin-left: 2.2rem; order: 5; }
+/* прогоны — над заголовком колонки сборки; итого сырьё — у каждого чертежа своё */
+.bd-col-head { display: flex; justify-content: flex-end; padding: 0.1rem 0.2rem 0.3rem; margin-bottom: 0.2rem; border-bottom: 1px solid hsl(var(--border) / 0.5); }
+.bd-col-head .bd-runs input { width: 4.2rem; min-width: 0; max-width: 4.2rem; height: 1.6rem; padding: 0 0.35rem; flex: none; }
+.bd-col-title { padding-bottom: 0.3rem; }
+.bd-col-title .bd-name { color: var(--accent); font-weight: 600; }
+.bd-raw.bd-raw-col { grid-template-columns: 1fr; padding: 0 0.2rem; }
