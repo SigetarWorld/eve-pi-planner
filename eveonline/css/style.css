@@ -6850,3 +6850,7 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .bd-col .bd-raw { grid-template-columns: 1fr; }
 /* строки «Сырья» подсвечиваются при наведении, как в сборке */
 .bd-raw li:not(.bd-group):hover { background: hsl(var(--foreground) / 0.04); }
+/* скрытая вкладка колонки («Сборка»/«Сырьё») не видна, но держит ширину —
+   при переключении колонка не прыгает */
+.bd-col[data-view="tree"] .bd-pane-raw,
+.bd-col[data-view="raw"] .bd-pane-tree { display: block; visibility: hidden; height: 0; overflow: hidden; }
