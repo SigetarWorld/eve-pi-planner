@@ -6748,3 +6748,23 @@ p.bd-have-note { margin: 0 0 0.4rem; font-size: 0.78rem; font-style: italic; col
 .bd-stage-line { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.4rem; padding: 0.3rem 0.5rem; border: 1px dashed var(--cyan); font-size: 0.8rem; color: var(--text-dim); }
 .bd-stage-line b { color: var(--cyan); font-weight: 500; }
 .bd-finish { margin-left: auto; padding: 0.2rem 0.6rem; font-size: 0.74rem; }
+
+/* этапы сборки — вкладками вверху колонки: «этап N» сверху, ингредиент снизу */
+.bd-stages { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.4rem 0.4rem 0.35rem; border-bottom: 1px solid var(--eve-border); }
+.bd-stg { padding: 0.15rem 0.3rem 0.15rem 0.45rem; font: inherit; text-align: left; color: var(--text-dim); background: var(--bg-deep); border: 1px dashed var(--eve-border); border-radius: 3px; cursor: pointer; max-width: 100%; }
+.bd-stg { align-items: center; line-height: 1.15; display: inline-grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 0.35rem; }
+.bd-stg small { grid-column: 1; grid-row: 1; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+.bd-stg > span { grid-column: 1; grid-row: 2; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 12rem; }
+.bd-stg > .eve-char-drop { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.bd-stg:hover { color: var(--text); border-color: var(--cyan); }
+.bd-stg.is-sel { border-style: solid; border-color: var(--cyan); color: var(--cyan); }
+.bd-stg.is-sel small { color: var(--cyan); }
+button.bd-stg:first-child { border-style: solid; }
+button.bd-stg:first-child.is-sel { border-color: var(--accent); color: var(--accent); }
+button.bd-stg:first-child.is-sel small { color: var(--accent); }
+.bd-pct { font-size: 0.74rem; font-variant-numeric: tabular-nums; color: var(--cyan); }
+.bd-pct:empty { display: none; }
+.bd-pct.is-full { color: var(--green); }
+.bd-stage-txt { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.bd-stage-txt small { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+.bd-stage-txt b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
