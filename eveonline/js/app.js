@@ -6992,7 +6992,7 @@ initEveAuth().finally(startEveAutoSnaps);
     const treeEl    = document.getElementById('prod-tree-list');
     const treeInput = document.getElementById('prod-tree-search');
 
-    const TREE_CACHE_KEY = 'prodMarketTree2';
+    const TREE_CACHE_KEY = 'prodMarketTree3';   // 3: корень по id 2 (раньше по английскому имени — с русским ESI мог выбраться не тот)
     const TREE_CACHE_TTL = 30 * 24 * 3600 * 1000;  // 30 дней
 
     /*  Узел дерева:
@@ -7055,7 +7055,7 @@ initEveAuth().finally(startEveAutoSnaps);
 
             /* 2. Загружаем детали каждой группы (пачками по 30 параллельно) */
             const groupData = new Map();   // id → {name, parentId, typeIds[]}
-            const BATCH = 30;
+            const BATCH = 80;
             for (let i = 0; i < allIds.length; i += BATCH) {
                 const batch = allIds.slice(i, i + BATCH);
                 const results = await Promise.allSettled(
@@ -7098,11 +7098,11 @@ initEveAuth().finally(startEveAutoSnaps);
             });
 
             /* 4. Находим корень: группа без родителя, имя содержит "Blueprint" */
-            treeRoot = null;
-            nodes.forEach((node) => {
-                if (node.parentId == null && /blueprint/i.test(node.name)) {
-                    treeRoot = node;
-                }
+            /* «Blueprints & Reactions» — рыночная группа 2. По имени искать
+               нельзя: ESI отдаёт названия на языке браузера («Чертежи…») */
+            treeRoot = nodes.get(2) || null;
+            if (!treeRoot) nodes.forEach((node) => {
+                if (!treeRoot && node.parentId == null && /blueprint|чертеж|чертёж/i.test(node.name)) treeRoot = node;
             });
             /* Запасной вариант: первая корневая группа */
             if (!treeRoot) {
@@ -7121,9 +7121,15 @@ initEveAuth().finally(startEveAutoSnaps);
 
             treeLoaded = true;
             treeCacheSave();
-            renderTree();
+            // поиск, набранный во время загрузки, применяем сразу
+            const q0 = treeInput ? treeInput.value.trim().toLowerCase() : '';
+            renderTree(q0 || undefined);
+            if (q0.length >= 2) loadAllLeavesForSearch();
         } catch (e) {
-            treeEl.innerHTML = `<div class="prod-tree-no-match">Ошибка: ${escapeHtml(e.message)}</div>`;
+            treeEl.innerHTML = `<div class="prod-tree-no-match">Ошибка: ${escapeHtml(e.message)}
+                <button type="button" class="btn card-add prod-tree-retry">Повторить</button></div>`;
+            const rb = treeEl.querySelector('.prod-tree-retry');
+            if (rb) rb.addEventListener('click', () => loadMarketTree());
         }
     }
 
@@ -7263,6 +7269,7 @@ initEveAuth().finally(startEveAutoSnaps);
     if (treeInput) treeInput.addEventListener('input', () => {
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => {
+            if (!treeLoaded) return;          // дерево ещё грузится — запрос применится после загрузки
             const q = treeInput.value.trim().toLowerCase();
             renderTree(q);
             /* При поиске ≥2 символов — фоновая подгрузка листьев для полного охвата */
