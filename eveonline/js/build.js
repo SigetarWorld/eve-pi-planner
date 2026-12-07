@@ -368,9 +368,11 @@
             const tops = new Map();
             items.forEach((it) => { const t = top(it); tops.set(it.item_id, t); });
             const regOfLoc = new Map();
+            const sysOfLoc = new Map();
             await Promise.all([...new Set([...tops.values()].map((t) => t.location_id + '|' + t.location_type))].map(async (k) => {
                 const [loc, type] = k.split('|');
                 const sys = await systemOfLocation(Number(loc), type, Number(c.characterId));
+                sysOfLoc.set(Number(loc), sys);
                 regOfLoc.set(Number(loc), sys ? await regionOfSystem(sys) : 0);
             }));
             items.forEach((it) => {
@@ -379,9 +381,21 @@
                 if (it.is_blueprint_copy) return;
                 const list = res.get(it.type_id) || [];
                 const row = list.find((r) => r.name === c.characterName);
-                if (row) row.qty += it.quantity; else list.push({ name: c.characterName, id: Number(c.characterId), qty: it.quantity });
+                const r = row || { name: c.characterName, id: Number(c.characterId), qty: 0, bySys: new Map() };
+                if (!row) list.push(r);
+                r.qty += it.quantity;
+                const sid = sysOfLoc.get(t.location_id) || 0;
+                r.bySys.set(sid, (r.bySys.get(sid) || 0) + it.quantity);
                 res.set(it.type_id, list);
             });
+        }));
+        if (my !== haveSeq) return;
+        // названия систем для подсказки «есть у персонажа»
+        const sids = new Set();
+        res.forEach((list) => list.forEach((r) => r.bySys.forEach((q, sid) => sids.add(sid))));
+        const names = new Map(await Promise.all([...sids].map(async (sid) => [sid, sid ? await sysName(sid) : ''])));
+        res.forEach((list) => list.forEach((r) => {
+            r.where = [...r.bySys.entries()].sort((a, b) => b[1] - a[1]).map(([sid, q]) => ({ sys: names.get(sid) || '?', qty: q }));
         }));
         if (my !== haveSeq) return;
         have = res;
@@ -390,7 +404,10 @@
         haveNote = fails.length ? `Нет доступа к складам: ${fails.join(', ')} (нужен вход заново).` : '';
     }
     const haveOf = (id) => (have && have.get(id) ? have.get(id).reduce((s, r) => s + r.qty, 0) : 0);
-    const haveTip = (id) => (have && have.get(id) ? have.get(id).map((r) => `${r.name}: ${num(r.qty)}`).join('\n') : '');
+    // «Имя: 50 000 · Jita» (лежит в нескольких системах — каждая отдельно)
+    const haveTip = (id) => (have && have.get(id) ? have.get(id).map((r) => (r.where && r.where.length > 1
+        ? `${r.name}: ${num(r.qty)}\n` + r.where.map((w) => `   ${w.sys}: ${num(w.qty)}`).join('\n')
+        : `${r.name}: ${num(r.qty)}${r.where && r.where[0] ? ' · ' + r.where[0].sys : ''}`)).join('\n') : '');
     /* у кого есть: портреты персонажей (без текста — строка не переносится);
        при наведении — сколько у кого, всего и сколько ещё нужно */
     function haveHtml(id, need) {
