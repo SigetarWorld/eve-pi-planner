@@ -6683,3 +6683,10 @@ main { z-index: auto; }
 .bd-raw-col li .bd-have { margin-left: auto; }
 .bd-raw-col li .bd-qty + .bd-have { margin-left: 0.4rem; }
 .bd-have-note { margin-left: 0.8rem; font-style: normal; font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 0.75rem; color: var(--text-faint); }
+/* персонаж вне региона сборки — у него ищем только чертежи */
+.bd-chip.bd-char.is-away { opacity: 0.75; border-style: dashed; }
+.bd-away { font-size: 0.68rem; color: var(--text-faint); padding-left: 0.2rem; }
+/* строка «Чертёж есть: …» в колонке */
+.bd-bp { margin: -0.1rem 0 0.35rem; padding: 0.2rem 0.35rem; font-size: 0.74rem; color: var(--green); background: hsl(var(--success) / 0.07); border: 1px solid hsl(var(--success) / 0.3); border-radius: var(--radius-sm); }
+.bd-bp i { font-style: normal; color: var(--text-dim); }
+.bd-bp.bd-bp-none { color: var(--text-faint); background: none; border-color: var(--eve-border); }

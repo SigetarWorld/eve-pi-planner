@@ -144,9 +144,12 @@
     }
     function charsRow() {
         const list = prodChars();
-        const chips = list.map((c) => `<span class="bd-chip is-on bd-char" data-charid="${Number(c.characterId)}">
+        const chips = list.map((c) => {
+            const far = awayChars.has(c.characterName);
+            return `<span class="bd-chip is-on bd-char${far ? ' is-away' : ''}" data-charid="${Number(c.characterId)}"${far ? ' data-tip="Не в регионе сборки — у него ищем только чертежи"' : ''}>
             <img src="https://images.evetech.net/characters/${Number(c.characterId)}/portrait?size=32" alt="" width="24" height="24">
-            <span class="bd-pick-name">${esc(c.characterName || 'Персонаж')}</span></span>`).join('');
+            <span class="bd-pick-name">${esc(c.characterName || 'Персонаж')}</span>${far ? '<span class="bd-away">только чертежи</span>' : ''}</span>`;
+        }).join('');
         return `<div class="bd-panel">
             <h3 class="bd-title">Персонажи <span>${list.length}</span>${haveNote ? `<em class="bd-have-note">${esc(haveNote)}</em>` : ''}</h3>
             <div class="bd-chips">${chips || '<span class="bd-dim">Отметьте персонажей в списке «Персонажи» вверху вкладки.</span>'}</div>
@@ -173,6 +176,8 @@
     const esiGet = (path) => fetch(`${ESI}${path}${path.includes('?') ? '&' : '?'}datasource=tranquility`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
     let have = null;            // typeId → [{ name, qty }] в регионе сборки; null — ещё не считали
+    let haveBp = null;          // чертёж → [{ name, copy }]
+    let awayChars = new Set();  // персонажи вне региона сборки
     let haveNote = '';
 
     async function regionIdByName(name) {
@@ -274,10 +279,32 @@
         if (!chars.length) { have = null; haveNote = 'Отметьте персонажей — по их складам ищем компоненты.'; return; }
         haveNote = 'Ищу компоненты на складах…';
         const res = new Map();
+        const bps = new Map();          // чертёж → [{ name, copy }] — у всех персонажей, где угодно
+        const away = new Set();         // персонажи не в регионе сборки: у них ищем только чертежи
+        const pickedIds = new Set(picked.map((p) => p.id));
         const fails = [];
         await Promise.all(chars.map(async (c) => {
             let items;
             try { items = await charAssets(c, force); } catch (e) { fails.push(c.characterName); return; }
+            /* где персонаж сейчас (нужно право esi-location.read_location.v1;
+               без него считаем, что он в регионе — ищем как раньше) */
+            let inRegion = true;
+            const sc = c.scopes ? (Array.isArray(c.scopes) ? c.scopes : String(c.scopes).split(/\s+/)) : [];
+            if (sc.includes('esi-location.read_location.v1')) {
+                try {
+                    const loc = await eveFetchJson(`${ESI}/characters/${Number(c.characterId)}/location/?datasource=tranquility`, {}, Number(c.characterId));
+                    const rid = loc && loc.solar_system_id ? await regionOfSystem(loc.solar_system_id) : 0;
+                    if (rid && rid !== place.regionId) { inRegion = false; away.add(c.characterName); }
+                } catch (e) { /* место неизвестно — считаем, что в регионе */ }
+            }
+            // чертежи выбранных — у любого персонажа и в любом месте
+            items.forEach((it) => {
+                if (!pickedIds.has(it.type_id)) return;
+                const list = bps.get(it.type_id) || [];
+                list.push({ name: c.characterName, copy: !!it.is_blueprint_copy || it.quantity === -2 });
+                bps.set(it.type_id, list);
+            });
+            if (!inRegion) return;          // не в регионе — материалы у него не ищем
             const byId = new Map(items.map((it) => [it.item_id, it]));
             // корень предмета: поднимаемся по контейнерам/кораблям
             const top = (it) => { let x = it; for (let k = 0; k < 10 && x.location_type === 'item' && byId.has(x.location_id); k++) x = byId.get(x.location_id); return x; };
@@ -301,6 +328,8 @@
         }));
         if (my !== haveSeq) return;
         have = res;
+        haveBp = bps;
+        awayChars = away;
         haveNote = fails.length ? `Нет доступа к складам: ${fails.join(', ')} (нужен вход заново).` : '';
     }
     const haveOf = (id) => (have && have.get(id) ? have.get(id).reduce((s, r) => s + r.qty, 0) : 0);
@@ -312,6 +341,15 @@
         const cls = n >= need ? 'ok' : n > 0 ? 'part' : 'none';
         const txt = n >= need ? `есть ${num(n)}` : n > 0 ? `есть ${num(n)} · нужно ещё ${num(need - n)}` : 'нет';
         return `<span class="bd-have bd-have-${cls}"${n ? ` data-tip="${esc(haveTip(id))}"` : ''}>${txt}</span>`;
+    }
+
+    /* строка «Чертёж: есть у …» в колонке сборки */
+    function bpLine(id) {
+        if (!haveBp) return '';
+        const list = haveBp.get(id) || [];
+        if (!list.length) return '<div class="bd-bp bd-bp-none">Чертежа нет ни у кого из персонажей</div>';
+        const who = list.map((x) => `${esc(x.name)} <i>${x.copy ? 'копия' : 'оригинал'}</i>`).join(', ');
+        return `<div class="bd-bp">Чертёж есть: ${who}</div>`;
     }
 
     /* списки региона и станции */
@@ -416,6 +454,7 @@
                     <button type="button" class="bd-tab" data-bd-view="raw" aria-selected="${v === 'raw'}">Сырьё</button>
                     <label class="bd-runs">прогонов <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>
                 </div>
+                ${bpLine(p.id)}
                 <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0)}</ul></div>
                 <div class="bd-pane bd-pane-raw">
                     <div class="bd-row bd-col-title"><img src="${icon(r.id)}" alt="" width="24" height="24"><span class="bd-name">${esc(r.name)}</span><span class="bd-qty">× ${num(r.qty)}</span></div>
