@@ -93,7 +93,8 @@
     /* две пометки слева от ингредиента (когда склады проверены):
        ✓ — в наличии нужное количество на все прогоны;
        ⚒ — на его изготовление есть все прямые материалы (хоть одного не хватает — пусто);
-       у сырья (не делается по чертежу) второй пометки нет. */
+       ▤ — чертёж этого ингредиента есть у кого-то из персонажей;
+       у сырья (не делается по чертежу) второй и третьей пометки нет. */
     function marksHtml(n) {
         if (!have) return '';
         const inStock = haveOf(n.id) >= n.qty;
@@ -101,7 +102,16 @@
         return `<span class="bd-mark bd-mark-stock${inStock ? ' on' : ''}" data-tip="${inStock ? 'В наличии нужное количество' : 'В наличии не хватает'}">✓</span>`
             + (craftable === null
                 ? '<span class="bd-mark bd-mark-na" data-tip="Сырьё — не изготавливается">·</span>'
-                : `<span class="bd-mark bd-mark-craft${craftable ? ' on' : ''}" data-tip="${craftable ? 'Все материалы для изготовления есть' : 'Для изготовления хватает не всех материалов'}">⚒</span>`);
+                : `<span class="bd-mark bd-mark-craft${craftable ? ' on' : ''}" data-tip="${craftable ? 'Все материалы для изготовления есть' : 'Для изготовления хватает не всех материалов'}">⚒</span>`)
+            + (n.bpId ? bpMark(n.bpId) : '<span class="bd-mark bd-mark-na"></span>');
+    }
+    /* третья пометка — чертёж ингредиента: есть у кого-то из отмеченных (где угодно) */
+    function bpMark(bpId) {
+        const list = (haveBp && haveBp.get(bpId)) || [];
+        const tip = list.length
+            ? 'Чертёж есть\n' + list.map((x) => `${x.name}: ${x.copy ? 'копия' : 'оригинал'}`).join('\n')
+            : 'Чертежа нет ни у кого из персонажей';
+        return `<span class="bd-mark bd-mark-bp${list.length ? ' on' : ''}" data-tip="${esc(tip)}">▤</span>`;
     }
     function nodeHtml(n, depth) {
         const row = `<span class="bd-row">
@@ -294,7 +304,11 @@
         const res = new Map();
         const bps = new Map();          // чертёж → [{ name, copy }] — у всех персонажей, где угодно
         const away = new Set();         // персонажи не в регионе сборки: у них ищем только чертежи
+        /* чертежи, которые ищем: выбранные + всех промежуточных ингредиентов дерева */
         const pickedIds = new Set(picked.map((p) => p.id));
+        const walk = (n) => { if (n.bpId) pickedIds.add(n.bpId); n.kids.forEach(walk); };
+        (await Promise.all(picked.map(buildRoot))).forEach(walk);
+        if (my !== haveSeq) return;
         const fails = [];
         await Promise.all(chars.map(async (c) => {
             let items;
