@@ -6776,3 +6776,17 @@ button.bd-stg:first-child.is-sel small { color: var(--accent); }
 .bd-chip.bd-ptab:not(.is-on):hover { color: var(--text); }
 .bd-chip.bd-ptab.is-on { border-color: var(--eve-border); border-bottom-color: var(--bg-panel); background: var(--bg-panel); box-shadow: inset 0 2px 0 var(--accent); }
 .bd-tools { justify-content: flex-end; margin: 0.4rem 0; }
+
+/* сворачивание списка чертежей влево */
+#production .prod-tree { position: relative; transition: flex-basis 0.15s; }
+.prod-tree-toggle { position: absolute; top: 0.5rem; right: -1px; z-index: 2; width: 18px; height: 34px; padding: 0; font-size: 1rem; line-height: 1; color: var(--text-dim); background: var(--bg-panel); border: 1px solid var(--eve-border); border-radius: 3px 0 0 3px; cursor: pointer; }
+.prod-tree-toggle:hover { color: var(--accent); border-color: var(--accent); }
+#production .prod-tree:not(.is-collapsed) .prod-tree-head { padding-right: 1.6rem; }
+#production .prod-tree.is-collapsed { flex-basis: 26px; }
+#production .prod-tree.is-collapsed > :not(.prod-tree-toggle) { display: none; }
+#production .prod-tree.is-collapsed .prod-tree-toggle { right: 3px; border-radius: 3px; }
+/* колонки сборки шире, название не пропадает — переносится */
+.bd-cols { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
+.bd-col .bd-name { flex: 0 1 auto; min-width: auto; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+.bd-col .bd-qty, .bd-col .bd-mark, .bd-col .bd-who, .bd-col .bd-stage { flex-shrink: 0; }
+.bd-finish { white-space: nowrap; flex-shrink: 0; }

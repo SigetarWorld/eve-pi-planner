@@ -807,6 +807,24 @@
         });
     }
 
+    /* список чертежей слева сворачивается влево — больше места под сборку */
+    const treeBox = document.getElementById('prod-tree');
+    const treeTgl = document.getElementById('prod-tree-toggle');
+    if (treeBox && treeTgl) {
+        const setTree = (hide) => {
+            treeBox.classList.toggle('is-collapsed', hide);
+            treeTgl.textContent = hide ? '›' : '‹';
+            treeTgl.setAttribute('aria-expanded', String(!hide));
+            treeTgl.dataset.tip = hide ? 'Показать список чертежей' : 'Скрыть список чертежей';
+        };
+        setTree(lsGet('evepi.prodTreeHidden') === true);
+        treeTgl.addEventListener('click', () => {
+            const hide = !treeBox.classList.contains('is-collapsed');
+            setTree(hide);
+            lsSet('evepi.prodTreeHidden', hide);
+        });
+    }
+
     render();
     // склады — при первом открытии вкладки «Производство»
     let haveStarted = false;
