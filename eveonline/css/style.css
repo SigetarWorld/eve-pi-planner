@@ -6664,3 +6664,7 @@ main { z-index: auto; }
 /* сырьё по группам */
 .bd-raw-col .bd-group { padding: 0.45rem 0.2rem 0.15rem; font-family: var(--font-heading); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); border-bottom: 1px solid hsl(var(--border) / 0.5); margin-bottom: 0.1rem; }
 .bd-raw-col .bd-group:first-child { padding-top: 0.1rem; }
+/* строка «Персонажи» над выбранными чертежами */
+.bd-chip.bd-char { cursor: default; border-color: var(--eve-border); box-shadow: none; }
+.bd-chip.bd-char .bd-pick-name { color: var(--text); }
+.bd-chip.bd-char img { border: 1px solid var(--eve-border); }

@@ -132,11 +132,32 @@
             .map(([name, items]) => ({ name, items: items.sort((a, b) => b.qty - a.qty) }));
     }
 
+    /* Строка «Персонажи» над выбранными чертежами: те, у кого стоит галочка
+       в списке «Персонажи» вкладки (evepi.prodHidden — кого НЕ показывать).
+       По их складам и навыкам дальше ищем компоненты для сборки. */
+    function prodChars() {
+        let hidden = [];
+        try { hidden = (JSON.parse(localStorage.getItem('evepi.prodHidden')) || []).map(Number); } catch (e) { hidden = []; }
+        const all = typeof eveChars === 'function' ? eveChars() : [];
+        return all.filter((c) => !hidden.includes(Number(c.characterId)));
+    }
+    function charsRow() {
+        const list = prodChars();
+        const chips = list.map((c) => `<span class="bd-chip is-on bd-char" data-charid="${Number(c.characterId)}">
+            <img src="https://images.evetech.net/characters/${Number(c.characterId)}/portrait?size=32" alt="" width="24" height="24">
+            <span class="bd-pick-name">${esc(c.characterName || 'Персонаж')}</span></span>`).join('');
+        return `<div class="bd-panel">
+            <h3 class="bd-title">Персонажи <span>${list.length}</span></h3>
+            <div class="bd-chips">${chips || '<span class="bd-dim">Отметьте персонажей в списке «Персонажи» вверху вкладки.</span>'}</div>
+        </div>`;
+    }
+    document.addEventListener('evepi:prodchars', () => render());
+
     let seq = 0;
     async function render() {
         syncChecks();
         if (!picked.length) {
-            host.innerHTML = `<div class="bd-panel bd-empty">Отметьте галочкой чертежи в дереве слева — они появятся здесь, а ниже их сборка.</div>`;
+            host.innerHTML = charsRow() + `<div class="bd-panel bd-empty">Отметьте галочкой чертежи в дереве слева — они появятся здесь, а ниже их сборка.</div>`;
             return;
         }
         const chips = picked.map((p, i) => `<div class="bd-chip${p.on === false ? '' : ' is-on'}" data-bd-chip="${i}" title="Показать / скрыть сборку">
@@ -144,7 +165,7 @@
             <span class="bd-pick-name">${esc(p.name.replace(/ Blueprint$| Reaction Formula$/, ''))}</span>
             <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать">&times;</button>
         </div>`).join('');
-        host.innerHTML = `<div class="bd-panel">
+        host.innerHTML = charsRow() + `<div class="bd-panel">
                 <h3 class="bd-title">Выбранные чертежи <span>${shown().length} из ${picked.length}</span>
                     <button type="button" class="bd-link" data-bd-all="1">показать все</button>
                     <button type="button" class="bd-link" data-bd-clear>очистить</button></h3>

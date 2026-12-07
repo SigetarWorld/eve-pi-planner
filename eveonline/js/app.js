@@ -6828,6 +6828,7 @@ initEveAuth().finally(startEveAutoSnaps);
         store.set(PROD_HIDDEN_KEY, [...prodHidden]);
         populateChars();
         loadJobs();
+        document.dispatchEvent(new CustomEvent('evepi:prodchars'));   // строка «Персонажи» над чертежами (build.js)
     });
 
     /* ---------- Загрузка заданий из ESI (по всем отмеченным) ---------- */
