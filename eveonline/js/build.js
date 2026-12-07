@@ -119,8 +119,12 @@
        он считается имеющимся. Хранится в picked[i].done — пути от корня (id>id>…). */
     function nodeHtml(n, depth, path, done, col) {
         const isDone = depth > 0 && done.has(path);
+        const parent = picked[col];
+        const split = depth > 0 && n.kids.length && n.bpId && !isDone && parent
+            && picked.some((q) => q.stage && q.parent === parent.id && q.path === path);
         const stage = depth > 0 && n.kids.length
-            ? `<button type="button" class="bd-stage${isDone ? ' on' : ''}" data-bd-done="${col}" data-path="${esc(path)}" data-tip="${isDone ? 'Собрано — нажмите, чтобы вернуть в сборку' : 'Отметить этот этап как собранный'}">${isDone ? '✔ собрано' : 'собрать'}</button>`
+            ? (n.bpId && !isDone ? `<button type="button" class="bd-stage bd-split${split ? ' on' : ''}" data-bd-split="${col}" data-path="${esc(path)}" data-bp="${n.bpId}" data-runs="${n.runs || 1}" data-name="${esc(n.name)}" data-tip="${split ? 'Этап собирается отдельно — в выбранных чертежах' : 'Вынести этап в выбранные чертежи и собирать отдельно'}">${split ? '⇱ этап' : 'отдельно'}</button>` : '')
+              + `<button type="button" class="bd-stage${isDone ? ' on' : ''}" data-bd-done="${col}" data-path="${esc(path)}" data-tip="${isDone ? 'Собрано — нажмите, чтобы вернуть в сборку' : 'Отметить этот этап как собранный'}">${isDone ? '✔ собрано' : 'собрать'}</button>`
             : '';
         const row = `<span class="bd-row">
             ${depth > 0 && !isDone ? marksHtml(n, path, done) : ''}
@@ -455,9 +459,9 @@
             host.innerHTML = charsRow() + `<div class="bd-panel bd-empty">Отметьте галочкой чертежи в дереве слева — они появятся здесь, а ниже их сборка.</div>`;
             return;
         }
-        const chips = picked.map((p, i) => `<div class="bd-chip${p.on === false ? '' : ' is-on'}" data-bd-chip="${i}" title="Показать / скрыть сборку">
+        const chips = picked.map((p, i) => `<div class="bd-chip${p.on === false ? '' : ' is-on'}${p.stage ? ' is-stage' : ''}" data-bd-chip="${i}" title="${p.stage ? `Этап сборки «${esc(p.parentName)}»` : 'Показать / скрыть сборку'}">
             <img src="${icon(p.id, true)}" alt="" width="24" height="24">
-            <span class="bd-pick-name">${esc(p.name.replace(/ Blueprint$| Reaction Formula$/, ''))}</span>
+            <span class="bd-pick-name">${esc(p.name.replace(/ Blueprint$| Reaction Formula$/, ''))}${p.stage ? `<small class="bd-chip-sub">этап · ${esc(p.parentName)}</small>` : ''}</span>
             <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать">&times;</button>
         </div>`).join('');
         host.innerHTML = charsRow() + `<div class="bd-panel">
@@ -493,6 +497,8 @@
                     <button type="button" class="bd-tab" data-bd-view="raw" aria-selected="${v === 'raw'}">Сырьё</button>
                     <label class="bd-runs">прогонов <input type="number" min="1" step="1" value="${p.runs || 1}" data-bd-runs="${i}" class="ct-input"></label>
                 </div>
+                ${p.stage ? `<div class="bd-stage-line">Этап сборки <b>${esc(p.parentName)}</b>
+                    <button type="button" class="btn card-add bd-finish" data-bd-finish="${i}" title="Этап собран — отметить в основной сборке и убрать отсюда">✔ в сборку</button></div>` : ''}
                 ${bpLine(p.id)}
                 <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0, '', new Set(p.done || []), i)}</ul></div>
                 <div class="bd-pane bd-pane-raw">
@@ -525,7 +531,7 @@
 
     /* переключение чертежа (вызывает клик по строке дерева в app.js) */
     window.prodBuildToggle = function (id, name) {
-        const i = picked.findIndex((p) => p.id === id);
+        const i = picked.findIndex((p) => p.id === id && !p.stage);
         const added = i < 0;
         if (i >= 0) picked.splice(i, 1); else picked.push({ id, name: name || `#${id}`, runs: 1, on: true });
         save();
@@ -554,6 +560,28 @@
             save();
             col.dataset.view = p.view;
             col.querySelectorAll('[data-bd-view]').forEach((b) => b.setAttribute('aria-selected', String(b === tab)));
+            return;
+        }
+        const sp = e.target.closest('[data-bd-split]');
+        if (sp) {
+            e.preventDefault();
+            const par = picked[Number(sp.dataset.bdSplit)];
+            if (!par) return;
+            const ex = picked.find((q) => q.stage && q.parent === par.id && q.path === sp.dataset.path);
+            if (ex) ex.on = true;
+            else picked.push({ id: Number(sp.dataset.bp), name: sp.dataset.name, runs: Number(sp.dataset.runs) || 1, on: true, stage: true, parent: par.id, parentName: par.name.replace(/ Blueprint$| Reaction Formula$/, ''), path: sp.dataset.path });
+            save();
+            if (!ex && place.regionId && prodChars().length) refreshHave(true); else render();
+            return;
+        }
+        const fin = e.target.closest('[data-bd-finish]');
+        if (fin) {
+            const q = picked[Number(fin.dataset.bdFinish)];
+            if (!q) return;
+            const par = picked.find((x) => !x.stage && x.id === q.parent) || picked.find((x) => x.id === q.parent);
+            if (par) { const set = new Set(par.done || []); set.add(q.path); par.done = [...set]; par.on = true; }
+            picked.splice(picked.indexOf(q), 1);
+            save(); render();
             return;
         }
         const st = e.target.closest('[data-bd-done]');

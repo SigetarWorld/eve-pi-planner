@@ -6736,4 +6736,15 @@ p.bd-have-note { margin: 0 0 0.4rem; font-size: 0.78rem; font-style: italic; col
 .bd-row:hover .bd-stage, .bd-stage:focus-visible, .bd-stage.on { opacity: 1; }
 .bd-stage:hover { color: var(--accent); border-color: var(--accent); }
 .bd-stage.on { color: var(--green); border-color: hsl(var(--success) / 0.6); }
-.bd-tree li.is-done > .bd-row .bd-name, .bd-tree li.is-done > .bd-row .bd-qty { color: var(--text-faint); text-decoration: line-through; text-decoration-color: hsl(var(--success) / 0.6); }
+.bd-tree li.is-done > .bd-row .bd-name, .bd-tree li.is-done > .bd-row .bd-qty { color: var(--green); }
+.bd-stage + .bd-stage { margin-left: 0.3rem; }
+.bd-split.on { color: var(--cyan); border-color: var(--cyan); }
+/* выбранные этапы: зависят от основной сборки — голубые, с подписью */
+.bd-chip.is-stage { border-style: dashed; }
+.bd-chip.is-stage.is-on { border-color: var(--cyan); box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.06); }
+.bd-chip.is-stage.is-on .bd-pick-name { color: var(--cyan); }
+.bd-chip .bd-pick-name { display: inline-flex; flex-direction: column; line-height: 1.15; }
+.bd-chip-sub { font-size: 0.68rem; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-stage-line { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.4rem; padding: 0.3rem 0.5rem; border: 1px dashed var(--cyan); font-size: 0.8rem; color: var(--text-dim); }
+.bd-stage-line b { color: var(--cyan); font-weight: 500; }
+.bd-finish { margin-left: auto; padding: 0.2rem 0.6rem; font-size: 0.74rem; }
