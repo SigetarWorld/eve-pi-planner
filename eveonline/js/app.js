@@ -6774,13 +6774,14 @@ initEveAuth().finally(startEveAutoSnaps);
    что производит, исследует, копирует, изобретает.
    =================================================================== */
 (function initProduction() {
-    const charSel  = document.getElementById('prod-char');
+    const charBtn  = document.getElementById('prod-chars-btn');
+    const charBox  = document.getElementById('prod-chars');
     const body     = document.getElementById('prod-body');
     const btnRefr  = document.getElementById('prod-refresh');
     const btnTest  = document.getElementById('prod-test');
     const testMod  = document.getElementById('prod-test-modal');
     const testBody = document.getElementById('prod-test-body');
-    if (!charSel || !body) return;
+    if (!charBtn || !charBox || !body) return;
 
     /* Названия типов активности */
     const ACTIVITY = {
@@ -6792,72 +6793,92 @@ initEveAuth().finally(startEveAutoSnaps);
         paused: 'Пауза', cancelled: 'Отменено'
     };
 
-    /* ---------- Заполнение списка персонажей ---------- */
+    /* ---------- Список-меню персонажей (как на «Прокачке») ----------
+       Стоит галочка — задания персонажа показываются. Хранится, кого
+       НЕ показывать (evepi.prodHidden): новые персонажи видны сразу. */
+    const PROD_HIDDEN_KEY = 'evepi.prodHidden';
+    let prodHidden = new Set((store.get(PROD_HIDDEN_KEY, []) || []).map(Number));
+    const prodPortrait = (id) => `https://images.evetech.net/characters/${encodeURIComponent(id)}/portrait?size=32`;
+    const shownChars = () => eveChars().filter((c) => !prodHidden.has(Number(c.characterId)));
+
     function populateChars() {
         const chars = eveChars();
-        charSel.innerHTML = '<option value="">— выберите —</option>';
-        chars.forEach((c) => {
-            const opt = document.createElement('option');
-            opt.value = c.characterId;
-            opt.textContent = c.characterName || c.characterId;
-            charSel.appendChild(opt);
-        });
-        /* Если один персонаж — выбираем сразу */
-        if (chars.length === 1) {
-            charSel.value = chars[0].characterId;
-            loadJobs();
-        }
+        charBtn.textContent = chars.length ? `Персонажи: ${shownChars().length} из ${chars.length}` : 'Персонажи: 0';
+        charBox.innerHTML = chars.length ? chars.map((c) => {
+            const id = Number(c.characterId);
+            return `<label class="eve-char sk-char">
+                <img class="eve-char-img" src="${prodPortrait(id)}" alt="" width="24" height="24">
+                <span class="eve-char-name">${escapeHtml(c.characterName || 'Персонаж')}</span>
+                <input type="checkbox" class="eve-char-check" data-prod-check="${id}"${prodHidden.has(id) ? '' : ' checked'}>
+            </label>`;
+        }).join('') + '<p class="eve-char-check-label">☑ — задания персонажа показываются</p>'
+            : '<p class="eve-chars-note">Нет подключённых персонажей — «LOG IN with EVE Online» вверху.</p>';
     }
+    const openChars = (open) => { charBox.hidden = !open; charBtn.setAttribute('aria-expanded', String(open)); };
+    charBtn.addEventListener('click', () => openChars(charBox.hidden));
+    document.addEventListener('click', (e) => {
+        if (!charBox.hidden && !e.target.closest('#prod-chars, #prod-chars-btn')) openChars(false);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !charBox.hidden) openChars(false); });
+    charBox.addEventListener('change', (e) => {
+        const cb = e.target.closest('[data-prod-check]');
+        if (!cb) return;
+        const id = Number(cb.dataset.prodCheck);
+        if (cb.checked) prodHidden.delete(id); else prodHidden.add(id);
+        store.set(PROD_HIDDEN_KEY, [...prodHidden]);
+        populateChars();
+        loadJobs();
+    });
 
-    /* ---------- Загрузка заданий из ESI ---------- */
+    /* ---------- Загрузка заданий из ESI (по всем отмеченным) ---------- */
     let lastJobs = null;          // кэш для кнопки «Тест»
     let lastCharId = null;
 
     async function loadJobs() {
-        const charId = Number(charSel.value) || 0;
-        if (!charId) {
-            body.innerHTML = '<p class="prod-empty">Выберите персонажа — здесь появятся его задания на производство</p>';
+        const list = shownChars();
+        if (!list.length) {
+            body.innerHTML = '<p class="prod-empty">Отметьте персонажей в списке «Персонажи» — здесь появятся их задания на производство</p>';
             return;
         }
-        lastCharId = charId;
-
-        /* Проверяем наличие scope */
-        const char = eveChars().find((c) => String(c.characterId) === String(charId));
-        if (char && char.scopes && !char.scopes.includes('esi-industry.read_character_jobs.v1')) {
-            body.innerHTML = '<div class="prod-scope-warn">У этого персонажа нет права '
-                + '<b>esi-industry.read_character_jobs.v1</b>. Выйдите и войдите заново через «LOG IN», '
-                + 'чтобы получить расширенные права.</div>';
-            return;
-        }
-
+        lastCharId = list.map((c) => c.characterName).join(', ');
         body.innerHTML = '<p class="prod-loading">Загрузка заданий…</p>';
 
-        try {
-            const url = `${ESI_BASE}/characters/${charId}/industry/jobs/?datasource=tranquility&include_completed=true`;
-            const jobs = await eveFetchJson(url, {}, charId);
-            lastJobs = jobs;
-
-            if (!jobs || !jobs.length) {
-                body.innerHTML = '<p class="prod-none">Нет заданий на производство</p>';
-                return;
+        const noScope = [];
+        const failed = [];
+        const all = [];
+        await Promise.all(list.map(async (c) => {
+            const charId = Number(c.characterId);
+            if (c.scopes && !c.scopes.includes('esi-industry.read_character_jobs.v1')) { noScope.push(c.characterName); return; }
+            try {
+                const url = `${ESI_BASE}/characters/${charId}/industry/jobs/?datasource=tranquility&include_completed=true`;
+                const jobs = await eveFetchJson(url, {}, charId);
+                (jobs || []).forEach((j) => all.push(Object.assign({ _char: c.characterName, _charId: charId }, j)));
+            } catch (e) {
+                failed.push(`${c.characterName}: ${e.message}`);
             }
+        }));
+        lastJobs = all;
 
-            /* Собираем все уникальные type_id для резолва имён */
-            const typeIds = new Set();
-            jobs.forEach((j) => {
-                if (j.blueprint_type_id) typeIds.add(j.blueprint_type_id);
-                if (j.product_type_id) typeIds.add(j.product_type_id);
-            });
-            await esiNamesOf([...typeIds]);
+        let notes = '';
+        if (noScope.length) notes += `<div class="prod-scope-warn">Нет права на задания производства: <b>${escapeHtml(noScope.join(', '))}</b>. Войдите этим персонажем заново через «LOG IN with EVE Online».</div>`;
+        if (failed.length) notes += `<div class="prod-error">Ошибка загрузки: ${escapeHtml(failed.join('; '))}</div>`;
 
-            renderJobs(jobs);
-        } catch (e) {
-            body.innerHTML = `<div class="prod-error">Ошибка загрузки: ${escapeHtml(e.message)}</div>`;
+        if (!all.length) {
+            body.innerHTML = notes + '<p class="prod-none">Нет заданий на производство</p>';
+            return;
         }
+        /* Собираем все уникальные type_id для резолва имён */
+        const typeIds = new Set();
+        all.forEach((j) => {
+            if (j.blueprint_type_id) typeIds.add(j.blueprint_type_id);
+            if (j.product_type_id) typeIds.add(j.product_type_id);
+        });
+        try { await esiNamesOf([...typeIds]); } catch { /* имена подставим кодом */ }
+        renderJobs(all, list.length > 1, notes);
     }
 
     /* ---------- Рендер таблицы заданий ---------- */
-    function renderJobs(jobs) {
+    function renderJobs(jobs, multi, notes) {
         /* Сортировка: active → ready → paused → delivered → cancelled;
            внутри статуса — по end_date (ближайшие сверху) */
         const order = { active: 0, ready: 1, paused: 2, delivered: 3, cancelled: 4 };
@@ -6881,8 +6902,9 @@ initEveAuth().finally(startEveAutoSnaps);
         summaryHtml += '</div>';
 
         /* Таблица */
-        let html = summaryHtml;
+        let html = (notes || '') + summaryHtml;
         html += '<table class="prod-table"><thead><tr>'
+            + (multi ? '<th>Персонаж</th>' : '')
             + '<th>Продукт</th><th>Тип</th><th>Прогонов</th>'
             + '<th>Статус</th><th>Оставшееся время</th>'
             + '<th>Начало</th><th>Окончание</th><th>Стоимость</th>'
@@ -6921,6 +6943,7 @@ initEveAuth().finally(startEveAutoSnaps);
             const cost = j.cost ? Number(j.cost).toLocaleString('ru-RU', { maximumFractionDigits: 0 }) + ' ISK' : '';
 
             html += '<tr>'
+                + (multi ? `<td><span class="prod-char-cell"><img src="${prodPortrait(j._charId)}" alt="" width="20" height="20">${escapeHtml(j._char || '')}</span></td>` : '')
                 + `<td><span class="prod-product">${imgTag}${escapeHtml(productName)}</span></td>`
                 + `<td><span class="prod-activity prod-act-${actId}">${escapeHtml(actName)}</span></td>`
                 + `<td class="prod-runs">${runsText}</td>`
@@ -6938,8 +6961,6 @@ initEveAuth().finally(startEveAutoSnaps);
     /* ---------- Кнопка «Обновить» ---------- */
     if (btnRefr) btnRefr.addEventListener('click', loadJobs);
 
-    /* ---------- Выбор персонажа ---------- */
-    charSel.addEventListener('change', loadJobs);
 
     /* ---------- Модалка «Тест» ---------- */
     if (btnTest && testMod) {
@@ -7451,13 +7472,15 @@ initEveAuth().finally(startEveAutoSnaps);
     document.querySelectorAll('nav button').forEach((btn) => {
         if (btn.dataset.tab === 'production') {
             btn.addEventListener('click', () => {
-                if (!inited) { populateChars(); loadMarketTree(); inited = true; }
+                populateChars();
+                if (!inited) { loadJobs(); loadMarketTree(); inited = true; }
             });
         }
     });
     /* Если открыта с хэшем или кнопка уже нажата */
     if (document.getElementById('production')?.classList.contains('active')) {
         populateChars();
+        loadJobs();
         loadMarketTree();
         inited = true;
     }

@@ -6566,3 +6566,21 @@ main { z-index: auto; }
 /* имя не сжимается из‑за метки — сжимается (с многоточием) сама метка */
 .uv-head .ct-pilot-name:has(+ .pi-ship),
 #planets2-cards .uv-head .ct-pilot-name:has(+ .pi-ship) { margin-right: 0; flex: 0 0 auto; }
+
+/* ---------- «Производство» в общем стиле (как «Прокачка» и «Карты») ----------
+   Без общей рамки вкладки; сверху панель на всю ширину; ниже — дерево
+   чертежей слева и задания справа, каждое в своей рамке. */
+#production.tab-content { padding: 0; background: none; border: 0; box-shadow: none; }
+#production.tab-content::before, #production.tab-content::after { content: none; }
+#production > .prod-bar { margin: 0 0 0.6rem; background: var(--bg-panel-2); border: 1px solid var(--eve-border); border-radius: var(--radius-sm); padding: 0.45rem 0.8rem; }
+#production .prod-title { font-size: 1rem; }
+#production .prod-bar .eve-chars-wrap .eve-chars { min-width: 18rem; }
+#production .prod-layout {
+    gap: 0.6rem;
+    height: calc(100vh - var(--eve-bars-h) - 5.5rem);
+    min-height: 24rem;
+}
+#production .prod-tree { border: 1px solid var(--eve-border); border-radius: var(--radius-sm); }
+#production .prod-body { border: 1px solid var(--eve-border); border-radius: var(--radius-sm); background: var(--bg-deep); }
+.prod-char-cell { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.prod-char-cell img { width: 20px; height: 20px; border: 1px solid var(--eve-border); }

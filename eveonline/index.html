@@ -5,7 +5,7 @@
     <title>EVE Planner</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style/app.css?v=2">
-    <link rel="stylesheet" href="css/style.css?v=309">
+    <link rel="stylesheet" href="css/style.css?v=310">
 </head>
 <body>
     <script src="/style/layout.js?v=1"></script>
@@ -209,8 +209,12 @@
         <section id="production" class="tab-content">
             <div class="prod-bar">
                 <h2 class="prod-title">Производство</h2>
-                <label class="prod-char-label" for="prod-char">Персонаж</label>
-                <select id="prod-char" class="ct-input prod-char-select"></select>
+                <!-- выбор персонажей — как на «Прокачке»: стоит галочка — задания персонажа показываются -->
+                <div class="eve-chars-wrap">
+                    <button type="button" id="prod-chars-btn" class="ct-input card-new pilot-select eve-chars-select"
+                            aria-haspopup="true" aria-expanded="false" aria-controls="prod-chars">Персонажи</button>
+                    <div id="prod-chars" class="eve-chars" hidden></div>
+                </div>
                 <button type="button" id="prod-refresh" class="btn card-add" title="Обновить данные производства">Обновить</button>
                 <button type="button" id="prod-test" class="btn card-add" aria-haspopup="dialog" title="Тест: сырые данные ESI по производству">Тест</button>
             </div>
@@ -222,7 +226,7 @@
                     <div id="prod-tree-list" class="prod-tree-list"></div>
                 </aside>
                 <div id="prod-body" class="prod-body">
-                    <p class="prod-empty">Выберите персонажа — здесь появятся его задания на производство</p>
+                    <p class="prod-empty">Отметьте персонажей в списке «Персонажи» — здесь появятся их задания на производство</p>
                 </div>
             </div>
             <!-- Модалка «Тест» для сырых данных -->
@@ -258,7 +262,7 @@
     <script src="js/calculator.js?v=36"></script>
     <script src="js/prices.js?v=7"></script>
     <script src="js/chains.js?v=22"></script>
-    <script src="js/app.js?v=275"></script>
+    <script src="js/app.js?v=276"></script>
     <script src="js/jumpdata.js?v=1"></script>
     <script src="js/jumpmap.js?v=22"></script>
     <script src="js/planmap.js?v=7"></script>
