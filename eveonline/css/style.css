@@ -6875,3 +6875,7 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .bd-mark-own.on { color: var(--bg-deep); background: var(--green); border-color: var(--green); }
 .bd-raw li.is-own .bd-cost { color: var(--green); }
 .bd-raw li .bd-mark-own { order: -1; }
+/* ширина колонки не зависит от меняющихся сумм: строки итогов не влияют
+   на ширину, у суммы в строке сырья — постоянная ширина */
+.bd-col .bd-ready, .bd-col .bd-cost-total, .bd-col .bd-bp, .bd-col .bd-stage-line { contain: inline-size; }
+.bd-raw .bd-cost { flex: 0 0 5.6rem; min-width: 0; }
