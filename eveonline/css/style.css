@@ -6816,3 +6816,4 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .bd-mark-split.on:hover { color: var(--bg-deep); box-shadow: 0 0 0 1px var(--accent); }
 .bd-finish { width: 22px; height: 22px; font-size: 14px; color: var(--accent); border-color: var(--accent); }
 .bd-finish:hover { color: var(--bg-deep); background: var(--accent); }
+.bd-in-stages { font-size: 0.74rem; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }

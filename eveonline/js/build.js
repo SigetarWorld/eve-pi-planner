@@ -100,6 +100,34 @@
        ✓ — в наличии нужное количество; нажатие = «собрано» (только когда в наличии хватает;
            у собранного — снять отметку); ⚒ — хватает материалов; ▤ — есть чертёж;
        → — вынести этап отдельно (у сборного ингредиента с чертежом). */
+    /* Склад распределяется по веткам по очереди (сначала основная сборка,
+       потом этапы), чтобы одни и те же единицы не засчитывались дважды.
+       alloc: «колонка|путь» → сколько досталось этой строке. Если строка
+       закрыта складом целиком, её материалы не тратятся (только проверяются). */
+    let alloc = new Map();
+    function allocate(cols) {
+        alloc = new Map();
+        if (!have) return;
+        const pool = new Map();
+        const take = (id, need, consume) => {
+            if (!pool.has(id)) pool.set(id, haveOf(id));
+            const got = Math.min(pool.get(id), need);
+            if (consume) pool.set(id, pool.get(id) - got);
+            return got;
+        };
+        cols.forEach(({ col, root, done, skip }) => {
+            const walk = (n, path, consume) => n.kids.forEach((k) => {
+                const kp = kidPath(path, k);
+                if (done.has(kp)) return;
+                const got = take(k.id, k.qty, consume);
+                alloc.set(col + '|' + kp, got);
+                if (skip.has(kp)) return;                 // ветка собирается в своём этапе
+                walk(k, kp, consume && got < k.qty);
+            });
+            walk(root, '', true);
+        });
+    }
+    const gotOf = (col, path, id) => (alloc.has(col + '|' + path) ? alloc.get(col + '|' + path) : haveOf(id));
     function marksHtml(n, path, done, col, isDone, split) {
         const canCollect = n.kids.length > 0;
         if (isDone) {
@@ -107,14 +135,14 @@
         }
         let out = '';
         if (have) {
-            const inStock = haveOf(n.id) >= n.qty;
+            const inStock = gotOf(col, path, n.id) >= n.qty;
             const tip = inStock ? (canCollect ? 'В наличии нужное количество\nНажмите — отметить собранным' : 'В наличии нужное количество') : 'В наличии не хватает';
             out += canCollect && inStock
                 ? `<button type="button" class="bd-mark bd-mark-stock bd-mark-btn on" data-bd-done="${col}" data-path="${esc(path)}" data-tip="${tip}">✓</button>`
                 : `<span class="bd-mark bd-mark-stock${inStock ? ' on' : ''}" data-tip="${tip}">✓</span>`;
             // собранная часть считается имеющейся
             if (canCollect) {
-                const craftable = n.kids.every((k) => done.has(kidPath(path, k)) || haveOf(k.id) >= k.qty);
+                const craftable = n.kids.every((k) => done.has(kidPath(path, k)) || gotOf(col, kidPath(path, k), k.id) >= k.qty);
                 out += `<span class="bd-mark bd-mark-craft${craftable ? ' on' : ''}" data-tip="${craftable ? 'Все материалы для изготовления есть' : 'Для изготовления хватает не всех материалов'}">⚒</span>`;
             }
             if (n.bpId) out += bpMark(n.bpId);
@@ -148,16 +176,16 @@
             <img src="${icon(n.id)}" alt="" width="24" height="24" loading="lazy">
             <span class="bd-name">${esc(n.name)}</span>
             <span class="bd-qty">× ${num(n.qty)}</span>
-            ${depth > 0 && !isDone ? haveHtml(n.id, n.qty) : ''}
+            ${depth > 0 && !isDone ? haveHtml(n.id, n.qty, gotOf(col, path, n.id)) : ''}
         </span>`;
         if (!n.kids.length || isDone || split) return `<li class="bd-leaf${isDone ? ' is-done' : ''}${split ? ' is-split' : ''}">${row}</li>`;
         return `<li><details${depth < 2 ? ' open' : ''}><summary>${row}</summary>
             <ul class="bd-tree">${n.kids.map((k) => nodeHtml(k, depth + 1, kidPath(path, k), done, col)).join('')}</ul></details></li>`;
     }
-    function leaves(n, acc, done, path) {
-        if (path && done && done.has(path)) return acc;
+    function leaves(n, acc, done, path, skip) {
+        if (path && ((done && done.has(path)) || (skip && skip.has(path)))) return acc;
         if (!n.kids.length) { const a = acc.get(n.id) || { id: n.id, name: n.name, qty: 0 }; a.qty += n.qty; acc.set(n.id, a); }
-        n.kids.forEach((k) => leaves(k, acc, done, kidPath(path, k)));
+        n.kids.forEach((k) => leaves(k, acc, done, kidPath(path, k), skip));
         return acc;
     }
 
@@ -170,8 +198,23 @@
 
     /* сырьё чертежа по группам (Минералы, Лунные материалы, Планетарка…):
        внутри группы — по количеству, группы — по алфавиту */
+    /* пути вынесенных этапов относительно корня колонки p */
+    function splitSet(p) {
+        const main = p.stage ? mainOf(p) : p;
+        if (!main) return new Set();
+        const pre = p.stage ? p.path + '>' : '';
+        return new Set(stagesOf(main).filter((q) => q !== p && q.path.startsWith(pre)).map((q) => q.path.slice(pre.length)));
+    }
     async function rawGroups(root, p) {
-        const raw = [...(root.kids.length ? leaves(root, new Map(), new Set((p && p.done) || []), '') : new Map()).values()];
+        const done = new Set((p && p.done) || []);
+        const skip = splitSet(p);
+        const raw = [...(root.kids.length ? leaves(root, new Map(), done, '', skip) : new Map()).values()];
+        // сколько ещё того же сырья уходит в вынесенные этапы (общая потребность)
+        if (skip.size) {
+            const all = leaves(root, new Map(), done, '', null);
+            raw.forEach((x) => { const a = all.get(x.id); if (a && a.qty > x.qty) x.inStages = a.qty - x.qty; });
+            all.forEach((a, id) => { if (!raw.some((x) => x.id === id)) raw.push({ id, name: a.name, qty: 0, inStages: a.qty }); });
+        }
         const byGroup = new Map();
         await Promise.all(raw.map(async (x) => {
             const t = await typeOf(x.id);
@@ -410,13 +453,16 @@
         : `${r.name}: ${num(r.qty)}${r.where && r.where[0] ? ' · ' + r.where[0].sys : ''}`)).join('\n') : '');
     /* у кого есть: портреты персонажей (без текста — строка не переносится);
        при наведении — сколько у кого, всего и сколько ещё нужно */
-    function haveHtml(id, need) {
+    function haveHtml(id, need, got) {
         if (!have) return '';
         const rows = have.get(id) || [];
         if (!rows.length) return '';
         const n = haveOf(id);
-        const tip = `Есть у персонажей\n` + haveTip(id) + `\nВсего: ${num(n)} из ${num(need)}` + (n < need ? ` · нужно ещё ${num(need - n)}` : '');
-        return `<span class="bd-who ${n >= need ? 'ok' : 'part'}" data-tip="${esc(tip)}">${rows.map((r) => `<img src="https://images.evetech.net/characters/${r.id}/portrait?size=32" alt="${esc(r.name)}" width="18" height="18">`).join('')}</span>`;
+        const g = got == null ? n : got;
+        const tip = `Есть у персонажей\n` + haveTip(id) + `\nВсего: ${num(n)} из ${num(need)}`
+            + (g < n ? `\nНа эту строку: ${num(g)} — остальное занято другими ветками` : '')
+            + (g < need ? ` · нужно ещё ${num(need - g)}` : '');
+        return `<span class="bd-who ${g >= need ? 'ok' : 'part'}" data-tip="${esc(tip)}">${rows.map((r) => `<img src="https://images.evetech.net/characters/${r.id}/portrait?size=32" alt="${esc(r.name)}" width="18" height="18">`).join('')}</span>`;
     }
 
     /* строка «Чертёж: есть у …» в колонке сборки */
@@ -558,6 +604,7 @@
         const roots = await Promise.all(act.map((q) => (q.stage ? buildRoot(q) : mainRoots[mains.indexOf(q)])));
         const groups = await Promise.all(roots.map((r, k) => rawGroups(r, act[k])));
         if (my !== seq) return;                       // пока считали, выбор изменился
+        allocate(act.map((q, k) => ({ col: picked.indexOf(q), root: roots[k], done: new Set(q.done || []), skip: splitSet(q) })));
 
         /* колонка сборки: вверху этапы, затем свои вкладки «Сборка» / «Сырьё» и прогоны */
         out.innerHTML = `<div class="bd-cols">${roots.map((r, k) => {
@@ -566,7 +613,8 @@
             const i = picked.indexOf(p);
             const v = p.view === 'raw' ? 'raw' : 'tree';
             const rawHtml = groups[k].map((g) => `<li class="bd-group"><span>${esc(g.name)}</span></li>`
-                + g.items.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${num(x.qty)}</span>${haveHtml(x.id, x.qty)}</li>`).join('')).join('');
+                + g.items.map((x) => `<li><img src="${icon(x.id)}" alt="" width="20" height="20" loading="lazy"><span class="bd-name">${esc(x.name)}</span><span class="bd-qty">${x.qty ? num(x.qty) : '—'}</span>${x.inStages ? `<span class="bd-in-stages" data-tip="Ещё нужно в вынесенных этапах
+Всего на сборку: ${num(x.qty + x.inStages)}">+${num(x.inStages)}</span>` : ''}${haveHtml(x.id, x.qty + (x.inStages || 0))}</li>`).join('')).join('');
             return `<div class="bd-col" data-bd-col="${i}" data-view="${v}">
                 <div class="bd-col-head">
                     <button type="button" class="bd-tab" data-bd-view="tree" aria-selected="${v === 'tree'}">Сборка</button>
