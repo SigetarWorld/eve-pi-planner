@@ -6776,7 +6776,7 @@ initEveAuth().finally(startEveAutoSnaps);
 (function initProduction() {
     const charBtn  = document.getElementById('prod-chars-btn');
     const charBox  = document.getElementById('prod-chars');
-    const body     = document.getElementById('prod-body');
+    const body     = document.getElementById('prod-jobs');     // задания; выбранные чертежи и сборка — #prod-build (js/build.js)
     const btnRefr  = document.getElementById('prod-refresh');
     const btnTest  = document.getElementById('prod-test');
     const testMod  = document.getElementById('prod-test-modal');
@@ -7470,8 +7470,10 @@ initEveAuth().finally(startEveAutoSnaps);
         if (!ti) return;
         const typeId = Number(ti.dataset.tid);
         if (!typeId) return;
-        const typeName = ti.title || ti.querySelector('.prod-ti-name')?.textContent || `#${typeId}`;
-        showBlueprintDetail(typeId, typeName);
+        const typeName = ti.title || ti.dataset.tip || ti.querySelector('.prod-ti-name')?.textContent || `#${typeId}`;
+        // клик по чертежу (или по его галочке) — добавить/убрать в «Выбранные чертежи» (js/build.js)
+        if (typeof window.prodBuildToggle === 'function') { e.preventDefault(); window.prodBuildToggle(typeId, typeName); }
+        else showBlueprintDetail(typeId, typeName);
     });
 
     /* ---------- Инициализация при переключении на вкладку ---------- */
