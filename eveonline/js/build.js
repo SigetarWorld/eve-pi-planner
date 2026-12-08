@@ -251,7 +251,7 @@
             <div class="bd-chips">${chips || '<span class="bd-dim">Отметьте персонажей в списке «Персонажи» вверху вкладки.</span>'}</div>
         </div>`;
     }
-    document.addEventListener('evepi:prodchars', () => refreshHave());
+    document.addEventListener('evepi:prodchars', () => { refreshHave(); if (place.systemId) fillStations(); });
 
     /* ---------- Место сборки и поиск компонентов на складах ----------
        Регион, система и завод сборки — в панели вкладки (#bd-region, #bd-system, #bd-station).
@@ -307,7 +307,42 @@
 
     /* заводы системы: станции NPC с производством (услуга factory) + структуры,
        где у отмеченных персонажей лежат вещи (их знаем по складам) */
-    const knownStructures = new Map();    // id → { name, system }
+    /* Структуры игроков: ESI не даёт список по системе, поэтому знаем только те,
+       где у персонажей есть имущество (активы) или шли работы на производство.
+       Запоминаем в evepi.structs: id → { name, system, type }. */
+    const knownStructures = new Map(Object.entries(lsGet('evepi.structs') || {}).map(([k, v]) => [Number(k), v]));
+    const saveStructs = () => lsSet('evepi.structs', Object.fromEntries(knownStructures));
+    const STRUCT_KIND = {
+        35825: ['Raitaru', 'ec'], 35826: ['Azbel', 'ec'], 35827: ['Sotiyo', 'ec'],
+        35835: ['Athanor', 'ref'], 35836: ['Tatara', 'ref'],
+        35832: ['Astrahus', 'cit'], 35833: ['Fortizar', 'cit'], 35834: ['Keepstar', 'cit'],
+        47512: ['Fortizar', 'cit'], 47513: ['Fortizar', 'cit'], 47514: ['Fortizar', 'cit'], 47515: ['Fortizar', 'cit'], 47516: ['Fortizar', 'cit'], 40340: ['Keepstar', 'cit'],
+    };
+    async function resolveStructure(id, charId) {
+        if (knownStructures.has(id) && knownStructures.get(id).type) return knownStructures.get(id);
+        try {
+            const st = await eveFetchJson(`${ESI}/universe/structures/${id}/?datasource=tranquility`, {}, charId);
+            const v = { name: st.name, system: st.solar_system_id, type: st.type_id };
+            knownStructures.set(id, v);
+            saveStructs();
+            return v;
+        } catch (e) { return null; }
+    }
+    /* структуры, где персонажи запускали работы (в т.ч. завершённые) — раз в 10 минут */
+    let jobsScanAt = 0;
+    async function discoverStructures() {
+        const chars = prodChars();
+        if (!chars.length || Date.now() - jobsScanAt < 10 * 60000) return;
+        jobsScanAt = Date.now();
+        await Promise.all(chars.map(async (c) => {
+            const cid = Number(c.characterId);
+            let jobs = [];
+            try { jobs = await eveFetchJson(`${ESI}/characters/${cid}/industry/jobs/?datasource=tranquility&include_completed=true`, {}, cid) || []; } catch (e) { jobs = []; }
+            const ids = new Set();
+            jobs.forEach((j) => [j.facility_id, j.station_id, j.output_location_id].forEach((x) => { if (x > 1e12) ids.add(x); }));
+            await Promise.all([...ids].map((id) => resolveStructure(id, cid)));
+        }));
+    }
     async function systemFactories(systemId) {
         const key = 'evepi.sysFactories.' + systemId;
         let npc = null;
@@ -320,7 +355,10 @@
             npc.sort((a, b) => a.name.localeCompare(b.name));
             lsSet(key, { at: Date.now(), list: npc });
         }
-        const own = [...knownStructures.entries()].filter(([, v]) => v.system === systemId).map(([id, v]) => ({ id, name: v.name, factory: true, structure: true }));
+        const own = [...knownStructures.entries()].filter(([, v]) => v.system === systemId).map(([id, v]) => {
+            const k = STRUCT_KIND[v.type] || [];
+            return { id, name: v.name, structure: true, kind: k[1] || 'other', typeName: k[0] || '', factory: k[1] === 'ec' || k[1] === 'ref' };
+        });
         return own.concat(npc);
     }
 
@@ -342,9 +380,8 @@
         else if (locId >= 60000000 && locId < 64000000) { const st = await esiGet(`/universe/stations/${locId}/`); sys = st ? st.system_id : 0; }
         else if (locId > 1e12) {
             try {
-                const st = await eveFetchJson(`${ESI}/universe/structures/${locId}/?datasource=tranquility`, {}, charId);
-                sys = st.solar_system_id;
-                knownStructures.set(locId, { name: st.name, system: sys });
+                const st = await resolveStructure(locId, charId);
+                sys = st ? st.system : 0;
             } catch (e) { sys = 0; }
         }
         locSystem.set(locId, sys);
@@ -492,13 +529,19 @@
         if (!place.systemId) { stationSel.innerHTML = '<option value="">— завод —</option>'; stationSel.disabled = true; return; }
         stationSel.disabled = true;
         stationSel.innerHTML = '<option value="">загрузка заводов…</option>';
+        await discoverStructures().catch(() => {});
         const list = await systemFactories(place.systemId);
-        const fac = list.filter((x) => x.factory);
-        const other = list.filter((x) => !x.factory);
-        const opt = (x) => `<option value="${x.id}"${x.id === place.stationId ? ' selected' : ''}>${x.structure ? '◆ ' : ''}${esc(x.name)}</option>`;
+        const grp = (f) => list.filter(f);
+        const ec = grp((x) => x.kind === 'ec');
+        const ref = grp((x) => x.kind === 'ref');
+        const cit = grp((x) => x.structure && x.kind !== 'ec' && x.kind !== 'ref');
+        const npcF = grp((x) => !x.structure && x.factory);
+        const npcN = grp((x) => !x.structure && !x.factory);
+        const opt = (x) => `<option value="${x.id}"${x.id === place.stationId ? ' selected' : ''}>${x.structure ? '◆ ' : ''}${x.typeName ? esc(x.typeName) + ' · ' : ''}${esc(x.name)}</option>`;
+        const og = (label, arr) => (arr.length ? `<optgroup label="${label}">${arr.map(opt).join('')}</optgroup>` : '');
         stationSel.innerHTML = (list.length ? '<option value="">— завод —</option>' : '<option value="">в системе нет станций</option>')
-            + (fac.length ? `<optgroup label="С производством">${fac.map(opt).join('')}</optgroup>` : '')
-            + (other.length ? `<optgroup label="Без производства">${other.map(opt).join('')}</optgroup>` : '');
+            + og('Инженерные комплексы', ec) + og('Рефайнери — реакции', ref) + og('Станции с производством', npcF)
+            + og('Цитадели и прочие структуры', cit) + og('Без производства', npcN);
         stationSel.disabled = !list.length;
     }
     if (regionSel && stationSel && systemSel) {

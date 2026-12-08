@@ -149,7 +149,8 @@ nav.tabs button {
 }
 
 nav.tabs button:hover {
-    color: var(--text);
+    color: var(--accent);
+    text-shadow: 0 0 14px hsl(var(--primary) / 0.55);
     background: transparent;
     border: none;
 }
@@ -160,7 +161,9 @@ nav.tabs button:hover {
 body:has(#planets.active)    nav button[data-tab="planets"],
 body:has(#chains.active)     nav button[data-tab="chains"],
 body:has(#calculator.active) nav button[data-tab="calculator"],
-body:has(#colonies.active)   nav button[data-tab="colonies"] {
+body:has(#colonies.active)   nav button[data-tab="colonies"],
+body:has(#production.active) nav button[data-tab="production"],
+body:has(#skills.active)     nav button[data-tab="skills"] {
     color: var(--accent);
     text-shadow: 0 0 14px hsl(var(--primary) / 0.55);
 }
@@ -168,7 +171,9 @@ body:has(#colonies.active)   nav button[data-tab="colonies"] {
 body:has(#planets.active)    nav button[data-tab="planets"]::after,
 body:has(#chains.active)     nav button[data-tab="chains"]::after,
 body:has(#calculator.active) nav button[data-tab="calculator"]::after,
-body:has(#colonies.active)   nav button[data-tab="colonies"]::after {
+body:has(#colonies.active)   nav button[data-tab="colonies"]::after,
+body:has(#production.active) nav button[data-tab="production"]::after,
+body:has(#skills.active)     nav button[data-tab="skills"]::after {
     content: "";
     position: absolute;
     left: 14px;
