@@ -117,7 +117,22 @@
             }));
         }
         await Promise.all(names.map((n) => { const id = ids.get(n.toLowerCase()); return id ? add(id, n, 0) : null; }));
-        return { need, direct, unknown, shipId };
+        // риги: ESI не отдаёт их требования — навык риггинга по названию рига (I — чтобы поставить)
+        const rigSkills = new Map();
+        (fit.items || []).forEach((n) => { const sk = rigSkillOf(n); if (sk) { if (!rigSkills.has(sk)) rigSkills.set(sk, []); rigSkills.get(sk).push(n); } });
+        if (rigSkills.size) {
+            const rids = await idsByName([...rigSkills.keys(), 'Jury Rigging']);
+            for (const [sk, list] of rigSkills) {
+                const id = rids.get(sk.toLowerCase());
+                if (!id) continue;
+                const cur = need.get(id) || { lv: 0, for: new Set() };
+                cur.lv = Math.max(cur.lv, 1);
+                list.forEach((n) => cur.for.add(n));
+                need.set(id, cur);
+                await add(id, null, 1);                      // Jury Rigging и т.д.
+            }
+        }
+        return { need, direct, unknown, shipId, rigSkills };
     }
 
     /* ---------- рекомендации сверх минимума (по составу фита) ---------- */
@@ -125,6 +140,14 @@
         Torpedoes: 'Torpedo Specialization', 'Cruise Missiles': 'Cruise Missile Specialization', 'Heavy Missiles': 'Heavy Missile Specialization',
         'Heavy Assault Missiles': 'Heavy Assault Missile Specialization', 'Light Missiles': 'Light Missile Specialization', Rockets: 'Rocket Specialization',
     };
+    /* навык риггинга по названию рига (ESI у ригов требований не отдаёт) */
+    function rigSkillOf(name) {
+        if (!/^(Small|Medium|Large|Capital) /i.test(name)) return null;
+        if (/Bay Loading|Hydraulic Bay|Rocket Fuel|Warhead/i.test(name)) return 'Launcher Rigging';
+        const m = name.match(/^(?:Small|Medium|Large|Capital) (Hybrid|Projectile|Energy) (Burst|Collision|Ambit|Locus|Metastasis|Discharge)/i);
+        if (m) return `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} Weapon Rigging`;
+        return null;
+    }
     async function recommendations(needs, fit) {
         // английские названия навыков-требований — для определения состава
         const enNames = new Set();
@@ -150,6 +173,12 @@
             const t = id && await typeInfo(id);
             if (t) rec.set(id, { lv: t.rank <= 3 ? 5 : 4, why: 'усиливает фит' });
         }));
+        // риги с штрафом на оружие: навык риггинга до V — штраф вдвое меньше
+        for (const sk of (needs.rigSkills || new Map()).keys()) {
+            if (!/Weapon Rigging|Launcher Rigging/.test(sk)) continue;
+            const id = (await idsByName([sk])).get(sk.toLowerCase());
+            if (id) rec.set(id, { lv: 5, why: sk === 'Launcher Rigging' ? 'меньше штраф рига: CPU пусковых' : 'меньше штраф рига: энергосеть турелей' });
+        }
         // навыки корпуса — каждый уровень даёт бонусы корабля
         if (needs.shipId) {
             const ship = await typeInfo(needs.shipId);
