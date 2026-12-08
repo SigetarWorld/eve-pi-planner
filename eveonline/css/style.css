@@ -6879,3 +6879,8 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
    на ширину, у суммы в строке сырья — постоянная ширина */
 .bd-col .bd-ready, .bd-col .bd-cost-total, .bd-col .bd-bp, .bd-col .bd-stage-line { contain: inline-size; }
 .bd-raw .bd-cost { flex: 0 0 5.6rem; min-width: 0; }
+
+/* чертежи вне рынка (T2/T3) — над деревом при поиске */
+.prod-offmarket:empty { display: none; }
+.prod-offmarket { padding: 0.3rem 0 0.4rem; border-bottom: 1px solid var(--eve-border); }
+.prod-off-head { padding: 0.2rem 0.8rem; font-family: var(--font-heading); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }

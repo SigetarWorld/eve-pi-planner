@@ -650,7 +650,7 @@
 
     /* ---------- галочки в дереве слева ---------- */
     function syncChecks() {
-        treeList.querySelectorAll('.prod-ti[data-tid]').forEach((ti) => {
+        document.querySelectorAll('#prod-tree-list .prod-ti[data-tid], #prod-offmarket .prod-ti[data-tid]').forEach((ti) => {
             let cb = ti.querySelector('.prod-ti-check');
             if (!cb) {
                 cb = document.createElement('input');
@@ -1198,6 +1198,53 @@
         body.onchange = null;
     }
 
+
+    /* ---------- поиск чертежей вне рынка ----------
+       В дереве слева только чертежи с рыночной группой. T2/T3 (Nomad и др.)
+       на рынке не продаются, групп у них нет — ищем по точному названию
+       через ESI /universe/ids (рус. и англ.): сам чертёж или изделие → его чертёж. */
+    const offBox = document.getElementById('prod-offmarket');
+    const offInput = document.getElementById('prod-tree-search');
+    let offSeq = 0;
+    async function findOffMarket(q) {
+        const my = ++offSeq;
+        if (!offBox) return;
+        if (q.length < 3) { offBox.innerHTML = ''; return; }
+        const names = [q, q + ' Blueprint', q + ' Reaction Formula', 'Чертёж ' + q];
+        const found = new Map();
+        await Promise.all(['en', 'ru'].map(async (lang) => {
+            try {
+                const res = await fetch(`${ESI}/universe/ids/?datasource=tranquility&language=${lang}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(names) });
+                const j = res.ok ? await res.json() : {};
+                (j.inventory_types || []).forEach((t) => found.set(t.id, t.name));
+            } catch (e) { /* нет сети — без дополнительного поиска */ }
+        }));
+        const bps = new Map();
+        await Promise.all([...found.keys()].map(async (id) => {
+            const t = await typeOf(id);
+            if (!t) return;
+            const pb = t.produced_by_blueprints ? Object.values(t.produced_by_blueprints) : [];
+            const made = pb.find((b) => b.blueprint_activity === 'manufacturing' || b.blueprint_activity === 'reaction');
+            if (made) { bps.set(made.blueprint_type_id, null); return; }
+            if (await bpOf(id)) bps.set(id, null);           // сам чертёж
+        }));
+        await Promise.all([...bps.keys()].map(async (id) => { bps.set(id, nameOf(await typeOf(id), id)); }));
+        if (my !== offSeq) return;
+        // те, что уже есть в дереве рынка, не дублируем
+        const inTree = new Set([...document.querySelectorAll('#prod-tree-list .prod-ti[data-tid]')].map((x) => Number(x.dataset.tid)));
+        const list = [...bps.entries()].filter(([id]) => !inTree.has(id));
+        offBox.innerHTML = list.length ? `<div class="prod-off-head">Вне рынка</div>${list.map(([id, name]) => `<div class="prod-ti" data-tid="${id}" data-name="${esc(name)}">
+            <img src="https://images.evetech.net/types/${id}/bp?size=32" alt="" loading="lazy"><span class="prod-ti-name">${esc(name)}</span></div>`).join('')}` : '';
+        syncChecks();
+    }
+    if (offBox && offInput) {
+        let offTimer = 0;
+        offInput.addEventListener('input', () => { clearTimeout(offTimer); offTimer = setTimeout(() => findOffMarket(offInput.value.trim()), 600); });
+        offBox.addEventListener('click', (e) => {
+            const ti = e.target.closest('.prod-ti[data-tid]');
+            if (ti) window.prodBuildToggle(Number(ti.dataset.tid), ti.dataset.name);
+        });
+    }
 
     render();
     // склады — при первом открытии вкладки «Производство»
