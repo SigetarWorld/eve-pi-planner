@@ -6921,3 +6921,15 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fit-usage { margin: 0.2rem 0 0.4rem; font-size: 0.82rem; }
 .fit-usage summary { cursor: pointer; color: var(--text-dim); }
 .fit-usage summary:hover { color: var(--accent); }
+
+/* «Фит»: фит слева, результат справа */
+.ct-modal-box.fit-box { width: min(1400px, calc(100vw - 2rem)); height: calc(100vh - 2rem); display: flex; flex-direction: column; overflow: hidden; }
+.fit-cols { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 1rem; }
+.fit-left { display: flex; flex-direction: column; min-height: 0; }
+.fit-left .fit-text { flex: 1 1 auto; min-height: 12rem; resize: none; }
+.fit-left .fit-who { flex-wrap: wrap; }
+.fit-left .fit-char-sel { min-width: 0; flex: 1 1 auto; }
+.fit-cols .fit-out { overflow: auto; min-height: 0; padding-right: 0.3rem; }
+.fit-sub-good { color: var(--green); }
+.fit-sub-bad { color: hsl(var(--attention)); }
+@media (max-width: 800px) { .fit-cols { grid-template-columns: 1fr; } .ct-modal-box.fit-box { height: auto; max-height: calc(100vh - 2rem); overflow: auto; } }
