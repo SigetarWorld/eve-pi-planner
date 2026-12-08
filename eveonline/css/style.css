@@ -6918,3 +6918,6 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fit-dyn { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.5rem; font-size: 0.82rem; }
 .fit-dyn label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .fit-dyn .ct-input { width: 6rem; }
+.fit-usage { margin: 0.2rem 0 0.4rem; font-size: 0.82rem; }
+.fit-usage summary { cursor: pointer; color: var(--text-dim); }
+.fit-usage summary:hover { color: var(--accent); }

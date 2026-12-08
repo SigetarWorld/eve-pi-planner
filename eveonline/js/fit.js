@@ -164,7 +164,11 @@
        Пусковые и турели: CPU −5%/ур. «Улучшения вооружения», энергосеть −2%/ур.
        «Продвинутые улучшения вооружения». Импланты персонажа ESI без отдельного
        права не отдаёт — в расчёт не входят. */
-    const FIT_SKILLS = ['CPU Management', 'Power Grid Management', 'Weapon Upgrades', 'Advanced Weapon Upgrades'];
+    const FIT_SKILLS = ['CPU Management', 'Power Grid Management', 'Weapon Upgrades', 'Advanced Weapon Upgrades',
+        'Energy Grid Upgrades', 'Electronics Upgrades', 'Shield Upgrades'];
+    /* навык → −5%/ур. CPU (или энергосети) модулей, которые его требуют */
+    const REQ_CPU = ['Energy Grid Upgrades', 'Electronics Upgrades'];
+    const REQ_PG = ['Shield Upgrades'];
     const IMPLANTS = [1, 2, 3, 4, 5, 6].map((n) => ({ n: `Zainou 'Gypsy' CPU Management EE-60${n}`, pct: n }));
     const PG_IMPLANTS = [1, 2, 3, 4, 5, 6].map((n) => ({ n: `Inherent Implants 'Squire' Power Grid Management EG-60${n}`, pct: n }));
     let skillIds = null;
@@ -192,9 +196,14 @@
             const man = manual[name] || {};
             const baseCpu = t.dyn ? (man.cpu || 0) : t.cpu;
             const basePg = t.dyn ? (man.pg || 0) : t.pg;
-            const cpu = baseCpu * (t.wpn ? 1 - 0.05 * lv('Weapon Upgrades') : 1);
-            const pg = basePg * (t.wpn ? 1 - 0.02 * lv('Advanced Weapon Upgrades') : 1);
+            let cpuK = t.wpn ? 1 - 0.05 * lv('Weapon Upgrades') : 1;
+            let pgK = t.wpn ? 1 - 0.02 * lv('Advanced Weapon Upgrades') : 1;
+            REQ_CPU.forEach((n) => { if (t.req[skillIds[n]]) cpuK *= 1 - 0.05 * lv(n); });
+            REQ_PG.forEach((n) => { if (t.req[skillIds[n]]) pgK *= 1 - 0.05 * lv(n); });
+            const cpu = baseCpu * cpuK;
+            const pg = basePg * pgK;
             rows.push({ name, qty, cpu, pg, baseCpu, basePg, wpn: t.wpn, dyn: t.dyn, manualSet: !!(man.cpu || man.pg) });
+            rows[rows.length - 1].t = t;
         }
         const cpuOut = ship.cpuOut * (1 + 0.05 * lv('CPU Management')) * cpuMul;
         const pgOut = ship.pgOut * (1 + 0.05 * lv('Power Grid Management')) * pgMul;
@@ -209,6 +218,11 @@
             const wpnCpu = rows.filter((r) => r.wpn).reduce((a, r) => a + r.baseCpu * r.qty, 0);
             if (cl < 5) o.push({ what: `Навык «Управление ЦПУ» ${ROMAN[cl]} → V`, gain: ship.cpuOut * 0.05 * (5 - cl) * cpuMul, cost: 'обучение' });
             if (wl < 5 && wpnCpu) o.push({ what: `Навык «Улучшения вооружения» ${ROMAN[wl]} → V`, gain: wpnCpu * 0.05 * (5 - wl), cost: 'обучение' });
+            REQ_CPU.forEach((n) => {
+                const l = lv(n);
+                const base = rows.filter((r) => r.t.req[skillIds[n]]).reduce((a, r) => a + r.cpu * r.qty, 0);
+                if (l < 5 && base) o.push({ what: `Навык «${n}» ${ROMAN[l]} → V`, gain: base * (1 - (1 - 0.05 * 5) / (1 - 0.05 * l)), cost: 'обучение' });
+            });
             const imp = IMPLANTS.find((x) => cpuOut * x.pct / 100 >= short) || IMPLANTS[5];
             o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: cpuOut * imp.pct / 100, cost: 'ISK, если слот 6 свободен' });
             rows.filter((r) => r.cpu * r.qty >= short && !r.wpn).sort((a, b) => a.cpu - b.cpu).slice(0, 3)
@@ -243,8 +257,12 @@
             ${list.map((x) => `<tr><td>${esc(x.what)}</td><td class="bd-bps-num">+${f2(x.gain)} ${unit}</td><td>${x.ok ? '<span class="fit-ok">✓ хватает</span>' : '<span class="bd-dim">мало</span>'}</td><td class="fit-for">${esc(x.cost)}</td></tr>`).join('')}
         </tbody></table>` : '');
         const dyn = fx.rows.filter((r) => r.dyn);
+        const usage = `<details class="fit-usage"><summary>Расход по модулям — сверить с игрой</summary>
+            <table class="bd-bps-table fit-table"><thead><tr><th>Модуль</th><th>Шт.</th><th>CPU, тф</th><th>Энергосеть, МВт</th></tr></thead><tbody>
+            ${fx.rows.slice().sort((a, b) => b.cpu * b.qty - a.cpu * a.qty).map((r) => `<tr><td>${esc(r.name)}</td><td class="bd-bps-num">${r.qty}</td><td class="bd-bps-num">${f2(r.cpu * r.qty)}</td><td class="bd-bps-num">${f2(r.pg * r.qty)}</td></tr>`).join('')}
+            </tbody></table></details>`;
         return `<p class="fit-sub">Фитинг — по навыкам персонажа</p>
-            ${line('CPU', fx.cpuUse, fx.cpuOut, 'тф')}${line('Энергосеть', fx.pgUse, fx.pgOut, 'МВт')}
+            ${line('CPU', fx.cpuUse, fx.cpuOut, 'тф')}${line('Энергосеть', fx.pgUse, fx.pgOut, 'МВт')}${usage}
             ${fx.opts.cpu.length ? `<p class="fit-sub">Не хватает CPU — варианты</p>${opts(fx.opts.cpu, 'тф')}` : ''}
             ${fx.opts.pg.length ? `<p class="fit-sub">Не хватает энергосети — варианты</p>${opts(fx.opts.pg, 'МВт')}` : ''}
             ${dyn.length ? `<div class="fit-dyn"><span class="bd-dim">У абиссальных модулей характеристики свои — впишите из игры:</span>
