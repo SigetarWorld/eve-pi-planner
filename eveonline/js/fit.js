@@ -308,8 +308,8 @@
                 <span>${free < 0 ? `не хватает <b>${f2(-free)}</b>` : `свободно ${f2(free)}`}</span>
                 <i style="--p:${Math.min(1, out ? use / out : 0)}"></i></div>`;
         };
-        const opts = (list, unit) => (list.length ? `<table class="bd-bps-table fit-table fit-opts"><colgroup><col><col class="fit-c-gain"><col class="fit-c-minus"></colgroup>
-            <thead><tr><th></th><th>Даёт</th><th>Минус</th></tr></thead><tbody>
+        const opts = (list, unit, title, cls) => (list.length ? `<table class="bd-bps-table fit-table fit-opts"><colgroup><col><col class="fit-c-gain"><col class="fit-c-minus"></colgroup>
+            <thead><tr><th class="${cls}">${title}</th><th>Даёт</th><th>Минус</th></tr></thead><tbody>
             ${list.map((x) => `<tr${x.ok ? '' : ' class="is-weak"'}><td>${esc(x.what)}</td><td class="bd-bps-num">+${f2(x.gain)} ${unit}</td><td class="fit-for">${esc(x.cost)}</td></tr>`).join('')}
         </tbody></table>` : '');
         const dyn = fx.rows.filter((r) => r.dyn);
@@ -326,8 +326,8 @@
                 const what = k === 'cpu' ? 'CPU' : 'энергосети';
                 const good = list.filter((x) => x.skill || /^Имплант/.test(x.what));
                 const bad = list.filter((x) => !(x.skill || /^Имплант/.test(x.what)));
-                return (good.length ? `<p class="fit-sub fit-sub-good">Не хватает ${what} — без потерь: навыки и импланты</p>${opts(good, unit)}` : '')
-                    + (bad.length ? `<p class="fit-sub fit-sub-bad">Не хватает ${what} — с потерями: снять или заменить</p>${opts(bad, unit)}` : '');
+                return opts(good, unit, `Не хватает ${what} — без потерь: навыки и импланты`, 'fit-sub-good')
+                    + opts(bad, unit, `Не хватает ${what} — с потерями: снять или заменить`, 'fit-sub-bad');
             }).join('')}
             ${dyn.length ? `<div class="fit-dyn"><span class="bd-dim">У абиссальных модулей характеристики свои — впишите из игры:</span>
                 ${dyn.map((r) => `<label>${esc(r.name)} <input type="number" step="0.01" min="0" class="ct-input" data-man="${esc(r.name)}" data-k="cpu" value="${r.baseCpu || ''}" placeholder="CPU"> тф

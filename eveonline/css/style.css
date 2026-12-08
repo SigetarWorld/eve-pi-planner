@@ -6946,3 +6946,6 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fit-cols { align-items: start; }
 .fit-left .fit-text { flex: 0 0 auto; min-height: 0; resize: vertical; }
 .fit-cols .fit-out { max-height: calc(100vh - 7rem); }
+.fit-opts { margin-top: 0.6rem; }
+.fit-opts th.fit-sub-good { color: var(--green); }
+.fit-opts th.fit-sub-bad { color: hsl(var(--attention)); }
