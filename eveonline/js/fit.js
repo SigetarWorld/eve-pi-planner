@@ -16,7 +16,8 @@
     if (!root || !openBtn) return;
 
     const ESI = 'https://esi.evetech.net/latest';
-    const TYPES_KEY = 'evepi.fitTypes';
+    const TYPES_KEY = 'evepi.fitTypes2';
+    const MANUAL_KEY = 'evepi.fitManual';     // CPU/энергосеть абиссальных модулей, введённые вручную
     const FIT_KEY = 'evepi.fitText';
     const SKILL_SCOPES = 'esi-characters.read_blueprints.v1 esi-skills.read_skillqueue.v1 esi-skills.read_skills.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1';
     const REQ = [[182, 277], [183, 278], [184, 279], [1285, 1286], [1289, 1287], [1290, 1288]];
@@ -44,7 +45,13 @@
                 const a = {}; (t.dogma_attributes || []).forEach((x) => { a[x.attribute_id] = x.value; });
                 const req = {};
                 REQ.forEach(([s, l]) => { if (a[s]) req[a[s]] = a[l] || 1; });
-                const v = { n: t.name, req, rank: a[275] || 0, pa: ATTR[a[180]], sa: ATTR[a[181]], g: t.group_id };
+                const ef = new Set((t.dogma_effects || []).map((x) => x.effect_id));
+                const v = { n: t.name, req, rank: a[275] || 0, pa: ATTR[a[180]], sa: ATTR[a[181]], g: t.group_id,
+                    // фитинг: расход CPU/энергосети, выход корабля, множители модулей и ригов
+                    cpu: a[50] || 0, pg: a[30] || 0, cpuOut: a[48] || 0, pgOut: a[11] || 0,
+                    cpuMult: a[202] || 0, pgMult: a[145] || 0, cpuPct: a[424] || 0,
+                    wpn: ef.has(40) || ef.has(42) };            // пусковая / турель
+                if (!a[50] && !a[30] && /^Abyssal /i.test(t.name)) v.dyn = true;   // у абиссальных свои значения
                 types[id] = v;
                 return v;
             }).catch(() => null));
@@ -71,17 +78,22 @@
         const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         let ship = ''; let title = '';
         const items = [];
+        const mods = new Map();      // установленные модули и риги → количество (строки без «xN»)
         lines.forEach((l, i) => {
             const head = l.match(/^\[([^,\]]+),?\s*([^\]]*)\]$/);
             if (i === 0 && head) { ship = head[1].trim(); title = head[2].trim(); return; }
             if (/^\[empty .* slot\]$/i.test(l)) return;
+            if (!/\sx\d+$/i.test(l) && !/\/offline$/i.test(l)) {
+                const m = l.split(',')[0].trim();
+                mods.set(m, (mods.get(m) || 0) + 1);
+            }
             let name = l.replace(/\s+x\d+$/i, '');           // «… x3» — количество
             name = name.split(',')[0].trim();                // «модуль, заряд» — берём модуль, заряд отдельно
             items.push(name);
             const charge = l.split(',')[1];
             if (charge) items.push(charge.replace(/\s+x\d+$/i, '').trim());
         });
-        return { ship, title, items: [...new Set(items)] };
+        return { ship, title, items: [...new Set(items.map((x) => x.replace(/\s*\/offline$/i, '')))], mods };
     }
 
     /* ---------- требования фита: навык → уровень, для чего ---------- */
@@ -144,6 +156,100 @@
             Object.keys((ship && ship.req) || {}).forEach((sid) => rec.set(Number(sid), { lv: 5, why: 'бонусы корабля' }));
         }
         return rec;
+    }
+
+    /* ---------- фитинг: CPU и энергосеть по навыкам персонажа ----------
+       Выход корабля × (1 + 5% × «Управление ЦПУ» / «Управление реактором»),
+       × множители модулей (Co-Processor, Reactor Control) и ригов (Processor Overclocking).
+       Пусковые и турели: CPU −5%/ур. «Улучшения вооружения», энергосеть −2%/ур.
+       «Продвинутые улучшения вооружения». Импланты персонажа ESI без отдельного
+       права не отдаёт — в расчёт не входят. */
+    const FIT_SKILLS = ['CPU Management', 'Power Grid Management', 'Weapon Upgrades', 'Advanced Weapon Upgrades'];
+    const IMPLANTS = [1, 2, 3, 4, 5, 6].map((n) => ({ n: `Zainou 'Gypsy' CPU Management EE-60${n}`, pct: n }));
+    const PG_IMPLANTS = [1, 2, 3, 4, 5, 6].map((n) => ({ n: `Inherent Implants 'Squire' Power Grid Management EG-60${n}`, pct: n }));
+    let skillIds = null;
+    async function fitting(fit, needs, ch) {
+        if (!needs.shipId || !fit.mods || !fit.mods.size) return null;
+        if (!skillIds) {
+            const m = await idsByName(FIT_SKILLS);
+            skillIds = Object.fromEntries(FIT_SKILLS.map((n) => [n, m.get(n.toLowerCase())]));
+        }
+        const lv = (n) => ch.lv.get(skillIds[n]) || 0;
+        const ship = await typeInfo(needs.shipId);
+        const manual = load(MANUAL_KEY, {});
+        const ids = await idsByName([...fit.mods.keys()]);
+        const rows = [];
+        let cpuMul = 1; let pgMul = 1;
+        for (const [name, qty] of fit.mods) {
+            const id = ids.get(name.toLowerCase());
+            const t = id && await typeInfo(id);
+            if (!t || id === needs.shipId) continue;
+            for (let k = 0; k < qty; k++) {
+                if (t.cpuMult) cpuMul *= t.cpuMult;
+                if (t.pgMult) pgMul *= t.pgMult;
+                if (t.cpuPct) cpuMul *= 1 + t.cpuPct / 100;
+            }
+            const man = manual[name] || {};
+            const baseCpu = t.dyn ? (man.cpu || 0) : t.cpu;
+            const basePg = t.dyn ? (man.pg || 0) : t.pg;
+            const cpu = baseCpu * (t.wpn ? 1 - 0.05 * lv('Weapon Upgrades') : 1);
+            const pg = basePg * (t.wpn ? 1 - 0.02 * lv('Advanced Weapon Upgrades') : 1);
+            rows.push({ name, qty, cpu, pg, baseCpu, basePg, wpn: t.wpn, dyn: t.dyn, manualSet: !!(man.cpu || man.pg) });
+        }
+        const cpuOut = ship.cpuOut * (1 + 0.05 * lv('CPU Management')) * cpuMul;
+        const pgOut = ship.pgOut * (1 + 0.05 * lv('Power Grid Management')) * pgMul;
+        const cpuUse = rows.reduce((a, r) => a + r.cpu * r.qty, 0);
+        const pgUse = rows.reduce((a, r) => a + r.pg * r.qty, 0);
+        const res = { rows, cpuOut, pgOut, cpuUse, pgUse, opts: { cpu: [], pg: [] } };
+        // варианты, если не хватает
+        const short = cpuUse - cpuOut;
+        if (short > 0) {
+            const o = res.opts.cpu;
+            const wl = lv('Weapon Upgrades'); const cl = lv('CPU Management');
+            const wpnCpu = rows.filter((r) => r.wpn).reduce((a, r) => a + r.baseCpu * r.qty, 0);
+            if (cl < 5) o.push({ what: `Навык «Управление ЦПУ» ${ROMAN[cl]} → V`, gain: ship.cpuOut * 0.05 * (5 - cl) * cpuMul, cost: 'обучение' });
+            if (wl < 5 && wpnCpu) o.push({ what: `Навык «Улучшения вооружения» ${ROMAN[wl]} → V`, gain: wpnCpu * 0.05 * (5 - wl), cost: 'обучение' });
+            const imp = IMPLANTS.find((x) => cpuOut * x.pct / 100 >= short) || IMPLANTS[5];
+            o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: cpuOut * imp.pct / 100, cost: 'ISK, если слот 6 свободен' });
+            rows.filter((r) => r.cpu * r.qty >= short && !r.wpn).sort((a, b) => a.cpu - b.cpu).slice(0, 3)
+                .forEach((r) => o.push({ what: `Снять ${r.name}`, gain: r.cpu, cost: 'без этого модуля' }));
+            o.push({ what: 'Co-Processor II вместо модуля в лоу-слоте', gain: cpuOut * 0.1, cost: 'минус один лоу-модуль' });
+            o.forEach((x) => { x.ok = x.gain >= short; });
+        }
+        const shortPg = pgUse - pgOut;
+        if (shortPg > 0) {
+            const o = res.opts.pg;
+            const pl = lv('Power Grid Management'); const al = lv('Advanced Weapon Upgrades');
+            const wpnPg = rows.filter((r) => r.wpn).reduce((a, r) => a + r.basePg * r.qty, 0);
+            if (pl < 5) o.push({ what: `Навык «Управление реактором» ${ROMAN[pl]} → V`, gain: ship.pgOut * 0.05 * (5 - pl) * pgMul, cost: 'обучение' });
+            if (al < 5 && wpnPg) o.push({ what: `Навык «Продвинутые улучшения вооружения» ${ROMAN[al]} → V`, gain: wpnPg * 0.02 * (5 - al), cost: 'обучение' });
+            const imp = PG_IMPLANTS.find((x) => pgOut * x.pct / 100 >= shortPg) || PG_IMPLANTS[5];
+            o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: pgOut * imp.pct / 100, cost: 'ISK, если слот 6 свободен' });
+            o.push({ what: 'Reactor Control Unit II вместо модуля в лоу-слоте', gain: pgOut * 0.1, cost: 'минус один лоу-модуль' });
+            o.forEach((x) => { x.ok = x.gain >= shortPg; });
+        }
+        return res;
+    }
+    const f2 = (v) => v.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+    function fittingHtml(fx) {
+        if (!fx) return '';
+        const line = (label, use, out, unit) => {
+            const free = out - use;
+            return `<div class="fit-res${free < 0 ? ' is-short' : ''}"><span>${label}</span><b>${f2(use)} / ${f2(out)} ${unit}</b>
+                <span>${free < 0 ? `не хватает <b>${f2(-free)}</b>` : `свободно ${f2(free)}`}</span>
+                <i style="--p:${Math.min(1, out ? use / out : 0)}"></i></div>`;
+        };
+        const opts = (list, unit, short) => (list.length ? `<table class="bd-bps-table fit-table"><thead><tr><th>Что сделать</th><th>Даёт</th><th>Хватает?</th><th>Цена / минус</th></tr></thead><tbody>
+            ${list.map((x) => `<tr><td>${esc(x.what)}</td><td class="bd-bps-num">+${f2(x.gain)} ${unit}</td><td>${x.ok ? '<span class="fit-ok">✓ хватает</span>' : '<span class="bd-dim">мало</span>'}</td><td class="fit-for">${esc(x.cost)}</td></tr>`).join('')}
+        </tbody></table>` : '');
+        const dyn = fx.rows.filter((r) => r.dyn);
+        return `<p class="fit-sub">Фитинг — по навыкам персонажа</p>
+            ${line('CPU', fx.cpuUse, fx.cpuOut, 'тф')}${line('Энергосеть', fx.pgUse, fx.pgOut, 'МВт')}
+            ${fx.opts.cpu.length ? `<p class="fit-sub">Не хватает CPU — варианты</p>${opts(fx.opts.cpu, 'тф')}` : ''}
+            ${fx.opts.pg.length ? `<p class="fit-sub">Не хватает энергосети — варианты</p>${opts(fx.opts.pg, 'МВт')}` : ''}
+            ${dyn.length ? `<div class="fit-dyn"><span class="bd-dim">У абиссальных модулей характеристики свои — впишите из игры:</span>
+                ${dyn.map((r) => `<label>${esc(r.name)} <input type="number" step="0.01" min="0" class="ct-input" data-man="${esc(r.name)}" data-k="cpu" value="${r.baseCpu || ''}" placeholder="CPU"> тф
+                <input type="number" step="0.01" min="0" class="ct-input" data-man="${esc(r.name)}" data-k="pg" value="${r.basePg || ''}" placeholder="МВт"> МВт</label>`).join('')}</div>` : ''}`;
     }
 
     /* ---------- персонаж: навыки, атрибуты, очередь ---------- */
@@ -256,18 +362,30 @@
             const left = must.filter((r) => !r.queued);
             const head = must.length
                 ? `<span class="fit-bad">Не хватает ${must.length} навыков · ${num(sumSp)} SP · ~${dur(sumMin)}</span>${left.length < must.length ? ` <span class="bd-dim">(часть уже в очереди)</span>` : ''}`
-                : '<span class="fit-ok">✓ Фит доступен</span>';
+                : '<span class="fit-ok">✓ Навыков для фита хватает</span>';
+            const fx = await fitting(fit, needs, ch).catch(() => null);
+            const fitShort = fx && (fx.cpuUse > fx.cpuOut || fx.pgUse > fx.pgOut)
+                ? ` <span class="fit-bad">· не хватает ${fx.cpuUse > fx.cpuOut ? 'CPU' : ''}${fx.cpuUse > fx.cpuOut && fx.pgUse > fx.pgOut ? ' и ' : ''}${fx.pgUse > fx.pgOut ? 'энергосети' : ''}</span>` : '';
             return `<section class="fit-char">
-                <h4><img src="https://images.evetech.net/characters/${Number(c.characterId)}/portrait?size=32" alt="" width="24" height="24">${esc(c.characterName)} ${head}</h4>
+                <h4><img src="https://images.evetech.net/characters/${Number(c.characterId)}/portrait?size=32" alt="" width="24" height="24">${esc(c.characterName)} ${head}${fitShort}</h4>
                 ${must.length ? `<p class="fit-sub">Минимум, чтобы фит встал — по порядку обучения</p>${rowsHtml(must)}` : ''}
                 ${extra.length ? `<p class="fit-sub">Стоит подтянуть сверх минимума · ${num(extra.reduce((a, r) => a + r.sp, 0))} SP · ~${dur(extra.reduce((a, r) => a + r.min, 0))}</p>${rowsHtml(extra)}` : ''}
+                ${fittingHtml(fx)}
                 ${ch.guess ? '<p class="bd-dim">Атрибуты персонажа не получены — время по средним атрибутам.</p>' : ''}
             </section>`;
         }));
-        out.innerHTML = blocks.join('') + '<p class="bd-dim bd-note">Время — по атрибутам персонажа (с имплантами), без ускорителей. «Сверх минимума» — навыки, влияющие на модули этого фита; урон и танк в цифрах не считаются.</p>';
+        out.innerHTML = blocks.join('') + '<p class="bd-dim bd-note">Время — по атрибутам персонажа (с имплантами), без ускорителей. «Сверх минимума» — навыки, влияющие на модули этого фита; урон и танк в цифрах не считаются. Фитинг — без имплантов персонажа и бонусов корпуса к отдельным модулям, поэтому может немного расходиться с игрой.</p>';
         store(TYPES_KEY, types);
     }
     modal.querySelector('[data-fit-go]').addEventListener('click', () => { run().catch((e) => { note.textContent = 'Ошибка: ' + (e && e.message || e); }); });
+    out.addEventListener('change', (e) => {
+        const inp = e.target.closest('[data-man]');
+        if (!inp) return;
+        const m = load(MANUAL_KEY, {});
+        m[inp.dataset.man] = Object.assign(m[inp.dataset.man] || {}, { [inp.dataset.k]: Number(inp.value) || 0 });
+        store(MANUAL_KEY, m);
+        run();
+    });
     out.addEventListener('click', (e) => {
         if (e.target.closest('[data-fit-grant]') && typeof eveLogin === 'function') {
             try { sessionStorage.setItem('evepi.returnTab', 'skills'); } catch (err) { /* */ }
