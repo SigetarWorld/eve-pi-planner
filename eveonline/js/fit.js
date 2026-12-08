@@ -1,5 +1,5 @@
-/* «Прокачка» → кнопка «Фит»: вставляешь фит (текст EFT из игры) — для каждого
-   отмеченного персонажа видно, каких навыков не хватает, сколько их учить
+/* «Прокачка» → кнопка «Фит»: вставляешь фит (текст EFT из игры) и выбираешь
+   персонажа — видно, каких навыков не хватает, сколько их учить
    и что стоит подтянуть сверх минимума.
 
    Требования к навыкам — ESI /universe/types/{id} (dogma-атрибуты
@@ -95,19 +95,16 @@
         async function add(id, from, depth) {
             const t = await typeInfo(id);
             if (!t) return;
-            for (const [sid, lv] of Object.entries(t.req)) {
+            await Promise.all(Object.entries(t.req).map(([sid, lv]) => {
                 const s = Number(sid);
                 const cur = need.get(s) || { lv: 0, for: new Set() };
                 if (lv > cur.lv) cur.lv = lv;
                 if (from) { cur.for.add(from); direct.add(s); }
                 need.set(s, cur);
-                await add(s, null, depth + 1);              // предварительные навыки
-            }
+                return add(s, null, depth + 1);              // предварительные навыки
+            }));
         }
-        for (const n of names) {
-            const id = ids.get(n.toLowerCase());
-            if (id) await add(id, n, 0);
-        }
+        await Promise.all(names.map((n) => { const id = ids.get(n.toLowerCase()); return id ? add(id, n, 0) : null; }));
         return { need, direct, unknown, shipId };
     }
 
@@ -117,8 +114,6 @@
         'Heavy Assault Missiles': 'Heavy Assault Missile Specialization', 'Light Missiles': 'Light Missile Specialization', Rockets: 'Rocket Specialization',
     };
     async function recommendations(needs, fit) {
-        const reqNames = new Map();
-        await Promise.all([...needs.need.keys()].map(async (id) => { const t = await typeInfo(id); if (t) reqNames.set(id, t.n); }));
         // английские названия навыков-требований — для определения состава
         const enNames = new Set();
         await Promise.all([...needs.need.keys()].map(async (id) => {
@@ -138,13 +133,11 @@
         want.push('Capacitor Management', 'Capacitor Systems Operation', 'CPU Management', 'Power Grid Management', 'Weapon Upgrades', 'Advanced Weapon Upgrades');
         const ids = await idsByName([...new Set(want)]);
         const rec = new Map();
-        for (const n of new Set(want)) {
+        await Promise.all([...new Set(want)].map(async (n) => {
             const id = ids.get(n.toLowerCase());
-            if (!id) continue;
-            const t = await typeInfo(id);
-            if (!t) continue;
-            rec.set(id, { lv: t.rank <= 3 ? 5 : 4, why: 'усиливает фит' });
-        }
+            const t = id && await typeInfo(id);
+            if (t) rec.set(id, { lv: t.rank <= 3 ? 5 : 4, why: 'усиливает фит' });
+        }));
         // навыки корпуса — каждый уровень даёт бонусы корабля
         if (needs.shipId) {
             const ship = await typeInfo(needs.shipId);
@@ -203,6 +196,7 @@
     modal.setAttribute('aria-modal', 'true');
     modal.innerHTML = `<div class="ct-modal-box fit-box">
         <h3 class="ct-modal-title">Фит — навыки персонажей</h3>
+        <label class="fit-who">Персонаж <select class="ct-input fit-char-sel" aria-label="Персонаж для фита"></select></label>
         <textarea class="ct-input fit-text" rows="7" placeholder="Вставьте фит из игры (в окне фитинга — «Копировать в буфер»)"></textarea>
         <div class="fit-tools"><button type="button" class="btn card-add" data-fit-go>Посчитать</button><span class="fit-note"></span></div>
         <div class="fit-out"></div>
@@ -214,7 +208,16 @@
     const note = modal.querySelector('.fit-note');
     ta.value = load(FIT_KEY, '');
     const close = () => { modal.hidden = true; openBtn.focus(); };
-    openBtn.addEventListener('click', () => { modal.hidden = false; ta.focus(); });
+    const sel = modal.querySelector('.fit-char-sel');
+    const CHAR_KEY = 'evepi.fitChar';
+    function fillChars() {
+        const list = typeof eveChars === 'function' ? eveChars() : [];
+        const cur = String(load(CHAR_KEY, ''));
+        sel.innerHTML = list.length ? list.map((c) => `<option value="${Number(c.characterId)}"${String(c.characterId) === cur ? ' selected' : ''}>${esc(c.characterName)}</option>`).join('')
+            : '<option value="">нет персонажей</option>';
+    }
+    sel.addEventListener('change', () => { store(CHAR_KEY, sel.value); if (ta.value.trim() && out.innerHTML) run(); });
+    openBtn.addEventListener('click', () => { fillChars(); modal.hidden = false; ta.focus(); });
     modal.querySelector('.ct-modal-close').addEventListener('click', close);
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
@@ -233,11 +236,10 @@
         out.innerHTML = '';
         const needs = await fitNeeds(fit);
         const rec = await recommendations(needs, fit);
-        const hidden = new Set(load('evepi.skillsHidden', []).map(Number));
-        const list = (typeof eveChars === 'function' ? eveChars() : []).filter((c) => !hidden.has(Number(c.characterId)));
+        const list = (typeof eveChars === 'function' ? eveChars() : []).filter((c) => String(c.characterId) === sel.value);
         note.textContent = `${fit.ship || 'Корабль?'}${fit.title ? ' · ' + fit.title : ''} — навыков в требованиях: ${needs.need.size}`
             + (needs.unknown.length ? ` · не распознано: ${needs.unknown.join(', ')}` : '');
-        if (!list.length) { out.innerHTML = '<p class="bd-dim">Нет персонажей — войдите через «LOG IN with EVE Online» и отметьте их в списке «Персонажи».</p>'; return; }
+        if (!list.length) { out.innerHTML = '<p class="bd-dim">Нет персонажей — войдите через «LOG IN with EVE Online».</p>'; return; }
         const blocks = await Promise.all(list.map(async (c) => {
             let ch;
             try { ch = await charData(c); } catch (e) {
