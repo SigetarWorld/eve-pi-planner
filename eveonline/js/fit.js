@@ -16,7 +16,7 @@
     if (!root || !openBtn) return;
 
     const ESI = 'https://esi.evetech.net/latest';
-    const TYPES_KEY = 'evepi.fitTypes2';
+    const TYPES_KEY = 'evepi.fitTypes3';
     const MANUAL_KEY = 'evepi.fitManual';     // CPU/энергосеть абиссальных модулей, введённые вручную
     const FIT_KEY = 'evepi.fitText';
     const SKILL_SCOPES = 'esi-characters.read_blueprints.v1 esi-skills.read_skillqueue.v1 esi-skills.read_skills.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1';
@@ -49,8 +49,8 @@
                 const v = { n: t.name, req, rank: a[275] || 0, pa: ATTR[a[180]], sa: ATTR[a[181]], g: t.group_id,
                     // фитинг: расход CPU/энергосети, выход корабля, множители модулей и ригов
                     cpu: a[50] || 0, pg: a[30] || 0, cpuOut: a[48] || 0, pgOut: a[11] || 0,
-                    cpuMult: a[202] || 0, pgMult: a[145] || 0, cpuPct: a[424] || 0,
-                    wpn: ef.has(40) || ef.has(42) };            // пусковая / турель
+                    cpuMult: a[202] || 0, pgMult: a[145] || 0, cpuPct: a[424] || 0, drawback: a[1138] || 0,
+                    wpn: ef.has(40) || ef.has(42), launcher: ef.has(40) };   // пусковая / турель
                 if (!a[50] && !a[30] && /^Abyssal /i.test(t.name)) v.dyn = true;   // у абиссальных свои значения
                 types[id] = v;
                 return v;
@@ -165,7 +165,11 @@
        «Продвинутые улучшения вооружения». Импланты персонажа ESI без отдельного
        права не отдаёт — в расчёт не входят. */
     const FIT_SKILLS = ['CPU Management', 'Power Grid Management', 'Weapon Upgrades', 'Advanced Weapon Upgrades',
-        'Energy Grid Upgrades', 'Electronics Upgrades', 'Shield Upgrades'];
+        'Energy Grid Upgrades', 'Electronics Upgrades', 'Shield Upgrades',
+        'Launcher Rigging', 'Hybrid Weapon Rigging', 'Projectile Weapon Rigging', 'Energy Weapon Rigging'];
+    /* штраф ригов на оружие: ракетные риги +CPU пусковых, орудийные +энергосеть турелей;
+       навык риггинга снижает штраф на 10%/ур. */
+    const TURRET_RIGGING = ['Hybrid Weapon Rigging', 'Projectile Weapon Rigging', 'Energy Weapon Rigging'];
     /* навык → −5%/ур. CPU (или энергосети) модулей, которые его требуют */
     const REQ_CPU = ['Energy Grid Upgrades', 'Electronics Upgrades'];
     const REQ_PG = ['Shield Upgrades'];
@@ -184,10 +188,21 @@
         const ids = await idsByName([...fit.mods.keys()]);
         const rows = [];
         let cpuMul = 1; let pgMul = 1;
+        let lchCpu = 1; let turPg = 1;              // штрафы ригов
+        const rigs = [];
         for (const [name, qty] of fit.mods) {
             const id = ids.get(name.toLowerCase());
             const t = id && await typeInfo(id);
             if (!t || id === needs.shipId) continue;
+            if (t.drawback) {
+                // ESI у ригов требований не отдаёт — тип рига узнаём по названию
+                const isL = /Bay Loading|Hydraulic Bay|Rocket Fuel|Warhead/i.test(name);
+                const tm = name.match(/^(?:Small|Medium|Large|Capital) (Hybrid|Projectile|Energy) /i);
+                const tr = tm ? TURRET_RIGGING.find((n) => n.toLowerCase().startsWith(tm[1].toLowerCase())) : null;
+                const pen = (t.drawback / 100) * (1 - 0.1 * lv(isL ? 'Launcher Rigging' : tr || 'Launcher Rigging'));
+                for (let k = 0; k < qty; k++) { if (isL) lchCpu *= 1 + pen; else if (tr) turPg *= 1 + pen; }
+                if (isL || tr) rigs.push({ name, isL, pen, skill: isL ? 'Launcher Rigging' : tr, base: t.drawback });
+            }
             for (let k = 0; k < qty; k++) {
                 if (t.cpuMult) cpuMul *= t.cpuMult;
                 if (t.pgMult) pgMul *= t.pgMult;
@@ -205,11 +220,15 @@
             rows.push({ name, qty, cpu, pg, baseCpu, basePg, wpn: t.wpn, dyn: t.dyn, manualSet: !!(man.cpu || man.pg) });
             rows[rows.length - 1].t = t;
         }
+        rows.forEach((r) => {
+            if (r.t.wpn && r.t.launcher) { r.rigAdd = r.cpu * (lchCpu - 1); r.cpu *= lchCpu; }
+            if (r.t.wpn && !r.t.launcher) { r.rigAddPg = r.pg * (turPg - 1); r.pg *= turPg; }
+        });
         const cpuOut = ship.cpuOut * (1 + 0.05 * lv('CPU Management')) * cpuMul;
         const pgOut = ship.pgOut * (1 + 0.05 * lv('Power Grid Management')) * pgMul;
         const cpuUse = rows.reduce((a, r) => a + r.cpu * r.qty, 0);
         const pgUse = rows.reduce((a, r) => a + r.pg * r.qty, 0);
-        const res = { rows, cpuOut, pgOut, cpuUse, pgUse, opts: { cpu: [], pg: [] } };
+        const res = { rows, cpuOut, pgOut, cpuUse, pgUse, rigs, opts: { cpu: [], pg: [] } };
         // варианты, если не хватает
         const short = cpuUse - cpuOut;
         if (short > 0) {
@@ -222,6 +241,12 @@
                 const l = lv(n);
                 const base = rows.filter((r) => r.t.req[skillIds[n]]).reduce((a, r) => a + r.cpu * r.qty, 0);
                 if (l < 5 && base) o.push({ what: `Навык «${n}» ${ROMAN[l]} → V`, gain: base * (1 - (1 - 0.05 * 5) / (1 - 0.05 * l)), cost: 'обучение' });
+            });
+            const lchBase = rows.filter((r) => r.t.launcher).reduce((a, r) => a + (r.cpu - (r.rigAdd || 0)) * r.qty, 0);
+            rigs.filter((g) => g.isL).forEach((g) => {
+                o.push({ what: `Снять риг ${g.name} (штраф +${f2(g.pen * 100)}% CPU пусковых)`, gain: lchBase * lchCpu - lchBase * lchCpu / (1 + g.pen), cost: 'без бонуса рига' });
+                const rl = lv('Launcher Rigging');
+                if (rl < 5) o.push({ what: `Навык «Launcher Rigging» ${ROMAN[rl]} → V (штраф рига ${f2(g.pen * 100)}% → ${f2(g.base * 0.5)}%)`, gain: lchBase * lchCpu - lchBase * lchCpu / (1 + g.pen) * (1 + (g.base / 100) * 0.5), cost: 'обучение' });
             });
             const imp = IMPLANTS.find((x) => cpuOut * x.pct / 100 >= short) || IMPLANTS[5];
             o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: cpuOut * imp.pct / 100, cost: 'ISK, если слот 6 свободен' });
@@ -259,7 +284,7 @@
         const dyn = fx.rows.filter((r) => r.dyn);
         const usage = `<details class="fit-usage"><summary>Расход по модулям — сверить с игрой</summary>
             <table class="bd-bps-table fit-table"><thead><tr><th>Модуль</th><th>Шт.</th><th>CPU, тф</th><th>Энергосеть, МВт</th></tr></thead><tbody>
-            ${fx.rows.slice().sort((a, b) => b.cpu * b.qty - a.cpu * a.qty).map((r) => `<tr><td>${esc(r.name)}</td><td class="bd-bps-num">${r.qty}</td><td class="bd-bps-num">${f2(r.cpu * r.qty)}</td><td class="bd-bps-num">${f2(r.pg * r.qty)}</td></tr>`).join('')}
+            ${fx.rows.slice().sort((a, b) => b.cpu * b.qty - a.cpu * a.qty).map((r) => `<tr><td>${esc(r.name)}</td><td class="bd-bps-num">${r.qty}</td><td class="bd-bps-num">${f2(r.cpu * r.qty)}${r.rigAdd ? ` <small class="fit-q" title="штраф рига">+${f2(r.rigAdd * r.qty)} риг</small>` : ''}</td><td class="bd-bps-num">${f2(r.pg * r.qty)}</td></tr>`).join('')}
             </tbody></table></details>`;
         return `<p class="fit-sub">Фитинг — по навыкам персонажа</p>
             ${line('CPU', fx.cpuUse, fx.cpuOut, 'тф')}${line('Энергосеть', fx.pgUse, fx.pgOut, 'МВт')}${usage}
