@@ -6933,3 +6933,16 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fit-sub-good { color: var(--green); }
 .fit-sub-bad { color: hsl(var(--attention)); }
 @media (max-width: 800px) { .fit-cols { grid-template-columns: 1fr; } .ct-modal-box.fit-box { height: auto; max-height: calc(100vh - 2rem); overflow: auto; } }
+
+.fit-opts { table-layout: fixed; }
+.fit-opts .fit-c-gain { width: 8rem; }
+.fit-opts .fit-c-minus { width: 14rem; }
+.fit-opts tr.is-weak td { opacity: 0.6; }
+.fit-need { font-size: 0.7rem; color: hsl(var(--attention)); border: 1px solid hsl(var(--attention) / 0.7); padding: 0 0.25rem; margin-left: 0.3rem; }
+.fit-adv { color: var(--cyan); font-size: 0.85rem; }
+.fit-legend { margin: 0.3rem 0 0; font-size: 0.74rem; }
+/* окно «Фит» по высоте содержимого, поле фита — по числу строк */
+.ct-modal-box.fit-box { height: auto; max-height: calc(100vh - 2rem); }
+.fit-cols { align-items: start; }
+.fit-left .fit-text { flex: 0 0 auto; min-height: 0; resize: vertical; }
+.fit-cols .fit-out { max-height: calc(100vh - 7rem); }

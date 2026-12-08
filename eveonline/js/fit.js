@@ -265,21 +265,21 @@
             const o = res.opts.cpu;
             const wl = lv('Weapon Upgrades'); const cl = lv('CPU Management');
             const wpnCpu = rows.filter((r) => r.wpn).reduce((a, r) => a + r.baseCpu * r.qty, 0);
-            if (cl < 5) o.push({ what: `Навык «Управление ЦПУ» ${ROMAN[cl]} → V`, gain: ship.cpuOut * 0.05 * (5 - cl) * cpuMul, cost: 'обучение', skill: 'CPU Management' });
-            if (wl < 5 && wpnCpu) o.push({ what: `Навык «Улучшения вооружения» ${ROMAN[wl]} → V`, gain: wpnCpu * 0.05 * (5 - wl), cost: 'обучение', skill: 'Weapon Upgrades' });
+            if (cl < 5) o.push({ what: `Навык «Управление ЦПУ» ${ROMAN[cl]} → V`, gain: ship.cpuOut * 0.05 * (5 - cl) * cpuMul, cost: 'время на обучение', skill: 'CPU Management' });
+            if (wl < 5 && wpnCpu) o.push({ what: `Навык «Улучшения вооружения» ${ROMAN[wl]} → V`, gain: wpnCpu * 0.05 * (5 - wl), cost: 'время на обучение', skill: 'Weapon Upgrades' });
             REQ_CPU.forEach((n) => {
                 const l = lv(n);
                 const base = rows.filter((r) => r.t.req[skillIds[n]]).reduce((a, r) => a + r.cpu * r.qty, 0);
-                if (l < 5 && base) o.push({ what: `Навык «${n}» ${ROMAN[l]} → V`, gain: base * (1 - (1 - 0.05 * 5) / (1 - 0.05 * l)), cost: 'обучение', skill: n });
+                if (l < 5 && base) o.push({ what: `Навык «${n}» ${ROMAN[l]} → V`, gain: base * (1 - (1 - 0.05 * 5) / (1 - 0.05 * l)), cost: 'время на обучение', skill: n });
             });
             const lchBase = rows.filter((r) => r.t.launcher).reduce((a, r) => a + (r.cpu - (r.rigAdd || 0)) * r.qty, 0);
             rigs.filter((g) => g.isL).forEach((g) => {
                 o.push({ what: `Снять риг ${g.name} (штраф +${f2(g.pen * 100)}% CPU пусковых)`, gain: lchBase * lchCpu - lchBase * lchCpu / (1 + g.pen), cost: 'без бонуса рига' });
                 const rl = lv('Launcher Rigging');
-                if (rl < 5) o.push({ what: `Навык «Launcher Rigging» ${ROMAN[rl]} → V (штраф рига ${f2(g.pen * 100)}% → ${f2(g.base * 0.5)}%)`, gain: lchBase * lchCpu - lchBase * lchCpu / (1 + g.pen) * (1 + (g.base / 100) * 0.5), cost: 'обучение', skill: 'Launcher Rigging' });
+                if (rl < 5) o.push({ what: `Навык «Launcher Rigging» ${ROMAN[rl]} → V (штраф рига ${f2(g.pen * 100)}% → ${f2(g.base * 0.5)}%)`, gain: lchBase * lchCpu - lchBase * lchCpu / (1 + g.pen) * (1 + (g.base / 100) * 0.5), cost: 'время на обучение', skill: 'Launcher Rigging' });
             });
             const imp = IMPLANTS.find((x) => cpuOut * x.pct / 100 >= short) || IMPLANTS[5];
-            o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: cpuOut * imp.pct / 100, cost: 'ISK, если слот 6 свободен' });
+            o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: cpuOut * imp.pct / 100, cost: 'занимает слот 6' });
             rows.filter((r) => r.cpu * r.qty >= short && !r.wpn).sort((a, b) => a.cpu - b.cpu).slice(0, 3)
                 .forEach((r) => o.push({ what: `Снять ${r.name}`, gain: r.cpu, cost: 'без этого модуля' }));
             o.push({ what: 'Co-Processor II вместо модуля в лоу-слоте', gain: cpuOut * 0.1, cost: 'минус один лоу-модуль' });
@@ -290,10 +290,10 @@
             const o = res.opts.pg;
             const pl = lv('Power Grid Management'); const al = lv('Advanced Weapon Upgrades');
             const wpnPg = rows.filter((r) => r.wpn).reduce((a, r) => a + r.basePg * r.qty, 0);
-            if (pl < 5) o.push({ what: `Навык «Управление реактором» ${ROMAN[pl]} → V`, gain: ship.pgOut * 0.05 * (5 - pl) * pgMul, cost: 'обучение', skill: 'Power Grid Management' });
-            if (al < 5 && wpnPg) o.push({ what: `Навык «Продвинутые улучшения вооружения» ${ROMAN[al]} → V`, gain: wpnPg * 0.02 * (5 - al), cost: 'обучение', skill: 'Advanced Weapon Upgrades' });
+            if (pl < 5) o.push({ what: `Навык «Управление реактором» ${ROMAN[pl]} → V`, gain: ship.pgOut * 0.05 * (5 - pl) * pgMul, cost: 'время на обучение', skill: 'Power Grid Management' });
+            if (al < 5 && wpnPg) o.push({ what: `Навык «Продвинутые улучшения вооружения» ${ROMAN[al]} → V`, gain: wpnPg * 0.02 * (5 - al), cost: 'время на обучение', skill: 'Advanced Weapon Upgrades' });
             const imp = PG_IMPLANTS.find((x) => pgOut * x.pct / 100 >= shortPg) || PG_IMPLANTS[5];
-            o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: pgOut * imp.pct / 100, cost: 'ISK, если слот 6 свободен' });
+            o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: pgOut * imp.pct / 100, cost: 'занимает слот 6' });
             o.push({ what: 'Reactor Control Unit II вместо модуля в лоу-слоте', gain: pgOut * 0.1, cost: 'минус один лоу-модуль' });
             o.forEach((x) => { x.ok = x.gain >= shortPg; x.unit = 'МВт энергосети'; });
         }
@@ -308,8 +308,9 @@
                 <span>${free < 0 ? `не хватает <b>${f2(-free)}</b>` : `свободно ${f2(free)}`}</span>
                 <i style="--p:${Math.min(1, out ? use / out : 0)}"></i></div>`;
         };
-        const opts = (list, unit, short) => (list.length ? `<table class="bd-bps-table fit-table"><thead><tr><th>Что сделать</th><th>Даёт</th><th>Хватает?</th><th>Цена / минус</th></tr></thead><tbody>
-            ${list.map((x) => `<tr><td>${esc(x.what)}</td><td class="bd-bps-num">+${f2(x.gain)} ${unit}</td><td>${x.ok ? '<span class="fit-ok">✓ хватает</span>' : '<span class="bd-dim">мало</span>'}</td><td class="fit-for">${esc(x.cost)}</td></tr>`).join('')}
+        const opts = (list, unit) => (list.length ? `<table class="bd-bps-table fit-table fit-opts"><colgroup><col><col class="fit-c-gain"><col class="fit-c-minus"></colgroup>
+            <thead><tr><th></th><th>Даёт</th><th>Минус</th></tr></thead><tbody>
+            ${list.map((x) => `<tr${x.ok ? '' : ' class="is-weak"'}><td>${esc(x.what)}</td><td class="bd-bps-num">+${f2(x.gain)} ${unit}</td><td class="fit-for">${esc(x.cost)}</td></tr>`).join('')}
         </tbody></table>` : '');
         const dyn = fx.rows.filter((r) => r.dyn);
         const usage = `<details class="fit-usage"><summary>Расход по модулям — сверить с игрой</summary>
@@ -398,7 +399,12 @@
     const ta = modal.querySelector('.fit-text');
     const out = modal.querySelector('.fit-out');
     const note = modal.querySelector('.fit-note');
-    ta.value = load(FIT_KEY, '');
+    const squeeze = (t) => t.replace(/\r/g, '').split('\n').map((l) => l.replace(/\s+$/, '')).filter((l) => l.trim()).join('\n');
+    const fitRows = () => { ta.rows = Math.max(6, Math.min(40, ta.value.split('\n').length + 1)); };
+    ta.value = squeeze(load(FIT_KEY, ''));
+    fitRows();
+    ta.addEventListener('paste', () => setTimeout(() => { ta.value = squeeze(ta.value); fitRows(); }, 0));
+    ta.addEventListener('input', fitRows);
     const close = () => { modal.hidden = true; openBtn.focus(); };
     const sel = modal.querySelector('.fit-char-sel');
     const CHAR_KEY = 'evepi.fitChar';
@@ -414,12 +420,14 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
 
-    const rowsHtml = (list) => { const rows = list.filter((r) => r.queued).concat(list.filter((r) => !r.queued)); return `<table class="bd-bps-table fit-table"><thead><tr><th>Навык</th><th>Есть → нужно</th><th>SP</th><th>Время</th><th>Для чего</th></tr></thead><tbody>
-        ${rows.map((r) => `<tr${r.queued ? ' class="is-queued"' : ''}><td>${esc(r.name)}${r.queued ? ' <span class="fit-q">в очереди</span>' : ''}</td>
+    const rowsHtml = (list) => { const rows = list.filter((r) => r.queued).concat(list.filter((r) => !r.queued && r.must), list.filter((r) => !r.queued && !r.must)); return `<table class="bd-bps-table fit-table"><thead><tr><th>Навык</th><th>Есть → нужно</th><th>SP</th><th>Время</th><th>Для чего</th></tr></thead><tbody>
+        ${rows.map((r) => `<tr${r.queued ? ' class="is-queued"' : ''}><td>${esc(r.name)}${r.queued ? ' <span class="fit-q">в очереди</span>' : ''}${r.must ? ' <span class="fit-need">нужно</span>' : ''}</td>
             <td class="bd-bps-num">${ROMAN[r.from]} → ${ROMAN[r.to]}</td><td class="bd-bps-num">${num(r.sp)}</td><td class="bd-bps-num">${dur(r.min)}</td><td class="fit-for">${esc(r.forText)}</td></tr>`).join('')}
     </tbody></table>`; };
 
     async function run() {
+        ta.value = squeeze(ta.value);
+        fitRows();
         const text = ta.value.trim();
         store(FIT_KEY, text);
         if (!text) return;
@@ -462,18 +470,18 @@
             const recAll = new Map(rec);
             fitSkills.filter((f) => !f.must).forEach((f) => recAll.set(f.id, { lv: 5, why: f.why }));
             const extra = await missing([...recAll.entries()], ch2, null);
-            const sumSp = must.reduce((a, r) => a + r.sp, 0);
-            const sumMin = must.reduce((a, r) => a + r.min, 0);
-            const left = must.filter((r) => !r.queued);
-            const head = must.length
-                ? `<span class="fit-bad">Не хватает ${must.length} ${plural(must.length, 'навыка', 'навыков', 'навыков')} · ${num(sumSp)} SP · ~${dur(sumMin)}</span>${left.length < must.length ? ` <span class="bd-dim">(часть уже в очереди)</span>` : ''}`
-                : '<span class="fit-ok">✓ Навыков для фита хватает</span>';
+            must.forEach((r) => { r.must = true; });
+            const all = must.concat(extra);
+            const allSp = all.reduce((a, r) => a + r.sp, 0);
+            const allMin = all.reduce((a, r) => a + r.min, 0);
+            const head = all.length
+                ? `<span class="${must.length ? 'fit-bad' : 'fit-adv'}">Советую изучить ${all.length === 1 ? 'навык' : `${all.length} ${plural(all.length, 'навык', 'навыка', 'навыков')}`} · ${num(allSp)} SP · ~${dur(allMin)}</span>${all.some((r) => r.queued) ? ' <span class="bd-dim">(часть уже в очереди)</span>' : ''}`
+                : '<span class="fit-ok">✓ Все навыки для фита есть</span>';
             const fitShort = fx && (fx.cpuUse > fx.cpuOut || fx.pgUse > fx.pgOut)
                 ? ` <span class="fit-bad">· не хватает ${fx.cpuUse > fx.cpuOut ? 'CPU' : ''}${fx.cpuUse > fx.cpuOut && fx.pgUse > fx.pgOut ? ' и ' : ''}${fx.pgUse > fx.pgOut ? 'энергосети' : ''}</span>` : '';
             return `<section class="fit-char">
                 <h4><img src="https://images.evetech.net/characters/${Number(c.characterId)}/portrait?size=32" alt="" width="24" height="24">${esc(c.characterName)} ${head}${fitShort}</h4>
-                ${must.length ? `<p class="fit-sub">Минимум, чтобы фит встал — по порядку обучения</p>${rowsHtml(must)}` : ''}
-                ${extra.length ? `<p class="fit-sub">Стоит подтянуть сверх минимума · ${num(extra.reduce((a, r) => a + r.sp, 0))} SP · ~${dur(extra.reduce((a, r) => a + r.min, 0))}</p>${rowsHtml(extra)}` : ''}
+                ${all.length ? `${rowsHtml(all)}${must.length ? '<p class="bd-dim fit-legend">«нужно» — без этих навыков фит не встанет; остальные усиливают фит.</p>' : ''}` : ''}
                 ${fittingHtml(fx)}
                 ${ch.guess ? '<p class="bd-dim">Атрибуты персонажа не получены — время по средним атрибутам.</p>' : ''}
             </section>`;
