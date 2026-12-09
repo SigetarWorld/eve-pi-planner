@@ -6981,3 +6981,16 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .bd-jobs.is-open[data-tab="jobs"] .bd-jpane[data-pane="jobs"],
 .bd-jobs.is-open[data-tab="bps"] .bd-jpane[data-pane="bps"] { display: block; }
 .bd-bps-pane .bd-bps-body { max-height: 60vh; overflow: auto; }
+
+/* вкладки панели: подпись под названием */
+.bd-jtab { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+.bd-jtab small { font-family: var(--font-body, inherit); font-size: 0.7rem; letter-spacing: normal; text-transform: none; color: var(--text-faint); min-height: 0.9em; }
+.bd-jobs.is-open .bd-jtab[aria-selected="true"] small { color: var(--text-dim); }
+/* таблицы во вкладках: заголовки по центру, сортировка */
+.bd-jpane th { text-align: center; cursor: pointer; user-select: none; white-space: nowrap; }
+.bd-jpane th.no-sort { cursor: default; }
+.bd-jpane th:not(.no-sort):hover { color: var(--accent); }
+.bd-jpane th[data-dir]::after { content: ' ▲'; font-size: 0.65em; color: var(--accent); }
+.bd-jpane th[data-dir="desc"]::after { content: ' ▼'; }
+.bd-ico { display: inline-block; vertical-align: middle; color: var(--cyan); }
+.bd-jpane .prod-summary { display: none; }   /* сводка — в подписи вкладки */

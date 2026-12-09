@@ -620,8 +620,8 @@
         const st = panelState();
         return `<div class="bd-panel bd-jobs${st.open ? ' is-open' : ''}" data-tab="${st.tab}">
             <div class="bd-jtabs" role="tablist">
-                <button type="button" class="bd-jtab" data-jt="jobs" role="tab" aria-selected="${st.tab === 'jobs'}">Чертежи в работе <span class="bd-dim bd-jobs-sum"></span></button>
-                <button type="button" class="bd-jtab" data-jt="bps" role="tab" aria-selected="${st.tab === 'bps'}">Чертежи</button>
+                <button type="button" class="bd-jtab" data-jt="jobs" role="tab" aria-selected="${st.tab === 'jobs'}"><span>Чертежи в работе</span><small class="bd-jobs-sum">${esc(jobsSumText())}</small></button>
+                <button type="button" class="bd-jtab" data-jt="bps" role="tab" aria-selected="${st.tab === 'bps'}"><span>Чертежи</span><small class="bd-bps-sum">${esc(bpsSumText())}</small></button>
                 <button type="button" class="bd-jt-toggle" data-jt="toggle" aria-label="${st.open ? 'Свернуть' : 'Развернуть'}" data-tip="${st.open ? 'Свернуть' : 'Развернуть'}">${st.open ? '▴' : '▾'}</button>
             </div>
             <div class="bd-jpane" data-pane="jobs"></div><div class="bd-jpane" data-pane="bps"></div>
@@ -634,8 +634,8 @@
         if (jobsEl) panel.querySelector('[data-pane="jobs"]').appendChild(jobsEl);
         panel.querySelector('[data-pane="bps"]').appendChild(bpsPane);
         panel.querySelector('.bd-jobs-sum').textContent = jobsSumText();
-        const st = panelState();
-        if (st.open && st.tab === 'bps' && !bpsPane.dataset.loaded) { bpsPane.dataset.loaded = '1'; loadBlueprints(false); }
+        // чертежи грузим сразу — для подписи «всего · оригиналов · копий»
+        if (!bpsPane.dataset.loaded && prodChars().length) { bpsPane.dataset.loaded = '1'; loadBlueprints(false); }
     }
     function setPanel(next) {
         const st = Object.assign(panelState(), next);
@@ -650,6 +650,16 @@
         tg.dataset.tip = st.open ? 'Свернуть' : 'Развернуть';
         if (st.open && st.tab === 'bps' && !bpsPane.dataset.loaded) { bpsPane.dataset.loaded = '1'; loadBlueprints(false); }
     }
+    /* подпись «Чертежи»: всего, оригиналов, копий (по загруженным чертежам) */
+    let bpsSum = '';
+    const bpsSumText = () => bpsSum;
+    function setBpsSum(rows) {
+        const all = rows.reduce((a, r) => a + r.count, 0);
+        const orig = rows.filter((r) => !r.copy).reduce((a, r) => a + r.count, 0);
+        bpsSum = rows.length ? `Всего: ${num(all)} · оригиналов: ${num(orig)} · копий: ${num(all - orig)}` : '';
+        const el = host.querySelector('.bd-bps-sum');
+        if (el) el.textContent = bpsSum;
+    }
     host.addEventListener('click', (e) => {
         const t = e.target.closest('[data-jt]');
         if (!t) return;
@@ -657,6 +667,33 @@
         if (t.dataset.jt === 'toggle') setPanel({ open: !st.open });
         else if (t.dataset.jt === st.tab && st.open) setPanel({ open: false });   // повторное нажатие — свернуть
         else setPanel({ tab: t.dataset.jt, open: true });
+    });
+    /* сортировка по клику на заголовок столбца (таблицы во вкладках панели) */
+    const sortKey = (td) => {
+        if (!td) return '';
+        if (td.dataset.sort != null) return Number(td.dataset.sort);
+        const t = td.textContent.replace(/\s+/g, ' ').trim();
+        const d = t.match(/^(\d{2})\.(\d{2})\.(\d{4})\s*(\d{2}):(\d{2})/);
+        if (d) return new Date(+d[3], d[2] - 1, +d[1], +d[4], +d[5]).getTime();
+        const n = t.replace(/[\s\u00a0]/g, '').replace(',', '.').match(/^-?\d+(\.\d+)?/);
+        return n ? Number(n[0]) : t.toLowerCase();
+    };
+    host.addEventListener('click', (e) => {
+        const th = e.target.closest('.bd-jpane th');
+        if (!th || th.classList.contains('no-sort')) return;
+        const table = th.closest('table');
+        const idx = [...th.parentNode.children].indexOf(th);
+        const dir = th.dataset.dir === 'asc' ? 'desc' : 'asc';
+        table.querySelectorAll('th').forEach((x) => { delete x.dataset.dir; });
+        th.dataset.dir = dir;
+        const body = table.tBodies[0];
+        const rows = [...body.rows].map((r, i) => ({ r, i, k: sortKey(r.cells[idx]) }));
+        rows.sort((a, b) => {
+            const x = a.k; const y = b.k;
+            const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ru');
+            return (dir === 'asc' ? c : -c) || a.i - b.i;
+        });
+        rows.forEach(({ r }) => body.appendChild(r));
     });
     document.addEventListener('evepi:prodjobs', () => {
         const el = host.querySelector('.bd-jobs-sum');
@@ -919,9 +956,11 @@
        ESI /characters/{id}/blueprints/ (право esi-characters.read_blueprints.v1):
        оригинал/копия, прогоны копии, ME/TE, количество. «+» — в выбранные. */
     const BP_SCOPE = 'esi-characters.read_blueprints.v1';
+    /* значки ME/TE: лист материала с шестерёнкой и часы — в духе окна чертежа EVE */
+    const ICON_ME = '<svg class="bd-ico" viewBox="0 0 16 16" width="16" height="16" aria-label="ME"><path d="M2 4.5 8 1.5l6 3-6 3z" fill="currentColor" opacity=".9"/><path d="M2 7.5l6 3 6-3M2 10.5l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+    const ICON_TE = '<svg class="bd-ico" viewBox="0 0 16 16" width="16" height="16" aria-label="TE"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.2V8l2.6 1.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
     const GRANT_SCOPES = BP_SCOPE + ' esi-skills.read_skillqueue.v1 esi-skills.read_skills.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1';
-    const bpBtn = document.getElementById('prod-bps-btn');
-    const bpMod = document.getElementById('prod-bps-modal');
+    const bpMod = document.getElementById('prod-bps-src');
     const bpBody = document.getElementById('prod-bps-body');
     const bpFind = document.getElementById('prod-bps-search');
     const bpCache = new Map();          // персонаж → { at, list | error }
@@ -1004,6 +1043,7 @@
         const names = new Map(await Promise.all(ids.map(async (id) => [id, nameOf(await typeOf(id), id)])));
         bpRows.forEach((r) => { r.name = names.get(r.typeId); });
         bpRows.sort((a, b) => a.name.localeCompare(b.name, 'ru') || a.char.localeCompare(b.char, 'ru') || b.me - a.me);
+        setBpsSum(bpRows);
         bpNote = (noScope.length ? `<div class="bd-bps-note">Нет доступа к чертежам: ${noScope.map((c) => esc(c.characterName)).join(', ')}
             <button type="button" class="btn card-add" data-bps-grant>Дать доступ к чертежам</button>
             <span class="bd-dim">Откроется вход EVE — выберите там этого персонажа.</span></div>` : '')
@@ -1015,31 +1055,25 @@
         const rows = q ? bpRows.filter((r) => r.name.toLowerCase().includes(q) || r.char.toLowerCase().includes(q) || (r.system || '').toLowerCase().includes(q)) : bpRows;
         const pct = (v, max) => `<span class="bd-bps-bar" style="--p:${Math.max(0, Math.min(1, v / max))}"></span>${v}`;
         bpBody.innerHTML = bpNote + (rows.length ? `<table class="bd-bps-table">
-            <thead><tr><th></th><th>Чертёж</th><th>Персонаж</th><th>Тип</th><th>Система</th><th>ME</th><th>TE</th><th>Шт.</th><th></th></tr></thead>
+            <thead><tr><th></th><th>Чертёж</th><th>Персонаж</th><th>Тип</th><th>Система</th><th data-tip="Эффективность по материалам (ME)">${ICON_ME}</th><th data-tip="Эффективность по времени (TE)">${ICON_TE}</th><th>Шт.</th><th class="no-sort"></th></tr></thead>
             <tbody>${rows.map((r) => `<tr${isPicked(r.typeId) ? ' class="is-picked"' : ''}>
                 <td><img src="https://images.evetech.net/types/${r.typeId}/${r.copy ? 'bpc' : 'bp'}?size=32" alt="" width="24" height="24" data-fallback="${r.typeId}"></td>
                 <td class="bd-bps-name">${esc(r.name)}</td>
                 <td class="bd-bps-char"><img src="https://images.evetech.net/characters/${r.charId}/portrait?size=32" alt="" width="18" height="18">${esc(r.char)}</td>
-                <td>${r.copy ? `<span class="bd-bps-copy">копия · ${num(r.runs)} прог.</span>` : '<span class="bd-bps-orig">оригинал</span>'}</td>
+                <td data-sort="${r.copy ? r.runs : 1e9}">${r.copy ? `<span class="bd-bps-copy">копия · ${num(r.runs)} прог.</span>` : '<span class="bd-bps-orig">оригинал</span>'}</td>
                 <td class="bd-bps-sys">${esc(r.system || '—')}</td>
-                <td class="bd-bps-num">${pct(r.me, 10)}</td>
-                <td class="bd-bps-num">${pct(r.te, 20)}</td>
-                <td class="bd-bps-num">${num(r.count)}</td>
+                <td class="bd-bps-num" data-sort="${r.me}">${pct(r.me, 10)}</td>
+                <td class="bd-bps-num" data-sort="${r.te}">${pct(r.te, 20)}</td>
+                <td class="bd-bps-num" data-sort="${r.count}">${num(r.count)}</td>
                 <td><button type="button" class="bd-link" data-bps-add="${r.typeId}" data-name="${esc(r.name)}">${isPicked(r.typeId) ? 'убрать' : 'в сборку'}</button></td>
             </tr>`).join('')}</tbody></table>`
             : `<p class="bd-dim">${bpRows.length ? 'Ничего не найдено' : 'Чертежей нет'}</p>`);
     }
-    if (bpBtn && bpMod) {
+    if (bpMod) {
         const tools = bpMod.querySelector('.bd-bps-tools');
         bpsPane.appendChild(tools);
         bpsPane.appendChild(bpBody);
         bpMod.remove();
-        bpBtn.addEventListener('click', () => {
-            setPanel({ tab: 'bps', open: true });
-            const panel = host.querySelector('.bd-jobs');
-            if (panel) panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-            bpFind.focus();
-        });
         bpFind.addEventListener('input', drawBlueprints);
         bpBody.addEventListener('error', (e) => {
             const img = e.target;

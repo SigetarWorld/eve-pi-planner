@@ -6960,12 +6960,12 @@ initEveAuth().finally(startEveAutoSnaps);
                 + `<td><span class="prod-product">${imgTag}${escapeHtml(productName)}</span></td>`
                 + `<td><span class="prod-activity prod-act-${actId}">${escapeHtml(actName)}</span></td>`
                 + `<td>${kindHtml}</td>`
-                + `<td class="prod-runs">${runsText}</td>`
-                + `<td><span class="prod-status prod-st-${st}">${escapeHtml(stRu)}</span></td>`
-                + `<td class="prod-time-left">${timeLeft}</td>`
-                + `<td>${fmtDate(j.start_date)}</td>`
-                + `<td>${fmtDate(j.end_date)}</td>`
-                + `<td class="prod-cost">${cost}</td>`
+                + `<td class="prod-runs" data-sort="${runs}">${runsText}</td>`
+                + `<td data-sort="${order[st] ?? 9}"><span class="prod-status prod-st-${st}">${escapeHtml(stRu)}</span></td>`
+                + `<td class="prod-time-left" data-sort="${j.end_date ? new Date(j.end_date).getTime() : 0}">${timeLeft}</td>`
+                + `<td data-sort="${j.start_date ? new Date(j.start_date).getTime() : 0}">${fmtDate(j.start_date)}</td>`
+                + `<td data-sort="${j.end_date ? new Date(j.end_date).getTime() : 0}">${fmtDate(j.end_date)}</td>`
+                + `<td class="prod-cost" data-sort="${j.cost || 0}">${cost}</td>`
                 + '</tr>';
         });
         html += '</tbody></table>';
@@ -7506,7 +7506,8 @@ initEveAuth().finally(startEveAutoSnaps);
         if (btn.dataset.tab === 'production') {
             btn.addEventListener('click', () => {
                 populateChars();
-                if (!inited) { loadJobs(); loadMarketTree(); inited = true; }
+                loadJobs();          // задания обновляются при каждом открытии вкладки
+                if (!inited) { loadMarketTree(); inited = true; }
             });
         }
     });
