@@ -1191,9 +1191,11 @@
         const ready = (pr || 0) * r.qty;
         const diff = ready - raw;
         return `<div class="bd-ready">
-            <span data-tip="${esc(hub().name)}, мин. цена продажи\n${pr ? isk(pr) + ' ISK × ' + num(r.qty) : 'Цены нет'}">Готовым: <b>${pr ? iskShort(ready) + ' ISK' : '—'}</b></span>
-            <span data-tip="Оценка сырья по ${esc(hub().name)}${r.kids.length ? '' : ''}">Сырьё: <b>${iskShort(raw)} ISK</b></span>
-            ${pr && raw ? `<span class="${diff >= 0 ? 'bd-good' : 'bd-bad'}" data-tip="Без учёта стоимости запуска работ">${diff >= 0 ? 'сборка дешевле на ' + iskShort(diff) : 'дороже на ' + iskShort(-diff)}</span>` : ''}
+            <div class="bd-ready-l">
+                <span data-tip="${esc(hub().name)}, мин. цена продажи\n${pr ? isk(pr) + ' ISK × ' + num(r.qty) : 'Цены нет'}">Готовым: <b>${pr ? iskShort(ready) + ' ISK' : '—'}</b></span>
+                <span data-tip="Оценка сырья по ${esc(hub().name)}">Сырьё: <b>${iskShort(raw)} ISK</b></span>
+            </div>
+            ${pr && raw ? `<span class="bd-ready-r ${diff >= 0 ? 'bd-good' : 'bd-bad'}" data-tip="Готовым минус сырьё, без стоимости запуска работ">${diff >= 0 ? 'экономия ' + iskShort(diff) : 'дороже на ' + iskShort(-diff)}</span>` : ''}
         </div>`;
     }
     /* «своё» — добываю/делаю сам (планетарка и т.п.): в оценку не входит.

@@ -6994,3 +6994,7 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .bd-jpane th[data-dir="desc"]::after { content: ' ▼'; }
 .bd-ico { display: inline-block; vertical-align: middle; color: var(--cyan); }
 .bd-jpane .prod-summary { display: none; }   /* сводка — в подписи вкладки */
+/* «Готовым / Сырьё» в две строки, экономия справа по центру */
+.bd-ready { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.8rem; }
+.bd-ready-l { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.bd-ready .bd-ready-r { margin-left: auto; align-self: center; font-size: 0.82rem; white-space: nowrap; }
