@@ -192,7 +192,10 @@
             ${depth > 0 && !isDone ? haveHtml(n.id, n.qty, gotOf(col, path, n.id)) : ''}
         </span>`;
         if (!n.kids.length || isDone || split) return `<li class="bd-leaf${isDone ? ' is-done' : ''}${split ? ' is-split' : ''}">${row}</li>`;
-        return `<li><details${depth < 2 ? ' open' : ''}><summary>${row}</summary>
+        // свёрнутость ветки запоминается у чертежа (picked[col].fold: путь → открыта ли)
+        const fold = picked[col] && picked[col].fold;
+        const isOpen = fold && path in fold ? fold[path] : depth < 2;
+        return `<li><details${isOpen ? ' open' : ''} data-fold="${esc(path)}" data-fold-col="${col}"><summary>${row}</summary>
             <ul class="bd-tree">${n.kids.map((k) => nodeHtml(k, depth + 1, kidPath(path, k), done, col)).join('')}</ul></details></li>`;
     }
     function leaves(n, acc, done, path, skip) {
@@ -946,11 +949,27 @@
         }
         if (e.target.closest('[data-bd-clear]')) { picked = []; save(); render(); return; }
         const op = e.target.closest('[data-bd-open]');
+        if (op) foldDirty = true;
         // «только ингредиенты»: всё свёрнуто, у продукта видны его прямые материалы
         if (op) host.querySelectorAll('.bd-out details').forEach((d) => {
             d.open = op.dataset.bdOpen === '1' || (op.dataset.bdOpen === 'main' && !!d.parentElement.parentElement.classList.contains('bd-root'));
         });
     });
+
+    /* запоминаем, какие ветки свёрнуты, — чтобы при переключении чертежей не слетало */
+    let foldTimer = 0;
+    let foldDirty = false;
+    host.addEventListener('toggle', (e) => {
+        const d = e.target;
+        if (!d.dataset || d.dataset.fold == null) return;
+        const q = picked[Number(d.dataset.foldCol)];
+        if (!q) return;
+        q.fold = q.fold || {};
+        if (q.fold[d.dataset.fold] === d.open && !foldDirty) return;
+        q.fold[d.dataset.fold] = d.open;
+        clearTimeout(foldTimer);
+        foldTimer = setTimeout(() => { foldDirty = false; save(); }, 300);
+    }, true);
 
     /* ---------- окно «Чертежи»: все чертежи отмеченных персонажей ----------
        ESI /characters/{id}/blueprints/ (право esi-characters.read_blueprints.v1):
