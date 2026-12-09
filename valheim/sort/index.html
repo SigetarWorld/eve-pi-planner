@@ -4,12 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Сортировка — [AI] Валера — Sigetar</title>
-    <meta name="description" content="Сортировка вещей [AI] Валерой в Valheim.">
+    <meta name="description" content="Сортировка вещей [AI] Валерой в Valheim: ящики, таблички, выгрузка файла для Валеры.">
     <link rel="stylesheet" href="/style/site.css?v=5">
     <style>
         /* Valheim → «Сортировка». Общий стиль: /style/site.css (E:\WebSite\Style). Здесь — только своё. */
-        .vs-soon { margin-top: 1.5rem; }
-        .vs-soon p { margin: 0; color: hsl(var(--muted-foreground)); }
+        .vs-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 1.2rem 0 1rem; }
+        .vs-bar .btn { cursor: pointer; }
+        .vs-file { position: relative; overflow: hidden; }
+        .vs-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+        .vs-sel { margin-left: auto; font-family: var(--font-mono); font-size: 0.85rem; color: hsl(var(--primary)); }
+        .vs-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 1rem; align-items: start; }
+        @media (max-width: 1000px) { .vs-layout { grid-template-columns: 1fr; } }
+
+        /* ящики */
+        .vs-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.8rem; align-content: start; align-items: start; }
+        .vs-box { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); display: flex; flex-direction: column; min-height: 120px; transition: border-color .15s, box-shadow .15s; }
+        .vs-box.is-over { border-color: hsl(var(--primary)); box-shadow: 0 0 0 1px hsl(var(--primary) / .5), 0 0 24px -6px hsl(var(--primary) / .6); }
+        .vs-box-head { display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.5rem; border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--space-deep)); }
+        .vs-drag { cursor: grab; color: hsl(var(--faint-foreground)); font-size: 0.8rem; letter-spacing: -0.15em; user-select: none; }
+        .vs-box-name { flex: 1 1 auto; min-width: 0; background: transparent; border: 1px solid transparent; color: hsl(var(--primary)); font-family: var(--font-heading); font-weight: 700; font-size: 1rem; letter-spacing: 0.06em; padding: 0.15rem 0.3rem; }
+        .vs-box-name:hover, .vs-box-name:focus { border-color: hsl(var(--border)); outline: none; background: hsl(var(--space-mid)); }
+        .vs-box-count { font-family: var(--font-mono); font-size: 0.8rem; color: hsl(var(--muted-foreground)); }
+        .vs-x { background: none; border: 0; color: hsl(var(--faint-foreground)); font-size: 1.1rem; cursor: pointer; padding: 0 0.2rem; }
+        .vs-x:hover { color: hsl(var(--danger)); }
+        .vs-drop { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; padding: 0.5rem; }
+        .vs-empty { color: hsl(var(--faint-foreground)); font-size: 0.85rem; padding: 0.3rem; }
+        .vs-box-new { border-style: dashed; justify-content: center; padding: 0.8rem; gap: 0.4rem; }
+        .vs-new { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .vs-new .vs-box-name { flex: 1 1 140px; }
+        .vs-new .vs-box-name { border-color: hsl(var(--border)); background: hsl(var(--space-mid)); font-size: 0.9rem; }
+        .vs-new .btn { cursor: pointer; }
+        .vs-hint { margin: 0; font-size: 0.8rem; color: hsl(var(--faint-foreground)); }
+
+        /* вещь */
+        .vs-item { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: hsl(var(--space-deep)); border: 1px solid hsl(var(--border) / .7); cursor: grab; user-select: none; }
+        .vs-item img { width: 34px; height: 34px; object-fit: contain; pointer-events: none; }
+        .vs-item b { font-family: var(--font-heading); font-size: 0.8rem; color: hsl(var(--muted-foreground)); pointer-events: none; }
+        .vs-item:hover { border-color: hsl(var(--primary) / .8); }
+        .vs-item.is-sel { border-color: hsl(var(--primary)); background: hsl(var(--primary) / .15); box-shadow: 0 0 10px -2px hsl(var(--primary) / .7); }
+
+        /* не в ящиках */
+        .vs-rest { position: sticky; top: calc(var(--header-h) + 0.5rem); max-height: calc(100vh - var(--header-h) - 1.5rem); display: flex; flex-direction: column; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); }
+        .vs-rest.is-over { border-color: hsl(var(--info)); box-shadow: 0 0 0 1px hsl(var(--info) / .5); }
+        .vs-rest-head { padding: 0.6rem 0.7rem; border-bottom: 1px solid hsl(var(--border)); display: flex; flex-direction: column; gap: 0.45rem; }
+        .vs-rest-head h3 { margin: 0; font-family: var(--font-heading); font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; }
+        .vs-rest-head h3 span { color: hsl(var(--primary)); font-family: var(--font-mono); }
+        .vs-filters { display: flex; gap: 0.4rem; }
+        .vs-filters input, .vs-filters select { flex: 1 1 auto; min-width: 0; background: hsl(var(--space-deep)); border: 1px solid hsl(var(--border)); color: hsl(var(--foreground)); padding: 0.35rem 0.5rem; font: inherit; font-size: 0.85rem; }
+        .vs-rest-list { overflow: auto; padding: 0.3rem 0.5rem 0.6rem; }
+        .vs-biome > summary { cursor: pointer; padding: 0.4rem 0.2rem; font-family: var(--font-heading); font-weight: 700; letter-spacing: 0.06em; list-style: none; border-bottom: 1px solid hsl(var(--border) / .5); }
+        .vs-biome > summary::-webkit-details-marker { display: none; }
+        .vs-biome > summary::before { content: '▸ '; color: hsl(var(--faint-foreground)); }
+        .vs-biome[open] > summary::before { content: '▾ '; }
+        .vs-group { cursor: grab; display: inline-block; user-select: none; -webkit-user-drag: element; }
+        .vs-group:hover { color: hsl(var(--primary)); }
+        .vs-n { font-family: var(--font-mono); font-size: 0.75rem; color: hsl(var(--faint-foreground)); }
+        .vs-cat { padding: 0.35rem 0 0.2rem 0.6rem; }
+        .vs-cat-head { font-size: 0.8rem; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem; }
+        .vs-cat-items { display: flex; flex-wrap: wrap; gap: 3px; }
+        .vs-help { margin: 0 0 0.6rem; font-size: 0.85rem; color: hsl(var(--muted-foreground)); }
+
+        /* подсказка */
+        .vs-tip { position: fixed; z-index: 1000; pointer-events: none; background: hsl(var(--space-deep)); border: 1px solid hsl(var(--primary) / .6); padding: 0.35rem 0.55rem; font-size: 0.82rem; white-space: pre-line; max-width: 320px; box-shadow: var(--shadow); }
+        .vs-tip b { display: block; color: hsl(var(--primary)); font-family: var(--font-heading); font-size: 0.95rem; }
     </style>
 </head>
 <body>
@@ -30,13 +87,31 @@
     <div class="container">
         <p class="eyebrow">// 01 — Сортировка</p>
         <h1 class="section-title">Сортировка</h1>
-        <p class="section-lead">Как [AI] Валера раскладывает вещи по сундукам на базе.</p>
+        <p class="section-lead">Как [AI] Валера раскладывает вещи по сундукам на базе. Соберите ящики и выгрузите файл — в игре: окно Валеры → «Ящики» → «загрузить».</p>
 
-        <div class="grid"><div class="panel vs-soon">
-            <h3 class="h-split">Раздел готовится <span>скоро</span></h3>
-            <p>Здесь появится сортировка.</p>
-        </div></div>
+        <div class="vs-bar">
+            <button type="button" class="btn btn--sm" id="vs-export">Выгрузить файл</button>
+            <label class="btn btn--sm btn--teal vs-file">Загрузить файл<input type="file" id="vs-import" accept=".txt,text/plain"></label>
+            <button type="button" class="btn btn--sm btn--teal" id="vs-reset">Сбросить</button>
+            <span class="vs-sel" id="vs-sel"></span>
+        </div>
+        <p class="vs-help">Перетаскивайте вещи в ящики. Целый биом или вид — перетащите его название. Несколько вещей — выделите с Ctrl, потом перетащите любую из них. Двойной клик или перенос вправо — убрать из ящика. Табличку ящика можно переименовать прямо в заголовке, порядок ящиков — перетащить за ⋮⋮.</p>
+
+        <div class="vs-layout">
+            <div class="vs-boxes" id="vs-boxes"></div>
+            <aside class="vs-rest" id="vs-rest-panel">
+                <div class="vs-rest-head">
+                    <h3>Не в ящиках <span id="vs-rest-count">0</span></h3>
+                    <div class="vs-filters">
+                        <input type="search" id="vs-find" placeholder="Поиск: имя, вид или Id" spellcheck="false">
+                        <select id="vs-biome" aria-label="Биом"></select>
+                    </div>
+                </div>
+                <div class="vs-rest-list" id="vs-rest"><p class="vs-empty">Загрузка…</p></div>
+            </aside>
+        </div>
     </div>
     </main>
+    <script src="/valheim/sort/sort.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,239 @@
+# Сортировка по ящикам Валеры — 09.12.2026 23:49
+# Строка: Табличка ящика = вещи (имена игры через запятую). Строки с # — пояснения, их можно не трогать.
+# Загрузить: окно Валеры → «Ящики» → «загрузить». Все правила ящиков заменятся этим файлом.
+
+# В квадратных скобках у вещи — биом и вид. В конце — вещи, которых нет ни в одном ящике (по биомам и видам):
+# чтобы Валера их раскладывал, допиши имя игры (в круглых скобках после названия) в строку нужного ящика.
+
+# Уголь [Чёрный лес · Дерево], Угольная смола [Пепельные земли · Дерево], Ядро суртлинга [Чёрный лес · Прочие материалы]
+Уголь = Coal, CharcoalResin, SurtlingCore
+
+# Древесина [Луга · Дерево], Качественная древесина [Чёрный лес · Дерево], Цельная древесина [Чёрный лес · Дерево], Древесина Иггдрасиля [Туманные земли · Дерево], Пепельная древесина [Пепельные земли · Дерево], Древняя кора [Болото · Дерево]
+Дрова = Wood, FineWood, RoundLog, YggdrasilWood, Blackwood, ElderBark
+
+# Камень [Луга · Камень]
+Камни = Stone
+
+# Оленина [Луга · Сырое мясо], Кабанина [Луга · Сырое мясо], Хвост никса [Луга · Сырое мясо], Мясо змея [Океан · Сырое мясо], Волчатина [Горы · Сырое мясо], Мясо быкоящера [Равнины · Сырое мясо], Зайчатина [Туманные земли · Сырое мясо], Курятина [Туманные земли · Сырое мясо], Мясо искателя [Туманные земли · Сырое мясо], Мясо Костепасти [Пепельные земли · Сырое мясо], Мясо стервулканника [Пепельные земли · Сырое мясо], Хвост пеплозавра [Пепельные земли · Сырое мясо], Туша [Болото · Прочие материалы], Потроха [Болото · Прочие материалы]
+Сырое мясо = DeerMeat, RawMeat, NeckTail, SerpentMeat, WolfMeat, LoxMeat, HareMeat, ChickenMeat, BugMeat, BoneMawSerpentMeat, VoltureMeat, AsksvinMeat, Bloodbag, Entrails
+
+# Трофей: Кабан [Луга · Трофеи], Трофей: Никс [Луга · Трофеи], Трофей: Олень [Луга · Трофеи], Трофей: Эйктюр [Луга · Трофеи], Трофей: Грейдворф [Чёрный лес · Трофеи], Трофей: Грейдворф-дикарь [Чёрный лес · Трофеи], Трофей: Грейдворф-шаман [Чёрный лес · Трофеи], Трофей: Древний [Чёрный лес · Трофеи], Трофей: Дух [Чёрный лес · Трофеи], Трофей: Сгнившие останки [Чёрный лес · Трофеи], Трофей: Скелет [Чёрный лес · Трофеи], Трофей: Драугр [Болото · Трофеи], Трофей: Масса костей [Болото · Трофеи], Трофей: Мерзость [Болото · Трофеи], Трофей: Пиявка [Болото · Трофеи], Трофей: Призрак [Болото · Трофеи], Трофей: Сгустень [Болото · Трофеи], Трофей: Суртлинг [Болото · Трофеи], Трофей: Элитный драугр [Болото · Трофеи], Трофей: Змей [Океан · Трофеи], Трофей: Волк [Горы · Трофеи], Трофей: Дракон [Горы · Трофеи], Трофей: Каменный голем [Горы · Трофеи], Трофей: Культист [Горы · Трофеи], Трофей: Матерь [Горы · Трофеи], Трофей: Ульв [Горы · Трофеи], Трофей: Фенринг [Горы · Трофеи], Трофей: Быкоящер [Равнины · Трофеи], Трофей: Поросль [Равнины · Трофеи], Трофей: Смертожал [Равнины · Трофеи], Трофей: Фулинг [Равнины · Трофеи], Трофей: Фулинг-берсерк [Равнины · Трофеи], Трофей: Фулинг-шаман [Равнины · Трофеи], Трофей: Яглут [Равнины · Трофеи], Трофей: Гьялль [Туманные земли · Трофеи], Трофей: Дверг [Туманные земли · Трофеи], Трофей: Заяц [Туманные земли · Трофеи], Трофей: Искатель [Туманные земли · Трофеи], Трофей: Искатель-солдат [Туманные земли · Трофеи], Трофей: Клещ [Туманные земли · Трофеи], Трофей: Королева [Туманные земли · Трофеи], Квастур [Пепельные земли · Трофеи], Трофей: Воин [Пепельные земли · Трофеи], Трофей: Костепасть [Пепельные земли · Трофеи], Трофей: Лучник [Пепельные земли · Трофеи], Трофей: Морген [Пепельные земли · Трофеи], Трофей: Падшая валькирия [Пепельные земли · Трофеи], Трофей: Пеплозавр [Пепельные земли · Трофеи], Трофей: Прародитель [Пепельные земли · Трофеи], Трофей: Стервулканник [Пепельные земли · Трофеи], Трофей: Чернокнижник [Пепельные земли · Трофеи], Трофей: Барка [Без биома · Трофеи], Трофей: Безглазый [Без биома · Трофеи], Трофей: Бренна [Без биома · Трофеи], Трофей: Гейрафа [Без биома · Трофеи], Трофей: Гнилолап [Без биома · Трофеи], Трофей: Зил [Без биома · Трофеи], Трофей: Криген [Без биома · Трофеи], Трофей: Лавовый сгустень [Без биома · Трофеи], Трофей: Ледяной сгустень [Без биома · Трофеи], Трофей: Лось [Без биома · Трофеи], Трофей: Бесформенная масса [Без биома · Трофеи], Трофей: Медведь [Без биома · Трофеи], Трофей: Скручень [Без биома · Трофеи], Трофей: Тангр [Без биома · Трофеи], Трофей: Тролль [Без биома · Трофеи], Трофей: Тюлень [Без биома · Трофеи], Трофей: Хексен [Без биома · Трофеи], Трофей: Элакинг [Без биома · Трофеи]
+Трофеи = TrophyBoar, TrophyNeck, TrophyDeer, TrophyEikthyr, TrophyGreydwarf, TrophyGreydwarfBrute, TrophyGreydwarfShaman, TrophyTheElder, TrophyGhost, TrophySkeletonPoison, TrophySkeleton, TrophyDraugr, TrophyBonemass, TrophyAbomination, TrophyLeech, TrophyWraith, TrophyBlob, TrophySurtling, TrophyDraugrElite, TrophySerpent, TrophyWolf, TrophyHatchling, TrophySGolem, TrophyCultist, TrophyDragonQueen, TrophyUlv, TrophyFenring, TrophyLox, TrophyGrowth, TrophyDeathsquito, TrophyGoblin, TrophyGoblinBrute, TrophyGoblinShaman, TrophyGoblinKing, TrophyGjall, TrophyDvergr, TrophyHare, TrophySeeker, TrophySeekerBrute, TrophyTick, TrophySeekerQueen, TrophyKvastur, TrophyCharredMelee, TrophyBonemawSerpent, TrophyCharredArcher, TrophyMorgen, TrophyFallenValkyrie, TrophyAsksvin, TrophyFader, TrophyVolture, TrophyCharredMage, TrophyBarka, TrophyMole, TrophySkeletonHildir, TrophyCultist_Hildir, TrophyBjornUndead, TrophyGoblinBruteBrosShaman, TrophyJotunWarrior, TrophyBlob_Lava, TrophyBlob_Frost, TrophyMoose, TrophyBlob_Morkhalla, TrophyBjorn, TrophyWrithan, TrophyGoblinBruteBrosBrute, TrophyForestTroll, TrophySeal, TrophyJotunWitch, TrophyElaking
+
+# Кожаные обрывки [Луга · Шкуры и кожа], Шкура оленя [Луга · Шкуры и кожа], Шкура тролля [Чёрный лес · Шкуры и кожа], Шерсть Фенриса [Горы · Шкуры и кожа], Шкура волка [Горы · Шкуры и кожа], Льняная нить [Равнины · Шкуры и кожа], Шкура быкоящера [Равнины · Шкуры и кожа], Панцирь [Туманные земли · Шкуры и кожа], Чешуйчатая шкура [Туманные земли · Шкуры и кожа], Шкура пеплозавра [Пепельные земли · Шкуры и кожа], Медвежья шкура [Без биома · Шкуры и кожа], Шкура лося [Без биома · Шкуры и кожа], Шкура тюленя [Без биома · Шкуры и кожа]
+Кожа = LeatherScraps, DeerHide, TrollHide, WolfHairBundle, WolfPelt, LinenThread, LoxPelt, Carapace, ScaleHide, AskHide, BjornHide, MooseHide, SealHide
+
+# Бронза [Чёрный лес · Металл (слитки)], Бронзовые гвозди [Чёрный лес · Металл (слитки)], Медь [Чёрный лес · Металл (слитки)], Олово [Чёрный лес · Металл (слитки)], Железные гвозди [Болото · Металл (слитки)], Железо [Болото · Металл (слитки)], Цепь [Болото · Металл (слитки)], Серебро [Горы · Металл (слитки)], Черный металл [Равнины · Металл (слитки)], Древний металл [Пепельные земли · Металл (слитки)], Огнеметалл [Пепельные земли · Металл (слитки)]
+Металл = Bronze, BronzeNails, Copper, Tin, IronNails, Iron, Chain, Silver, BlackMetal, Flametal, FlametalNew
+
+# Монеты [Луга · Золото и драгоценности], Рубин [Чёрный лес · Золото и драгоценности], Янтарная жемчужина [Чёрный лес · Золото и драгоценности], Янтарь [Чёрный лес · Золото и драгоценности], Вейдрис [Без биома · Золото и драгоценности], Гримварн [Без биома · Золото и драгоценности], Драумикс [Без биома · Золото и драгоценности], Древняя монета [Без биома · Золото и драгоценности], Иолит [Без биома · Золото и драгоценности], Кровавый камень [Без биома · Золото и драгоценности], Нефрит [Без биома · Золото и драгоценности], Серебряное колье [Без биома · Золото и драгоценности], Солрит [Без биома · Золото и драгоценности]
+Золото = Coins, Ruby, AmberPearl, Amber, AncientGemstonePurple, AncientGemstoneGreen, AncientGemstoneBlack, AncientCoin, GemstoneBlue, GemstoneRed, GemstoneGreen, SilverNecklace, AncientGemstoneOrange
+
+# Вяленая кабанина [Луга · Еда: баланс], Жареный хвост никса [Луга · Еда: здоровье], Приготовленная кабанина [Луга · Еда: здоровье], Приготовленная оленина [Луга · Еда: здоровье], Королевский джем [Чёрный лес · Еда: выносливость], Морковный суп [Чёрный лес · Еда: выносливость], Рагу из оленины [Чёрный лес · Еда: здоровье], Рваная медвежатина [Чёрный лес · Еда: здоровье], Соус с мясным фаршем [Чёрный лес · Еда: здоровье], Колбаски [Болото · Еда: здоровье], Немытая Мэри [Болото · Еда: выносливость], Рагу из репы [Болото · Еда: выносливость], Черный суп [Болото · Еда: здоровье], Приготовленное мясо змея [Океан · Еда: здоровье], Рагу из змея [Океан · Еда: здоровье], Волк на шпажке [Горы · Еда: здоровье], Вяленая волчатина [Горы · Еда: баланс], Глазированное мороженое [Горы · Еда: выносливость], Луковый суп [Горы · Еда: выносливость], Приготовленная волчатина [Горы · Еда: здоровье], Кровяная колбаса [Равнины · Еда: выносливость], Пирог из мяса быкоящера [Равнины · Еда: здоровье], Приготовленное мясо быкоящера [Равнины · Еда: здоровье], Рыба с хлебом [Равнины · Еда: выносливость], Рыбные рулетики [Равнины · Еда: здоровье], Хлеб [Равнины · Еда: выносливость], Блины [Туманные земли · Еда: выносливость], Гуляш из зайчатины [Туманные земли · Еда: здоровье], Иггдрасильская каша [Туманные земли · Еда: магия], Курятина в медовой глазури [Туманные земли · Еда: здоровье], Мясное ассорти [Туманные земли · Еда: здоровье], Приготовленная зайчатина [Туманные земли · Еда: здоровье], Приготовленная курятина [Туманные земли · Еда: здоровье], Приготовленное мясо искателя [Туманные земли · Еда: здоровье], Салат [Туманные земли · Еда: выносливость], Сдобная булка с глазурью [Туманные земли · Еда: баланс], Фаршированный гриб [Туманные земли · Еда: магия], Холодец из искателя [Туманные земли · Еда: магия], Грибная шипучка [Пепельные земли · Еда: магия], Жареный хвост пеплозавра [Пепельные земли · Еда: здоровье], Маринованные овощи [Пепельные земли · Еда: магия], Обжигающий салат [Пепельные земли · Еда: выносливость], Огненное тушеное рагу [Пепельные земли · Еда: здоровье], Отбивное мясо [Пепельные земли · Еда: здоровье], Пирог с поджаристой коркой [Пепельные земли · Еда: выносливость], Приготовленное мясо Костепасти [Пепельные земли · Еда: здоровье], Приготовленное мясо стервулканника [Пепельные земли · Еда: здоровье], Пряный мармелад [Пепельные земли · Еда: выносливость], Пряный пирог [Пепельные земли · Еда: здоровье], Шипящая похлебка из ягод [Пепельные земли · Еда: магия], Bonemass heart [Без биома · Еда: баланс], Elder heart [Без биома · Еда: баланс], Stamina Greydwarf [Без биома · Еда: баланс], Stamina Troll [Без биома · Еда: баланс], Stamina Wraith [Без биома · Еда: баланс], Брусника [Без биома · Еда: баланс], Брусничный сок [Без биома · Еда: выносливость], Грибное ассорти из Туманных земель [Без биома · Еда: магия], Деликатесы Черного леса [Без биома · Еда: баланс], Добыча моряка [Без биома · Еда: баланс], Запеченный блин [Без биома · Еда: магия], Запеченный картофэйтр [Без биома · Еда: магия], Картофэйтр [Без биома · Еда: магия], Копченая рыба [Без биома · Еда: магия], Копченое мясо лося [Без биома · Еда: здоровье], Кудрявая капуста [Без биома · Еда: баланс], Лакомство болотного жителя [Без биома · Еда: баланс], Луговой кабан на вертеле [Без биома · Еда: баланс], Мясо в хлебе [Без биома · Еда: здоровье], Овсяная крупа [Без биома · Еда: баланс], Овсянка [Без биома · Еда: магия], Овсяное молоко [Без биома · Еда: выносливость], Пир из Пепельных земель [Без биома · Еда: магия], Приготовленная рыба [Без биома · Еда: здоровье], Приготовленное медвежье мясо [Без биома · Еда: здоровье], Приготовленное мясо лося [Без биома · Еда: здоровье], Приготовленный тюлений жир [Без биома · Еда: здоровье], Равнинный пикник с пирогом [Без биома · Еда: баланс], Рыбный суп [Без биома · Еда: магия], Светящаяся личинка [Без биома · Еда: баланс], Северный завтрак [Без биома · Еда: магия], Суп из тюленьего мяса [Без биома · Еда: здоровье], Сытное жаркое горного лесоруба [Без биома · Еда: баланс], Фрикадельки с картофэйтром [Без биома · Еда: магия], Чипсы из листьев капусты [Без биома · Еда: выносливость]
+Готовая еда = BoarJerky, NeckTailGrilled, CookedMeat, CookedDeerMeat, QueensJam, CarrotSoup, DeerStew, PulledBear, MinceMeatSauce, Sausages, ShocklateSmoothie, TurnipStew, BlackSoup, SerpentMeatCooked, SerpentStew, WolfMeatSkewer, WolfJerky, Eyescream, OnionSoup, CookedWolfMeat, BloodPudding, LoxPie, CookedLoxMeat, FishAndBread, FishWraps, Bread, Pancakes, MisthareSupreme, YggdrasilPorridge, HoneyGlazedChicken, MeatPlatter, CookedHareMeat, CookedChickenMeat, CookedBugMeat, Salad, VikingCupcake, MagicallyStuffedShroom, SeekerAspic, SparklingShroomshake, CookedAsksvinMeat, MarinatedGreens, ScorchingMedley, FierySvinstew, MashedMeat, RoastedCrustPie, CookedBoneMawSerpentMeat, CookedVoltureMeat, SpicyMarmalade, PiquantPie, SizzlingBerryBroth, HealthUpgrade_Bonemass, HealthUpgrade_GDKing, StaminaUpgrade_Greydwarf, StaminaUpgrade_Troll, StaminaUpgrade_Wraith, Lingonberry, Lingondricka, FeastMistlands, FeastBlackforest, FeastOceans, OvenPancake, BakedPoteitr, Poteitr, SmokedFish, SmokedMooseMeat, Kale, FeastSwamps, FeastMeadows, MooseKebab, Oat, OatmealLingonberryJam, OatMilk, FeastAshlands, FishCooked, CookedBjornMeat, CookedMooseMeat, CookedSealBlubber, FeastPlains, FishSoup, GlowWorm, FeastDeepNorth, SealSoup, FeastMountains, MeatballsMashedPoteitr, KaleChips
+
+# Одуванчик [Луга · Овощи, травы и зерно], Морковь [Чёрный лес · Овощи, травы и зерно], Репа [Болото · Овощи, травы и зерно], Лук [Горы · Овощи, травы и зерно], Лен [Равнины · Овощи, травы и зерно], Ячмень [Равнины · Овощи, травы и зерно], Голубой джут [Туманные земли · Овощи, травы и зерно], Маточное молочко [Туманные земли · Овощи, травы и зерно], Рахис [Пепельные земли · Овощи, травы и зерно], Красный джут [Без биома · Овощи, травы и зерно]
+Овощи = Dandelion, Carrot, Turnip, Onion, Flax, Barley, JuteBlue, RoyalJelly, Fiddleheadfern, JuteRed
+
+# Малина [Луга · Ягоды], Черника [Чёрный лес · Ягоды], Морошка [Равнины · Ягоды], Гроздь лозовых ягод [Пепельные земли · Ягоды], Гриб [Луга · Грибы], Желтый гриб [Чёрный лес · Грибы], Волшебный гриб [Туманные земли · Грибы], Гриб Йотунов [Туманные земли · Грибы], Дымчатый гриб [Пепельные земли · Грибы], Голубой гриб [Без биома · Грибы], Поганка [Без биома · Грибы], Мед [Луга · Овощи, травы и зерно], Глаз грейдворфа [Чёрный лес · Прочие материалы], Чертополох [Чёрный лес · Овощи, травы и зерно]
+Ягоды Грибы = Raspberry, Blueberries, Cloudberry, Vineberry, Mushroom, MushroomYellow, MushroomMagecap, MushroomJotunPuffs, MushroomSmokePuff, MushroomBlue, MushroomBzerker, Honey, GreydwarfEye, Thistle
+
+# Медная руда [Чёрный лес · Руда и лом], Оловянная руда [Чёрный лес · Руда и лом], Железная руда [Болото · Руда и лом], Металлолом [Болото · Руда и лом], Серебряная руда [Горы · Руда и лом], Кусок черного металла [Равнины · Руда и лом], Огнеметаллическая руда [Пепельные земли · Руда и лом], Светящаяся металлическая руда [Пепельные земли · Руда и лом], Бронзовый металлолом [Без биома · Руда и лом], Медный металлолом [Без биома · Руда и лом], Окаменевшие ткани [Без биома · Руда и лом]
+Руда = CopperOre, TinOre, IronOre, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew, FlametalOre, BronzeScrap, CopperScrap, GoldOre
+
+# Перья [Луга · Кости, клыки и перья], Болт из кровавого золота [Луга · Боеприпасы], Деревянная стрела [Луга · Боеприпасы], Огненная стрела [Луга · Боеприпасы], Стрела из кровавого золота [Луга · Боеприпасы], Стрела с кремневым наконечником [Луга · Боеприпасы], Деревянный снаряд [Чёрный лес · Боеприпасы], Костяной болт [Чёрный лес · Боеприпасы], Стрела с бронзовым наконечником [Чёрный лес · Боеприпасы], Железный болт [Болото · Боеприпасы], Стрела с железным наконечником [Болото · Боеприпасы], Ледяная стрела [Горы · Боеприпасы], Обсидиановая стрела [Горы · Боеприпасы], Отравленная стрела [Горы · Боеприпасы], Серебряная стрела [Горы · Боеприпасы], Болт из черного металла [Равнины · Боеприпасы], Игольная стрела [Равнины · Боеприпасы], Снаряд из черного металла [Равнины · Боеприпасы], Панцирная стрела [Туманные земли · Боеприпасы], Панцирный болт [Туманные земли · Боеприпасы], Обугленная стрела [Пепельные земли · Боеприпасы], Обугленный болт [Пепельные земли · Боеприпасы], Огнеметаллический снаряд [Пепельные земли · Боеприпасы], Снаряд из кровавого золота [Без биома · Боеприпасы], Морозная железа [Горы · Прочие материалы], Кремень [Луга · Камень]
+Стрелы Перья = Feathers, BoltBloodGold, ArrowWood, ArrowFire, ArrowBloodGold, ArrowFlint, TurretBoltWood, BoltBone, ArrowBronze, BoltIron, ArrowIron, ArrowFrost, ArrowObsidian, ArrowPoison, ArrowSilver, BoltBlackmetal, ArrowNeedle, TurretBolt, ArrowCarapace, BoltCarapace, ArrowCharred, BoltCharred, TurretBoltFlametal, TurretBoltBloodgold, FreezeGland, Flint
+
+# Мясницкий нож [Чёрный лес · Ножи]
+Прирученные = KnifeButcher
+
+# ================= Не в ящиках: 630 =================
+#
+# --- Луга (65) ---
+# Кости, клыки и перья: Твердый рог (HardAntler)
+# Прочие материалы: Желтый фейерверк (FireworksRocket_Yellow), Красный фейерверк (FireworksRocket_Red), Основа медовухи: Вананидир (MeadBaseSwimmer), Основа медовухи: сила тролля (MeadBaseStrength), Пчелиная матка (QueenBee), Смола (Resin), Точильный камень (SharpeningStone)
+# Медовуха: защита и прочее: Медовуха силы тролля (MeadStrength), Напиток Вананидир (MeadSwimmer)
+# Семена: Желуди (Acorn), Семена бука (BeechSeeds)
+# Топоры: Древние топоры (AxeEarly), Каменный топор (AxeStone), Кремневый топор (AxeFlint)
+# Ножи: Кремневый нож (KnifeFlint)
+# Копья: Кремневое копье (SpearFlint)
+# Луки: Грубый лук (Bow)
+# Кастеты: Медвежьи лапы (FistBjornClaw)
+# Щиты: Деревянный башенный щит (ShieldWoodTower), Деревянный щит (ShieldWood)
+# Шлемы: Желтый платок (HelmetHat6), Зеленый скрученный платок (HelmetHat2), Коричневая меховая шапка (HelmetHat3), Корона из корней (HelmetRootCrown), Корона летнего солнцестояния (HelmetMidsummerCrown), Красный скрученный платок (HelmetHat7), Повязка на голову (HelmetSweatBand), Причудливая зеленая шапка (HelmetHat4), Причудливая оранжевая шапка (HelmetHat9), Простая красная шапка (HelmetHat5), Простая фиолетовая шапка (HelmetHat10), Серая меховая шапка (HelmetHat8), Синий платок (HelmetHat1), Соломенная шляпа (HelmetStrawHat)
+# Нагрудники: Желтая туника в бусинах (ArmorTunic9), Желтая туника с капюшоном (ArmorTunic8), Желтое платье в бусинах (ArmorDress9), Желтое платье с шалью (ArmorDress8), Коричневое платье в бусинах (ArmorDress3), Коричневое платье с шалью (ArmorDress2), Красная туника в бусинах (ArmorTunic6), Красная туника с капюшоном (ArmorTunic5), Одежда урожая (ArmorHarvester2), Простая желтая туника (ArmorTunic7), Простая красная туника (ArmorTunic4), Простая синяя туника (ArmorTunic1), Простая туника (ArmorTunic10), Простое желтое платье (ArmorDress7), Простое коричневое платье (ArmorDress1), Простое платье (ArmorDress10), Простое синее платье (ArmorDress4), Синее платье в бусинах (ArmorDress6), Синее платье с шалью (ArmorDress5), Синяя туника в бусинах (ArmorTunic3), Синяя туника с капюшоном (ArmorTunic2), Туника урожая (ArmorHarvester1), Холщовая туника (ArmorRagsChest)
+# Поножи: Холщовые штаны (ArmorRagsLegs)
+# Кирки: Каменная кирка (PickaxeStone), Кирка из оленьего рога (PickaxeAntler)
+# Инструменты: Молот (Hammer), Мотыга (Hoe), Поднос для подачи (Feaster), Факел (Torch)
+#
+# --- Чёрный лес (65) ---
+# Кости, клыки и перья: Обломки костей (BoneFragments)
+# Прочие материалы: Бирюзовый фейерверк (FireworksRocket_Cyan), Основа медовухи: берсеркир (MeadBaseBzerker), Основа медовухи: вкусная (MeadBaseTasty), Основа медовухи: малая выносливость (MeadBaseStaminaMinor), Основа медовухи: малое лечение (MeadBaseHealthMinor), Основа медовухи: Рататоск (MeadBaseHasty), Основа медовухи: сопротивление яду (MeadBasePoisonResist), Синий фейерверк (FireworksRocket_Blue)
+# Медовуха: здоровье: Малая медовуха лечения (MeadHealthMinor)
+# Медовуха: выносливость: Малая медовуха выносливости (MeadStaminaMinor)
+# Медовуха: защита и прочее: Вкусная медовуха (MeadTasty), Медовуха берсеркира (MeadBzerker), Медовуха-антидот (MeadPoisonResist), Эликсир Рататоска (MeadHasty)
+# Семена: Пихтовая шишка (FirCone), Семена березы (BirchSeeds), Семена моркови (CarrotSeeds), Сосновая шишка (PineCone)
+# Рыбалка: Мшистая наживка для рыбалки (FishingBaitForest)
+# Мечи: Бронзовый меч (SwordBronze), Деревянный двуручный меч (THSwordWood), Деревянный меч (SwordWood), Кружка (Tankard), Питейный рог Одина (TankardOdin)
+# Топоры: Бронзовый топор (AxeBronze), Деревянный боевой топор (BattleaxeWood), Деревянный топор (AxeWood)
+# Булавы: Бронзовая булава (MaceBronze), Деревянная булава (MaceWood), Деревянная кувалда (SledgeWood), Дубина (Club), Оленья Скорбь (SledgeStagbreaker)
+# Ножи: Деревянный нож (KnifeWood), Медный нож (KnifeCopper)
+# Копья: Бронзовое копье (SpearBronze), Деревянное копье (SpearWood)
+# Алебарды: Бронзовая алебарда (AtgeirBronze), Деревянная алебарда (AtgeirWood)
+# Луки: Хороший лук (BowFineWood)
+# Щиты: Бронзовый баклер (ShieldBronzeBuckler), Костяной башенный щит (ShieldBoneTower), Щит из корней (ShieldRoots)
+# Шлемы: Ведьмовская шляпа (HelmetPointyHat), Кожаный шлем (HelmetLeather), Праздничная шапка (HelmetCelebration), Шлем из кожи тролля (HelmetTrollLeather), Шлем Одина (HelmetOdin)
+# Нагрудники: Бронзовая кираса (ArmorBronzeChest), Кожаная туника (ArmorLeatherChest), Медвежьи узоры (ArmorBerserkerChest), Туника из кожи тролля (ArmorTrollLeatherChest)
+# Поножи: Бронзовые наголенники (ArmorBronzeLegs), Кожаные штаны (ArmorLeatherLegs), Медвежья повязка (ArmorBerserkerLegs), Штаны из кожи тролля (ArmorTrollLeatherLegs)
+# Плащи: Плащ из шкуры оленя (CapeDeerHide), Плащ из шкуры тролля (CapeTrollHide), Плащ Одина (CapeOdin)
+# Пояса и украшения: Бронзовый медальон (TrinketBronzeStamina), Сердце леса (TrinketBronzeHealth)
+# Кирки: Бронзовая кирка (PickaxeBronze)
+# Инструменты: Пропашник (Cultivator)
+# Прочее: Болотный ключ (CryptKey), Древнее семя (AncientSeed)
+#
+# --- Болото (39) ---
+# Кости, клыки и перья: Иссохшая кость (WitheredBone)
+# Прочие материалы: Жижа (Ooze), Зеленый фейерверк (FireworksRocket_Green), Корень (Root), Основа медовухи: сопротивление морозу (MeadBaseFrostResist), Основа медовухи: среднее лечение (MeadBaseHealthMedium), Слизь (Guck), Фиолетовый фейерверк (FireworksRocket_Purple)
+# Медовуха: здоровье: Средняя медовуха лечения (MeadHealthMedium)
+# Медовуха: защита и прочее: Морозоустойчивая медовуха (MeadFrostResist)
+# Семена: Семена репы (TurnipSeeds)
+# Рыбалка: Липкая наживка для рыбалки (FishingBaitSwamp)
+# Мечи: Железный меч (SwordIron), Рог для празднования (TankardAnniversary)
+# Топоры: Боевой топор (Battleaxe), Железный топор (AxeIron)
+# Булавы: Железная булава (MaceIron), Железная кувалда (SledgeIron)
+# Копья: Копье из древней коры (SpearElderbark)
+# Алебарды: Железная алебарда (AtgeirIron)
+# Луки: Охотничий лук (BowHuntsman)
+# Арбалеты: Арбалет (CrossbowArbalest)
+# Щиты: Железный баклер (ShieldIronBuckler), Железный башенный щит (ShieldIronTower), Железный щит (ShieldIronSquare), Укрепленный щит (ShieldBanded)
+# Шлемы: Железный шлем (HelmetIron), Корневая маска (HelmetRoot)
+# Нагрудники: Корневой нагрудник (ArmorRootChest), Чешуйчатый железный доспех (ArmorIronChest)
+# Поножи: Железные наголенники (ArmorIronLegs), Корневые поножи (ArmorRootLegs)
+# Пояса и украшения: Дужка (Wishbone), Железная брошь (TrinketIronHealth), Ножной браслет (TrinketIronStamina)
+# Кирки: Железная кирка (PickaxeIron)
+# Прочее: Гнилостная бомба (BombOoze), Сгустень-бомба: Элитный яд (BombBlob_PoisonElite), Сгустень-бомба: Яд (BombBlob_Poison)
+#
+# --- Океан (7) ---
+# Кости, клыки и перья: Хитин (Chitin), Чешуя змея (SerpentScale)
+# Рыбалка: Тяжелая наживка для рыбалки (FishingBaitOcean)
+# Ножи: Глубинное лезвие (KnifeChitin)
+# Копья: Глубинный гарпун (SpearChitin)
+# Щиты: Щит из змеиной чешуи (ShieldSerpentscale)
+# Пояса и украшения: Плавники судьбы (TrinketChitinSwim)
+#
+# --- Горы (29) ---
+# Яйца: Яйцо дракона (DragonEgg)
+# Камень: Кристалл (Crystal), Обсидиан (Obsidian)
+# Кости, клыки и перья: Волчий клык (WolfFang), Коготь Фенриса (WolfClaw)
+# Прочие материалы: Основа медовухи: звериный шепот (MeadBaseTamer)
+# Медовуха: защита и прочее: Отвар звериного шепота (MeadTamer)
+# Семена: Семена лука (OnionSeeds)
+# Рыбалка: Ледяная наживка для рыбалки (FishingBaitDeepNorth), Холодная наживка для рыбалки (FishingBaitCave)
+# Мечи: Серебряный меч (SwordSilver)
+# Топоры: Кристальный боевой топор (BattleaxeCrystal)
+# Булавы: Ледомор (MaceSilver)
+# Копья: Копье с волчьим клыком (SpearWolfFang)
+# Луки: Клык Драугра (BowDraugrFang)
+# Кастеты: Потрошители плоти (FistFenrirClaw)
+# Щиты: Серебряный щит (ShieldSilver)
+# Шлемы: Драконий шлем (HelmetDrake), Капюшон Фенриса (HelmetFenring)
+# Нагрудники: Волчий нагрудник (ArmorWolfChest), Облачение Фенриса (ArmorFenringChest)
+# Поножи: Волчья защита для ног (ArmorWolfLegs), Поножи Фенриса (ArmorFenringLegs)
+# Плащи: Плащ из шкуры волка (CapeWolf)
+# Пояса и украшения: Волчье око (TrinketSilverDamage), Кристальное сердце (TrinketSilverResist)
+# Прочее: Драконья слеза (DragonTear), Коса (Scythe), Сгустень-бомба: Лед (BombBlob_Frost)
+#
+# --- Равнины (37) ---
+# Прочие материалы: Деготь (Tar), Игла (Needle), Основа медовухи: средняя выносливость (MeadBaseStaminaMedium), Основа медовухи: средство от смертожалов (MeadBaseBugRepellent), Основа ячменного вина: огнестойкость (BarleyWineBase), Сырая рыба с хлебом (FishAndBreadUncooked), Сырой пирог из быкоящера (LoxPieUncooked), Тесто для хлеба (BreadDough)
+# Медовуха: выносливость: Средняя медовуха выносливости (MeadStaminaMedium)
+# Медовуха: защита и прочее: Огненное ячменное вино (BarleyWine), Средство от смертожалов (MeadBugRepellent)
+# Рыбалка: Скупая наживка для рыбалки (FishingBaitPlains), Туманная наживка для рыбалки (FishingBaitMistlands)
+# Топоры: Боевой топор из черного металла (BattleaxeBlackmetal), Топор из черного металла (AxeBlackMetal)
+# Булавы: Дикобраз (MaceNeedle)
+# Ножи: Нож из черного металла (KnifeBlackMetal)
+# Алебарды: Алебарда из черного металла (AtgeirBlackmetal)
+# Кастеты: Гнилокостные когти (FistBjornUndeadClaw)
+# Щиты: Щит из черного металла (ShieldBlackmetal)
+# Шлемы: Капюшон из меха быкоящера (HelmetLox), Обитый шлем (HelmetPadded)
+# Нагрудники: Гнилокостная нагрудная клетка (ArmorBerserkerUndeadChest), Куртка из меха быкоящера (ArmorLoxChest), Обитая кираса (ArmorPaddedCuirass)
+# Поножи: Гнилокостный набедренник (ArmorBerserkerUndeadLegs), Обитые наголенники (ArmorPaddedGreaves), Штаны из меха быкоящера (ArmorLoxLegs)
+# Плащи: Льняной плащ (CapeLinen), Плащ из шкуры быкоящера (CapeLox)
+# Пояса и украшения: Браслеты доблести (TrinketBlackDamageHealth), Мантия уклонения (TrinketBlackStamina)
+# Прочее: Сгустень-бомба: Деготь (BombBlob_Tar), Седло для быкоящера (SaddleLox), Седло для лося (SaddleMoose), Тотем фулинга (GoblinTotem), Ячменная мука (BarleyFlour)
+#
+# --- Туманные земли (59) ---
+# Грибы: Омлет с грибами (MushroomOmelette)
+# Яйца: Приготовленное яйцо (CookedEgg), Яйцо (ChickenEgg)
+# Камень: Черный мрамор (BlackMarble)
+# Кости, клыки и перья: Мандибула (Mandible)
+# Прочие материалы: Желчный мешок (Bilebag), Живица (Sap), Керамическая пластина (CeramicPlate), Кровавый сгусток (GiantBloodSack), Мягкая ткань (Softtissue), Неприготовленная курятина в медовой глазури (HoneyGlazedChickenUncooked), Основа медовухи: большая выносливость (MeadBaseStaminaLingering), Основа медовухи: большое лечение (MeadBaseHealthMajor), Основа медовухи: Легкоступ (MeadBaseLightFoot), Основа медовухи: малый эйтр (MeadBaseEitrMinor), Переработанный эйтр (Eitr), Пружина (MechanicalSpring), Светлячок (Wisp), Сырая сдобная булка (VikingCupcakeUncooked), Сырое ассорти из мяса (MeatPlatterUncooked), Сырой гуляш из зайчатины (MisthareSupremeUncooked), Сырой фаршированный гриб (MagicallyStuffedShroomUncooked), Фрагмент разрушителя печатей (DvergrKeyFragment), Черное ядро (BlackCore), Экстрактор двергов (DvergrNeedle), Ядро щита (ShieldCore)
+# Медовуха: здоровье: Большая медовуха лечения (MeadHealthMajor)
+# Медовуха: выносливость: Большая медовуха выносливости (MeadStaminaLingering)
+# Медовуха: магия: Малая медовуха эйтра (MeadEitrMinor)
+# Медовуха: защита и прочее: Медовуха Легкоступа (MeadLightfoot)
+# Мечи: Кром (THSwordKrom), Странник туманов (SwordMistwalker)
+# Топоры: Крушитель черепов (BattleaxeSkullSplittur), Погибель йотунов (AxeJotunBane)
+# Булавы: Разрушитель (SledgeDemolisher)
+# Копья: Панцирное копье (SpearCarapace)
+# Алебарды: Химминафль (AtgeirHimminAfl)
+# Луки: Хребтолом (BowSpineSnap)
+# Посохи: Воскрешатель (StaffSkeleton), Посох защиты (StaffShield), Посох льда (StaffIceShards)
+# Щиты: Панцирный баклер (ShieldCarapaceBuckler), Панцирный щит (ShieldCarapace)
+# Шлемы: Панцирный шлем (HelmetCarapace), Сшитый из эйтра капюшон (HelmetMage)
+# Нагрудники: Панцирный нагрудник (ArmorCarapaceChest), Сшитое из эйтра одеяние (ArmorMageChest)
+# Поножи: Панцирные поножи (ArmorCarapaceLegs), Сшитые из эйтра штаны (ArmorMageLegs)
+# Плащи: Накидка из перьев (CapeFeather), Плащ призывателя (CapeDeepNorthMage)
+# Пояса и украшения: Гремящие кандалы (TrinketScaleStaminaDamage), Пульсирующие серьги (TrinketCarapaceEitr), Свет светлячка (Demister)
+# Кирки: Кирка из черного металла (PickaxeBlackMetal)
+# Инструменты: Светильник двергов (Lantern)
+# Прочее: Желчная бомба (BombBile), Крюк-кошка (GrapplingHook), Разрушитель печатей (DvergrKey)
+#
+# --- Пепельные земли (75) ---
+# Яйца: Яйцо стервулканника (VoltureEgg)
+# Камень: Сера (SulfurStone), Серокамень (Grausten)
+# Кости, клыки и перья: Небесное перо (CelestialFeather), Обугленная кость (CharredBone)
+# Прочие материалы: Взрывной снаряд (BombSiege), Катапультный снаряд из кровавого золота (Catapult_Ammo_BloodGold), Мочевой пузырь пеплозавра (AskBladder), Неприготовленный пирог с поджаристой коркой (RoastedCrustPieUncooked), Неприготовленный пряный пирог (PiquantPieUncooked), Основа медовухи: мощное лечение (MeadBaseHealthLingering), Основа медовухи: мощный эйтр (MeadBaseEitrLingering), Пруститовый порошок (ProustitePowder), Расплавленное ядро (MoltenCore), Сердце моргена (MorgenHeart), Снаряд из серокамня (Catapult_ammo), Сухожилие моргена (MorgenSinew), Фрагмент колокола (BellFragment)
+# Медовуха: здоровье: Мощная медовуха лечения (MeadHealthLingering)
+# Медовуха: магия: Мощная медовуха эйтра (MeadEitrLingering)
+# Семена: Семена пепельной лозы (VineberrySeeds)
+# Рыбалка: Горячая наживка для рыбалки (FishingBaitAshlands)
+# Мечи: Грозный убийца (THSwordSlayerLightning), Громовой нидхёгг (SwordNiedhoggLightning), Дирнвин (SwordDyrnwyn), Жестокий убийца (THSwordSlayerBlood), Кровоточащий нидхёгг (SwordNiedhoggBlood), Нидхёгг (SwordNiedhogg), Первобытный нидхёгг (SwordNiedhoggNature), Первобытный убийца (THSwordSlayerNature), Убийца (THSwordSlayer)
+# Топоры: Громовые топоры берсеркира (AxeBerzerkrLightning), Кровоточащие топоры берсеркира (AxeBerzerkrBlood), Первобытные топоры берсеркира (AxeBerzerkrNature), Топоры берсеркира (AxeBerzerkr)
+# Булавы: Клоссен (MaceEldnerNature), Кровавая булава (MaceEldnerBlood), Огнеметаллическая булава (MaceEldner), Штормовая звезда (MaceEldnerLightning)
+# Копья: Кровоточащий расколнир (SpearSplitner_Blood), Первобытный расколнир (SpearSplitner_Nature), Расколнир (SpearSplitner), Штормовой расколнир (SpearSplitner_Lightning)
+# Луки: Корневой клык (BowAshlandsRoot), Кровавый клык (BowAshlandsBlood), Пепельный Клык (BowAshlands), Штормовой клык (BowAshlandsStorm)
+# Арбалеты: Корневой разрыватель (CrossbowRipperNature), Разрыватель (CrossbowRipper), Ранящий разрыватель (CrossbowRipperBlood), Штормовой разрыватель (CrossbowRipperLightning)
+# Посохи: Посох дикой природы (StaffGreenRoots), Посох раскалывания (StaffClusterbomb), Тролль-посох (StaffRedTroll)
+# Щиты: Башенный щит из огнеметалла (ShieldFlametalTower), Щит из огнеметалла (ShieldFlametal)
+# Шлемы: Капюшон Аска (HelmetAshlandsMediumHood), Капюшон Эмблы (HelmetMage_Ashlands), Огнеметаллический шлем (HelmetFlametal)
+# Нагрудники: Кираса Аска (ArmorAshlandsMediumChest), Огнеметаллическая кираса (ArmorFlametalChest), Одежды Эмблы (ArmorMageChest_Ashlands)
+# Поножи: Огнеметаллические поножи (ArmorFlametalLegs), Штаны Аска (ArmorAshlandsMediumlegs), Штаны Эмблы (ArmorMageLegs_Ashlands)
+# Плащи: Пепельный плащ (CapeAsh), Плащ из шкуры пеплозавра (CapeAsksvin)
+# Пояса и украшения: Йормундлинг (TrinketFlametalEitr), Пламенное сердце (TrinketFlametalStaminaHealth)
+# Прочее: Базальтовая бомба (BombLava), Дымовая шашка (BombSmoke), Колокол (Bell), Лопата для снега (Shovel), Сгустень-бомба: Лава (BombBlob_Lava), Седло для пеплозавра (SaddleAsksvin)
+#
+# --- Без биома (254) ---
+# Яйца: Толченая драконья скорлупа (PowderedDragonEgg), Яйцо пеплозавра (AsksvinEgg)
+# Прочие материалы: Yagluth thing (VegvisirShard_Bonemass), Ароматный букет (FragrantBundle), Бронзовый боевой идол (Upgrader1Weapon), Бронзовый защитный идол (Upgrader1Armor), Вонючие камешки (PungentPebbles), Гнилостные ребра (UndeadBjornRibcage), Громовой камень (Thunderstone), Громокровная сущность (OrbThunderBlood), Деревянный боевой идол (Upgrader0Weapon), Деревянный защитный идол (Upgrader0Armor), Длинные когти (MoleClaws), Древесина северной ели (Frostwood), Дубленые беличьи сухожилия (CuredSquirrelHamstring), Железная чаша (Ironpit), Железный боевой идол (Upgrader2Weapon), Железный защитный идол (Upgrader2Armor), Жемчужина короны (CrownJewel), Жертвенная кровь (FrozenKingDrop), Жидкий лед (FrozenFuel), Жир тюленя (SealBlubber), Загадочное лезвие топора (AxeHead2), Заготовка: головной убор призывателя (ArmorGoldMageHelmetUncooked), Заготовка: громовержец (StaffThunderbloodUncooked), Заготовка: капюшон авангарда (ArmorGoldMediumHelmetUncooked), Заготовка: нагрудник авангарда (ArmorGoldMediumChestUncooked), Заготовка: нагрудник защитника (ArmorGoldHeavyChestUncooked), Заготовка: нордская алебарда (AtgeirGoldUncooked), Заготовка: нордская булава (MaceGoldUncooked), Заготовка: нордская кувалда (SledgeGoldUncooked), Заготовка: нордская секира (BattleaxeGoldUncooked), Заготовка: нордские цепные кастеты (FistGoldUncooked), Заготовка: нордский арбалет (CrossbowGoldUncooked), Заготовка: нордский баклер (ShieldBucklerGoldUncooked), Заготовка: нордский башенный щит (ShieldTowerGoldUncooked), Заготовка: нордский двуручный меч (THSwordGoldUncooked), Заготовка: нордский кинжал (KnifeGoldUncooked), Заготовка: нордский лук (BowGoldUncooked), Заготовка: нордский меч (SwordGoldUncooked), Заготовка: нордский топор (AxeGoldUncooked), Заготовка: нордский щит (ShieldRoundGoldUncooked), Заготовка: нордское копье (SpearGoldUncooked), Заготовка: одеяние призывателя (ArmorGoldMageChestUncooked), Заготовка: призыватель духов (StaffSpiritCallerUncooked), Заготовка: северная месть (StaffFrostOrbsUncooked), Заготовка: сложный ключ (KeysGoldUncooked), Заготовка: шип эха (StaffOrbofAhriUncooked), Заготовка: шлем защитника (ArmorGoldHeavyHelmetUncooked), Заготовка: штаны авангарда (ArmorGoldMediumLegsUncooked), Заготовка: штаны защитника (ArmorGoldHeavyLegsUncooked), Заготовка: штаны призывателя (ArmorGoldMageLegsUncooked), Замерзшая ветвь (BarkaBranch), Зуб Костепасти (BonemawSerpentTooth), Искры (FaderEmber), Клок шерсти элакинга (ElakingHairBundle), Кожаные ремни (Leatherstraps), Корни скручня (WrithanRoots), Королевский панцирь (QueenDrop), Кровавое золото (Gold), Кроваво-золотой боевой идол (Upgrader7Weapon), Кроваво-золотой защитный идол (Upgrader7Armor), Крюк (Hook), Лед (Ice), Ледяное ядро (FrostCore), Лезвие Дирнвина (DyrnwynBladeFragment), Медвежье мясо (BjornMeat), Медвежья лапа (BjornPaw), Мертвая масса (OozeMork), Мясо лося (MooseMeat), Необычное лезвие топора (AxeHead1), Нить Норн (NornThread), Обгорелая шестерня (CharredCogwheel), Обугленный череп (Charredskull), Обычный фейерверк (FireworksRocket_White), Огнеледяная сущность (OrbFrostFire), Огнеметаллический боевой идол (Upgrader6Weapon), Огнеметаллический защитный идол (Upgrader6Armor), Осколок горшка (Pot_Shard_Green), Острие Дирнвина (DyrnwynTipFragment), Памятный уголь (MemorialCoal), Плоть Имира (YmirRemains), Порошок пламенных пряностей (SpiceAshlands), Раскаленные ребра (FaderDrop), Ребра пеплозавра (AsksvinCarrionRibcage), Рукоять Дирнвина (DyrnwynHiltFragment), Свежие водоросли (FreshSeaweed), Свечной фитиль (CandleWick), Серебряный боевой идол (Upgrader3Weapon), Серебряный защитный идол (Upgrader3Armor), Смесь лесных трав (SpiceForests), Специи для тыквы (SpiceDeepNorth), Сухожилие лося (MooseSinew), Сырая рыба (FishAnglerRaw), Сырой картофэйтр (BakedPoteitrUncooked), Сырые листья капусты для чипсов (KaleChipsUncooked), Таз пеплозавра (AsksvinCarrionPelvic), Тесто для запеченного блина (OvenPancakeUncooked), Толченый перец с горных вершин (SpiceMountains), Травы мореплавателя (SpiceOceans), Травы тайных холмов (SpiceMistlands), Урожай лугового травника (SpicePlains), Флакон с пробкой (BlobVial), Форма: головной убор призывателя (MoldArmorMageHelmet), Форма: громовержец (MoldStaffthunderblood), Форма: капюшон авангарда (MoldArmorMediumHelmet), Форма: нагрудник авангарда (MoldArmormediumChest), Форма: нагрудник защитника (MoldArmorGoldChest), Форма: нордская алебарда (MoldAtgeir), Форма: нордская булава (MoldMace), Форма: нордская кувалда (MoldMace2H), Форма: нордская секира (MoldAxe2H), Форма: нордские цепные кастеты (MoldFistweapon), Форма: нордский арбалет (MoldCrossbow), Форма: нордский баклер (MoldShieldBuckler), Форма: нордский башенный щит (MoldShieldTower), Форма: нордский двуручный меч (MoldSword2H), Форма: нордский кинжал (MoldKnife), Форма: нордский лук (MoldBow), Форма: нордский меч (MoldSword), Форма: нордский топор (MoldAxe), Форма: нордский щит (MoldShieldRound), Форма: нордское копье (MoldSpear), Форма: одеяние призывателя (MoldArmorMageChest), Форма: призыватель духов (MoldStaffspiritcaller), Форма: северная месть (MoldStafffrostorbs), Форма: сложный ключ (MoldKeys), Форма: шип эха (MoldStaffOrbofAhri), Форма: шлем защитника (MoldArmorGoldHelmet), Форма: штаны авангарда (MoldArmorMediumLegs), Форма: штаны защитника (MoldArmorGoldLegs), Форма: штаны призывателя (MoldArmorMageLegs), Череп пеплозавра (AsksvinCarrionSkull), Чернометаллический боевой идол (Upgrader4Weapon), Чернометаллический защитный идол (Upgrader4Armor), Черномраморный боевой идол (Upgrader5Weapon), Черномраморный защитный идол (Upgrader5Armor), Чешуя Костепасти (BonemawSerpentScale), Шея пеплозавра (AsksvinCarrionNeck), Шишка северной ели (FirConeFrost), Эктоплазма (Ectoplasm)
+# Медовуха: защита и прочее: Гнилое мясо (RottenMeat), Любовное зелье (MeadTrollPheromones), Тошника (Pukeberries)
+# Семена: Семена капусты (KaleSeeds), Семена овса (OatSeeds), Семена плюща (VineGreenSeeds), Семечко картофэйтра (PoteitrSeeds)
+# Рыба: Гигантская сельдь (Fish6), Групер (Fish7), Иглобрюх (Fish12), Коралловая треска (Fish8), Магмарыбка (Fish11), Окунь (Fish1), Северный лосось (Fish10), Тетра (Fish4_cave), Тролль-рыба (Fish5), Тунец (Fish3), Удильщик (Fish9), Щука (Fish2)
+# Рыбалка: Наживка (FishingBait), Удочка (FishingRod)
+# Мечи: Громокровный двуручный меч (THSwordGold_BloodLightning), Громокровный меч (SwordGold_BloodLightning), Кружка двергов (Tankard_dvergr), Меч из черного металла (FW_SwordBlackmetal), Нордский двуручный меч (THSwordGold), Нордский меч (SwordGold), Огнеледяной двуручный меч (THSwordGold_FrostFire), Огнеледяной меч (SwordGold_FrostFire)
+# Топоры: Громокровная секира (BattleaxeGold_BloodLightning), Громокровный топор (AxeGold_BloodLightning), Нордская секира (BattleaxeGold), Нордский топор (AxeGold), Огнеледяная секира (BattleaxeGold_FrostFire), Огнеледяной топор (AxeGold_FrostFire)
+# Булавы: Громокровная булава (MaceGold_BloodLightning), Громокровная кувалда (SledgeGold_BloodLightning), Нордская булава (MaceGold), Нордская кувалда (SledgeGold), Огнеледяная булава (MaceGold_FrostFire), Огнеледяная кувалда (SledgeGold_FrostFire)
+# Ножи: Громокровный кинжал (KnifeGold_BloodLightning), Нордский кинжал (KnifeGold), Огнеледяной кинжал (KnifeGold_FrostFire), Призыватель Пустоты (KnifeVoid), Серебряный нож (FW_KnifeSilver), Сколль и Хати (FW_KnifeSkollAndHati)
+# Копья: Громокровное копье (SpearGold_BloodLightning), Нордское копье (SpearGold), Огнеледяное копье (SpearGold_FrostFire)
+# Алебарды: Громокровная алебарда (AtgeirGold_BloodLightning), Нордская алебарда (AtgeirGold), Огнеледяная алебарда (AtgeirGold_FrostFire)
+# Луки: Громокровный лук (BowGold_BloodLightning), Нордский лук (BowGold), Огнеледяной лук (BowGold_FrostFire)
+# Арбалеты: Громокровный арбалет (CrossbowGold_BloodLightning), Нордский арбалет (CrossbowGold), Огнеледяной арбалет (CrossbowGold_FrostFire)
+# Посохи: Громовержец (StaffThunderBlood), Дундр (FW_StaffLightning), Посох огня (FW_StaffFireball), Призыватель духов (StaffSpiritCaller), Северная месть (StaffFrostOrbs), Шип эха (StaffOrbofAhri)
+# Кастеты: Громокровные цепные кастеты (FistGold_BloodLightning), Нордские цепные кастеты (FistGold), Огнеледяные цепные кастеты (FistGold_FrostFire)
+# Щиты: Башенный щит из черного металла (FW_ShieldBlackmetalTower), Нордский баклер (ShieldGoldBuckler), Нордский башенный щит (ShieldGoldTower), Нордский щит (ShieldGold), Рыцарский щит НОВЫЙ (ShieldKnight)
+# Шлемы: Бронзовый шлем (FW_HelmetBronze), Венец Двергов (HelmetDverger), Гнилокостная маска (HelmetBerserkerUndead), Головной убор призывателя (HelmetDNMage), Капюшон авангарда (HelmetDNMediumHood), Корона Вальхейма (HelmetCrownofValheim), Медвежий головной убор (HelmetBerserkerHood), Праздничный колпак (HelmetYule), Рыбацкая шляпа (HelmetFishingHat), Шлем защитника (HelmetDNHeavy)
+# Нагрудники: Нагрудник авангарда (ArmorDeepNorthMediumChest), Нагрудник защитника (ArmorDeepNorthHeavyChest), Одеяние призывателя (ArmorDeepNorthMageChest)
+# Поножи: Штаны авангарда (ArmorDeepNorthMediumlegs), Штаны защитника (ArmorDeepNorthHeavylegs), Штаны призывателя (ArmorDeepNorthMagelegs)
+# Плащи: Плащ из шкуры лося (CapeDeepNorth)
+# Пояса и украшения: Ведьмин венец (TrinketBloodGoldStamina), Глоткорез (TrinketBloodGoldHealth), Мегингьорд (BeltStrength)
+# Инструменты: Волшебный огонек (Sparkler), Спасенный фонарь (Lantern_DN), Фонарь с колпаком (Lantern_hooded)
+# Прочее: Big Снежок (SnowballBig), Бронзовый ключ Хильдир (HildirKey_plainsfortress), Бронзовый сундук Хильдир (chest_hildir3), Злобная кровь (HatefulBlood), Косовище (ScytheHandle), Медный ключ Хильдир (HildirKey_forestcrypt), Медный сундук Хильдир (chest_hildir1), Набор цирюльника (BarberKit), Обручи для бочек (BarrelRings), Овсяная мука (OatFlour), Разорванный дух (YagluthDrop), Сгустень-бомба: масса (BombBlob_Morkhalla), Серебряный ключ Хильдир (HildirKey_mountaincave), Серебряный сундук Хильдир (chest_hildir2), Сложный ключ (BloodGoldKey), Снежок (Snowball), Угольный заряд (BombDynamite)
