@@ -6949,3 +6949,20 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fit-opts { margin-top: 0.6rem; }
 .fit-opts th.fit-sub-good { color: var(--green); }
 .fit-opts th.fit-sub-bad { color: hsl(var(--attention)); }
+
+/* «В работе» под персонажами */
+.bd-jobs > summary { display: flex; align-items: baseline; gap: 0.8rem; cursor: pointer; list-style: none; }
+.bd-jobs > summary::-webkit-details-marker { display: none; }
+.bd-jobs > summary::before { content: '▸'; color: var(--text-dim); transition: transform 0.15s; }
+.bd-jobs[open] > summary::before { transform: rotate(90deg); }
+.bd-jobs-title { font-family: var(--font-heading); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
+.bd-jobs-sum { font-size: 0.76rem; }
+.bd-jobs[open] .bd-jobs-sum { display: none; }
+.bd-jobs-slot { margin-top: 0.5rem; }
+/* ингредиент с чертежом — открыть отдельной сборкой */
+.bd-name-bp { cursor: pointer; text-decoration: underline dotted hsl(var(--foreground) / 0.35); text-underline-offset: 3px; }
+.bd-name-bp:hover, .bd-name-bp:focus-visible { color: var(--accent); }
+.bd-mark-stock.is-auto { color: var(--bg-deep); background: var(--green); border-color: var(--green); }
+.prod-bp-orig { color: var(--accent); font-size: 0.8rem; }
+.prod-bp-copy { color: var(--cyan); font-size: 0.8rem; }
+.prod-bp-na { color: var(--text-faint); }

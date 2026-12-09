@@ -105,8 +105,14 @@
        alloc: «колонка|путь» → сколько досталось этой строке. Если строка
        закрыта складом целиком, её материалы не тратятся (только проверяются). */
     let alloc = new Map();
+    /* «есть на складе»: сборный ингредиент, которого на складе хватает целиком,
+       считается собранным сам — ветка свернута, его сырьё не нужно */
+    let autoDone = new Map();          // колонка → Set(путей)
+    const autoOf = (col) => autoDone.get(col) || new Set();
+    const doneOf = (q, col) => new Set([...(q.done || []), ...autoOf(col)]);
     function allocate(cols) {
         alloc = new Map();
+        autoDone = new Map();
         if (!have) return;
         const pool = new Map();
         const take = (id, need, consume) => {
@@ -121,6 +127,7 @@
                 if (done.has(kp)) return;
                 const got = take(k.id, k.qty, consume);
                 alloc.set(col + '|' + kp, got);
+                if (k.kids.length && got >= k.qty) { if (!autoDone.has(col)) autoDone.set(col, new Set()); autoDone.get(col).add(kp); }
                 if (skip.has(kp)) return;                 // ветка собирается в своём этапе
                 walk(k, kp, consume && got < k.qty);
             });
@@ -130,6 +137,10 @@
     const gotOf = (col, path, id) => (alloc.has(col + '|' + path) ? alloc.get(col + '|' + path) : haveOf(id));
     function marksHtml(n, path, done, col, isDone, split) {
         const canCollect = n.kids.length > 0;
+        if (isDone && autoOf(col).has(path) && !((picked[col] && picked[col].done) || []).includes(path)) {
+            return `<span class="bd-mark bd-mark-stock on is-done is-auto" data-tip="Есть на складе нужное количество
+Собирать не нужно">✓</span>`;
+        }
         if (isDone) {
             return `<button type="button" class="bd-mark bd-mark-stock bd-mark-btn on is-done" data-bd-done="${col}" data-path="${esc(path)}" data-tip="Собрано\nНажмите, чтобы вернуть в сборку">✓</button>`;
         }
@@ -174,7 +185,9 @@
         const row = `<span class="bd-row">
             ${depth > 0 ? marksHtml(n, path, done, col, isDone, split) : ''}
             <img src="${icon(n.id)}" alt="" width="24" height="24" loading="lazy">
-            <span class="bd-name">${esc(n.name)}</span>
+            ${depth > 0 && n.bpId ? `<span class="bd-name bd-name-bp" role="button" tabindex="0" data-bd-addbp="${n.bpId}" data-name="${esc(n.name)}" data-tip="${esc(n.name)}
+Нажмите — открыть его чертёж отдельной сборкой">${esc(n.name)}</span>`
+                : `<span class="bd-name">${esc(n.name)}</span>`}
             <span class="bd-qty">× ${num(n.qty)}</span>
             ${depth > 0 && !isDone ? haveHtml(n.id, n.qty, gotOf(col, path, n.id)) : ''}
         </span>`;
@@ -205,8 +218,8 @@
         const pre = p.stage ? p.path + '>' : '';
         return new Set(stagesOf(main).filter((q) => q !== p && q.path.startsWith(pre)).map((q) => q.path.slice(pre.length)));
     }
-    async function rawGroups(root, p) {
-        const done = new Set((p && p.done) || []);
+    async function rawGroups(root, p, auto) {
+        const done = new Set([...((p && p.done) || []), ...(auto || [])]);
         const skip = splitSet(p);
         const raw = [...(root.kids.length ? leaves(root, new Map(), done, '', skip) : new Map()).values()];
         // сколько ещё того же сырья уходит в вынесенные этапы (общая потребность)
@@ -595,11 +608,32 @@
         walk(root, '', false);
         return all ? Math.round((ok / all) * 100) : null;
     }
+    /* «В работе» (задания на производство, js/app.js → #prod-jobs) — сразу под
+       персонажами, сворачивается; сам блок заданий переносим, а не перерисовываем */
+    const jobsEl = document.getElementById('prod-jobs');
+    const jobsSlot = () => `<details class="bd-panel bd-jobs"${lsGet('evepi.prodJobsOpen') === false ? '' : ' open'}>
+        <summary><span class="bd-jobs-title">В работе</span><span class="bd-dim bd-jobs-sum"></span></summary><div class="bd-jobs-slot"></div></details>`;
+    function placeJobs() {
+        const slot = host.querySelector('.bd-jobs-slot');
+        if (!slot || !jobsEl) return;
+        slot.appendChild(jobsEl);
+        const det = slot.closest('details');
+        det.addEventListener('toggle', () => lsSet('evepi.prodJobsOpen', det.open));
+        const sum = jobsEl.querySelector('.prod-summary');
+        det.querySelector('.bd-jobs-sum').textContent = sum ? sum.textContent.replace(/\s+/g, ' ').trim() : '';
+    }
+    document.addEventListener('evepi:prodjobs', () => {
+        const el = host.querySelector('.bd-jobs-sum');
+        const sum = jobsEl && jobsEl.querySelector('.prod-summary');
+        if (el) el.textContent = sum ? sum.textContent.replace(/\s+/g, ' ').trim() : '';
+    });
     async function render() {
+        if (jobsEl && jobsEl.parentNode) jobsEl.remove();    // переживает перерисовку
         syncChecks();
         const mains = picked.filter(isMain);
         if (!mains.length) {
-            host.innerHTML = charsRow() + `<div class="bd-panel bd-empty">Отметьте галочкой чертежи в дереве слева — они появятся здесь, а ниже их сборка.</div>`;
+            host.innerHTML = charsRow() + jobsSlot() + `<div class="bd-panel bd-empty">Отметьте галочкой чертежи в дереве слева — они появятся здесь, а ниже их сборка.</div>`;
+            placeJobs();
             return;
         }
         // выбранные чертежи — вкладки: открыта одна сборка
@@ -611,7 +645,7 @@
             <span class="bd-pct" data-bd-pct="${i}"></span>
             <button type="button" class="eve-char-drop" data-bd-del="${i}" aria-label="Убрать">&times;</button>
         </div>`; }).join('');
-        host.innerHTML = charsRow() + `<div class="bd-panel bd-tabs-panel">
+        host.innerHTML = charsRow() + jobsSlot() + `<div class="bd-panel bd-tabs-panel">
                 <div class="bd-ptabs" role="tablist">${chips}</div>
                 <div class="bd-title bd-tools">
                     <button type="button" class="bd-link" data-bd-open="1">раскрыть всё</button>
@@ -621,6 +655,7 @@
                     <button type="button" class="btn card-add bd-report-btn" data-bd-report="${picked.indexOf(cur)}">Отчёт</button></div>
                 <div class="bd-out"><p class="bd-dim">Считаю сборку…</p></div>
             </div>`;
+        placeJobs();
         const my = ++seq;
         // % готовности — на плашках всех сборок
         const mainRoots = await Promise.all(mains.map(buildRoot));
@@ -646,12 +681,17 @@
         });
         if (changed) save();
         const roots = await Promise.all(act.map((q) => (q.stage ? buildRoot(q) : mainRoots[mains.indexOf(q)])));
-        const groups = await Promise.all(roots.map((r, k) => rawGroups(r, act[k])));
+        allocate(act.map((q, k) => ({ col: picked.indexOf(q), root: roots[k], done: new Set(q.done || []), skip: splitSet(q) })));
+        const groups = await Promise.all(roots.map((r, k) => rawGroups(r, act[k], autoOf(picked.indexOf(act[k])))));
         if (my !== seq) return;                       // пока считали, выбор изменился
+        { // % готовности открытой сборки — с учётом «есть на складе»
+            const v = readiness(curRoot, doneOf(cur, picked.indexOf(cur)));
+            const el = host.querySelector(`[data-bd-pct="${picked.indexOf(cur)}"]`);
+            if (el && v !== null) { el.textContent = v + '%'; el.classList.toggle('is-full', v === 100); }
+        }
         await loadPrices(groups.flatMap((g) => g.flatMap((x) => x.items.map((y) => y.id))).concat(roots.map((r) => r.id)));
         if (my !== seq) return;
         if (!cur.created) { cur.created = Date.now() - 7 * 864e5; save(); }
-        allocate(act.map((q, k) => ({ col: picked.indexOf(q), root: roots[k], done: new Set(q.done || []), skip: splitSet(q) })));
 
         /* колонка сборки: вверху этапы, затем свои вкладки «Сборка» / «Сырьё» и прогоны */
         out.innerHTML = `<div class="bd-cols">${roots.map((r, k) => {
@@ -680,7 +720,7 @@
 Убрать этап — он снова собирается в основной сборке">↩</button></div>` : ''}
                 ${readyLine(r, p === main ? colCostAll : colCost)}
                 ${bpLine(p.id)}
-                <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0, '', new Set(p.done || []), i)}</ul></div>
+                <div class="bd-pane bd-pane-tree"><ul class="bd-tree bd-root">${nodeHtml(r, 0, '', doneOf(p, i), i)}</ul></div>
                 <div class="bd-pane bd-pane-raw">
                     <div class="bd-row bd-col-title"><img src="${icon(r.id)}" alt="" width="24" height="24"><span class="bd-name">${esc(r.name)}</span><span class="bd-qty">× ${num(r.qty)}</span></div>
                     <ul class="bd-raw bd-raw-col">${rawHtml}</ul>
@@ -754,6 +794,18 @@
         if (buy) { openBuys(picked[Number(buy.dataset.bdBuy)], Number(buy.dataset.type), buy.dataset.name, Number(buy.dataset.need)); return; }
         const rep = e.target.closest('[data-bd-report]');
         if (rep) { openReport(picked[Number(rep.dataset.bdReport)]); return; }
+        const ab = e.target.closest('[data-bd-addbp]');
+        if (ab) {
+            e.preventDefault();
+            const id = Number(ab.dataset.bdAddbp);
+            picked.forEach((x) => { if (!x.stage) x.on = false; });
+            const ex = picked.find((x) => !x.stage && x.id === id);
+            if (ex) ex.on = true;
+            else picked.push({ id, name: ab.dataset.name, runs: 1, on: true, created: Date.now() });
+            save();
+            if (!ex && place.regionId && prodChars().length) refreshHave(true); else render();
+            return;
+        }
         const sp = e.target.closest('[data-bd-split]');
         if (sp) {
             e.preventDefault();

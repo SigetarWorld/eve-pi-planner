@@ -6853,7 +6853,13 @@ initEveAuth().finally(startEveAutoSnaps);
             try {
                 const url = `${ESI_BASE}/characters/${charId}/industry/jobs/?datasource=tranquility&include_completed=true`;
                 const jobs = await eveFetchJson(url, {}, charId);
-                (jobs || []).forEach((j) => all.push(Object.assign({ _char: c.characterName, _charId: charId }, j)));
+                // оригинал/копия — по чертежам персонажа (если есть право на чертежи)
+                const bpKind = new Map();
+                try {
+                    const bps = await eveFetchJson(`${ESI_BASE}/characters/${charId}/blueprints/?datasource=tranquility`, {}, charId);
+                    (bps || []).forEach((b) => bpKind.set(b.item_id, b.quantity === -2 ? 'copy' : 'orig'));
+                } catch (e) { /* нет права — определим по виду работы */ }
+                (jobs || []).forEach((j) => all.push(Object.assign({ _char: c.characterName, _charId: charId, _bp: bpKind.get(j.blueprint_id) || null }, j)));
             } catch (e) {
                 failed.push(`${c.characterName}: ${e.message}`);
             }
@@ -6906,7 +6912,7 @@ initEveAuth().finally(startEveAutoSnaps);
         let html = (notes || '') + summaryHtml;
         html += '<table class="prod-table"><thead><tr>'
             + (multi ? '<th>Персонаж</th>' : '')
-            + '<th>Продукт</th><th>Тип</th><th>Прогонов</th>'
+            + '<th>Продукт</th><th>Тип</th><th>Чертёж</th><th>Прогонов</th>'
             + '<th>Статус</th><th>Оставшееся время</th>'
             + '<th>Начало</th><th>Окончание</th><th>Стоимость</th>'
             + '</tr></thead><tbody>';
@@ -6919,13 +6925,19 @@ initEveAuth().finally(startEveAutoSnaps);
             const st = j.status || 'unknown';
             const stRu = STATUS_RU[st] || st;
 
-            /* Иконка предмета из image.evetech.net */
+            /* Иконка: у исследования, копирования и изобретения продукт — чертёж,
+               у него нет /icon, только /bp (оригинал) или /bpc (копия) */
+            const bpProduct = [3, 4, 5, 8].includes(actId);
             const imgUrl = productId
-                ? `https://images.evetech.net/types/${productId}/icon?size=32`
+                ? `https://images.evetech.net/types/${productId}/${bpProduct ? (actId === 5 || actId === 8 ? 'bpc' : 'bp') : 'icon'}?size=32`
                 : '';
             const imgTag = imgUrl
-                ? `<img src="${imgUrl}" alt="" loading="lazy">`
+                ? `<img src="${imgUrl}" alt="" loading="lazy" data-fallback="${productId}">`
                 : '';
+            /* Чертёж в работе: оригинал или копия */
+            const kind = j._bp || ([3, 4, 5].includes(actId) ? 'orig' : actId === 8 ? 'copy' : null);
+            const kindHtml = kind === 'copy' ? '<span class="prod-bp-copy">копия</span>'
+                : kind === 'orig' ? '<span class="prod-bp-orig">оригинал</span>' : '<span class="prod-bp-na">—</span>';
 
             /* Оставшееся время */
             let timeLeft = '';
@@ -6947,6 +6959,7 @@ initEveAuth().finally(startEveAutoSnaps);
                 + (multi ? `<td><span class="prod-char-cell"><img src="${prodPortrait(j._charId)}" alt="" width="20" height="20">${escapeHtml(j._char || '')}</span></td>` : '')
                 + `<td><span class="prod-product">${imgTag}${escapeHtml(productName)}</span></td>`
                 + `<td><span class="prod-activity prod-act-${actId}">${escapeHtml(actName)}</span></td>`
+                + `<td>${kindHtml}</td>`
                 + `<td class="prod-runs">${runsText}</td>`
                 + `<td><span class="prod-status prod-st-${st}">${escapeHtml(stRu)}</span></td>`
                 + `<td class="prod-time-left">${timeLeft}</td>`
@@ -6957,6 +6970,16 @@ initEveAuth().finally(startEveAutoSnaps);
         });
         html += '</tbody></table>';
         body.innerHTML = html;
+        // картинка не загрузилась — пробуем другой вид (bp → bpc → icon)
+        body.querySelectorAll('img[data-fallback]').forEach((img) => img.addEventListener('error', () => {
+            const id = img.dataset.fallback;
+            const tried = (img.dataset.tried || '').split(',');
+            const next = ['bp', 'bpc', 'icon'].find((k) => !tried.includes(k) && !img.src.includes(`/${k}?`));
+            if (!next) return;
+            img.dataset.tried = tried.concat(next).join(',');
+            img.src = `https://images.evetech.net/types/${id}/${next}?size=32`;
+        }));
+        document.dispatchEvent(new CustomEvent('evepi:prodjobs'));
     }
 
     /* ---------- Кнопка «Обновить» ---------- */
