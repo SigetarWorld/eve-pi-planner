@@ -192,11 +192,12 @@
             <form class="vs-new" id="vs-new-form"><input class="vs-box-name" id="vs-new-name" placeholder="Новый ящик — табличка" maxlength="40" spellcheck="false">
             <button type="submit" class="btn btn--sm">Создать</button></form>
             <p class="vs-hint">или перетащите сюда вещи — ящик создастся сам</p>
-        </section>` + boxes.map((b, i) => `<section class="vs-box" data-box="${i}" data-drop="${i}">
+        </section>` + boxes.map((b, i) => `<section class="vs-box${b.fold ? ' is-fold' : ''}" data-box="${i}" data-drop="${i}">
             <header class="vs-box-head">
                 <span class="vs-drag" draggable="true" data-boxdrag="${i}" data-tip="Перетащить ящик">⋮⋮</span>
                 <input class="vs-box-name" value="${esc(b.name)}" data-rename="${i}" aria-label="Табличка ящика" spellcheck="false">
                 <span class="vs-box-count">${b.ids.length}</span>
+                <button type="button" class="vs-x vs-fold" data-fold="${i}" aria-expanded="${!b.fold}" data-tip="${b.fold ? 'Развернуть ящик' : 'Свернуть ящик'}">${b.fold ? '▸' : '▾'}</button>
                 <button type="button" class="vs-x" data-delbox="${i}" aria-label="Удалить ящик" data-tip="Удалить ящик\nвещи вернутся в «Не в ящиках»">×</button>
             </header>
             <div class="vs-drop">${b.ids.map((id) => chip(id, i)).join('') || '<span class="vs-empty">Перетащите сюда вещи</span>'}</div>
@@ -301,12 +302,32 @@
         if (it) moveIds([it.dataset.id], 'rest');
     });
 
-    boxesEl.addEventListener('click', (e) => {
+    /* подтверждение в стиле сайта */
+    function confirmBox(title, text, okText) {
+        return new Promise((resolve) => {
+            const m = document.createElement('div');
+            m.className = 'vs-modal';
+            m.innerHTML = `<div class="vs-modal-box" role="dialog" aria-modal="true" aria-labelledby="vs-m-t">
+                <h3 id="vs-m-t">${esc(title)}</h3><p>${esc(text)}</p>
+                <div class="vs-modal-act"><button type="button" class="btn btn--sm" data-ok>${esc(okText)}</button>
+                <button type="button" class="btn btn--sm btn--teal" data-no>Отмена</button></div></div>`;
+            document.body.appendChild(m);
+            const done = (v) => { m.remove(); document.removeEventListener('keydown', key); resolve(v); };
+            const key = (e) => { if (e.key === 'Escape') done(false); if (e.key === 'Enter') done(true); };
+            document.addEventListener('keydown', key);
+            m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-no]')) done(false); else if (e.target.closest('[data-ok]')) done(true); });
+            m.querySelector('[data-no]').focus();
+        });
+    }
+    boxesEl.addEventListener('click', async (e) => {
+        const f = e.target.closest('[data-fold]');
+        if (f) { const b = boxes[Number(f.dataset.fold)]; b.fold = !b.fold; save(); renderBoxes(); return; }
         const d = e.target.closest('[data-delbox]');
         if (!d) return;
         const b = boxes[Number(d.dataset.delbox)];
-        if (b.ids.length && !window.confirm(`Удалить ящик «${b.name}»? ${b.ids.length} вещ. вернутся в «Не в ящиках».`)) return;
-        boxes.splice(Number(d.dataset.delbox), 1);
+        const ok = await confirmBox('Удалить ящик?', `«${b.name}»${b.ids.length ? ` — ${b.ids.length} вещ. вернутся в «Не в ящиках»` : ' — пустой'}.`, 'Удалить');
+        if (!ok) return;
+        boxes.splice(boxes.indexOf(b), 1);
         save(); render();
     });
     boxesEl.addEventListener('change', (e) => {
@@ -360,7 +381,7 @@
         e.target.value = '';
     });
     $('#vs-reset').addEventListener('click', async () => {
-        if (!window.confirm('Вернуть ящики к исходному файлу? Ваши изменения пропадут.')) return;
+        if (!(await confirmBox('Сбросить ящики?', 'Ящики вернутся к исходному файлу, все ваши изменения пропадут.', 'Сбросить'))) return;
         applyParsed(parse(await fetch(SRC).then((r) => r.text())), true);
         save(); render();
     });
