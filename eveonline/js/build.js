@@ -608,27 +608,63 @@
         walk(root, '', false);
         return all ? Math.round((ok / all) * 100) : null;
     }
-    /* «В работе» (задания на производство, js/app.js → #prod-jobs) — сразу под
-       персонажами, сворачивается; сам блок заданий переносим, а не перерисовываем */
+    /* Панель под персонажами — вкладки «Чертежи в работе» (задания, js/app.js → #prod-jobs)
+       и «Чертежи» (все чертежи персонажей). Блоки не перерисовываются, а переносятся
+       в панель при каждой перерисовке. Нажатие на открытую вкладку сворачивает панель.
+       Состояние — evepi.prodPanel: { tab: 'jobs' | 'bps', open }. */
     const jobsEl = document.getElementById('prod-jobs');
-    const jobsSlot = () => `<details class="bd-panel bd-jobs"${lsGet('evepi.prodJobsOpen') === false ? '' : ' open'}>
-        <summary><span class="bd-jobs-title">В работе</span><span class="bd-dim bd-jobs-sum"></span></summary><div class="bd-jobs-slot"></div></details>`;
+    const bpsPane = document.createElement('div');        // сюда переезжает содержимое окна «Чертежи»
+    bpsPane.className = 'bd-bps-pane';
+    const panelState = () => Object.assign({ tab: 'jobs', open: true }, lsGet('evepi.prodPanel') || {});
+    const jobsSlot = () => {
+        const st = panelState();
+        return `<div class="bd-panel bd-jobs${st.open ? ' is-open' : ''}" data-tab="${st.tab}">
+            <div class="bd-jtabs" role="tablist">
+                <button type="button" class="bd-jtab" data-jt="jobs" role="tab" aria-selected="${st.tab === 'jobs'}">Чертежи в работе <span class="bd-dim bd-jobs-sum"></span></button>
+                <button type="button" class="bd-jtab" data-jt="bps" role="tab" aria-selected="${st.tab === 'bps'}">Чертежи</button>
+                <button type="button" class="bd-jt-toggle" data-jt="toggle" aria-label="${st.open ? 'Свернуть' : 'Развернуть'}" data-tip="${st.open ? 'Свернуть' : 'Развернуть'}">${st.open ? '▴' : '▾'}</button>
+            </div>
+            <div class="bd-jpane" data-pane="jobs"></div><div class="bd-jpane" data-pane="bps"></div>
+        </div>`;
+    };
+    const jobsSumText = () => (jobsEl ? [...jobsEl.querySelectorAll('.prod-summary .prod-stat')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).join(' · ') : '');
     function placeJobs() {
-        const slot = host.querySelector('.bd-jobs-slot');
-        if (!slot || !jobsEl) return;
-        slot.appendChild(jobsEl);
-        const det = slot.closest('details');
-        det.addEventListener('toggle', () => lsSet('evepi.prodJobsOpen', det.open));
-        const sum = jobsEl.querySelector('.prod-summary');
-        det.querySelector('.bd-jobs-sum').textContent = sum ? sum.textContent.replace(/\s+/g, ' ').trim() : '';
+        const panel = host.querySelector('.bd-jobs');
+        if (!panel) return;
+        if (jobsEl) panel.querySelector('[data-pane="jobs"]').appendChild(jobsEl);
+        panel.querySelector('[data-pane="bps"]').appendChild(bpsPane);
+        panel.querySelector('.bd-jobs-sum').textContent = jobsSumText();
+        const st = panelState();
+        if (st.open && st.tab === 'bps' && !bpsPane.dataset.loaded) { bpsPane.dataset.loaded = '1'; loadBlueprints(false); }
     }
+    function setPanel(next) {
+        const st = Object.assign(panelState(), next);
+        lsSet('evepi.prodPanel', st);
+        const panel = host.querySelector('.bd-jobs');
+        if (!panel) return;
+        panel.classList.toggle('is-open', st.open);
+        panel.dataset.tab = st.tab;
+        panel.querySelectorAll('.bd-jtab').forEach((b2) => b2.setAttribute('aria-selected', String(b2.dataset.jt === st.tab)));
+        const tg = panel.querySelector('.bd-jt-toggle');
+        tg.textContent = st.open ? '▴' : '▾';
+        tg.dataset.tip = st.open ? 'Свернуть' : 'Развернуть';
+        if (st.open && st.tab === 'bps' && !bpsPane.dataset.loaded) { bpsPane.dataset.loaded = '1'; loadBlueprints(false); }
+    }
+    host.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-jt]');
+        if (!t) return;
+        const st = panelState();
+        if (t.dataset.jt === 'toggle') setPanel({ open: !st.open });
+        else if (t.dataset.jt === st.tab && st.open) setPanel({ open: false });   // повторное нажатие — свернуть
+        else setPanel({ tab: t.dataset.jt, open: true });
+    });
     document.addEventListener('evepi:prodjobs', () => {
         const el = host.querySelector('.bd-jobs-sum');
-        const sum = jobsEl && jobsEl.querySelector('.prod-summary');
-        if (el) el.textContent = sum ? sum.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (el) el.textContent = jobsSumText();
     });
     async function render() {
-        if (jobsEl && jobsEl.parentNode) jobsEl.remove();    // переживает перерисовку
+        if (jobsEl && jobsEl.parentNode) jobsEl.remove();    // переживают перерисовку
+        if (bpsPane.parentNode) bpsPane.remove();
         syncChecks();
         const mains = picked.filter(isMain);
         if (!mains.length) {
@@ -994,12 +1030,16 @@
             : `<p class="bd-dim">${bpRows.length ? 'Ничего не найдено' : 'Чертежей нет'}</p>`);
     }
     if (bpBtn && bpMod) {
-        document.body.appendChild(bpMod);
-        const close = () => { bpMod.hidden = true; bpBtn.focus(); };
-        bpBtn.addEventListener('click', () => { bpMod.hidden = false; bpFind.focus(); loadBlueprints(false); });
-        bpMod.querySelector('.ct-modal-close').addEventListener('click', close);
-        bpMod.addEventListener('click', (e) => { if (e.target === bpMod) close(); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bpMod.hidden) close(); });
+        const tools = bpMod.querySelector('.bd-bps-tools');
+        bpsPane.appendChild(tools);
+        bpsPane.appendChild(bpBody);
+        bpMod.remove();
+        bpBtn.addEventListener('click', () => {
+            setPanel({ tab: 'bps', open: true });
+            const panel = host.querySelector('.bd-jobs');
+            if (panel) panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            bpFind.focus();
+        });
         bpFind.addEventListener('input', drawBlueprints);
         bpBody.addEventListener('error', (e) => {
             const img = e.target;
@@ -1007,7 +1047,7 @@
             img.dataset.tried = '1';
             img.src = `https://images.evetech.net/types/${img.dataset.fallback}/icon?size=32`;
         }, true);
-        bpMod.querySelector('[data-bps-refresh]').addEventListener('click', () => loadBlueprints(true));
+        tools.querySelector('[data-bps-refresh]').addEventListener('click', () => loadBlueprints(true));
         bpBody.addEventListener('click', (e) => {
             if (e.target.closest('[data-bps-grant]') && typeof eveLogin === 'function') {
                 try { sessionStorage.setItem('evepi.returnTab', 'production'); } catch (err) { /* */ }

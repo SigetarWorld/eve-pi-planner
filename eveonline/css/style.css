@@ -6966,3 +6966,18 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .prod-bp-orig { color: var(--accent); font-size: 0.8rem; }
 .prod-bp-copy { color: var(--cyan); font-size: 0.8rem; }
 .prod-bp-na { color: var(--text-faint); }
+
+/* панель «Чертежи в работе» / «Чертежи» под персонажами */
+.bd-jobs { padding-top: 0; }
+.bd-jtabs { display: flex; align-items: stretch; gap: 0.2rem; margin: 0 -0.8rem; padding: 0 0.8rem; border-bottom: 1px solid var(--eve-border); }
+.bd-jobs:not(.is-open) .bd-jtabs { border-bottom-color: transparent; }
+.bd-jtab { padding: 0.55rem 0.8rem 0.45rem; font-family: var(--font-heading); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.bd-jtab:hover { color: var(--accent); }
+.bd-jobs.is-open .bd-jtab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.bd-jtab .bd-jobs-sum { margin-left: 0.4rem; font-family: var(--font-body, inherit); letter-spacing: normal; text-transform: none; font-size: 0.74rem; }
+.bd-jt-toggle { margin-left: auto; padding: 0 0.5rem; color: var(--text-dim); background: none; border: 0; cursor: pointer; font-size: 0.9rem; }
+.bd-jt-toggle:hover { color: var(--accent); }
+.bd-jpane { display: none; padding-top: 0.6rem; }
+.bd-jobs.is-open[data-tab="jobs"] .bd-jpane[data-pane="jobs"],
+.bd-jobs.is-open[data-tab="bps"] .bd-jpane[data-pane="bps"] { display: block; }
+.bd-bps-pane .bd-bps-body { max-height: 60vh; overflow: auto; }
