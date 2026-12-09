@@ -73,7 +73,7 @@ body {
     position: sticky;
     top: var(--site-header-h);
     z-index: 50;
-    background: hsl(var(--background) / .94);
+    background: color-mix(in srgb, hsl(var(--background)) 94%, hsl(var(--background)));
     border-bottom: 1px solid hsl(var(--border) / .5);
 }
 

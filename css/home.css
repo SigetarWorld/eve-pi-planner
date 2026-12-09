@@ -230,7 +230,7 @@
     padding: 14px 18px;
     color: hsl(var(--foreground));
     text-decoration: none;
-    background: hsl(var(--card) / .7);
+    background: color-mix(in srgb, hsl(var(--card)) 70%, hsl(var(--background)));
     border: 1px solid hsl(var(--border) / .7);
     transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
 }
@@ -293,7 +293,7 @@
 .contacts-list--card .contact-link {
     gap: 0.75rem;
     padding: 10px 14px;
-    background: hsl(var(--space-deep) / .8);
+    background: color-mix(in srgb, hsl(var(--space-deep)) 80%, hsl(var(--background)));
 }
 
 .contacts-list--card .contact-icon {

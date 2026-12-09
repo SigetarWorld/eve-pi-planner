@@ -17,7 +17,7 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: hsl(var(--muted-foreground));
-    background: hsl(var(--space-mid) / .6);
+    background: color-mix(in srgb, hsl(var(--space-mid)) 60%, hsl(var(--background)));
     border: 1px solid hsl(var(--border) / .7);
     transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
@@ -81,7 +81,7 @@
     gap: 0.75rem;
     padding: 10px 14px;
     color: hsl(var(--foreground));
-    background: hsl(var(--card) / .7);
+    background: color-mix(in srgb, hsl(var(--card)) 70%, hsl(var(--background)));
     border: 1px solid hsl(var(--border) / .7);
 }
 

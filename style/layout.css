@@ -9,7 +9,7 @@
     position: sticky;
     top: 0;
     z-index: 60;
-    background: hsl(var(--background) / .94);
+    background: color-mix(in srgb, hsl(var(--background)) 94%, hsl(var(--background)));
     border-bottom: 1px solid hsl(var(--border) / .5);
 }
 
@@ -109,7 +109,7 @@
     text-transform: uppercase;
     color: hsl(var(--muted-foreground));
     text-align: center;
-    background: hsl(var(--space-deep) / .9);
+    background: color-mix(in srgb, hsl(var(--space-deep)) 90%, hsl(var(--background)));
     border-top: 1px solid hsl(var(--border) / .6);
 }
 

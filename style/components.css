@@ -57,10 +57,12 @@
     margin-top: 1.5rem;
 }
 
+/* Плашки сайта непрозрачные (смесь цвета с фоном вместо прозрачности): сквозь полупрозрачные
+   просвечивает неподвижный фон, и в Chrome на 60 Гц страница мигала при прокрутке и сворачивании. */
 .panel {
     position: relative;
     padding: 24px;
-    background: hsl(var(--card) / .7);
+    background: color-mix(in srgb, hsl(var(--card)) 70%, hsl(var(--background)));
     border: 1px solid hsl(var(--border) / .7);
     transition: border-color 0.5s, transform 0.5s, box-shadow 0.5s;
 }
@@ -152,7 +154,7 @@
     position: relative;
     margin-top: 1rem;
     padding: 2px 16px;
-    background: hsl(var(--space-deep) / .82);
+    background: color-mix(in srgb, hsl(var(--space-deep)) 82%, hsl(var(--background)));
     border: 1px solid hsl(var(--border) / .7);
 }
 
@@ -235,7 +237,7 @@
     padding: 6px 12px 6px 6px;
     color: hsl(var(--foreground));
     text-decoration: none;
-    background: hsl(var(--space-deep) / .82);
+    background: color-mix(in srgb, hsl(var(--space-deep)) 82%, hsl(var(--background)));
     border: 1px solid hsl(var(--border) / .7);
     transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
 }
@@ -429,7 +431,7 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: hsl(var(--muted-foreground));
-    background: hsl(var(--space-mid) / .6);
+    background: color-mix(in srgb, hsl(var(--space-mid)) 60%, hsl(var(--background)));
     border: 1px solid hsl(var(--border) / .7);
     border-radius: 0;
     transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
@@ -524,7 +526,7 @@ button {
 .stat {
     padding: 16px 12px;
     text-align: center;
-    background: hsl(var(--card) / .7);
+    background: color-mix(in srgb, hsl(var(--card)) 70%, hsl(var(--background)));
     border: 1px solid hsl(var(--border) / .7);
     transition: border-color 0.5s, transform 0.5s, box-shadow 0.5s;
 }
@@ -647,7 +649,7 @@ button {
     position: sticky;
     top: var(--site-header-h);
     z-index: 50;
-    background: hsl(var(--background) / .94);
+    background: color-mix(in srgb, hsl(var(--background)) 94%, hsl(var(--background)));
     border-bottom: 1px solid hsl(var(--border) / .5);
 }
 .appbar-inner {
