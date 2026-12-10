@@ -68,7 +68,11 @@
         const add = (typeId, kind, extra) => items.push(Object.assign({ typeId, kind }, extra));
         add(fit.ship, 'ship');
         add(0, 'char');
-        fit.modules.forEach((m) => add(m.typeId, 'mod', { manual: m.manual }));
+        fit.modules.forEach((m) => {
+            add(m.typeId, 'mod', { manual: m.manual });
+            if (m.charge) { const mod = items[items.length - 1]; add(m.charge, 'charge', { parent: mod }); mod.charge = items[items.length - 1]; }
+        });
+        (fit.drones || []).forEach((d) => add(d.typeId, 'drone', { qty: d.qty || 1 }));
         fit.skills.forEach((lv, id) => { if (lv > 0) add(id, 'skill', { lv }); });
         (fit.implants || []).forEach((id) => add(id, 'impl'));
         const types = await pool(items, (it) => (it.typeId ? typeOf(it.typeId) : Promise.resolve({ a: {}, e: [], c: 1 })));
@@ -84,6 +88,8 @@
         const effs = new Map((await pool(effIds, effectOf)).map((e, i) => [effIds[i], e]));
         const ship = items[0]; const ch = items[1];
         const onShip = items.filter((it) => it.kind === 'mod');
+        const owned = items.filter((it) => it.kind === 'charge' || it.kind === 'drone');
+        const cats = fit.active ? [0, 1, 4] : [0, 4];   // active — модули включены (харденеры, бустеры), как в Pyfa
         const onChar = items.filter((it) => it.kind === 'skill' || it.kind === 'impl');
         // модификаторы: цель → атрибут → список
         const mods = new Map();
@@ -92,9 +98,10 @@
         items.forEach((src) => {
             src.t.e.forEach((eid) => {
                 const e = effs.get(eid);
-                if (!e || ![0, 4].includes(e.c)) return;    // пассивные и «в сети»
+                if (!e || !(src.kind === 'mod' || src.kind === 'charge' ? cats : [0, 4]).includes(e.c)) return;    // пассивные и «в сети»
                 e.m.forEach((m) => {
-                    const dom = m.d === 'itemID' ? src : m.d === 'shipID' ? ship : m.d === 'charID' ? ch : null;
+                    const dom = m.d === 'itemID' ? src : m.d === 'shipID' ? ship : m.d === 'charID' ? ch
+                        : m.d === 'otherID' ? (src.kind === 'mod' ? src.charge : src.kind === 'charge' ? src.parent : null) : null;
                     if (!dom) return;
                     let targets;
                     if (m.f === 'ItemModifier') targets = [dom];
@@ -103,7 +110,8 @@
                         if (m.f === 'LocationModifier') targets = loc;
                         else if (m.f === 'LocationGroupModifier') targets = loc.filter((x) => x.t.g === m.g);
                         else if (m.f === 'LocationRequiredSkillModifier') { const sk = m.sk == null || m.sk === -1 ? src.typeId : m.sk; targets = loc.filter((x) => x.req.has(sk)); }
-                        else return;   // OwnerRequiredSkillModifier — дроны и заряды, на фитинг не влияют
+                        else if (m.f === 'OwnerRequiredSkillModifier') targets = owned.filter((x) => x.req.has(m.sk == null || m.sk === -1 ? src.typeId : m.sk));
+                        else return;
                     }
                     targets.forEach((tg) => push(tg, m.t, { src, s: m.s, op: m.op }));
                 });
@@ -111,7 +119,7 @@
         });
         const attrIds = new Set();
         mods.forEach((list, k) => { attrIds.add(Number(k.split(':')[1])); list.forEach((m) => attrIds.add(m.s)); });
-        [48, 11, 50, 30, ...(fit.shipAttrs || []), ...(fit.modAttrs || [])].forEach((a) => attrIds.add(a));
+        [48, 11, 50, 30, ...(fit.shipAttrs || []), ...(fit.modAttrs || []), ...(fit.wantAttrs || [])].forEach((a) => attrIds.add(a));
         const ameta = new Map((await pool([...attrIds], attrOf)).map((a, i) => [[...attrIds][i], a || { d: 0, st: true }]));
         const memo = new Map();
         function val(it, attr) {
@@ -143,8 +151,9 @@
             cpuOut: val(ship, 48), pgOut: val(ship, 11), rows,
             ship: Object.fromEntries((fit.shipAttrs || []).map((a) => [a, val(ship, a)])),
             cpuUse: rows.reduce((a, r) => a + r.cpu, 0), pgUse: rows.reduce((a, r) => a + r.pg, 0),
+            items, val, char: ch, shipItem: ship,
         };
     }
 
-    window.evepiDogma = { evaluate, typeOf };
+    window.evepiDogma = { evaluate, typeOf, effectOf };
 })();

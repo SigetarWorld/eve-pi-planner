@@ -7107,3 +7107,34 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fits-up-opt b { font-weight: 500; color: var(--green); white-space: nowrap; }
 .fits-up-opt small { grid-column: 1 / -1; color: var(--text-faint); font-size: 0.7rem; }
 .fits-up-opt.is-weak b { color: var(--text-dim); }
+.ct-modal-box.gen-box { width: min(1200px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; }
+.gen-cols { display: grid; grid-template-columns: 300px 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 860px) { .gen-cols { grid-template-columns: 1fr; } }
+.gen-form { display: flex; flex-direction: column; gap: 0.55rem; }
+.gen-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.74rem; letter-spacing: 0.06em; color: var(--text-dim); }
+.gen-form .ct-input { width: 100%; text-transform: none; letter-spacing: normal; }
+.gen-form label[hidden], .gen-form div[hidden] { display: none; }
+.gen-earn, .gen-pvp { display: flex; flex-direction: column; gap: 0.55rem; }
+.gen-row { display: flex; gap: 0.4rem; }
+.gen-row .btn { flex: 0 0 auto; }
+.gen-seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--eve-border); }
+.gen-seg label { flex-direction: row; justify-content: center; padding: 0.45rem; cursor: pointer; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0.1em; }
+.gen-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.gen-seg label:has(input:checked) { background: hsl(var(--foreground) / 0.06); color: var(--accent); }
+.gen-check { flex-direction: row !important; align-items: center; gap: 0.4rem !important; letter-spacing: normal !important; font-size: 0.8rem !important; }
+.gen-sys-info { font-size: 0.74rem; min-height: 1em; }
+.gen-out { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0.7rem; align-items: start; }
+.gen-out > p { grid-column: 1 / -1; margin: 0; }
+.gen-hint { font-size: 0.8rem; color: var(--accent) !important; }
+.gen-card { border: 1px solid var(--eve-border); background: var(--bg-panel); display: flex; flex-direction: column; }
+.gen-card header { display: flex; gap: 0.6rem; align-items: center; padding: 0.55rem 0.7rem; }
+.gen-card header img { border: 1px solid var(--eve-border); }
+.gen-card header div { display: flex; flex-direction: column; }
+.gen-card header small { font-size: 0.72rem; color: var(--text-dim); }
+.gen-bad { color: hsl(var(--attention)); }
+.gen-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.1rem 1rem; padding: 0 0.7rem 0.5rem; }
+.gen-stats div { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.78rem; color: var(--text-dim); }
+.gen-stats b { color: var(--text); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gen-eft { margin: 0; padding: 0.5rem 0.7rem; border-top: 1px solid var(--eve-border); font-size: 0.72rem; line-height: 1.35; white-space: pre-wrap; max-height: 260px; overflow: auto; color: var(--text); }
+.gen-card footer { display: flex; gap: 1rem; padding: 0.4rem 0.7rem 0.55rem; border-top: 1px solid var(--eve-border); }
+.gen-foot { font-size: 0.72rem; }

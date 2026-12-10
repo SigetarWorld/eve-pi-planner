@@ -250,6 +250,7 @@
     });
     charSel.addEventListener('change', () => { store(CHAR_KEY, charSel.value); render(); checkAll(); });
 
+    window.evepiFits = { add(text) { const n = addFits(splitFits(text)); if (n) refresh(); return n; } };
     // при открытии вкладки — свежий список персонажей и итоги
     document.querySelectorAll('nav button[data-tab="fits"]').forEach((b) => b.addEventListener('click', () => { fillChars(); render(); checkAll(); }));
     fillChars();
