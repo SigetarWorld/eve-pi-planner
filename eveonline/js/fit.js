@@ -213,7 +213,9 @@
     const IMPLANTS = { cpu: [1, 2, 3, 4, 5, 6].map((n) => `Zainou 'Gypsy' CPU Management EE-60${n}`), pg: [1, 2, 3, 4, 5, 6].map((n) => `Inherent Implants 'Squire' Power Grid Management EG-60${n}`) };
     const ADD_MOD = { cpu: 'Co-Processor II', pg: 'Reactor Control Unit II' };
     // характеристики корабля для вкладки «Фиты»: слоты, ресурсы, защита, скорость, грузовые отсеки
-    const STAT_ATTRS = [14, 13, 12, 1137, 102, 101, 482, 55, 263, 265, 9, 37, 552, 4, 70, 76, 564, 38, 283, 1271];
+    const STAT_ATTRS = [14, 13, 12, 1137, 102, 101, 482, 55, 263, 265, 9, 37, 552, 4, 70, 76, 564, 38, 283, 1271,
+        479, 600, 1281, 208, 209, 210, 211, 192, 271, 272, 273, 274, 267, 268, 269, 270, 109, 110, 111, 113];
+    const PROP_ATTRS = [20, 567, 796, 554];   // speedFactor, speedBoostFactor, massAddition, signatureRadiusBonus
     let skillIds = null; let extraIds = null;
     async function fitting(fit, needs, ch) {
         if (!needs.shipId || !fit.mods || !fit.mods.size || !window.evepiDogma) return null;
@@ -236,10 +238,18 @@
         }
         const base = { ship: needs.shipId, modules: list, skills: ch.lv, implants: ch.implants || [] };
         const ev = (o) => evepiDogma.evaluate(Object.assign({}, base, o));
-        const r = await ev({ shipAttrs: STAT_ATTRS });
+        const r = await ev({ shipAttrs: STAT_ATTRS, modAttrs: PROP_ATTRS });
         const free = (x) => ({ cpu: x.cpuOut - x.cpuUse, pg: x.pgOut - x.pgUse });
         const f0 = free(r);
         const rows = meta.map((m) => { const x = r.rows[m.at]; return { name: m.name, qty: m.qty, cpu: x.cpu, pg: x.pg, baseCpu: x.baseCpu, basePg: x.basePg, dyn: m.dyn }; });
+        // как в игре: скорость, масса и разгон — с включённым ускорителем (AB 6731 / MWD 6730; формула клиента)
+        const prop = r.rows.find((x) => x.effects.includes(6731) || x.effects.includes(6730));
+        if (prop) {
+            const st = r.ship; const a = prop.a;
+            st.propMass = st[4] + (a[796] || 0);
+            st.propVel = st[37] * (1 + (a[20] || 0) * (a[567] || 0) / st.propMass / 100);
+            if (prop.effects.includes(6730)) st.propSig = st[552] * (1 + (a[554] || 0) / 100);
+        }
         const res = { stats: r.ship, rows, cpuOut: r.cpuOut, pgOut: r.pgOut, cpuUse: r.cpuUse, pgUse: r.pgUse, noImplants: !ch.implants, opts: { cpu: [], pg: [] } };
         const ship = await typeInfo(needs.shipId);
         const cand = new Set([...Object.values(skillIds), ...Object.keys((ship && ship.req) || {}).map(Number), ...meta.flatMap((m) => m.req)].filter(Boolean));
