@@ -16,7 +16,7 @@
     if (!root || !openBtn) return;
 
     const ESI = 'https://esi.evetech.net/latest';
-    const TYPES_KEY = 'evepi.fitTypes3';
+    const TYPES_KEY = 'evepi.fitTypes4';
     const MANUAL_KEY = 'evepi.fitManual';     // CPU/энергосеть абиссальных модулей, введённые вручную
     const FIT_KEY = 'evepi.fitText';
     const SKILL_SCOPES = 'esi-characters.read_blueprints.v1 esi-skills.read_skillqueue.v1 esi-skills.read_skills.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1';
@@ -50,7 +50,7 @@
                 const v = { n: t.name, req, rank: a[275] || 0, pa: ATTR[a[180]], sa: ATTR[a[181]], g: t.group_id,
                     // фитинг: расход CPU/энергосети, выход корабля, множители модулей и ригов
                     cpu: a[50] || 0, pg: a[30] || 0, cpuOut: a[48] || 0, pgOut: a[11] || 0,
-                    cpuMult: a[202] || 0, pgMult: a[145] || 0, cpuPct: a[424] || 0, drawback: a[1138] || 0,
+                    cpuMult: a[202] || 0, pgMult: a[145] || 0, cpuPct: a[424] || 0, pgAdd: a[549] || 0, drawback: a[1138] || 0,
                     wpn: ef.has(40) || ef.has(42), launcher: ef.has(40) };   // пусковая / турель
                 if (!a[50] && !a[30] && /^Abyssal /i.test(t.name)) v.dyn = true;   // у абиссальных свои значения
                 types[id] = v;
@@ -233,7 +233,7 @@
         const manual = load(MANUAL_KEY, {});
         const ids = await idsByName([...fit.mods.keys()]);
         const rows = [];
-        let cpuMul = 1; let pgMul = 1;
+        let cpuMul = 1; let pgMul = 1; let pgAdd = 0;   // pgAdd — Micro Auxiliary Power Core: +МВт до процентов навыка
         let lchCpu = 1; let turPg = 1;              // штрафы ригов
         const rigs = [];
         for (const [name, qty] of fit.mods) {
@@ -252,6 +252,7 @@
             for (let k = 0; k < qty; k++) {
                 if (t.cpuMult) cpuMul *= t.cpuMult;
                 if (t.pgMult) pgMul *= t.pgMult;
+                if (t.pgAdd) pgAdd += t.pgAdd;
                 if (t.cpuPct) cpuMul *= 1 + t.cpuPct / 100;
             }
             const man = manual[name] || {};
@@ -271,7 +272,7 @@
             if (r.t.wpn && !r.t.launcher) { r.rigAddPg = r.pg * (turPg - 1); r.pg *= turPg; }
         });
         const cpuOut = ship.cpuOut * (1 + 0.05 * lv('CPU Management')) * cpuMul;
-        const pgOut = ship.pgOut * (1 + 0.05 * lv('Power Grid Management')) * pgMul;
+        const pgOut = (ship.pgOut + pgAdd) * (1 + 0.05 * lv('Power Grid Management')) * pgMul;
         const cpuUse = rows.reduce((a, r) => a + r.cpu * r.qty, 0);
         const pgUse = rows.reduce((a, r) => a + r.pg * r.qty, 0);
         const res = { rows, cpuOut, pgOut, cpuUse, pgUse, rigs, opts: { cpu: [], pg: [] } };
@@ -306,7 +307,7 @@
             const o = res.opts.pg;
             const pl = lv('Power Grid Management'); const al = lv('Advanced Weapon Upgrades');
             const wpnPg = rows.filter((r) => r.wpn).reduce((a, r) => a + r.basePg * r.qty, 0);
-            if (pl < 5) o.push({ what: `Навык «Управление реактором» ${ROMAN[pl]} → V`, gain: ship.pgOut * 0.05 * (5 - pl) * pgMul, cost: 'время на обучение', skill: 'Power Grid Management' });
+            if (pl < 5) o.push({ what: `Навык «Управление реактором» ${ROMAN[pl]} → V`, gain: (ship.pgOut + pgAdd) * 0.05 * (5 - pl) * pgMul, cost: 'время на обучение', skill: 'Power Grid Management' });
             if (al < 5 && wpnPg) o.push({ what: `Навык «Продвинутые улучшения вооружения» ${ROMAN[al]} → V`, gain: wpnPg * 0.02 * (5 - al), cost: 'время на обучение', skill: 'Advanced Weapon Upgrades' });
             const imp = PG_IMPLANTS.find((x) => pgOut * x.pct / 100 >= shortPg) || PG_IMPLANTS[5];
             o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: pgOut * imp.pct / 100, cost: 'занимает слот 6' });
