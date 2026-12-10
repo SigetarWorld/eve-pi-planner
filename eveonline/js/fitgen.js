@@ -631,7 +631,7 @@
                     if (!(await legal(next, i))) continue;
                     const st = await evalC(next);
                     if (limit && st.cost > limit && st.cost > curSt.cost) continue;
-                    if (speedGuard && st.vel < base.vel * 0.85) continue;
+                    if (speedGuard && st.vel < base.vel * (w.n === 'скорость' ? 0.995 : 0.85)) continue;
                     const sc = scoreOf(st, base, w);
                     if (sc > curSc + 0.01 && (!best || sc > best.sc)) best = { c, st, sc, next };
                 }
