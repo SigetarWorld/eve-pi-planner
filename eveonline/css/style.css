@@ -7020,7 +7020,7 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fits-char-l .ct-input { min-width: 12rem; text-transform: none; letter-spacing: normal; }
 .fits-file { position: relative; overflow: hidden; display: inline-flex; align-items: center; }
 .fits-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.fits-layout { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 1rem; align-items: start; margin-top: 0.8rem; }
+.fits-layout { display: grid; grid-template-columns: minmax(240px, 300px) 1fr; gap: 1rem; align-items: start; margin-top: 0.8rem; }
 @media (max-width: 900px) { .fits-layout { grid-template-columns: 1fr; } }
 .fits-add { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.8rem; background: var(--bg-panel); border: 1px solid var(--eve-border); }
 .fits-add textarea { width: 100%; resize: vertical; font-family: var(--font-mono, monospace); font-size: 0.78rem; }
@@ -7162,3 +7162,38 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .imp-acts { display: flex; gap: 0.8rem; align-items: center; margin-top: 0.6rem; }
 .gen-based { padding: 0.4rem 0.7rem; border-top: 1px solid var(--eve-border); font-size: 0.76rem; color: var(--accent); }
 .gen-based ol { margin: 0.25rem 0 0; padding-left: 1.2rem; color: var(--text-dim); }
+.fits-tree-col { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem; background: var(--bg-panel); border: 1px solid var(--eve-border); position: sticky; top: 0.5rem; max-height: calc(100vh - 1rem); overflow: auto; }
+.fits-tree-bar { display: flex; gap: 0.4rem; }
+.fits-tree-bar .btn { flex: 1; }
+.fits-tree { font-size: 0.82rem; user-select: none; }
+.ft-row { display: flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.35rem; cursor: pointer; border: 1px solid transparent; min-width: 0; }
+.ft-row:hover { background: hsl(var(--foreground) / 0.05); }
+.ft-row.is-sel { background: hsl(var(--foreground) / 0.08); border-color: var(--eve-border); }
+.ft-row.is-over, .ft-rootdrop.is-over { border-color: var(--accent); background: hsl(var(--foreground) / 0.08); }
+.ft-kids { padding-left: 0.9rem; border-left: 1px dashed hsl(var(--foreground) / 0.12); margin-left: 0.55rem; }
+.ft-caret { background: none; border: 0; color: var(--text-dim); cursor: pointer; width: 1rem; padding: 0; font-size: 0.75rem; }
+.ft-frow .ft-name { font-weight: 600; color: var(--text); }
+.ft-folder.is-sys > .ft-frow .ft-name { color: var(--accent); }
+.ft-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ft-name small { margin-left: 0.4rem; color: var(--text-faint); font-size: 0.72rem; }
+.ft-count { font-size: 0.7rem; color: var(--text-faint); }
+.ft-btn { background: none; border: 0; color: var(--text-faint); cursor: pointer; padding: 0 0.15rem; opacity: 0; }
+.ft-row:hover .ft-btn { opacity: 1; }
+.ft-btn:hover { color: var(--accent); }
+.ft-fit img, .ft-noimg { width: 20px; height: 20px; flex: 0 0 20px; }
+.ft-dot { font-style: normal; font-size: 0.75rem; }
+.ft-dot.is-ok { color: var(--green); } .ft-dot.is-no { color: hsl(var(--attention)); }
+.ft-rootdrop { margin-top: 0.4rem; padding: 0.3rem; border: 1px dashed transparent; font-size: 0.7rem; color: var(--text-faint); text-align: center; display: none; }
+.fits-tree.is-dragging .ft-rootdrop { display: block; border-color: hsl(var(--foreground) / 0.2); }
+.ft-rename { width: 100%; padding: 0.1rem 0.3rem; font-size: 0.82rem; }
+.ft-empty { margin: 0.4rem; }
+.fits-main { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
+.fits-add-row { display: flex; align-items: center; gap: 0.8rem; }
+.fits-add-to { font-size: 0.74rem; }
+.ft-view { padding: 0.8rem; background: var(--bg-panel); border: 1px solid var(--eve-border); }
+.ft-view-h { margin: 0 0 0.6rem; font-size: 1rem; }
+.ft-view-h small { margin-left: 0.5rem; font-size: 0.75rem; color: var(--text-faint); font-weight: 400; }
+.ft-view-row { display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.4rem 0.5rem; background: none; border: 1px solid transparent; color: var(--text); text-align: left; cursor: pointer; }
+.ft-view-row:hover { border-color: var(--eve-border); background: hsl(var(--foreground) / 0.04); }
+.ft-view-row span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.ft-view-row small { color: var(--text-faint); font-size: 0.74rem; }

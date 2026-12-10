@@ -5,7 +5,7 @@
     <title>EVE Planner</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style/app.css?v=3">
-    <link rel="stylesheet" href="css/style.css?v=362">
+    <link rel="stylesheet" href="css/style.css?v=363">
 </head>
 <body>
     <script src="/style/layout.js?v=1"></script>
@@ -278,13 +278,22 @@
                 <button type="button" id="fits-gen" class="btn card-add">Генератор фитов</button>
             </div>
             <div class="fits-layout">
-                <div class="fits-add">
-                    <textarea id="fits-text" class="ct-input" rows="14" placeholder="Вставьте фит из игры (окно фитинга → «Копировать в буфер»). Можно несколько подряд."></textarea>
-                    <button type="button" id="fits-save" class="btn card-add">Сохранить</button>
-                    <p id="fits-msg" class="fits-msg" aria-live="polite"></p>
-                    <p class="bd-dim fits-note">Фиты хранятся в этом браузере.</p>
+                <aside class="fits-tree-col">
+                    <div class="fits-tree-bar">
+                        <button type="button" id="fits-new-folder" class="btn card-add" title="Новая папка (внутри выбранной)">+ Папка</button>
+                        <button type="button" id="fits-add-btn" class="btn card-add" title="Вставить фит из игры">+ Фит</button>
+                    </div>
+                    <div id="fits-tree" class="fits-tree" aria-label="Папки и фиты"></div>
+                    <p class="bd-dim fits-note">Перетаскивайте фиты и папки мышью. Фиты хранятся в этом браузере.</p>
+                </aside>
+                <div class="fits-main">
+                    <div class="fits-add" id="fits-add" hidden>
+                        <textarea id="fits-text" class="ct-input" rows="12" placeholder="Вставьте фит из игры (окно фитинга → «Копировать в буфер»). Можно несколько подряд."></textarea>
+                        <div class="fits-add-row"><button type="button" id="fits-save" class="btn card-add">Сохранить</button><button type="button" id="fits-add-cancel" class="bd-link">Отмена</button><span class="bd-dim fits-add-to"></span></div>
+                        <p id="fits-msg" class="fits-msg" aria-live="polite"></p>
+                    </div>
+                    <div id="fits-list" class="fits-list"></div>
                 </div>
-                <div id="fits-list" class="fits-list"></div>
             </div>
         </section>
     </main>
@@ -306,8 +315,8 @@
     <script src="js/skills.js?v=4"></script>
     <script src="js/dogma.js?v=6"></script>
     <script src="js/fit.js?v=16"></script>
-    <script src="js/fits.js?v=13"></script>
-    <script src="js/fitgen.js?v=11"></script>
+    <script src="js/fits.js?v=14"></script>
+    <script src="js/fitgen.js?v=12"></script>
     <script src="js/pihauler.js?v=1"></script>
     <script src="js/build.js?v=37"></script>
     <script>

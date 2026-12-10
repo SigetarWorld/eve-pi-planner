@@ -906,7 +906,7 @@
             <p class="bd-dim gen-foot">Цифры — точный расчёт по игровым данным с включёнными модулями. Генератор собирает фит по проверенным схемам и подгоняет под навыки и ЦПУ/реактор — перед вылетом проверьте фит в игре.</p>`;
         outEl.onclick = async (e) => {
             const s = e.target.closest('[data-gen-save]'); const c = e.target.closest('[data-gen-copy]');
-            if (s && window.evepiFits) { window.evepiFits.add(results[+s.dataset.genSave].text); s.textContent = 'Сохранено ✓'; }
+            if (s && window.evepiFits) { window.evepiFits.add(results[+s.dataset.genSave].text, { folder: 'gen' }); s.textContent = 'Сохранено в «Сгенерированные» ✓'; }
             if (c) { try { await navigator.clipboard.writeText(results[+c.dataset.genCopy].text); c.textContent = 'Скопировано ✓'; } catch (err) { /* */ } }
         };
     }

@@ -137,10 +137,43 @@
         </div>`;
     }
     const sameShip = (ship) => fits.filter((f) => parse(f.text).ship === ship).length;
-    function render() {
-        if (!fits.length) { listEl.innerHTML = '<p class="bd-dim fits-empty">Фитов пока нет — вставьте фит слева и нажмите «Сохранить».</p>'; return; }
-        const list = fits.map((f) => ({ f, p: parse(f.text) })).sort((a, b) => a.p.ship.localeCompare(b.p.ship) || a.p.title.localeCompare(b.p.title));
-        listEl.innerHTML = `<div class="fits-grid">${list.map(({ f, p }) => { const tab = ['stats', 'up'].includes(f.tab) ? f.tab : 'fit'; return `<article class="fits-card" data-fit="${esc(f.id)}">
+    /* ---------- дерево: папки (свои + «Сгенерированные»), фиты внутри; справа — выбранный фит ---------- */
+    const TREE_KEY = 'evepi.fitTree';
+    const tree = load(TREE_KEY, { folders: [], at: {}, sel: null });
+    if (!tree.folders.some((x) => x.id === 'gen')) tree.folders.push({ id: 'gen', name: 'Сгенерированные', parent: null, sys: true, open: true });
+    const saveTree = () => store(TREE_KEY, tree);
+    const treeEl = root.querySelector('#fits-tree');
+    const addBox = root.querySelector('#fits-add');
+    const folderOf = (fid) => (tree.folders.some((x) => x.id === tree.at[fid]) ? tree.at[fid] : null);
+    const kids = (pid) => tree.folders.filter((x) => (x.parent || null) === pid).sort((a, b) => (b.sys ? 1 : 0) - (a.sys ? 1 : 0) || a.name.localeCompare(b.name));
+    const fitsIn = (pid) => fits.filter((f) => folderOf(f.id) === pid).map((f) => ({ f, p: parse(f.text) })).sort((a, b) => a.p.ship.localeCompare(b.p.ship) || a.p.title.localeCompare(b.p.title));
+    const countIn = (pid) => fitsIn(pid).length + kids(pid).reduce((a, k) => a + countIn(k.id), 0);
+    const isUnder = (id, anc) => { for (let x = tree.folders.find((f) => f.id === id); x; x = tree.folders.find((f) => f.id === x.parent)) if (x.id === anc) return true; return false; };
+    const dot = (f) => { const v = verdicts.get(`${f.id}|${charSel.value}`); return !charSel.value || !v || v.noAccess ? '' : v.ok ? '<i class="ft-dot is-ok" title="доступен">✓</i>' : '<i class="ft-dot is-no" title="недоступен">✗</i>'; };
+    function fitLeaf({ f, p }) {
+        const sel = tree.sel && tree.sel.type === 'fit' && tree.sel.id === f.id;
+        return `<div class="ft-row ft-fit${sel ? ' is-sel' : ''}" draggable="true" data-tfit="${esc(f.id)}">
+            ${ids[p.ship] ? `<img src="https://images.evetech.net/types/${ids[p.ship]}/icon?size=32" alt="" width="20" height="20">` : '<span class="ft-noimg"></span>'}
+            <span class="ft-name">${esc(p.title || 'без названия')}<small>${esc(p.ship)}</small></span><span class="ft-dotw">${dot(f)}</span></div>`;
+    }
+    function folderNode(fd) {
+        const sel = tree.sel && tree.sel.type === 'folder' && tree.sel.id === fd.id;
+        const inner = fd.open ? `<div class="ft-kids">${kids(fd.id).map(folderNode).join('')}${fitsIn(fd.id).map(fitLeaf).join('')}</div>` : '';
+        return `<div class="ft-folder${fd.sys ? ' is-sys' : ''}" data-tfold="${esc(fd.id)}">
+            <div class="ft-row ft-frow${sel ? ' is-sel' : ''}"${fd.sys ? '' : ' draggable="true"'} data-tdrop="${esc(fd.id)}">
+                <button type="button" class="ft-caret" data-tact="toggle" aria-label="${fd.open ? 'Свернуть' : 'Развернуть'}">${fd.open ? '▾' : '▸'}</button>
+                <span class="ft-name" data-tact="selfold">${fd.sys ? '⚙ ' : ''}${esc(fd.name)}</span><span class="ft-count">${countIn(fd.id)}</span>
+                ${fd.sys ? '' : '<button type="button" class="ft-btn" data-tact="renfold" title="Переименовать">✎</button><button type="button" class="ft-btn" data-tact="delfold" title="Удалить папку (фиты останутся)">×</button>'}
+            </div>${inner}</div>`;
+    }
+    function renderTree() {
+        treeEl.innerHTML = `<div class="ft-root" data-tdrop="">${kids(null).map(folderNode).join('')}${fitsIn(null).map(fitLeaf).join('')}
+            ${!fits.length ? '<p class="bd-dim ft-empty">Фитов пока нет.</p>' : ''}<div class="ft-rootdrop" data-tdrop="">перетащите сюда — в корень</div></div>`;
+    }
+    function cardHtml(f) {
+        const p = parse(f.text);
+        const tab = ['stats', 'up'].includes(f.tab) ? f.tab : 'fit';
+        return `<article class="fits-card" data-fit="${esc(f.id)}">
             <header class="fits-card-head">
                 ${ids[p.ship] ? `<img class="fits-ship-img" src="https://images.evetech.net/types/${ids[p.ship]}/render?size=64" alt="" width="44" height="44">` : '<span class="fits-ship-img"></span>'}
                 <div class="fits-titles">
@@ -162,9 +195,24 @@
                 ${sameShip(p.ship) > 1 ? '<button type="button" class="bd-link" data-act="compare" title="Сравнить все фиты этого корабля">Сравнить</button>' : ''}
                 <button type="button" class="bd-link fits-del" data-act="del">Удалить</button>
             </footer>
-        </article>`; }).join('')}</div>`;
+        </article>`;
     }
-
+    function render() {
+        renderTree();
+        const sel = tree.sel;
+        const f = sel && sel.type === 'fit' && fits.find((x) => x.id === sel.id);
+        if (f) { listEl.innerHTML = cardHtml(f); return; }
+        const fd = sel && sel.type === 'folder' && tree.folders.find((x) => x.id === sel.id);
+        if (fd) {
+            const list = fitsIn(fd.id);
+            listEl.innerHTML = `<div class="ft-view"><h3 class="ft-view-h">${esc(fd.name)} <small>${list.length} фитов</small></h3>
+                ${list.length ? list.map(({ f: x, p }) => `<button type="button" class="ft-view-row" data-open="${esc(x.id)}">${ids[p.ship] ? `<img src="https://images.evetech.net/types/${ids[p.ship]}/render?size=64" alt="" width="40" height="40">` : ''}<span><b>${esc(p.title || 'без названия')}</b><small>${esc(p.ship)}</small></span><span class="fits-verdict">${verdictHtml(x)}</span></button>`).join('')
+                    : `<p class="bd-dim">${fd.sys ? 'Сюда попадают фиты, сохранённые из генератора.' : 'Папка пуста — перетащите сюда фиты слева или нажмите «+ Фит».'}</p>`}</div>`;
+            return;
+        }
+        if (!fits.length) { addBox.hidden = false; listEl.innerHTML = ''; return; }
+        listEl.innerHTML = '<p class="bd-dim fits-empty">Выберите фит или папку слева.</p>';
+    }
     /* итоги для выбранного персонажа — по одному фиту за раз */
     let vSeq = 0;
     async function checkAll() {
@@ -178,6 +226,9 @@
             const v = await window.evepiFit.verdict(f.text, cid).catch(() => null);
             if (my !== vSeq) return;
             verdicts.set(k, v || { noAccess: true });
+            const leaf = treeEl.querySelector(`[data-tfit="${CSS.escape(f.id)}"] .ft-dotw`);
+            if (leaf) leaf.innerHTML = dot(f);
+            listEl.querySelectorAll(`[data-open="${CSS.escape(f.id)}"] .fits-verdict`).forEach((el) => { el.innerHTML = verdictHtml(f); });
             const card = listEl.querySelector(`[data-fit="${CSS.escape(f.id)}"]`);
             if (card) {
                 card.querySelector('.fits-verdict').innerHTML = verdictHtml(f);
@@ -194,23 +245,27 @@
 
     /* ---------- действия ---------- */
     const say = (t) => { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { msg.textContent = ''; }, 5000); };
-    function addFits(texts) {
-        let added = 0;
+    function addFits(texts, folder) {
+        let added = 0; let last = null;
         texts.forEach((t) => {
             const s = sig(t);
             if (!s || !/^\[[^\]]+\]/.test(s)) return;
             if (fits.some((f) => sig(f.text) === s)) return;
-            fits.push({ id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: String(t).replace(/\r/g, '').trim(), added: Date.now() });
-            added++;
+            const id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            fits.push({ id, text: String(t).replace(/\r/g, '').trim(), added: Date.now() });
+            if (folder) tree.at[id] = folder;
+            added++; last = id;
         });
         store(KEY, fits);
+        if (last && folder !== 'gen') tree.sel = { type: 'fit', id: last };
+        saveTree();
         return added;
     }
     // несколько фитов подряд в одном тексте — каждый с новой строки «[Корабль, Название]»
     const splitFits = (text) => String(text).replace(/\r/g, '').split(/\n(?=\s*\[[^\]\n]+,[^\]\n]*\]\s*$)/m);
     root.querySelector('#fits-save').addEventListener('click', () => {
-        const n = addFits(splitFits(ta.value));
-        if (n) { ta.value = ''; say(`Сохранено фитов: ${n}`); refresh(); }
+        const n = addFits(splitFits(ta.value), selFolder());
+        if (n) { ta.value = ''; say(`Сохранено фитов: ${n}`); addBox.hidden = true; refresh(); }
         else say(ta.value.trim() ? 'Такой фит уже есть или текст не похож на фит (первая строка — [Корабль, Название])' : 'Вставьте текст фита');
     });
     listEl.addEventListener('click', async (e) => {
@@ -250,7 +305,9 @@
             const p = parse(f.text);
             if (!window.confirm(`Удалить фит «${p.title || p.ship}»?`)) return;
             fits = fits.filter((x) => x !== f);
-            store(KEY, fits); render();
+            delete tree.at[f.id];
+            tree.sel = folderOf(f.id) ? { type: 'folder', id: folderOf(f.id) } : null;
+            store(KEY, fits); saveTree(); render();
         }
     });
     charSel.addEventListener('change', () => { store(CHAR_KEY, charSel.value); render(); checkAll(); });
@@ -429,12 +486,91 @@
     }
     impOut.addEventListener('click', async (e) => {
         const b = e.target.closest('[data-imp]'); if (!b || !impRes) return;
-        if (b.dataset.imp === 'new') { addFits([impRes.text]); refresh(); b.textContent = 'Сохранено ✓'; }
+        if (b.dataset.imp === 'new') { addFits([impRes.text], folderOf(impFit.id)); refresh(); b.textContent = 'Сохранено ✓'; }
         if (b.dataset.imp === 'replace') { impFit.text = impRes.text.replace(/ \(улучш\.\)\]/, ']'); verdicts.clear(); store(KEY, fits); refresh(); b.textContent = 'Заменено ✓'; }
         if (b.dataset.imp === 'copy') { try { await navigator.clipboard.writeText(impRes.text); b.textContent = 'Скопировано ✓'; } catch (err) { /* */ } }
     });
 
-    window.evepiFits = { add(text) { const n = addFits(splitFits(text)); if (n) refresh(); return n; }, list: () => fits.map((f) => ({ id: f.id, text: f.text })) };
+    /* ---------- дерево: клики, папки, перетаскивание ---------- */
+    const selFolder = () => (tree.sel && tree.sel.type === 'folder' ? tree.sel.id : tree.sel && tree.sel.type === 'fit' ? folderOf(tree.sel.id) : null);
+    function renameFolder(fd, el) {
+        const inp = Object.assign(document.createElement('input'), { className: 'ct-input ft-rename', value: fd.name, maxLength: 40 });
+        el.replaceWith(inp); inp.focus(); inp.select();
+        let done = false;
+        const finish = (ok) => { if (done) return; done = true; const v = inp.value.trim(); if (ok && v) { fd.name = v; saveTree(); } render(); };
+        inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') finish(true); if (ev.key === 'Escape') finish(false); });
+        inp.addEventListener('blur', () => finish(true));
+    }
+    root.querySelector('#fits-new-folder').addEventListener('click', () => {
+        const parent = selFolder();
+        const fd = { id: 'd' + Date.now().toString(36), name: 'Новая папка', parent: parent === 'gen' ? null : parent, open: true };
+        tree.folders.push(fd);
+        const par = tree.folders.find((x) => x.id === fd.parent); if (par) par.open = true;
+        tree.sel = { type: 'folder', id: fd.id }; saveTree(); render();
+        const el = treeEl.querySelector(`[data-tfold="${fd.id}"] .ft-name`); if (el) renameFolder(fd, el);
+    });
+    root.querySelector('#fits-add-btn').addEventListener('click', () => {
+        addBox.hidden = false; ta.focus();
+        const fd = tree.folders.find((x) => x.id === selFolder());
+        addBox.querySelector('.fits-add-to').textContent = `Сохранится в: ${fd ? fd.name : 'корень'}`;
+    });
+    root.querySelector('#fits-add-cancel').addEventListener('click', () => { addBox.hidden = true; });
+    treeEl.addEventListener('click', (e) => {
+        const leaf = e.target.closest('[data-tfit]');
+        if (leaf) { tree.sel = { type: 'fit', id: leaf.dataset.tfit }; saveTree(); render(); return; }
+        const fold = e.target.closest('[data-tfold]');
+        if (!fold) return;
+        const fd = tree.folders.find((x) => x.id === fold.dataset.tfold);
+        const act = (e.target.closest('[data-tact]') || {}).dataset;
+        const a = act && act.tact;
+        if (a === 'toggle') { fd.open = !fd.open; saveTree(); renderTree(); return; }
+        if (a === 'renfold') { renameFolder(fd, fold.querySelector('.ft-name')); return; }
+        if (a === 'delfold') {
+            const n = countIn(fd.id);
+            if (!window.confirm(`Удалить папку «${fd.name}»?${n ? ` Её фиты (${n}) и вложенные папки перейдут на уровень выше.` : ''}`)) return;
+            tree.folders.forEach((x) => { if (x.parent === fd.id) x.parent = fd.parent || null; });
+            Object.keys(tree.at).forEach((k) => { if (tree.at[k] === fd.id) { if (fd.parent) tree.at[k] = fd.parent; else delete tree.at[k]; } });
+            tree.folders = tree.folders.filter((x) => x !== fd);
+            tree.sel = fd.parent ? { type: 'folder', id: fd.parent } : null; saveTree(); render(); return;
+        }
+        if (e.target.closest('.ft-frow')) { tree.sel = { type: 'folder', id: fd.id }; if (!fd.open) fd.open = true; saveTree(); render(); }
+    });
+    treeEl.addEventListener('dblclick', (e) => {
+        const fold = e.target.closest('.ft-frow'); if (!fold || !e.target.closest('.ft-name')) return;
+        const fd = tree.folders.find((x) => x.id === fold.closest('[data-tfold]').dataset.tfold);
+        if (fd && !fd.sys) renameFolder(fd, fold.querySelector('.ft-name'));
+    });
+    listEl.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) { tree.sel = { type: 'fit', id: o.dataset.open }; saveTree(); render(); } });
+    let drag = null;
+    treeEl.addEventListener('dragstart', (e) => {
+        const leaf = e.target.closest('[data-tfit]'); const fr = e.target.closest('.ft-frow');
+        drag = leaf ? { type: 'fit', id: leaf.dataset.tfit } : fr ? { type: 'folder', id: fr.closest('[data-tfold]').dataset.tfold } : null;
+        if (!drag) return;
+        e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drag.id);
+        treeEl.classList.add('is-dragging');
+    });
+    treeEl.addEventListener('dragend', () => { drag = null; treeEl.classList.remove('is-dragging'); treeEl.querySelectorAll('.is-over').forEach((x) => x.classList.remove('is-over')); });
+    const dropTarget = (e) => e.target.closest('[data-tdrop]');
+    treeEl.addEventListener('dragover', (e) => {
+        const t = dropTarget(e); if (!drag || !t) return;
+        const to = t.dataset.tdrop || null;
+        if (drag.type === 'folder' && to && (to === drag.id || isUnder(to, drag.id))) return;
+        e.preventDefault();
+        treeEl.querySelectorAll('.is-over').forEach((x) => x.classList.remove('is-over'));
+        t.classList.add('is-over');
+    });
+    treeEl.addEventListener('drop', (e) => {
+        const t = dropTarget(e); if (!drag || !t) return;
+        e.preventDefault();
+        const to = t.dataset.tdrop || null;
+        if (drag.type === 'fit') { if (to) tree.at[drag.id] = to; else delete tree.at[drag.id]; }
+        else if (!(to && (to === drag.id || isUnder(to, drag.id)))) { const fd = tree.folders.find((x) => x.id === drag.id); if (fd) fd.parent = to; }
+        const par = tree.folders.find((x) => x.id === to); if (par) par.open = true;
+        drag = null; treeEl.classList.remove('is-dragging');   // dragend придёт уже на удалённый узел
+        saveTree(); render();
+    });
+
+    window.evepiFits = { add(text, opt = {}) { const n = addFits(splitFits(text), opt.folder || null); if (n) refresh(); return n; }, list: () => fits.map((f) => ({ id: f.id, text: f.text })) };
     // при открытии вкладки — свежий список персонажей и итоги
     document.querySelectorAll('nav button[data-tab="fits"]').forEach((b) => b.addEventListener('click', () => { fillChars(); render(); checkAll(); }));
     fillChars();
