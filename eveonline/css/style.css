@@ -7055,3 +7055,4 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fits-act { display: flex; gap: 0.9rem; padding: 0.4rem 0.7rem 0.55rem; margin-top: auto; border-top: 1px solid hsl(var(--foreground) / 0.06); }
 .fits-del { margin-left: auto; }
 .fits-del:hover { color: hsl(var(--danger)) !important; }
+.fit-warn { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0.3rem 0 0.6rem; font-size: 0.82rem; color: var(--accent); }

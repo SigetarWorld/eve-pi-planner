@@ -19,7 +19,7 @@
     const TYPES_KEY = 'evepi.fitTypes4';
     const MANUAL_KEY = 'evepi.fitManual';     // CPU/энергосеть абиссальных модулей, введённые вручную
     const FIT_KEY = 'evepi.fitText';
-    const SKILL_SCOPES = 'esi-characters.read_blueprints.v1 esi-skills.read_skillqueue.v1 esi-skills.read_skills.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1';
+    const SKILL_SCOPES = 'esi-clones.read_implants.v1 esi-characters.read_blueprints.v1 esi-skills.read_skillqueue.v1 esi-skills.read_skills.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1';
     const REQ = [[182, 277], [183, 278], [184, 279], [1285, 1286], [1289, 1287], [1290, 1288]];
     const ATTR = { 164: 'charisma', 165: 'intelligence', 166: 'memory', 167: 'perception', 168: 'willpower' };
     const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V'];
@@ -204,115 +204,75 @@
         return rec;
     }
 
-    /* ---------- фитинг: CPU и энергосеть по навыкам персонажа ----------
-       Выход корабля × (1 + 5% × «Управление ЦПУ» / «Управление реактором»),
-       × множители модулей (Co-Processor, Reactor Control) и ригов (Processor Overclocking).
-       Пусковые и турели: CPU −5%/ур. «Улучшения вооружения», энергосеть −2%/ур.
-       «Продвинутые улучшения вооружения». Импланты персонажа ESI без отдельного
-       права не отдаёт — в расчёт не входят. */
+    /* ---------- фитинг: точный расчёт по dogma-данным игры (js/dogma.js) ----------
+       Навыки, импланты, бонусы корпуса, модули, риги и штраф за стакинг — как в клиенте.
+       Варианты «чем добрать» тоже считаются полным пересчётом. */
     const FIT_SKILLS = ['CPU Management', 'Power Grid Management', 'Weapon Upgrades', 'Advanced Weapon Upgrades',
         'Energy Grid Upgrades', 'Electronics Upgrades', 'Shield Upgrades',
         'Launcher Rigging', 'Hybrid Weapon Rigging', 'Projectile Weapon Rigging', 'Energy Weapon Rigging'];
-    /* штраф ригов на оружие: ракетные риги +CPU пусковых, орудийные +энергосеть турелей;
-       навык риггинга снижает штраф на 10%/ур. */
-    const TURRET_RIGGING = ['Hybrid Weapon Rigging', 'Projectile Weapon Rigging', 'Energy Weapon Rigging'];
-    /* навык → −5%/ур. CPU (или энергосети) модулей, которые его требуют */
-    const REQ_CPU = ['Energy Grid Upgrades', 'Electronics Upgrades'];
-    const REQ_PG = ['Shield Upgrades'];
-    const IMPLANTS = [1, 2, 3, 4, 5, 6].map((n) => ({ n: `Zainou 'Gypsy' CPU Management EE-60${n}`, pct: n }));
-    const PG_IMPLANTS = [1, 2, 3, 4, 5, 6].map((n) => ({ n: `Inherent Implants 'Squire' Power Grid Management EG-60${n}`, pct: n }));
-    let skillIds = null;
+    const IMPLANTS = { cpu: [1, 2, 3, 4, 5, 6].map((n) => `Zainou 'Gypsy' CPU Management EE-60${n}`), pg: [1, 2, 3, 4, 5, 6].map((n) => `Inherent Implants 'Squire' Power Grid Management EG-60${n}`) };
+    const ADD_MOD = { cpu: 'Co-Processor II', pg: 'Reactor Control Unit II' };
+    let skillIds = null; let extraIds = null;
     async function fitting(fit, needs, ch) {
-        if (!needs.shipId || !fit.mods || !fit.mods.size) return null;
+        if (!needs.shipId || !fit.mods || !fit.mods.size || !window.evepiDogma) return null;
         if (!skillIds) {
             const m = await idsByName(FIT_SKILLS);
             skillIds = Object.fromEntries(FIT_SKILLS.map((n) => [n, m.get(n.toLowerCase())]));
         }
-        const lv = (n) => ch.lv.get(skillIds[n]) || 0;
-        const ship = await typeInfo(needs.shipId);
+        if (!extraIds) extraIds = await idsByName([...IMPLANTS.cpu, ...IMPLANTS.pg, ADD_MOD.cpu, ADD_MOD.pg]);
         const manual = load(MANUAL_KEY, {});
         const ids = await idsByName([...fit.mods.keys()]);
-        const rows = [];
-        let cpuMul = 1; let pgMul = 1; let pgAdd = 0;   // pgAdd — Micro Auxiliary Power Core: +МВт до процентов навыка
-        let lchCpu = 1; let turPg = 1;              // штрафы ригов
-        const rigs = [];
+        const list = []; const meta = [];
         for (const [name, qty] of fit.mods) {
             const id = ids.get(name.toLowerCase());
-            const t = id && await typeInfo(id);
-            if (!t || id === needs.shipId) continue;
-            if (t.drawback) {
-                // ESI у ригов требований не отдаёт — тип рига узнаём по названию
-                const isL = /Bay Loading|Hydraulic Bay|Rocket Fuel|Warhead/i.test(name);
-                const tm = name.match(/^(?:Small|Medium|Large|Capital) (Hybrid|Projectile|Energy) /i);
-                const tr = tm ? TURRET_RIGGING.find((n) => n.toLowerCase().startsWith(tm[1].toLowerCase())) : null;
-                const pen = (t.drawback / 100) * (1 - 0.1 * lv(isL ? 'Launcher Rigging' : tr || 'Launcher Rigging'));
-                for (let k = 0; k < qty; k++) { if (isL) lchCpu *= 1 + pen; else if (tr) turPg *= 1 + pen; }
-                if (isL || tr) rigs.push({ name, isL, pen, skill: isL ? 'Launcher Rigging' : tr, base: t.drawback });
-            }
-            for (let k = 0; k < qty; k++) {
-                if (t.cpuMult) cpuMul *= t.cpuMult;
-                if (t.pgMult) pgMul *= t.pgMult;
-                if (t.pgAdd) pgAdd += t.pgAdd;
-                if (t.cpuPct) cpuMul *= 1 + t.cpuPct / 100;
-            }
+            if (!id || id === needs.shipId) continue;
+            const t = await typeInfo(id);
             const man = manual[name] || {};
-            const baseCpu = t.dyn ? (man.cpu || 0) : t.cpu;
-            const basePg = t.dyn ? (man.pg || 0) : t.pg;
-            let cpuK = t.wpn ? 1 - 0.05 * lv('Weapon Upgrades') : 1;
-            let pgK = t.wpn ? 1 - 0.02 * lv('Advanced Weapon Upgrades') : 1;
-            REQ_CPU.forEach((n) => { if (t.req[skillIds[n]]) cpuK *= 1 - 0.05 * lv(n); });
-            REQ_PG.forEach((n) => { if (t.req[skillIds[n]]) pgK *= 1 - 0.05 * lv(n); });
-            const cpu = baseCpu * cpuK;
-            const pg = basePg * pgK;
-            rows.push({ name, qty, cpu, pg, baseCpu, basePg, wpn: t.wpn, dyn: t.dyn, manualSet: !!(man.cpu || man.pg) });
-            rows[rows.length - 1].t = t;
+            const m = { name, qty, id, dyn: !!(t && t.dyn), req: t ? Object.keys(t.req).map(Number) : [], at: list.length };
+            meta.push(m);
+            for (let k = 0; k < qty; k++) list.push({ typeId: id, manual: m.dyn ? { cpu: man.cpu || 0, pg: man.pg || 0 } : null });
         }
-        rows.forEach((r) => {
-            if (r.t.wpn && r.t.launcher) { r.rigAdd = r.cpu * (lchCpu - 1); r.cpu *= lchCpu; }
-            if (r.t.wpn && !r.t.launcher) { r.rigAddPg = r.pg * (turPg - 1); r.pg *= turPg; }
-        });
-        const cpuOut = ship.cpuOut * (1 + 0.05 * lv('CPU Management')) * cpuMul;
-        const pgOut = (ship.pgOut + pgAdd) * (1 + 0.05 * lv('Power Grid Management')) * pgMul;
-        const cpuUse = rows.reduce((a, r) => a + r.cpu * r.qty, 0);
-        const pgUse = rows.reduce((a, r) => a + r.pg * r.qty, 0);
-        const res = { rows, cpuOut, pgOut, cpuUse, pgUse, rigs, opts: { cpu: [], pg: [] } };
-        // варианты, если не хватает
-        const short = cpuUse - cpuOut;
-        if (short > 0) {
-            const o = res.opts.cpu;
-            const wl = lv('Weapon Upgrades'); const cl = lv('CPU Management');
-            const wpnCpu = rows.filter((r) => r.wpn).reduce((a, r) => a + r.baseCpu * r.qty, 0);
-            if (cl < 5) o.push({ what: `Навык «Управление ЦПУ» ${ROMAN[cl]} → V`, gain: ship.cpuOut * 0.05 * (5 - cl) * cpuMul, cost: 'время на обучение', skill: 'CPU Management' });
-            if (wl < 5 && wpnCpu) o.push({ what: `Навык «Улучшения вооружения» ${ROMAN[wl]} → V`, gain: wpnCpu * 0.05 * (5 - wl), cost: 'время на обучение', skill: 'Weapon Upgrades' });
-            REQ_CPU.forEach((n) => {
-                const l = lv(n);
-                const base = rows.filter((r) => r.t.req[skillIds[n]]).reduce((a, r) => a + r.cpu * r.qty, 0);
-                if (l < 5 && base) o.push({ what: `Навык «${n}» ${ROMAN[l]} → V`, gain: base * (1 - (1 - 0.05 * 5) / (1 - 0.05 * l)), cost: 'время на обучение', skill: n });
-            });
-            const lchBase = rows.filter((r) => r.t.launcher).reduce((a, r) => a + (r.cpu - (r.rigAdd || 0)) * r.qty, 0);
-            rigs.filter((g) => g.isL).forEach((g) => {
-                o.push({ what: `Снять риг ${g.name} (штраф +${f2(g.pen * 100)}% CPU пусковых)`, gain: lchBase * lchCpu - lchBase * lchCpu / (1 + g.pen), cost: 'без бонуса рига' });
-                const rl = lv('Launcher Rigging');
-                if (rl < 5) o.push({ what: `Навык «Launcher Rigging» ${ROMAN[rl]} → V (штраф рига ${f2(g.pen * 100)}% → ${f2(g.base * 0.5)}%)`, gain: lchBase * lchCpu - lchBase * lchCpu / (1 + g.pen) * (1 + (g.base / 100) * 0.5), cost: 'время на обучение', skill: 'Launcher Rigging' });
-            });
-            const imp = IMPLANTS.find((x) => cpuOut * x.pct / 100 >= short) || IMPLANTS[5];
-            o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: cpuOut * imp.pct / 100, cost: 'занимает слот 6' });
-            rows.filter((r) => r.cpu * r.qty >= short && !r.wpn).sort((a, b) => a.cpu - b.cpu).slice(0, 3)
-                .forEach((r) => o.push({ what: `Снять ${r.name}`, gain: r.cpu, cost: 'без этого модуля' }));
-            o.push({ what: 'Co-Processor II вместо модуля в лоу-слоте', gain: cpuOut * 0.1, cost: 'минус один лоу-модуль' });
-            o.forEach((x) => { x.ok = x.gain >= short; x.unit = 'тф CPU'; });
-        }
-        const shortPg = pgUse - pgOut;
-        if (shortPg > 0) {
-            const o = res.opts.pg;
-            const pl = lv('Power Grid Management'); const al = lv('Advanced Weapon Upgrades');
-            const wpnPg = rows.filter((r) => r.wpn).reduce((a, r) => a + r.basePg * r.qty, 0);
-            if (pl < 5) o.push({ what: `Навык «Управление реактором» ${ROMAN[pl]} → V`, gain: (ship.pgOut + pgAdd) * 0.05 * (5 - pl) * pgMul, cost: 'время на обучение', skill: 'Power Grid Management' });
-            if (al < 5 && wpnPg) o.push({ what: `Навык «Продвинутые улучшения вооружения» ${ROMAN[al]} → V`, gain: wpnPg * 0.02 * (5 - al), cost: 'время на обучение', skill: 'Advanced Weapon Upgrades' });
-            const imp = PG_IMPLANTS.find((x) => pgOut * x.pct / 100 >= shortPg) || PG_IMPLANTS[5];
-            o.push({ what: `Имплант ${imp.n} (слот 6)`, gain: pgOut * imp.pct / 100, cost: 'занимает слот 6' });
-            o.push({ what: 'Reactor Control Unit II вместо модуля в лоу-слоте', gain: pgOut * 0.1, cost: 'минус один лоу-модуль' });
-            o.forEach((x) => { x.ok = x.gain >= shortPg; x.unit = 'МВт энергосети'; });
+        const base = { ship: needs.shipId, modules: list, skills: ch.lv, implants: ch.implants || [] };
+        const ev = (o) => evepiDogma.evaluate(Object.assign({}, base, o));
+        const r = await ev({});
+        const free = (x) => ({ cpu: x.cpuOut - x.cpuUse, pg: x.pgOut - x.pgUse });
+        const f0 = free(r);
+        const rows = meta.map((m) => { const x = r.rows[m.at]; return { name: m.name, qty: m.qty, cpu: x.cpu, pg: x.pg, baseCpu: x.baseCpu, basePg: x.basePg, dyn: m.dyn }; });
+        const res = { rows, cpuOut: r.cpuOut, pgOut: r.pgOut, cpuUse: r.cpuUse, pgUse: r.pgUse, noImplants: !ch.implants, opts: { cpu: [], pg: [] } };
+        const ship = await typeInfo(needs.shipId);
+        const cand = new Set([...Object.values(skillIds), ...Object.keys((ship && ship.req) || {}).map(Number), ...meta.flatMap((m) => m.req)].filter(Boolean));
+        for (const k of ['cpu', 'pg']) {
+            if (f0[k] >= -1e-9) continue;
+            const short = -f0[k]; const o = res.opts[k];
+            const gainOf = async (o2) => free(await ev(o2))[k] - f0[k];
+            for (const sid of cand) {
+                const cur = ch.lv.get(sid) || 0;
+                if (cur >= 5) continue;
+                const g = await gainOf({ skills: new Map(ch.lv).set(sid, 5) });
+                if (g > 0.005) o.push({ what: `Навык «${(await typeInfo(sid) || {}).n || sid}» ${ROMAN[cur]} → V`, gain: g, cost: 'время на обучение', skillId: sid });
+            }
+            const keep = [];
+            for (const iid of ch.implants || []) { const t = await evepiDogma.typeOf(iid); if (!t || t.a[331] !== 6) keep.push(iid); }
+            let best = null;
+            for (const n of IMPLANTS[k]) {
+                const iid = extraIds.get(n.toLowerCase());
+                if (!iid) continue;
+                best = { n, g: await gainOf({ implants: keep.concat(iid) }) };
+                if (best.g >= short) break;
+            }
+            if (best && best.g > 0.005) o.push({ what: `Имплант ${best.n} (слот 6)`, gain: best.g, cost: keep.length < (ch.implants || []).length ? 'заменит имплант в слоте 6' : 'занимает слот 6' });
+            const removes = [];
+            for (const m of meta) {
+                const g = await gainOf({ modules: list.filter((_, i) => i !== m.at) });
+                if (g >= short) removes.push({ what: `Снять ${m.name}`, gain: g, cost: 'без этого модуля' });
+            }
+            removes.sort((a, b) => a.gain - b.gain).slice(0, 3).forEach((x) => o.push(x));
+            const am = extraIds.get(ADD_MOD[k].toLowerCase());
+            if (am) {
+                const g = await gainOf({ modules: list.concat({ typeId: am }) });
+                if (g > 0.005) o.push({ what: `${ADD_MOD[k]} вместо модуля в лоу-слоте`, gain: g, cost: 'минус один лоу-модуль (и его расход)' });
+            }
+            o.forEach((x) => { x.ok = x.gain >= short - 1e-9; x.unit = k === 'cpu' ? 'тф CPU' : 'МВт энергосети'; });
         }
         return res;
     }
@@ -332,17 +292,18 @@
         const dyn = fx.rows.filter((r) => r.dyn);
         const usage = `<details class="fit-usage"><summary>Расход по модулям — сверить с игрой</summary>
             <table class="bd-bps-table fit-table"><thead><tr><th>Модуль</th><th>Шт.</th><th>CPU, тф</th><th>Энергосеть, МВт</th></tr></thead><tbody>
-            ${fx.rows.slice().sort((a, b) => b.cpu * b.qty - a.cpu * a.qty).map((r) => `<tr><td>${esc(r.name)}</td><td class="bd-bps-num">${r.qty}</td><td class="bd-bps-num">${f2(r.cpu * r.qty)}${r.rigAdd ? ` <small class="fit-q" title="штраф рига">+${f2(r.rigAdd * r.qty)} риг</small>` : ''}</td><td class="bd-bps-num">${f2(r.pg * r.qty)}</td></tr>`).join('')}
+            ${fx.rows.slice().sort((a, b) => b.cpu * b.qty - a.cpu * a.qty).map((r) => `<tr><td>${esc(r.name)}</td><td class="bd-bps-num">${r.qty}</td><td class="bd-bps-num">${f2(r.cpu * r.qty)}</td><td class="bd-bps-num">${f2(r.pg * r.qty)}</td></tr>`).join('')}
             </tbody></table></details>`;
-        return `<p class="fit-sub">Фитинг — по навыкам персонажа</p>
+        return `<p class="fit-sub">Фитинг — точный расчёт: навыки${fx.noImplants ? '' : ', импланты'}, бонусы корабля, модули, риги</p>
+            ${fx.noImplants ? '<p class="fit-warn">Импланты персонажа не учтены — нет доступа к ним. <button type="button" class="btn card-add" data-fit-grant>Дать доступ</button></p>' : ''}
             ${line('CPU', fx.cpuUse, fx.cpuOut, 'тф')}${line('Энергосеть', fx.pgUse, fx.pgOut, 'МВт')}${usage}
             ${['cpu', 'pg'].map((k) => {
                 const list = fx.opts[k];
                 if (!list.length) return '';
                 const unit = k === 'cpu' ? 'тф' : 'МВт';
                 const what = k === 'cpu' ? 'CPU' : 'энергосети';
-                const good = list.filter((x) => x.skill || /^Имплант/.test(x.what));
-                const bad = list.filter((x) => !(x.skill || /^Имплант/.test(x.what)));
+                const good = list.filter((x) => x.skillId || /^Имплант/.test(x.what));
+                const bad = list.filter((x) => !(x.skillId || /^Имплант/.test(x.what)));
                 return opts(good, unit, `Не хватает ${what} — без потерь: навыки и импланты`, 'fit-sub-good')
                     + opts(bad, unit, `Не хватает ${what} — с потерями: снять или заменить`, 'fit-sub-bad');
             }).join('')}
@@ -352,18 +313,20 @@
     }
 
     /* ---------- персонаж: навыки, атрибуты, очередь ---------- */
+    const hasScope = (c, sc) => { const st = typeof eveCharById === 'function' ? eveCharById(Number(c.characterId)) : null; return [].concat((st && st.scopes) || c.scopes || []).join(' ').includes(sc); };
     async function charData(c) {
         const id = Number(c.characterId);
-        const [sk, at, q] = await Promise.all([
+        const [sk, at, q, imp] = await Promise.all([
             eveFetchJson(`${ESI}/characters/${id}/skills/?datasource=tranquility`, {}, id),
             eveFetchJson(`${ESI}/characters/${id}/attributes/?datasource=tranquility`, {}, id).catch(() => null),
             eveFetchJson(`${ESI}/characters/${id}/skillqueue/?datasource=tranquility`, {}, id).catch(() => []),
+            hasScope(c, 'esi-clones.read_implants.v1') ? eveFetchJson(`${ESI}/characters/${id}/implants/?datasource=tranquility`, {}, id).catch(() => null) : null,
         ]);
         const lv = new Map(); const spIn = new Map();
         (sk.skills || []).forEach((s) => { lv.set(s.skill_id, s.trained_skill_level); spIn.set(s.skill_id, s.skillpoints_in_skill); });
         const queued = new Map();
         (q || []).forEach((x) => { if ((queued.get(x.skill_id) || 0) < x.finished_level) queued.set(x.skill_id, x.finished_level); });
-        return { lv, spIn, queued, at: at || { perception: 20, willpower: 20, intelligence: 20, memory: 20, charisma: 19 }, guess: !at };
+        return { lv, spIn, queued, implants: Array.isArray(imp) ? imp : null, at: at || { perception: 20, willpower: 20, intelligence: 20, memory: 20, charisma: 19 }, guess: !at };
     }
 
     /* недостающее по списку «навык → уровень», в порядке «сначала предварительные» */
@@ -452,13 +415,13 @@
         const fitSkills = [];
         if (fx) {
             for (const k of ['cpu', 'pg']) {
-                const sk = fx.opts[k].filter((x) => x.skill && skillIds[x.skill]);
+                const sk = fx.opts[k].filter((x) => x.skillId);
                 if (!sk.length) continue;
-                const timed = await Promise.all(sk.map(async (x) => ({ x, rows: await missing([[skillIds[x.skill], { lv: 5, why: `+${f2(x.gain)} ${x.unit}` }]], ch, null) })));
+                const timed = await Promise.all(sk.map(async (x) => ({ x, rows: await missing([[x.skillId, { lv: 5, why: `+${f2(x.gain)} ${x.unit}` }]], ch, null) })));
                 const okOnes = timed.filter((t) => t.x.ok).sort((a, b) => a.rows.reduce((s2, r) => s2 + r.min, 0) - b.rows.reduce((s2, r) => s2 + r.min, 0));
                 timed.forEach((t) => {
                     const inMust = okOnes.length ? t === okOnes[0] : true;
-                    fitSkills.push({ id: skillIds[t.x.skill], why: `${inMust ? 'чтобы хватило ' + (k === 'cpu' ? 'CPU' : 'энергосети') + ': ' : ''}+${f2(t.x.gain)} ${t.x.unit}`, must: inMust });
+                    fitSkills.push({ id: t.x.skillId, why: `${inMust ? 'чтобы хватило ' + (k === 'cpu' ? 'CPU' : 'энергосети') + ': ' : ''}+${f2(t.x.gain)} ${t.x.unit}`, must: inMust });
                 });
             }
         }
@@ -512,7 +475,7 @@
                 ${ch.guess ? '<p class="bd-dim">Атрибуты персонажа не получены — время по средним атрибутам.</p>' : ''}
             </section>`;
         }));
-        out.innerHTML = blocks.join('') + '<p class="bd-dim bd-note">Время — по атрибутам персонажа (с имплантами), без ускорителей. «Сверх минимума» — навыки, влияющие на модули этого фита; урон и танк в цифрах не считаются. Фитинг — без имплантов персонажа и бонусов корпуса к отдельным модулям, поэтому может немного расходиться с игрой.</p>';
+        out.innerHTML = blocks.join('') + '<p class="bd-dim bd-note">Время — по атрибутам персонажа (с имплантами), без ускорителей. «Сверх минимума» — навыки, влияющие на модули этого фита; урон и танк в цифрах не считаются. Фитинг считается по игровым данным так же, как в клиенте; бустеры и флотские бонусы не учитываются.</p>';
         store(TYPES_KEY, types);
     }
     /* для вкладки «Фиты» (js/fits.js): итог по фиту для персонажа и открыть окно с фитом */

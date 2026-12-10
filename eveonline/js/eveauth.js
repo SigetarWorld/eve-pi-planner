@@ -48,7 +48,7 @@ const EVE_AUTH = {
     // и названия её отделов — для «Тест2»; кошелёк — для «Сумма ISK»
     // планеты; имущество; структуры; корпорация; производство; кошелёк + журнал;
     // навыки и очередь («Прокачка», «Фит»); местоположение и корабль (Deluge/Epithal); чертежи («Производство»)
-    scope: 'esi-planets.manage_planets.v1 esi-assets.read_assets.v1 esi-universe.read_structures.v1 esi-assets.read_corporation_assets.v1 esi-corporations.read_divisions.v1 esi-industry.read_character_jobs.v1 esi-wallet.read_character_wallet.v1 esi-skills.read_skills.v1 esi-skills.read_skillqueue.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1 esi-characters.read_blueprints.v1',
+    scope: 'esi-planets.manage_planets.v1 esi-assets.read_assets.v1 esi-universe.read_structures.v1 esi-assets.read_corporation_assets.v1 esi-corporations.read_divisions.v1 esi-industry.read_character_jobs.v1 esi-wallet.read_character_wallet.v1 esi-skills.read_skills.v1 esi-skills.read_skillqueue.v1 esi-location.read_location.v1 esi-location.read_ship_type.v1 esi-characters.read_blueprints.v1 esi-clones.read_implants.v1',
     storageKey: 'evepi.eve',
     pendingKey: 'evepi.eve.pending'
 };
