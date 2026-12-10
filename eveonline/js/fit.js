@@ -78,7 +78,7 @@
     function parseFit(text) {
         const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         let ship = ''; let title = '';
-        const items = [];
+        const items = []; const cargo = [];
         const mods = new Map();      // установленные модули и риги → количество (строки без «xN»)
         lines.forEach((l, i) => {
             const head = l.match(/^\[([^,\]]+),?\s*([^\]]*)\]$/);
@@ -90,11 +90,13 @@
             }
             let name = l.replace(/\s+x\d+$/i, '');           // «… x3» — количество
             name = name.split(',')[0].trim();                // «модуль, заряд» — берём модуль, заряд отдельно
-            items.push(name);
+            (/\sx\d+$/i.test(l) ? cargo : items).push(name);   // «xN» — дроны и груз: на доступность фита не влияют
             const charge = l.split(',')[1];
             if (charge) items.push(charge.replace(/\s+x\d+$/i, '').trim());
         });
-        return { ship, title, items: [...new Set(items.map((x) => x.replace(/\s*\/offline$/i, '')))], mods };
+        const clean = (a) => [...new Set(a.map((x) => x.replace(/\s*\/offline$/i, '')))];
+        const core = clean(items);
+        return { ship, title, items: core, cargo: clean(cargo).filter((n) => !core.includes(n)), mods };
     }
 
     /* ---------- требования фита: навык → уровень, для чего ---------- */
@@ -148,6 +150,20 @@
         const m = name.match(/^(?:Small|Medium|Large|Capital) (Hybrid|Projectile|Energy) (Burst|Collision|Ambit|Locus|Metastasis|Discharge)/i);
         if (m) return `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} Weapon Rigging`;
         return null;
+    }
+    /* требования фита + навыки для дронов и груза — в «советую», не в «нужно» */
+    async function needsFor(fit) {
+        const nd = await fitNeeds(fit);
+        const rec = await recommendations(nd, fit);
+        if (fit.cargo && fit.cargo.length) {
+            const cn = await fitNeeds({ ship: '', items: fit.cargo });
+            cn.need.forEach((v, id) => {
+                if (!cn.direct.has(id) || v.lv <= ((nd.need.get(id) || {}).lv || 0)) return;
+                const cur = rec.get(id);
+                rec.set(id, { lv: Math.max(v.lv, cur ? cur.lv : 0), why: cur ? cur.why : 'дроны/груз: ' + [...v.for].join(', ') });
+            });
+        }
+        return { nd, rec };
     }
     async function recommendations(needs, fit) {
         // английские названия навыков-требований — для определения состава
@@ -468,8 +484,7 @@
         const fit = parseFit(text);
         note.textContent = 'Считаю требования…';
         out.innerHTML = '';
-        const needs = await fitNeeds(fit);
-        const rec = await recommendations(needs, fit);
+        const { nd: needs, rec } = await needsFor(fit);
         const list = (typeof eveChars === 'function' ? eveChars() : []).filter((c) => String(c.characterId) === sel.value);
         note.textContent = `${fit.ship || 'Корабль?'}${fit.title ? ' · ' + fit.title : ''} — навыков в требованиях: ${needs.need.size}`
             + (needs.unknown.length ? ` · не распознано: ${needs.unknown.join(', ')}` : '');
@@ -505,7 +520,7 @@
         parse: parseFit,
         async verdict(text, charId) {
             const fit = parseFit(text);
-            if (!needsCache.has(text)) needsCache.set(text, (async () => { const nd = await fitNeeds(fit); return { nd, rec: await recommendations(nd, fit) }; })());
+            if (!needsCache.has(text)) needsCache.set(text, needsFor(fit));
             const { nd, rec } = await needsCache.get(text);
             const c = (typeof eveChars === 'function' ? eveChars() : []).find((x) => String(x.characterId) === String(charId));
             if (!c) return null;
