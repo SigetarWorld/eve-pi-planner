@@ -136,6 +136,7 @@
             ${p.cargo.length ? `<div class="fits-sec"><div class="fits-sec-h">Дроны и груз <span>${p.cargo.length}</span></div>${p.cargo.map((m) => `<div class="fits-mod">${icon(m.name)}<span>${esc(m.name)}</span><b>×${m.qty}</b></div>`).join('')}</div>` : ''}
         </div>`;
     }
+    const sameShip = (ship) => fits.filter((f) => parse(f.text).ship === ship).length;
     function render() {
         if (!fits.length) { listEl.innerHTML = '<p class="bd-dim fits-empty">Фитов пока нет — вставьте фит слева и нажмите «Сохранить».</p>'; return; }
         const list = fits.map((f) => ({ f, p: parse(f.text) })).sort((a, b) => a.p.ship.localeCompare(b.p.ship) || a.p.title.localeCompare(b.p.title));
@@ -157,6 +158,7 @@
             <footer class="fits-act">
                 <button type="button" class="bd-link" data-act="check" title="Навыки и фитинг для выбранного персонажа">Проверить</button>
                 <button type="button" class="bd-link" data-act="copy">Копировать</button>
+                ${sameShip(p.ship) > 1 ? '<button type="button" class="bd-link" data-act="compare" title="Сравнить все фиты этого корабля">Сравнить</button>' : ''}
                 <button type="button" class="bd-link fits-del" data-act="del">Удалить</button>
             </footer>
         </article>`; }).join('')}</div>`;
@@ -241,6 +243,7 @@
         if (b.dataset.act === 'copy') {
             try { await navigator.clipboard.writeText(f.text); say('Фит скопирован — в игре: окно фитинга → «Импорт из буфера»'); } catch (err) { say('Не удалось скопировать'); }
         }
+        if (b.dataset.act === 'compare') openCompare(parse(f.text).ship);
         if (b.dataset.act === 'del') {
             const p = parse(f.text);
             if (!window.confirm(`Удалить фит «${p.title || p.ship}»?`)) return;
@@ -249,6 +252,101 @@
         }
     });
     charSel.addEventListener('change', () => { store(CHAR_KEY, charSel.value); render(); checkAll(); });
+
+    /* ---------- сравнение фитов одного корабля ---------- */
+    const cmp = document.createElement('div');
+    cmp.className = 'ct-modal'; cmp.hidden = true;
+    cmp.setAttribute('role', 'dialog'); cmp.setAttribute('aria-modal', 'true');
+    cmp.innerHTML = '<div class="ct-modal-box cmp-box"><h3 class="ct-modal-title"></h3><div class="cmp-out"></div><button type="button" class="ct-modal-close" aria-label="Закрыть">×</button></div>';
+    document.body.appendChild(cmp);
+    const cmpOut = cmp.querySelector('.cmp-out');
+    cmp.querySelector('.ct-modal-close').addEventListener('click', () => { cmp.hidden = true; });
+    cmp.addEventListener('click', (e) => { if (e.target === cmp) cmp.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cmp.hidden) cmp.hidden = true; });
+    // группы модулей — чтобы объяснить, откуда разница
+    const KIND = [
+        ['урон', /Magnetic Field|Gyrostabilizer|Heat Sink|Ballistic Control|Drone Damage|Collision Accelerator|Calefaction|Rigor|Burst Aerator|Tracking|Guidance|Entropic|Vorton/i],
+        ['прочность', /Shield Extender|Steel Plates|Plates|Hardener|Shield Amplifier|Membrane|Damage Control|Reinforcer|Field Extender|Trimark|Armor Pump|Adaptive|Bulkhead/i],
+        ['ремонт', /Shield Booster|Armor Repairer|Boost Amplifier|Nano Pump|Nanobot|Solidifier|Hull Repairer|Shield Recharger|Purger/i],
+        ['скорость', /Afterburner|Microwarpdrive|Nanofiber|Overdrive|Inertial|Polycarbon|Auxiliary Thrusters|Hyperspatial|Low Friction/i],
+        ['накопитель', /Cap Recharger|Capacitor Power Relay|Cap Battery|Capacitor Flux|Capacitor Control|Cap Booster|Semiconductor/i],
+        ['ресурсы', /Co-Processor|Reactor Control|Power Diagnostic|Micro Auxiliary|Processor Overclocking|Ancillary Current/i],
+        ['копка', /Miner|Mining|Harvester|Strip/i],
+    ];
+    const kindOf = (n) => (KIND.find(([, re]) => re.test(n)) || ['прочее'])[0];
+    const ROWS = [
+        { k: 'dps', l: 'Урон', hi: true, f: (x) => `${num(x.dps)} dps`, kind: 'урон', skip: (L) => L.every((x) => !x.dps) },
+        { k: 'range', l: 'Дальность', text: true, f: (x) => x.range || '—', skip: (L) => L.every((x) => !x.range) },
+        { k: 'ehp', l: 'Запас прочности', hi: true, f: (x) => `${num(x.ehp)} ед.`, kind: 'прочность' },
+        { k: 'rep', l: 'Ремонт', hi: true, f: (x) => `${num(x.rep, 1)} ед./с`, kind: 'ремонт', skip: (L) => L.every((x) => !x.rep) },
+        { k: 'passive', l: 'Пассивный щит', hi: true, f: (x) => `${num(x.passive, 1)} ед./с`, kind: 'прочность', skip: (L) => L.every((x) => x.passive < 5) },
+        { k: 'capm', l: 'Накопитель', hi: true, f: (x) => (x.cap.stable ? 'стабилен' : `не стабилен (−${num(x.cap.use - x.cap.peak, 1)} ГДж/с)`), kind: 'накопитель' },
+        { k: 'vel', l: 'Скорость', hi: true, f: (x) => `${num(x.vel)} м/с`, kind: 'скорость' },
+        { k: 'align', l: 'Разгон до варпа', hi: false, f: (x) => `${num(x.align, 1)} с`, kind: 'скорость' },
+        { k: 'cpuf', l: 'ЦПУ свободно', hi: true, f: (x) => `${num(x.cpuf, 1)} тф`, kind: 'ресурсы' },
+        { k: 'pgf', l: 'Реактор свободно', hi: true, f: (x) => `${num(x.pgf, 1)} МВт`, kind: 'ресурсы' },
+        { k: 'mining', l: 'Копка', hi: true, f: (x) => `${num(x.mining, 1)} м³/мин`, kind: 'копка', skip: (L) => L.every((x) => !x.mining) },
+    ];
+    const num = (v, d = 0) => Number(v || 0).toLocaleString('ru-RU', { maximumFractionDigits: d });
+    const pct = (a, b) => (b ? Math.round((a - b) / Math.abs(b) * 100) : 0);
+    async function openCompare(ship) {
+        const list = fits.filter((f) => parse(f.text).ship === ship);
+        cmp.querySelector('.ct-modal-title').textContent = `Сравнение фитов: ${ship}`;
+        cmp.hidden = false;
+        if (!window.evepiFitGen) { cmpOut.innerHTML = '<p class="bd-dim">Расчёт недоступен.</p>'; return; }
+        cmpOut.innerHTML = '<p class="bd-dim">Считаю характеристики…</p>';
+        const cid = charSel.value;
+        let stats;
+        try { stats = await Promise.all(list.map((f) => window.evepiFitGen.statsOfText(f.text, cid))); }
+        catch (e) { cmpOut.innerHTML = '<p class="bd-dim">Не удалось получить навыки персонажа.</p>'; return; }
+        const L = list.map((f, i) => ({ f, p: parse(f.text), st: stats[i] })).filter((x) => x.st);
+        L.forEach((x) => { const s2 = x.st; s2.cpuf = s2.cpu[1] - s2.cpu[0]; s2.pgf = s2.pg[1] - s2.pg[0]; s2.capm = s2.cap.peak - s2.cap.use; s2.fits = s2.cpuf >= -1e-6 && s2.pgf >= -1e-6; });
+        const rows = ROWS.filter((r) => !(r.skip && r.skip(L.map((x) => x.st))));
+        // лучший / худший по каждой строке
+        const marks = rows.map((r) => {
+            if (r.text) return null;
+            const vals = L.map((x) => x.st[r.k]);
+            const best = r.hi ? Math.max(...vals) : Math.min(...vals); const worst = r.hi ? Math.min(...vals) : Math.max(...vals);
+            const spread = Math.abs(best - worst) / (Math.abs(best) || 1);
+            return { best, worst, on: spread > 0.02 };
+        });
+        // состав: модули сверх общего у всех фитов
+        const counts = L.map((x) => { const m = new Map(); x.st.mods.forEach((n) => m.set(n, (m.get(n) || 0) + 1)); return m; });
+        const allNames = [...new Set(counts.flatMap((m) => [...m.keys()]))];
+        const common = new Map(allNames.map((n) => [n, Math.min(...counts.map((m) => m.get(n) || 0))]));
+        const extra = (i) => allNames.map((n) => [n, (counts[i].get(n) || 0) - common.get(n)]).filter(([, c]) => c > 0);
+        const nameOf = (x) => x.p.title || 'без названия';
+        const verdict = (i) => {
+            const me = L[i]; const plus = []; const minus = [];
+            rows.forEach((r, ri) => {
+                const m = marks[ri]; if (!m || !m.on) return;
+                const v = me.st[r.k];
+                const others = L.filter((_, j) => j !== i).map((x) => x.st[r.k]);
+                const next = r.hi ? Math.max(...others) : Math.min(...others);
+                const why = extra(i).filter(([n]) => kindOf(n) === r.kind).map(([n, c]) => `${c}× ${n}`).join(', ');
+                if (v === m.best && Math.abs(pct(v, next)) >= 5) plus.push(`${r.l.toLowerCase()} ${r.hi ? '+' : '−'}${Math.abs(pct(v, next))}%${why ? ` — за счёт ${why}` : ''}`);
+                else if (v === m.worst && Math.abs(pct(v, m.best)) >= 5) minus.push(`${r.l.toLowerCase()} ${r.hi ? '−' : '+'}${Math.abs(pct(v, m.best))}% к лучшему`);
+            });
+            if (!me.st.fits) minus.unshift('не встаёт: не хватает ЦПУ или реактора');
+            return { plus, minus };
+        };
+        const winners = rows.filter((r, ri) => marks[ri] && marks[ri].on && ['dps', 'ehp', 'rep', 'vel', 'mining'].includes(r.k))
+            .map((r) => { const ri = rows.indexOf(r); const w = L.find((x) => x.st[r.k] === marks[ri].best); return `${r.l}: <b>${esc(nameOf(w))}</b>`; });
+        const score = L.map((x, i) => verdict(i).plus.length - verdict(i).minus.length);
+        const top = score.indexOf(Math.max(...score));
+        cmpOut.innerHTML = `${L.length < list.length ? '<p class="bd-dim">Часть фитов не удалось посчитать (корабль или модули не распознаны).</p>' : ''}
+            <div class="cmp-wrap"><table class="cmp-table"><thead><tr><th></th>${L.map((x) => `<th>${esc(nameOf(x))}</th>`).join('')}</tr></thead><tbody>
+            ${rows.map((r, ri) => `<tr><td>${r.l}</td>${L.map((x) => { const m = marks[ri]; const v = x.st[r.k]; const cls = m && m.on ? (v === m.best ? 'is-best' : v === m.worst ? 'is-worst' : '') : ''; return `<td class="${cls}">${r.f(x.st)}</td>`; }).join('')}</tr>`).join('')}
+            <tr><td>Отличия в составе</td>${L.map((x, i) => `<td class="cmp-diff">${extra(i).map(([n, c]) => `<div>+${c}× ${esc(n)}</div>`).join('') || '<span class="bd-dim">—</span>'}</td>`).join('')}</tr>
+            </tbody></table></div>
+            <h4 class="cmp-h">Оценка</h4>
+            ${winners.length ? `<p class="cmp-win">Лучший — ${winners.join(' · ')}${L.length > 1 && score[top] > 0 ? `. В целом сильнее: <b>${esc(nameOf(L[top]))}</b>` : ''}</p>` : '<p class="cmp-win">Фиты почти одинаковые.</p>'}
+            <div class="cmp-verd">${L.map((x, i) => { const v = verdict(i); return `<div><b>${esc(nameOf(x))}</b>
+                ${v.plus.length ? `<ul class="is-plus">${v.plus.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+                ${v.minus.length ? `<ul class="is-minus">${v.minus.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+                ${!v.plus.length && !v.minus.length ? '<p class="bd-dim">Без заметных отличий.</p>' : ''}</div>`; }).join('')}</div>
+            <p class="bd-dim cmp-note">По навыкам выбранного персонажа, модули включены. Зелёным — лучшее значение, красным — худшее.</p>`;
+    }
 
     window.evepiFits = { add(text) { const n = addFits(splitFits(text)); if (n) refresh(); return n; } };
     // при открытии вкладки — свежий список персонажей и итоги

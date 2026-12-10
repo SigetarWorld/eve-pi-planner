@@ -426,6 +426,43 @@
         return t;
     }
 
+    /* ---------- характеристики сохранённого фита (для сравнения) ---------- */
+    const ctxCache = new Map();
+    function ctxFor(cid) {
+        const k = cid || 'allV';
+        if (!ctxCache.has(k)) ctxCache.set(k, (cid ? charSkills(cid) : allSkillsV().then((skills) => ({ skills, implants: [] }))).catch((e) => { ctxCache.delete(k); throw e; }));
+        return ctxCache.get(k);
+    }
+    function parseText(text) {
+        const lines = String(text).replace(/\r/g, '').split('\n').map((l) => l.trim());
+        const head = (lines.find(Boolean) || '').match(/^\[([^,\]]+),?\s*([^\]]*)\]$/);
+        const mods = []; const stacks = [];
+        lines.slice(lines.findIndex(Boolean) + 1).forEach((l) => {
+            if (!l || /^\[empty .* slot\]$/i.test(l) || /\/offline$/i.test(l)) return;
+            const q = l.match(/^(.*?)\s+x(\d+)$/i);
+            if (q) { stacks.push({ name: q[1].split(',')[0].trim(), qty: +q[2] }); return; }
+            const [name, charge] = l.split(',').map((x) => x.trim());
+            mods.push({ name, charge: charge || '' });
+        });
+        return { ship: head ? head[1].trim() : '', title: head ? head[2].trim() : '', mods, stacks };
+    }
+    async function statsOfText(text, cid) {
+        const p = parseText(text);
+        await resolve([p.ship, ...p.mods.flatMap((m) => [m.name, m.charge]), ...p.stacks.map((x) => x.name)].filter(Boolean));
+        const shipId = idOf(p.ship);
+        if (!shipId) return null;
+        const ctx = await ctxFor(cid);
+        const drones = [];
+        for (const x of p.stacks) { const t = idOf(x.name) && await D.typeOf(idOf(x.name)); if (t && t.c === 18) drones.push({ typeId: idOf(x.name), qty: x.qty }); }
+        const modules = p.mods.filter((m) => idOf(m.name)).map((m) => ({ typeId: idOf(m.name), charge: idOf(m.charge) || undefined }));
+        const r = await D.evaluate({ ship: shipId, modules, drones, skills: ctx.skills, implants: ctx.implants, active: true, wantAttrs: WANT });
+        const st = analyze({ r }, {});
+        st.mods = p.mods.map((m) => m.name);
+        st.drones = drones.map((d) => `${p.stacks.find((x) => idOf(x.name) === d.typeId).name} ×${d.qty}`);
+        return st;
+    }
+    window.evepiFitGen = { statsOfText };
+
     /* ---------- окно ---------- */
     const modal = document.createElement('div');
     modal.className = 'ct-modal'; modal.hidden = true;

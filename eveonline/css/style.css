@@ -7138,3 +7138,20 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .gen-eft { margin: 0; padding: 0.5rem 0.7rem; border-top: 1px solid var(--eve-border); font-size: 0.72rem; line-height: 1.35; white-space: pre-wrap; max-height: 260px; overflow: auto; color: var(--text); }
 .gen-card footer { display: flex; gap: 1rem; padding: 0.4rem 0.7rem 0.55rem; border-top: 1px solid var(--eve-border); }
 .gen-foot { font-size: 0.72rem; }
+.ct-modal-box.cmp-box { width: min(1200px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; }
+.cmp-wrap { overflow-x: auto; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.cmp-table th { text-align: left; font-weight: 600; color: var(--accent); padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--eve-border); }
+.cmp-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid hsl(var(--foreground) / 0.05); vertical-align: top; font-variant-numeric: tabular-nums; }
+.cmp-table td:first-child { color: var(--text-dim); white-space: nowrap; }
+.cmp-table td.is-best { color: var(--green); font-weight: 600; }
+.cmp-table td.is-worst { color: hsl(var(--attention)); }
+.cmp-diff div { font-size: 0.74rem; color: var(--text-dim); }
+.cmp-h { margin: 1rem 0 0.3rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); font-weight: 500; }
+.cmp-win { margin: 0 0 0.6rem; font-size: 0.84rem; }
+.cmp-verd { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.6rem; }
+.cmp-verd > div { border: 1px solid var(--eve-border); padding: 0.5rem 0.7rem; font-size: 0.8rem; }
+.cmp-verd ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.cmp-verd ul.is-plus li::marker { content: '+ '; color: var(--green); }
+.cmp-verd ul.is-minus li::marker { content: '− '; color: hsl(var(--attention)); }
+.cmp-note { font-size: 0.72rem; margin-top: 0.6rem; }
