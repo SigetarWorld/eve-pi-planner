@@ -444,7 +444,7 @@
                         <option value="mine">Копка</option><option value="explore">Исследование (сканинг)</option></select></label>
                     <label class="gen-mine" hidden>Что копать <select class="ct-input" name="mine"><option value="ore">Руда</option><option value="ice">Лёд</option><option value="gas">Газ</option></select></label>
                     <label class="gen-explore" hidden>Объекты <select class="ct-input" name="explore"><option value="both">Данные и реликвии</option><option value="data">Данные</option><option value="relic">Реликвии</option></select></label>
-                    <label>Система <span class="gen-row"><input class="ct-input" name="system" placeholder="например, Jita"><button type="button" class="btn card-add" data-gen-sys>Найти</button></span></label>
+                    <label class="gen-reg">Регион <select class="ct-input" name="region"><option value="">— выберите регион —</option></select></label>
                     <small class="gen-sys-info bd-dim"></small>
                     <label class="gen-fac">Противник (NPC) <select class="ct-input" name="faction">${Object.entries(FACTIONS).map(([k, f]) => `<option value="${k}">${f.n}</option>`).join('')}</select></label>
                 </div>
@@ -471,6 +471,7 @@
         modal.querySelector('.gen-earn').hidden = goal !== 'earn';
         modal.querySelector('.gen-pvp').hidden = goal !== 'pvp';
         modal.querySelector('.gen-mine').hidden = earn !== 'mine';
+        modal.querySelector('.gen-reg').hidden = earn === 'mine' || earn === 'explore';
         modal.querySelector('.gen-explore').hidden = earn !== 'explore';
         modal.querySelector('.gen-fac').hidden = earn === 'mine' || earn === 'explore';
     };
@@ -482,26 +483,33 @@
     const btn = document.getElementById('fits-gen');
     if (btn) btn.addEventListener('click', () => { modal.hidden = false; sync(); });
 
-    let sec = null;
-    async function findSystem() {
-        const name = form.system.value.trim();
-        if (!name) return;
-        sysInfo.textContent = 'Ищу систему…';
-        try {
-            const r = await fetch(`${ESI}/universe/ids/?datasource=tranquility`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([name]) }).then((x) => x.json());
-            const s = (r.systems || [])[0];
-            if (!s) { sysInfo.textContent = 'Система не найдена'; return; }
-            const sys = await fetch(`${ESI}/universe/systems/${s.id}/?datasource=tranquility`).then((x) => x.json());
-            const con = await fetch(`${ESI}/universe/constellations/${sys.constellation_id}/?datasource=tranquility`).then((x) => x.json());
-            const reg = await fetch(`${ESI}/universe/regions/${con.region_id}/?datasource=tranquility&language=en`).then((x) => x.json());
-            sec = sys.security_status;
-            const fac = Object.keys(REGION_RATS).find((k) => REGION_RATS[k].includes(reg.name));
-            if (fac && form.earn.value !== 'mission') form.faction.value = fac;
-            sysInfo.innerHTML = `${esc(sys.name)} · ${sec.toFixed(1)} · ${esc(reg.name)}${fac ? ` · пираты: <b>${FACTIONS[fac].n}</b> (по региону — проверьте)` : ''}`;
-        } catch (e) { sysInfo.textContent = 'Не удалось найти систему'; }
+    /* регионы: список из ESI (без вормхолов и Бездны), пираты — по REGION_RATS */
+    const regionFac = (name) => Object.keys(REGION_RATS).find((k) => REGION_RATS[k].includes(name));
+    async function loadRegions() {
+        let list = load('evepi.regions', null);
+        if (!list) {
+            const ids = await fetch(`${ESI}/universe/regions/?datasource=tranquility`).then((r) => r.json());
+            const names = await fetch(`${ESI}/universe/names/?datasource=tranquility`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ids) }).then((r) => r.json());
+            list = names.map((x) => x.name).filter((n) => !/^[A-Z]{1,3}-R\d|^ADR\d|^VR-\d|^PR-\d/.test(n)).sort((x, y) => x.localeCompare(y));
+            store('evepi.regions', list);
+        }
+        const sel = form.region; const cur = load('evepi.genRegion', '');
+        const opt = (n) => { const f = regionFac(n); return `<option value="${esc(n)}"${n === cur ? ' selected' : ''}>${esc(n)}${f ? ` — ${FACTIONS[f].n}` : ''}</option>`; };
+        sel.innerHTML = '<option value="">— выберите регион —</option>'
+            + `<optgroup label="Известно, какие пираты">${list.filter(regionFac).map(opt).join('')}</optgroup>`
+            + `<optgroup label="Остальные">${list.filter((n) => !regionFac(n)).map(opt).join('')}</optgroup>`;
+        onRegion();
     }
-    modal.querySelector('[data-gen-sys]').addEventListener('click', findSystem);
-    form.system.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); findSystem(); } });
+    function onRegion() {
+        const n = form.region.value;
+        store('evepi.genRegion', n);
+        const f = regionFac(n);
+        if (f && form.earn.value !== 'mission') form.faction.value = f;
+        sysInfo.innerHTML = !n ? '' : f ? `Пираты в аномалиях: <b>${FACTIONS[f].n}</b>` : 'Для этого региона противник не задан — выберите ниже.';
+    }
+    form.region.addEventListener('change', onRegion);
+    let regionsLoaded = false;
+    if (btn) btn.addEventListener('click', () => { if (!regionsLoaded) { regionsLoaded = true; loadRegions().catch(() => { regionsLoaded = false; }); } });
 
     async function generate() {
         const say = (t) => { outEl.innerHTML = `<p class="bd-dim">${t}</p>`; };
