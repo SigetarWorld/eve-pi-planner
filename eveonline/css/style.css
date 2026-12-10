@@ -7206,3 +7206,4 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .gen-bon { padding: 0.3rem 0.7rem; border-top: 1px solid var(--eve-border); font-size: 0.78rem; }
 .gen-bon summary { cursor: pointer; color: var(--text-dim); }
 .gen-bon .fits-bonus-g { border-top: 0; margin-top: 0; }
+.gen-bon .fits-bonus-g h5 { display: none; }
