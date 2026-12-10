@@ -596,7 +596,8 @@
         if (onProgress) onProgress(0, 0, 'цены');
         await loadPrices([shipId, ...state.map((e) => e.id), ...drones.map((d) => d.typeId), ...['low', 'mid', 'rig'].flatMap((k) => cand[k].map((c) => c.id))], (n, t) => onProgress && onProgress(n, t, 'цены'));
         const base = await evalC(state);
-        const w = { ...PREFS[key || (base.mining > 0 ? 'mining' : 'balance')], c: opt.costWeight == null ? 0.5 : opt.costWeight };
+        const explorer = state.some((e) => /Probe Launcher|Data Analyzer|Relic Analyzer/.test(e.name));
+        const w = { ...PREFS[key || (base.mining > 0 ? 'mining' : explorer ? 'speed' : 'balance')], c: opt.costWeight == null ? 0.5 : opt.costWeight };
         const limit = opt.limit > 0 ? opt.limit : null;
         const calib = async (st) => { let c = 0; for (const e of st.filter((x) => x.slot === 'rig')) { const t = await D.typeOf(e.id); c += (t && t.a[1153]) || 0; } return c; };
         const legal = async (st, i) => {
@@ -606,6 +607,13 @@
             if (e.slot === 'rig' && await calib(st) > si.calib) return false;
             return true;
         };
+        // роль фита не ломаем: заменяем только «улучшаемые» модули, ускоритель — только на ускоритель,
+        // скорость не роняем больше чем на 15% (кроме цели «выживаемость»)
+        const TUNABLE = /Shield Extender|Shield Booster|Boost Amplifier|Shield Amplifier|Hardener|Plates|Armor Repairer|Membrane|Damage Control|Power Diagnostic|Co-Processor|Reactor Control|Capacitor Power Relay|Cap Recharger|Cap Battery|Overdrive|Nanofiber|Inertial|Micro Auxiliary|Magnetic Field|Gyrostabilizer|Heat Sink|Ballistic Control|Drone Damage|Tracking|Guidance|Afterburner|Microwarpdrive/i;
+        const ROLE_RIG = /Gravity Capacitor|Memetic Algorithm|Emission Scope|Ice Harvester|Mining|Cargohold|Salvage|Signal Focusing|Targeting System Subcontroller|Ionic Field/i;
+        const isProp = (t) => PROP.some((x) => t.e.includes(x));
+        const tunable = async (e) => (e.slot === 'rig' ? !ROLE_RIG.test(e.name) : TUNABLE.test(e.name));
+        const speedGuard = (key || w.n) !== 'выживаемость';
         let cur = state.map((e) => ({ ...e })); let curSt = base; let curSc = scoreOf(base, base, w);
         const changes = []; let tried = 0;
         const total = cur.filter((e) => cand[e.slot]).reduce((a, e) => a + cand[e.slot].length, 0) * 2;
@@ -613,15 +621,17 @@
             let improved = false;
             for (let i = 0; i < cur.length; i++) {
                 const slot = cur[i].slot;
-                if (!cand[slot]) continue;
+                if (!cand[slot] || !(await tunable(cur[i]))) continue;
+                const curProp = isProp(await D.typeOf(cur[i].id));
                 let best = null;
                 for (const c of cand[slot]) {
                     tried++;
-                    if (c.name === cur[i].name) continue;
+                    if (c.name === cur[i].name || isProp(c.t) !== curProp) continue;
                     const next = cur.map((e) => ({ ...e })); next[i] = { name: c.name, id: c.id, slot, t: c.t };
                     if (!(await legal(next, i))) continue;
                     const st = await evalC(next);
                     if (limit && st.cost > limit && st.cost > curSt.cost) continue;
+                    if (speedGuard && st.vel < base.vel * 0.85) continue;
                     const sc = scoreOf(st, base, w);
                     if (sc > curSc + 0.01 && (!best || sc > best.sc)) best = { c, st, sc, next };
                 }
