@@ -111,7 +111,7 @@
         });
         const attrIds = new Set();
         mods.forEach((list, k) => { attrIds.add(Number(k.split(':')[1])); list.forEach((m) => attrIds.add(m.s)); });
-        [48, 11, 50, 30].forEach((a) => attrIds.add(a));
+        [48, 11, 50, 30, ...(fit.shipAttrs || [])].forEach((a) => attrIds.add(a));
         const ameta = new Map((await pool([...attrIds], attrOf)).map((a, i) => [[...attrIds][i], a || { d: 0, st: true }]));
         const memo = new Map();
         function val(it, attr) {
@@ -141,6 +141,7 @@
         const rows = onShip.map((it) => ({ typeId: it.typeId, cpu: val(it, 50), pg: val(it, 30), baseCpu: it.base[50] || 0, basePg: it.base[30] || 0 }));
         return {
             cpuOut: val(ship, 48), pgOut: val(ship, 11), rows,
+            ship: Object.fromEntries((fit.shipAttrs || []).map((a) => [a, val(ship, a)])),
             cpuUse: rows.reduce((a, r) => a + r.cpu, 0), pgUse: rows.reduce((a, r) => a + r.pg, 0),
         };
     }

@@ -7032,20 +7032,12 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fits-ship-head img { border: 1px solid var(--eve-border); }
 .fits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 0.6rem; align-items: start; }
 .fits-card { background: var(--bg-panel); border: 1px solid var(--eve-border); display: flex; flex-direction: column; }
-.fits-card-head { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.55rem 0.7rem 0.3rem; flex-wrap: wrap; }
-.fits-name { flex: 1 1 auto; text-align: left; background: none; border: 0; padding: 0; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
-.fits-name::before { content: '▸ '; color: var(--text-dim); }
-.fits-card.is-open .fits-name::before { content: '▾ '; }
-.fits-name:hover { color: var(--accent); }
 .fits-verdict { display: inline-flex; flex-direction: column; align-items: flex-end; }
 .fits-v { font-size: 0.78rem; font-family: var(--font-heading); letter-spacing: 0.06em; white-space: nowrap; }
 .fits-v.is-ok { color: var(--green); }
 .fits-v.is-no { color: hsl(var(--attention)); }
 .fits-v.is-wait { color: var(--text-faint); }
 .fits-why { font-size: 0.7rem; color: var(--text-dim); }
-.fits-slots { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; padding: 0 0.7rem 0.4rem; font-size: 0.76rem; color: var(--text-dim); }
-.fits-slots b { color: var(--text); font-weight: 600; }
-.fits-mods { padding: 0.2rem 0.7rem 0.4rem; border-top: 1px solid var(--eve-border); }
 .fits-sec { margin-top: 0.4rem; }
 .fits-sec-h { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.15rem; }
 .fits-mod { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; padding: 1px 0; }
@@ -7067,3 +7059,23 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .fits-wait-bar s { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
 .fits-wait-box small { opacity: 0.7; font-size: 0.75rem; }
 .fits-rename { flex: 1 1 auto; min-width: 0; padding: 0.15rem 0.4rem; font-weight: 600; }
+.fits-card-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; }
+.fits-ship-img { width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid var(--eve-border); background: hsl(var(--foreground) / 0.04); }
+.fits-titles { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+.fits-ship-name { font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.fits-name-row { display: flex; align-items: center; gap: 0.35rem; min-width: 0; }
+.fits-name { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fits-ren { background: none; border: 0; padding: 0 0.2rem; color: var(--text-faint); cursor: pointer; font-size: 0.85rem; line-height: 1; }
+.fits-ren:hover { color: var(--accent); }
+.fits-tabs { display: flex; gap: 0; padding: 0 0.7rem; border-bottom: 1px solid var(--eve-border); }
+.fits-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0.35rem 0.8rem; font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); cursor: pointer; }
+.fits-tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.fits-tabs button:hover { color: var(--text); }
+.fits-body { padding: 0.2rem 0.7rem 0.5rem; }
+.fits-sec-h span { color: var(--text-dim); letter-spacing: normal; margin-left: 0.3rem; }
+.fits-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 1.2rem; }
+.fits-stat-g h5 { margin: 0.5rem 0 0.2rem; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); font-weight: 500; }
+.fits-stat-g div { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.8rem; padding: 1px 0; color: var(--text-dim); }
+.fits-stat-g b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fits-stat-g .is-short b { color: hsl(var(--attention)); }
+.fits-stat-note { margin: 0.5rem 0 0; font-size: 0.72rem; }

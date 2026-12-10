@@ -74,30 +74,59 @@
         const why = [v.must ? `навыков: ${v.must}` : '', v.cpuShort ? `CPU −${v.cpuShort.toFixed(2)} тф` : '', v.pgShort ? `энергосеть −${Math.round(v.pgShort)} МВт` : ''].filter(Boolean).join(' · ');
         return `<span class="fits-v is-no" title="${esc(why)}">✗ недоступен</span><small class="fits-why">${esc(why)}</small>`;
     }
+    const fmt = (v, d = 0) => Number(v || 0).toLocaleString('ru-RU', { maximumFractionDigits: d });
+    function statsHtml(f, p) {
+        const v = verdicts.get(`${f.id}|${charSel.value}`);
+        const st = v && v.stats;
+        if (!charSel.value) return '<p class="bd-dim fits-stat-note">Выберите персонажа — характеристики считаются по его навыкам.</p>';
+        if (!v) return '<p class="bd-dim fits-stat-note">Считаю…</p>';
+        if (!st) return '<p class="bd-dim fits-stat-note">Нет данных по персонажу или корабль не распознан.</p>';
+        const used = (i) => (p.groups.length > 1 && p.groups[i] ? p.groups[i].length : null);
+        const slot = (label, i, total) => (total ? `<div><span>${label}</span><b>${used(i) != null ? `${used(i)} / ` : ''}${fmt(total)}</b></div>` : '');
+        const res = (label, pair, unit, d) => (pair ? `<div class="${pair[0] > pair[1] + 1e-6 ? 'is-short' : ''}"><span>${label}</span><b>${fmt(pair[0], d)} / ${fmt(pair[1], d)} ${unit}</b></div>` : '');
+        const row = (label, val, unit, d = 0) => (val ? `<div><span>${label}</span><b>${fmt(val, d)} ${unit}</b></div>` : '');
+        const align = st[4] && st[70] ? Math.log(4) * st[4] * st[70] / 1e6 : 0;
+        return `<div class="fits-stats">
+            <div class="fits-stat-g"><h5>Разъёмы</h5>${slot('Хай-слоты', 2, st[14])}${slot('Мид-слоты', 1, st[13])}${slot('Лоу-слоты', 0, st[12])}${slot('Риги', 3, st[1137])}
+                ${row('Турели', st[102], '')}${row('Пусковые', st[101], '')}</div>
+            <div class="fits-stat-g"><h5>Ресурсы</h5>${res('CPU', v.cpu, 'тф', 2)}${res('Энергосеть', v.pg, 'МВт', 2)}
+                ${row('Накопитель', st[482], 'ГДж')}${row('Перезарядка накопителя', st[55] / 1000, 'с', 1)}</div>
+            <div class="fits-stat-g"><h5>Защита</h5>${row('Щит', st[263], 'HP')}${row('Броня', st[265], 'HP')}${row('Корпус', st[9], 'HP')}</div>
+            <div class="fits-stat-g"><h5>Движение</h5>${row('Макс. скорость', st[37], 'м/с', 1)}${row('Время разгона до варпа', align, 'с', 2)}${row('Сигнатура', st[552], 'м')}</div>
+            <div class="fits-stat-g"><h5>Захват цели</h5>${row('Дальность', st[76] / 1000, 'км', 1)}${row('Разрешение сенсоров', st[564], 'мм')}</div>
+            <div class="fits-stat-g"><h5>Отсеки</h5>${row('Трюм', st[38], 'м³', 1)}${row('Отсек дронов', st[283], 'м³')}${row('Канал дронов', st[1271], 'Мбит/с')}</div>
+        </div><p class="bd-dim fits-stat-note">По навыкам выбранного персонажа, модули без активации — как в окне фитинга.</p>`;
+    }
+    function fitHtml(p) {
+        const sec = (i) => (p.groups.length === 1 ? 'Модули' : SECTIONS[i] || 'Слоты');
+        return `<div class="fits-mods">${p.groups.map((g, i) => !g.length ? '' : `<div class="fits-sec"><div class="fits-sec-h">${sec(i)} <span>${g.length}</span></div>
+            ${g.map((m) => `<div class="fits-mod">${icon(m.name)}<span>${esc(m.name)}${m.charge ? `<small>${esc(m.charge)}</small>` : ''}</span></div>`).join('')}</div>`).join('')}
+            ${p.cargo.length ? `<div class="fits-sec"><div class="fits-sec-h">Дроны и груз <span>${p.cargo.length}</span></div>${p.cargo.map((m) => `<div class="fits-mod">${icon(m.name)}<span>${esc(m.name)}</span><b>×${m.qty}</b></div>`).join('')}</div>` : ''}
+        </div>`;
+    }
     function render() {
         if (!fits.length) { listEl.innerHTML = '<p class="bd-dim fits-empty">Фитов пока нет — вставьте фит слева и нажмите «Сохранить».</p>'; return; }
-        const byShip = new Map();
-        fits.forEach((f) => { const p = parse(f.text); if (!byShip.has(p.ship)) byShip.set(p.ship, []); byShip.get(p.ship).push({ f, p }); });
-        listEl.innerHTML = [...byShip.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([ship, list]) => `<section class="fits-ship">
-            <h3 class="fits-ship-head">${ids[ship] ? `<img src="https://images.evetech.net/types/${ids[ship]}/render?size=64" alt="" width="40" height="40">` : ''}${esc(ship || 'Корабль?')} <span class="bd-dim">${list.length}</span></h3>
-            <div class="fits-grid">${list.map(({ f, p }) => `<article class="fits-card${f.open ? ' is-open' : ''}" data-fit="${esc(f.id)}">
-                <header class="fits-card-head">
-                    <button type="button" class="fits-name" data-act="toggle" aria-expanded="${!!f.open}">${esc(p.title || 'без названия')}</button>
-                    <span class="fits-verdict">${verdictHtml(f)}</span>
-                </header>
-                <div class="fits-slots">${p.groups.map((g, i) => g.length ? `<span>${p.groups.length === 1 ? 'Модули' : SECTIONS[i] || 'Слоты'}: <b>${g.length}</b></span>` : '').join('')}${p.cargo.length ? `<span>Дроны и груз: <b>${p.cargo.length}</b></span>` : ''}</div>
-                ${f.open ? `<div class="fits-mods">${p.groups.map((g, i) => !g.length ? '' : `<div class="fits-sec"><div class="fits-sec-h">${p.groups.length === 1 ? 'Модули' : SECTIONS[i] || 'Слоты'}</div>
-                    ${g.map((m) => `<div class="fits-mod">${icon(m.name)}<span>${esc(m.name)}${m.charge ? `<small>${esc(m.charge)}</small>` : ''}</span></div>`).join('')}</div>`).join('')}
-                    ${p.cargo.length ? `<div class="fits-sec"><div class="fits-sec-h">Дроны и груз</div>${p.cargo.map((m) => `<div class="fits-mod">${icon(m.name)}<span>${esc(m.name)}</span><b>×${m.qty}</b></div>`).join('')}</div>` : ''}
-                </div>` : ''}
-                <footer class="fits-act">
-                    <button type="button" class="bd-link" data-act="check" title="Навыки и фитинг для выбранного персонажа">Проверить</button>
-                    <button type="button" class="bd-link" data-act="rename">Переименовать</button>
-                    <button type="button" class="bd-link" data-act="copy">Копировать</button>
-                    <button type="button" class="bd-link fits-del" data-act="del">Удалить</button>
-                </footer>
-            </article>`).join('')}</div>
-        </section>`).join('');
+        const list = fits.map((f) => ({ f, p: parse(f.text) })).sort((a, b) => a.p.ship.localeCompare(b.p.ship) || a.p.title.localeCompare(b.p.title));
+        listEl.innerHTML = `<div class="fits-grid">${list.map(({ f, p }) => { const tab = f.tab === 'stats' ? 'stats' : 'fit'; return `<article class="fits-card" data-fit="${esc(f.id)}">
+            <header class="fits-card-head">
+                ${ids[p.ship] ? `<img class="fits-ship-img" src="https://images.evetech.net/types/${ids[p.ship]}/render?size=64" alt="" width="44" height="44">` : '<span class="fits-ship-img"></span>'}
+                <div class="fits-titles">
+                    <span class="fits-ship-name">${esc(p.ship || 'Корабль?')}</span>
+                    <span class="fits-name-row"><span class="fits-name">${esc(p.title || 'без названия')}</span><button type="button" class="fits-ren" data-act="rename" title="Переименовать" aria-label="Переименовать">✎</button></span>
+                </div>
+                <span class="fits-verdict">${verdictHtml(f)}</span>
+            </header>
+            <div class="fits-tabs" role="tablist">
+                <button type="button" role="tab" data-act="tab" data-tab-k="fit" aria-selected="${tab === 'fit'}">Фит</button>
+                <button type="button" role="tab" data-act="tab" data-tab-k="stats" aria-selected="${tab === 'stats'}">Характеристики</button>
+            </div>
+            <div class="fits-body">${tab === 'fit' ? fitHtml(p) : statsHtml(f, p)}</div>
+            <footer class="fits-act">
+                <button type="button" class="bd-link" data-act="check" title="Навыки и фитинг для выбранного персонажа">Проверить</button>
+                <button type="button" class="bd-link" data-act="copy">Копировать</button>
+                <button type="button" class="bd-link fits-del" data-act="del">Удалить</button>
+            </footer>
+        </article>`; }).join('')}</div>`;
     }
 
     /* итоги для выбранного персонажа — по одному фиту за раз */
@@ -113,8 +142,11 @@
             const v = await window.evepiFit.verdict(f.text, cid).catch(() => null);
             if (my !== vSeq) return;
             verdicts.set(k, v || { noAccess: true });
-            const el = listEl.querySelector(`[data-fit="${CSS.escape(f.id)}"] .fits-verdict`);
-            if (el) el.innerHTML = verdictHtml(f);
+            const card = listEl.querySelector(`[data-fit="${CSS.escape(f.id)}"]`);
+            if (card) {
+                card.querySelector('.fits-verdict').innerHTML = verdictHtml(f);
+                if (f.tab === 'stats') card.querySelector('.fits-body').innerHTML = statsHtml(f, parse(f.text));
+            }
         }
     }
     async function refresh() {
@@ -150,7 +182,7 @@
         const card = b.closest('[data-fit]');
         const f = fits.find((x) => x.id === card.dataset.fit);
         if (!f) return;
-        if (b.dataset.act === 'toggle') { f.open = !f.open; store(KEY, fits); render(); }
+        if (b.dataset.act === 'tab') { f.tab = b.dataset.tabK; store(KEY, fits); render(); }
         if (b.dataset.act === 'check' && window.evepiFit) window.evepiFit.open(f.text, charSel.value);
         if (b.dataset.act === 'rename') {
             const name = card.querySelector('.fits-name');

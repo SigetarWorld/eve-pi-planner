@@ -212,6 +212,8 @@
         'Launcher Rigging', 'Hybrid Weapon Rigging', 'Projectile Weapon Rigging', 'Energy Weapon Rigging'];
     const IMPLANTS = { cpu: [1, 2, 3, 4, 5, 6].map((n) => `Zainou 'Gypsy' CPU Management EE-60${n}`), pg: [1, 2, 3, 4, 5, 6].map((n) => `Inherent Implants 'Squire' Power Grid Management EG-60${n}`) };
     const ADD_MOD = { cpu: 'Co-Processor II', pg: 'Reactor Control Unit II' };
+    // характеристики корабля для вкладки «Фиты»: слоты, ресурсы, защита, скорость, грузовые отсеки
+    const STAT_ATTRS = [14, 13, 12, 1137, 102, 101, 482, 55, 263, 265, 9, 37, 552, 4, 70, 76, 564, 38, 283, 1271];
     let skillIds = null; let extraIds = null;
     async function fitting(fit, needs, ch) {
         if (!needs.shipId || !fit.mods || !fit.mods.size || !window.evepiDogma) return null;
@@ -234,11 +236,11 @@
         }
         const base = { ship: needs.shipId, modules: list, skills: ch.lv, implants: ch.implants || [] };
         const ev = (o) => evepiDogma.evaluate(Object.assign({}, base, o));
-        const r = await ev({});
+        const r = await ev({ shipAttrs: STAT_ATTRS });
         const free = (x) => ({ cpu: x.cpuOut - x.cpuUse, pg: x.pgOut - x.pgUse });
         const f0 = free(r);
         const rows = meta.map((m) => { const x = r.rows[m.at]; return { name: m.name, qty: m.qty, cpu: x.cpu, pg: x.pg, baseCpu: x.baseCpu, basePg: x.basePg, dyn: m.dyn }; });
-        const res = { rows, cpuOut: r.cpuOut, pgOut: r.pgOut, cpuUse: r.cpuUse, pgUse: r.pgUse, noImplants: !ch.implants, opts: { cpu: [], pg: [] } };
+        const res = { stats: r.ship, rows, cpuOut: r.cpuOut, pgOut: r.pgOut, cpuUse: r.cpuUse, pgUse: r.pgUse, noImplants: !ch.implants, opts: { cpu: [], pg: [] } };
         const ship = await typeInfo(needs.shipId);
         const cand = new Set([...Object.values(skillIds), ...Object.keys((ship && ship.req) || {}).map(Number), ...meta.flatMap((m) => m.req)].filter(Boolean));
         for (const k of ['cpu', 'pg']) {
@@ -490,7 +492,7 @@
             if (!c) return null;
             const r = await analyze(fit, nd, rec, c);
             store(TYPES_KEY, types);
-            return r.noAccess ? { noAccess: true } : { ok: r.ok, must: r.must.length, cpuShort: r.fx ? Math.max(0, r.fx.cpuUse - r.fx.cpuOut) : 0, pgShort: r.fx ? Math.max(0, r.fx.pgUse - r.fx.pgOut) : 0, min: r.must.reduce((x, y) => x + y.min, 0) };
+            return r.noAccess ? { noAccess: true } : { stats: r.fx && r.fx.stats, cpu: r.fx ? [r.fx.cpuUse, r.fx.cpuOut] : null, pg: r.fx ? [r.fx.pgUse, r.fx.pgOut] : null, ok: r.ok, must: r.must.length, cpuShort: r.fx ? Math.max(0, r.fx.cpuUse - r.fx.cpuOut) : 0, pgShort: r.fx ? Math.max(0, r.fx.pgUse - r.fx.pgOut) : 0, min: r.must.reduce((x, y) => x + y.min, 0) };
         },
         open(text, charId) {
             fillChars();
