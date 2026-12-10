@@ -77,10 +77,10 @@
         ice: ['Mackinaw', 'Retriever', 'Skiff', 'Procurer', 'Covetor', 'Hulk'],
         gas: ['Prospect', 'Venture'],
         explore: ['Astero', 'Buzzard', 'Anathema', 'Helios', 'Cheetah', 'Stratios', 'Heron', 'Magnate', 'Imicus', 'Probe'],
-        frig: ['Comet', 'Tristan', 'Atron', 'Incursus', 'Rifter', 'Slasher', 'Merlin', 'Punisher', 'Algos', 'Catalyst'],
+        frig: ['Federation Navy Comet', 'Tristan', 'Atron', 'Incursus', 'Rifter', 'Slasher', 'Merlin', 'Punisher', 'Algos', 'Catalyst'],
         cruiser: ['Vexor Navy Issue', 'Thorax', 'Vexor', 'Rupture', 'Stabber', 'Omen', 'Caracal', 'Myrmidon', 'Brutix', 'Hurricane'],
         big: ['Myrmidon', 'Brutix', 'Hurricane', 'Harbinger', 'Drake', 'Megathron', 'Dominix', 'Tempest', 'Raven', 'Armageddon'],
-        kite: ['Caracal', 'Cormorant', 'Hookbill', 'Kestrel', 'Stabber', 'Talwar', 'Corax', 'Drake', 'Cerberus', 'Orthrus'],
+        kite: ['Caracal', 'Cormorant', 'Caldari Navy Hookbill', 'Kestrel', 'Stabber', 'Talwar', 'Corax', 'Drake', 'Cerberus', 'Orthrus'],
         fleet: ['Ferox', 'Drake', 'Caracal', 'Hurricane', 'Harbinger', 'Brutix', 'Moa', 'Maller', 'Thorax', 'Rupture'],
     };
     const WANT = [212, 352, 64, 51, 114, 116, 117, 118, 6, 73, 68, 84, 77, 1272, 20, 567, 796, 554, 479, 482, 55, 263, 265, 9,
@@ -200,12 +200,16 @@
             P.dmgMod = dmgMod; P.dmgRig = `${S} ${rigName}`;
         }
         if (si.droneBoat || si.bw >= 25) {
-            const size = si.bw >= 125 && si.bay >= 125 ? 2 : si.bw >= 50 && si.bay >= 50 ? 1 : 0;
-            const d = dmgHit[0];
-            const name = DRONES[size][DRONE_DMG.indexOf(d)];
-            const per = [5, 10, 25][size];
-            const n = Math.min(5, Math.floor(si.bw / per), Math.floor(si.bay / per));
-            if (n > 0) P.drones.push({ alts: [name, name.replace(/ II$/, ' I')], qty: n });
+            const top = si.bw >= 125 && si.bay >= 125 ? 2 : si.bw >= 50 && si.bay >= 50 ? 1 : 0;
+            const opts = [];
+            for (let size = top; size >= 0; size--) {
+                const per = [5, 10, 25][size];
+                const n = Math.min(5, Math.floor(si.bw / per), Math.floor(si.bay / per));
+                if (n <= 0) continue;
+                // сначала нужный тип урона, потом остальные
+                [...task.hit, 0, 1, 2, 3].forEach((d) => { const name = DRONES[size][DRONE_DMG.indexOf(d)]; opts.push({ name, qty: n }, { name: name.replace(/ II$/, ' I'), qty: n }); });
+            }
+            if (opts.length) P.drones.push({ opts });
             if (si.droneBoat) { P.dmgMod = P.dmgMod && !fam ? P.dmgMod : 'Drone Damage Amplifier II'; if (!fam || fam[0] === 'drone') P.dmgRig = null; }
         }
         const prop = task.prop === 'mwd' ? [`${['', '5MN', '50MN', '500MN'][r]} Microwarpdrive II`, `${['', '5MN', '50MN', '500MN'][r]} Microwarpdrive I`]
@@ -214,8 +218,8 @@
         const hardS = ['EM Shield Hardener II', 'Thermal Shield Hardener II', 'Kinetic Shield Hardener II', 'Explosive Shield Hardener II'];
         const ampS = ['EM Shield Amplifier II', 'Thermal Shield Amplifier II', 'Kinetic Shield Amplifier II', 'Explosive Shield Amplifier II'];
         const hardA = ['EM Armor Hardener II', 'Thermal Armor Hardener II', 'Kinetic Armor Hardener II', 'Explosive Armor Hardener II'];
-        const rigS = ['Anti-EM Screen Reinforcer I', 'Anti-Thermal Screen Reinforcer I', 'Anti-Kinetic Screen Reinforcer I', 'Anti-Explosive Screen Reinforcer I'];
-        const rigA = ['Anti-EM Pump I', 'Anti-Thermal Pump I', 'Anti-Kinetic Pump I', 'Anti-Explosive Pump I'];
+        const rigS = ['EM Shield Reinforcer I', 'Thermal Shield Reinforcer I', 'Kinetic Shield Reinforcer I', 'Explosive Shield Reinforcer I'];
+        const rigA = ['EM Armor Reinforcer I', 'Thermal Armor Reinforcer I', 'Kinetic Armor Reinforcer I', 'Explosive Armor Reinforcer I'];
         const booster = [, ['Medium Shield Booster II', 'Small Shield Booster II'], ['Large Shield Booster II', 'Medium Shield Booster II'], ['X-Large Shield Booster II', 'Large Shield Booster II']][r];
         const extender = [, ['Medium Shield Extender II', 'Small Shield Extender II'], ['Large Shield Extender II', 'Medium Shield Extender II'], ['Large Shield Extender II']][r];
         const repper = [, ['Small Armor Repairer II', 'Small Armor Repairer I'], ['Medium Armor Repairer II', 'Medium Armor Repairer I'], ['Large Armor Repairer II', 'Large Armor Repairer I']][r];
@@ -225,8 +229,7 @@
         if (k === 'mine') {
             const tool = task.mine === 'ice' ? ['Ice Harvester II', 'Ice Harvester I'] : task.mine === 'gas' ? ['Gas Cloud Harvester II', 'Gas Cloud Harvester I'] : si.rig >= 2 ? ['Modulated Strip Miner II', 'Strip Miner I'] : ['Miner II', 'Miner I'];
             for (let i = 0; i < si.hi; i++) add('high', tool, 0, { tool: true });
-            add('mid', ['Survey Scanner II', 'Survey Scanner I'], 5);
-            for (let i = 0; i < Math.max(0, si.mid - 1); i++) add('mid', i % 2 ? ['Multispectrum Shield Hardener II', 'EM Shield Hardener II'] : extender, 3);
+            for (let i = 0; i < si.mid; i++) add('mid', i % 2 ? ['Multispectrum Shield Hardener II', 'EM Shield Hardener II'] : extender, 3);
             const up = task.mine === 'ice' ? ['Ice Harvester Upgrade II', 'Ice Harvester Upgrade I'] : task.mine === 'gas' ? ['Damage Control II'] : ['Mining Laser Upgrade II', 'Mining Laser Upgrade I'];
             for (let i = 0; i < si.low; i++) add('low', up, 2);
             for (let i = 0; i < si.rigs; i++) add('rig', [`${S} Core Defense Field Extender I`], 1);
@@ -270,9 +273,9 @@
         } else {
             if (active) add('low', repper, 0); else add('low', plate, 0);
             if (pvp) add('low', ['Damage Control II', 'Damage Control I'], 1);
-            dmgTake.slice(0, 2).forEach((d) => { if (P.low.length < si.low - lowDmg) add('low', [hardA[d], 'Energized Adaptive Nano Membrane II', hardA[d].replace(/ II$/, ' I')], 3); });
-            if (P.low.length < si.low - lowDmg) add('low', active && si.low >= 6 ? repper : ['Energized Adaptive Nano Membrane II', 'Energized Adaptive Nano Membrane I'], 3);
-            while (P.low.length < si.low - lowDmg) add('low', ['Energized Adaptive Nano Membrane II', 'Energized Adaptive Nano Membrane I'], 4);
+            dmgTake.slice(0, 2).forEach((d) => { if (P.low.length < si.low - lowDmg) add('low', [hardA[d], 'Multispectrum Energized Membrane II', hardA[d].replace(/ II$/, ' I')], 3); });
+            if (P.low.length < si.low - lowDmg) add('low', active && si.low >= 6 ? repper : ['Multispectrum Energized Membrane II', 'Multispectrum Energized Membrane I'], 3);
+            while (P.low.length < si.low - lowDmg) add('low', ['Multispectrum Energized Membrane II', 'Multispectrum Energized Membrane I'], 4);
             for (let i = 0; i < lowDmg; i++) add('low', [P.dmgMod, P.dmgMod.replace(/ II$/, ' I')], 2);
             while (midsFree() > 0) add('mid', P.dmgMod === 'Drone Damage Amplifier II' ? ['Omnidirectional Tracking Link II', 'Cap Recharger II'] : ['Cap Recharger II', 'Cap Recharger I'], 5);
             const rigs = active ? [`${S} Auxiliary Nano Pump I`, `${S} Nanobot Accelerator I`, `${S} ${rigA[dmgTake[0]]}`] : [`${S} Trimark Armor Pump I`, `${S} Trimark Armor Pump I`, `${S} Trimark Armor Pump I`];
@@ -292,7 +295,7 @@
         const entries = [];
         for (const slot of ['low', 'mid', 'high', 'rig']) P[slot].forEach((e) => entries.push(Object.assign({ slot }, e)));
         const names = entries.flatMap((e) => e.alts.concat(e.ammo ? e.alts.flatMap((a) => e.ammo(a)) : []))
-            .concat(P.drones.flatMap((d) => d.alts), P.cargo.map((c) => c.name), ['Co-Processor II', 'Reactor Control Unit II', 'Power Diagnostic System II']);
+            .concat(P.drones.flatMap((d) => d.opts.map((o) => o.name)), P.cargo.map((c) => c.name), ['Co-Processor II', 'Reactor Control Unit II', 'Power Diagnostic System II']);
         await resolve(names);
         const fitsShip = async (id) => {   // ограничения «только на такие группы/типы кораблей»
             const t = await D.typeOf(id);
@@ -309,7 +312,7 @@
         for (const e of list.filter((x) => x.slot === 'rig')) { const t = await D.typeOf(idOf(e.alts[e.i])); const c = (t && t.a[1153]) || 0; if (cal + c > si.calib || (t && t.a[1547] && t.a[1547] !== si.a[1547])) e.drop = true; else cal += c; }
         list = list.filter((e) => !e.drop);
         const drones = [];
-        for (const d of P.drones) { const i = await pick(d.alts); if (i >= 0) drones.push({ name: d.alts[i], typeId: idOf(d.alts[i]), qty: d.qty }); }
+        for (const d of P.drones) { for (const o of d.opts) { const id = idOf(o.name); if (id && await canUse(id, ctx.skills)) { drones.push({ name: o.name, typeId: id, qty: o.qty }); break; } } }
         const charge = async (e) => {
             if (!e.ammo) return null;
             for (const n of e.ammo(e.alts[e.i])) { const id = idOf(n); if (id && await canUse(id, ctx.skills)) return { name: n, id }; }
