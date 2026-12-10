@@ -75,6 +75,9 @@
         return `<span class="fits-v is-no" title="${esc(why)}">✗ недоступен</span><small class="fits-why">${esc(why)}</small>`;
     }
     const fmt = (v, d = 0) => Number(v || 0).toLocaleString('ru-RU', { maximumFractionDigits: d });
+    // как в окне фитинга: целые значения — с отбрасыванием дробной части, скорость — до десятых
+    const floor = (v) => Math.floor(Number(v || 0) + 1e-9).toLocaleString('ru-RU');
+    const mmss = (sec) => { const t = Math.floor(sec + 1e-9); const m = Math.floor(t / 60); return m ? `${m} мин ${t % 60} с` : `${t} с`; };
     function statsHtml(f, p) {
         const v = verdicts.get(`${f.id}|${charSel.value}`);
         const st = v && v.stats;
@@ -82,20 +85,31 @@
         if (!v) return '<p class="bd-dim fits-stat-note">Считаю…</p>';
         if (!st) return '<p class="bd-dim fits-stat-note">Нет данных по персонажу или корабль не распознан.</p>';
         const used = (i) => (p.groups.length > 1 && p.groups[i] ? p.groups[i].length : null);
-        const slot = (label, i, total) => (total ? `<div><span>${label}</span><b>${used(i) != null ? `${used(i)} / ` : ''}${fmt(total)}</b></div>` : '');
-        const res = (label, pair, unit, d) => (pair ? `<div class="${pair[0] > pair[1] + 1e-6 ? 'is-short' : ''}"><span>${label}</span><b>${fmt(pair[0], d)} / ${fmt(pair[1], d)} ${unit}</b></div>` : '');
-        const row = (label, val, unit, d = 0) => (val ? `<div><span>${label}</span><b>${fmt(val, d)} ${unit}</b></div>` : '');
-        const align = st[4] && st[70] ? Math.log(4) * st[4] * st[70] / 1e6 : 0;
+        const row = (label, val, cls = '') => `<div class="${cls}"><span>${label}</span><b>${val}</b></div>`;
+        const slot = (label, i, total) => (total ? row(label, `${used(i) != null ? `${used(i)} / ` : ''}${fmt(total)}`) : '');
+        const resRow = (label, pair, unit) => (pair ? row(label, `${fmt(pair[0], 2)} / ${fmt(pair[1], 2)} ${unit} <small>свободно ${fmt(pair[1] - pair[0], 2)}</small>`, pair[0] > pair[1] + 1e-6 ? 'is-short' : '') : '');
+        const layers = [['Щит', 263, [271, 274, 273, 272]], ['Броня', 265, [267, 270, 269, 268]], ['Корпус', 9, [113, 110, 109, 111]]];
+        const ehp = layers.reduce((sum, [, hp, rs]) => sum + st[hp] / (rs.reduce((x, r) => x + st[r], 0) / 4), 0);
+        const resCells = (rs) => rs.map((r, i) => `<i class="fits-r fits-r${i}">${Math.floor((1 - st[r]) * 100 + 1e-9)}%</i>`).join('');
+        const mass = st.propMass || st[4];
+        const align = Math.log(4) * mass * st[70] / 1e6;
+        const sens = Math.max(st[208], st[209], st[210], st[211]);
         return `<div class="fits-stats">
             <div class="fits-stat-g"><h5>Разъёмы</h5>${slot('Хай-слоты', 2, st[14])}${slot('Мид-слоты', 1, st[13])}${slot('Лоу-слоты', 0, st[12])}${slot('Риги', 3, st[1137])}
-                ${row('Турели', st[102], '')}${row('Пусковые', st[101], '')}</div>
-            <div class="fits-stat-g"><h5>Ресурсы</h5>${res('CPU', v.cpu, 'тф', 2)}${res('Энергосеть', v.pg, 'МВт', 2)}
-                ${row('Накопитель', st[482], 'ГДж')}${row('Перезарядка накопителя', st[55] / 1000, 'с', 1)}</div>
-            <div class="fits-stat-g"><h5>Защита</h5>${row('Щит', st[263], 'HP')}${row('Броня', st[265], 'HP')}${row('Корпус', st[9], 'HP')}</div>
-            <div class="fits-stat-g"><h5>Движение</h5>${row('Макс. скорость', st[37], 'м/с', 1)}${row('Время разгона до варпа', align, 'с', 2)}${row('Сигнатура', st[552], 'м')}</div>
-            <div class="fits-stat-g"><h5>Захват цели</h5>${row('Дальность', st[76] / 1000, 'км', 1)}${row('Разрешение сенсоров', st[564], 'мм')}</div>
-            <div class="fits-stat-g"><h5>Отсеки</h5>${row('Трюм', st[38], 'м³', 1)}${row('Отсек дронов', st[283], 'м³')}${row('Канал дронов', st[1271], 'Мбит/с')}</div>
-        </div><p class="bd-dim fits-stat-note">По навыкам выбранного персонажа, модули без активации — как в окне фитинга.</p>`;
+                ${st[102] ? row('Турели', fmt(st[102])) : ''}${st[101] ? row('Пусковые', fmt(st[101])) : ''}</div>
+            <div class="fits-stat-g"><h5>Ресурсы</h5>${resRow('ЦПУ', v.cpu, 'тф')}${resRow('Реактор', v.pg, 'МВт')}
+                ${row('Накопитель', `${floor(st[482])} ГДж`)}${row('Перезарядка', mmss(st[55] / 1000))}</div>
+            <div class="fits-stat-g fits-stat-wide"><h5>Системы защиты <b>${floor(ehp)} ед. прочн.</b></h5>
+                <div class="fits-res-h"><span></span><span>HP</span><i class="fits-r0">ЭМ</i><i class="fits-r1">Терм</i><i class="fits-r2">Кин</i><i class="fits-r3">Взрыв</i></div>
+                ${layers.map(([n, hp, rs]) => `<div class="fits-res-row"><span>${n}</span><b>${floor(st[hp])}</b>${resCells(rs)}</div>`).join('')}
+                ${row('Восстановление щита', `${floor(st[479] / 1000)} с`)}</div>
+            <div class="fits-stat-g"><h5>Целеуказание</h5>${row('Дальность', `${fmt(st[76] / 1000, 2)} км`)}${row('Разрешение сенсоров', `${floor(st[564])} мм`)}
+                ${row('Сила сенсоров', fmt(sens, 2))}${row('Сигнатура', `${floor(st.propSig || st[552])} м`)}${row('Макс. целей', fmt(st[192]))}</div>
+            <div class="fits-stat-g"><h5>Ходовые характеристики</h5>${row(st.propVel ? 'Скорость с ускорителем' : 'Макс. скорость', `${fmt(st.propVel || st[37], 1)} м/с`)}
+                ${st.propVel ? row('Без ускорителя', `${fmt(st[37], 1)} м/с`) : ''}${row('Масса', `${fmt(mass / 1000, 2)} т`)}${row('Инерция', `${fmt(st[70], 4)}x`)}
+                ${row('Скорость варпа', `${fmt(st[600] * (st[1281] || 1), 2)} а.е./с`)}${row('Разгон до варпа', `${fmt(align, 2)} с`)}</div>
+            <div class="fits-stat-g"><h5>Отсеки</h5>${row('Трюм', `${fmt(st[38], 1)} м³`)}${st[283] ? row('Отсек дронов', `${fmt(st[283], 1)} м³`) : ''}${st[1271] ? row('Канал дронов', `${fmt(st[1271])} Мбит/с`) : ''}</div>
+        </div><p class="bd-dim fits-stat-note">Как в окне фитинга: по навыкам выбранного персонажа, ускоритель включён.</p>`;
     }
     function fitHtml(p) {
         const sec = (i) => (p.groups.length === 1 ? 'Модули' : SECTIONS[i] || 'Слоты');
