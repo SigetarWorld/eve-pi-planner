@@ -85,8 +85,8 @@
                     <button type="button" class="fits-name" data-act="toggle" aria-expanded="${!!f.open}">${esc(p.title || 'без названия')}</button>
                     <span class="fits-verdict">${verdictHtml(f)}</span>
                 </header>
-                <div class="fits-slots">${p.groups.map((g, i) => g.length ? `<span>${SECTIONS[i] || 'Слоты'}: <b>${g.length}</b></span>` : '').join('')}${p.cargo.length ? `<span>Дроны и груз: <b>${p.cargo.length}</b></span>` : ''}</div>
-                ${f.open ? `<div class="fits-mods">${p.groups.map((g, i) => !g.length ? '' : `<div class="fits-sec"><div class="fits-sec-h">${SECTIONS[i] || 'Слоты'}</div>
+                <div class="fits-slots">${p.groups.map((g, i) => g.length ? `<span>${p.groups.length === 1 ? 'Модули' : SECTIONS[i] || 'Слоты'}: <b>${g.length}</b></span>` : '').join('')}${p.cargo.length ? `<span>Дроны и груз: <b>${p.cargo.length}</b></span>` : ''}</div>
+                ${f.open ? `<div class="fits-mods">${p.groups.map((g, i) => !g.length ? '' : `<div class="fits-sec"><div class="fits-sec-h">${p.groups.length === 1 ? 'Модули' : SECTIONS[i] || 'Слоты'}</div>
                     ${g.map((m) => `<div class="fits-mod">${icon(m.name)}<span>${esc(m.name)}${m.charge ? `<small>${esc(m.charge)}</small>` : ''}</span></div>`).join('')}</div>`).join('')}
                     ${p.cargo.length ? `<div class="fits-sec"><div class="fits-sec-h">Дроны и груз</div>${p.cargo.map((m) => `<div class="fits-mod">${icon(m.name)}<span>${esc(m.name)}</span><b>×${m.qty}</b></div>`).join('')}</div>` : ''}
                 </div>` : ''}
