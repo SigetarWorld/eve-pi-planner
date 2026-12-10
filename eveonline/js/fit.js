@@ -502,7 +502,7 @@
             if (!c) return null;
             const r = await analyze(fit, nd, rec, c);
             store(TYPES_KEY, types);
-            return r.noAccess ? { noAccess: true } : { stats: r.fx && r.fx.stats, cpu: r.fx ? [r.fx.cpuUse, r.fx.cpuOut] : null, pg: r.fx ? [r.fx.pgUse, r.fx.pgOut] : null, ok: r.ok, must: r.must.length, cpuShort: r.fx ? Math.max(0, r.fx.cpuUse - r.fx.cpuOut) : 0, pgShort: r.fx ? Math.max(0, r.fx.pgUse - r.fx.pgOut) : 0, min: r.must.reduce((x, y) => x + y.min, 0) };
+            return r.noAccess ? { noAccess: true } : { skills: r.all.map((x) => ({ name: x.name, from: x.from, to: x.to, sp: x.sp, min: x.min, queued: x.queued, must: !!x.must, why: x.forText })), opts: r.fx ? r.fx.opts : null, stats: r.fx && r.fx.stats, cpu: r.fx ? [r.fx.cpuUse, r.fx.cpuOut] : null, pg: r.fx ? [r.fx.pgUse, r.fx.pgOut] : null, ok: r.ok, must: r.must.length, cpuShort: r.fx ? Math.max(0, r.fx.cpuUse - r.fx.cpuOut) : 0, pgShort: r.fx ? Math.max(0, r.fx.pgUse - r.fx.pgOut) : 0, min: r.must.reduce((x, y) => x + y.min, 0) };
         },
         open(text, charId) {
             fillChars();

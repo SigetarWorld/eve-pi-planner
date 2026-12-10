@@ -111,6 +111,24 @@
             <div class="fits-stat-g"><h5>Отсеки</h5>${row('Трюм', `${fmt(st[38], 1)} м³`)}${st[283] ? row('Отсек дронов', `${fmt(st[283], 1)} м³`) : ''}${st[1271] ? row('Канал дронов', `${fmt(st[1271])} Мбит/с`) : ''}</div>
         </div><p class="bd-dim fits-stat-note">Как в окне фитинга: по навыкам выбранного персонажа, ускоритель включён.</p>`;
     }
+    const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V'];
+    const dur = (min) => { const m = Math.round(min); const d = Math.floor(m / 1440); const h = Math.floor((m % 1440) / 60); return d ? `${d} д ${h} ч` : h ? `${h} ч ${m % 60} мин` : `${m % 60} мин`; };
+    function upHtml(f) {
+        const v = verdicts.get(`${f.id}|${charSel.value}`);
+        if (!charSel.value) return '<p class="bd-dim fits-stat-note">Выберите персонажа — советы считаются по его навыкам.</p>';
+        if (!v) return '<p class="bd-dim fits-stat-note">Считаю…</p>';
+        if (v.noAccess || !v.skills) return '<p class="bd-dim fits-stat-note">Нет доступа к навыкам персонажа.</p>';
+        const list = v.skills.filter((r) => r.must).concat(v.skills.filter((r) => !r.must));
+        const total = list.reduce((a, r) => a + r.min, 0);
+        const sp = list.reduce((a, r) => a + r.sp, 0);
+        const opts = ['cpu', 'pg'].flatMap((k) => ((v.opts && v.opts[k]) || []).filter((x) => !x.skillId).map((x) => ({ ...x, k })));
+        return `${list.length ? `<p class="fits-up-sum">Изучить ${list.length} · ${fmt(sp)} SP · ~${dur(total)}${list.some((r) => r.must) ? ' · <span class="fits-need">нужно</span> — без них фит не встанет' : ''}</p>
+            <table class="fits-up"><thead><tr><th>Навык</th><th>Ур.</th><th>Время</th><th>Для чего</th></tr></thead><tbody>
+            ${list.map((r) => `<tr${r.queued ? ' class="is-queued"' : ''}><td>${esc(r.name)}${r.must ? ' <span class="fits-need">нужно</span>' : ''}${r.queued ? ' <span class="fits-q">в очереди</span>' : ''}</td>
+                <td class="num">${ROMAN[r.from]}→${ROMAN[r.to]}</td><td class="num">${dur(r.min)}</td><td class="fits-up-why">${esc(r.why)}</td></tr>`).join('')}
+            </tbody></table>` : '<p class="fits-up-sum is-ok">✓ Все навыки, влияющие на этот фит, уже изучены.</p>'}
+            ${opts.length ? `<h5 class="fits-up-h">Не хватает ${opts.some((x) => x.k === 'cpu') ? 'ЦПУ' : 'реактора'} — ещё варианты</h5>${opts.map((x) => `<div class="fits-up-opt${x.ok ? '' : ' is-weak'}"><span>${esc(x.what)}</span><b>+${fmt(x.gain, 2)} ${x.k === 'cpu' ? 'тф' : 'МВт'}</b><small>${esc(x.cost)}</small></div>`).join('')}` : ''}`;
+    }
     function fitHtml(p) {
         const sec = (i) => (p.groups.length === 1 ? 'Модули' : SECTIONS[i] || 'Слоты');
         return `<div class="fits-mods">${p.groups.map((g, i) => !g.length ? '' : `<div class="fits-sec"><div class="fits-sec-h">${sec(i)} <span>${g.length}</span></div>
@@ -121,7 +139,7 @@
     function render() {
         if (!fits.length) { listEl.innerHTML = '<p class="bd-dim fits-empty">Фитов пока нет — вставьте фит слева и нажмите «Сохранить».</p>'; return; }
         const list = fits.map((f) => ({ f, p: parse(f.text) })).sort((a, b) => a.p.ship.localeCompare(b.p.ship) || a.p.title.localeCompare(b.p.title));
-        listEl.innerHTML = `<div class="fits-grid">${list.map(({ f, p }) => { const tab = f.tab === 'stats' ? 'stats' : 'fit'; return `<article class="fits-card" data-fit="${esc(f.id)}">
+        listEl.innerHTML = `<div class="fits-grid">${list.map(({ f, p }) => { const tab = ['stats', 'up'].includes(f.tab) ? f.tab : 'fit'; return `<article class="fits-card" data-fit="${esc(f.id)}">
             <header class="fits-card-head">
                 ${ids[p.ship] ? `<img class="fits-ship-img" src="https://images.evetech.net/types/${ids[p.ship]}/render?size=64" alt="" width="44" height="44">` : '<span class="fits-ship-img"></span>'}
                 <div class="fits-titles">
@@ -133,8 +151,9 @@
             <div class="fits-tabs" role="tablist">
                 <button type="button" role="tab" data-act="tab" data-tab-k="fit" aria-selected="${tab === 'fit'}">Фит</button>
                 <button type="button" role="tab" data-act="tab" data-tab-k="stats" aria-selected="${tab === 'stats'}">Характеристики</button>
+                <button type="button" role="tab" data-act="tab" data-tab-k="up" aria-selected="${tab === 'up'}">Улучшение</button>
             </div>
-            <div class="fits-body">${tab === 'fit' ? fitHtml(p) : statsHtml(f, p)}</div>
+            <div class="fits-body">${tab === 'fit' ? fitHtml(p) : tab === 'up' ? upHtml(f) : statsHtml(f, p)}</div>
             <footer class="fits-act">
                 <button type="button" class="bd-link" data-act="check" title="Навыки и фитинг для выбранного персонажа">Проверить</button>
                 <button type="button" class="bd-link" data-act="copy">Копировать</button>
@@ -160,6 +179,7 @@
             if (card) {
                 card.querySelector('.fits-verdict').innerHTML = verdictHtml(f);
                 if (f.tab === 'stats') card.querySelector('.fits-body').innerHTML = statsHtml(f, parse(f.text));
+                if (f.tab === 'up') card.querySelector('.fits-body').innerHTML = upHtml(f);
             }
         }
     }
