@@ -98,7 +98,8 @@
         items.forEach((src) => {
             src.t.e.forEach((eid) => {
                 const e = effs.get(eid);
-                if (!e || !(src.kind === 'mod' || src.kind === 'charge' ? cats : [0, 4]).includes(e.c)) return;    // пассивные и «в сети»
+                // пассивные и «в сети»; включённые — кроме маскировки (она режет скорость)
+                if (!e || !(src.kind === 'mod' || src.kind === 'charge' ? (src.t.g === 330 ? [0, 4] : cats) : [0, 4]).includes(e.c)) return;
                 e.m.forEach((m) => {
                     const dom = m.d === 'itemID' ? src : m.d === 'shipID' ? ship : m.d === 'charID' ? ch
                         : m.d === 'otherID' ? (src.kind === 'mod' ? src.charge : src.kind === 'charge' ? src.parent : null) : null;

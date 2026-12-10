@@ -159,7 +159,8 @@
         let fam = weapons.find((w) => w[0] !== 'drone' && (w[0] === 'missile' ? launchers : turrets));
         const droneBoat = weapons.some((w) => w[0] === 'drone') || (!fam && (a[1271] || 0) >= 50);
         if (!fam && !droneBoat) {
-            const race = t.n && /Амарр|Amarr/.test(t.n) ? 'energy' : null;
+            const rs = a[182];   // расовый навык корабля: Амарр — лазеры, Минматар — снарядные
+            const race = [3331, 3335, 3339].includes(rs) ? 'energy' : [3329, 3333, 3337].includes(rs) ? 'projectile' : null;
             fam = launchers > turrets ? ['missile', rig] : turrets ? [race || 'hybrid', rig] : null;
         }
         if (fam && !fam[1]) fam = [fam[0], rig];
@@ -178,7 +179,8 @@
         // оружие
         const fam = si.fam;
         const range = task.range;    // 'short' | 'long'
-        if (fam && fam[0] !== 'drone') {
+        const combat = ['anom', 'mission', 'pvp'].includes(task.kind);
+        if (combat && fam && fam[0] !== 'drone') {
             const n = fam[0] === 'missile' ? si.launchers : si.turrets;
             const count = Math.min(n, si.hi);
             let alts; let ammo; let dmgMod; let rigName;
@@ -199,7 +201,7 @@
             for (let i = 0; i < count; i++) add('high', alts, 0, { weapon: true, ammo });
             P.dmgMod = dmgMod; P.dmgRig = `${S} ${rigName}`;
         }
-        if (si.droneBoat || si.bw >= 25) {
+        if ((combat && (si.droneBoat || si.bw >= 25)) || (task.kind === 'explore' && si.droneBoat)) {
             const top = si.bw >= 125 && si.bay >= 125 ? 2 : si.bw >= 50 && si.bay >= 50 ? 1 : 0;
             const opts = [];
             for (let size = top; size >= 0; size--) {
