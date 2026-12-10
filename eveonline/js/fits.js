@@ -324,8 +324,17 @@
                 const others = L.filter((_, j) => j !== i).map((x) => x.st[r.k]);
                 const next = r.hi ? Math.max(...others) : Math.min(...others);
                 const why = extra(i).filter(([n]) => kindOf(n) === r.kind).map(([n, c]) => `${c}× ${n}`).join(', ');
-                if (v === m.best && Math.abs(pct(v, next)) >= 5) plus.push(`${r.l.toLowerCase()} ${r.hi ? '+' : '−'}${Math.abs(pct(v, next))}%${why ? ` — за счёт ${why}` : ''}`);
-                else if (v === m.worst && Math.abs(pct(v, m.best)) >= 5) minus.push(`${r.l.toLowerCase()} ${r.hi ? '−' : '+'}${Math.abs(pct(v, m.best))}% к лучшему`);
+                const unit = r.k === 'cpuf' ? 'тф' : 'МВт';
+                if (v === m.best) {
+                    if (r.k === 'capm') { if (me.st.cap.stable) plus.push(`накопитель стабилен${why ? ` — за счёт ${why}` : ''}`); else plus.push('накопитель держится дольше'); return; }
+                    if (r.k === 'cpuf' || r.k === 'pgf') { if (v - next >= 1) plus.push(`больше свободного ${r.k === 'cpuf' ? 'ЦПУ' : 'реактора'}: +${num(v - next, 1)} ${unit}${why ? ` — за счёт ${why}` : ''}`); return; }
+                    if (Math.abs(pct(v, next)) >= 5) plus.push(`${r.l.toLowerCase()} ${r.hi ? 'выше' : 'быстрее'} на ${Math.abs(pct(v, next))}%${why ? ` — за счёт ${why}` : ''}`);
+                } else if (v === m.worst) {
+                    if (r.k === 'capm') { if (!me.st.cap.stable) minus.push('накопитель не стабилен'); return; }
+                    if (r.k === 'cpuf' || r.k === 'pgf') { if (m.best - v >= 1) minus.push(`меньше свободного ${r.k === 'cpuf' ? 'ЦПУ' : 'реактора'}: −${num(m.best - v, 1)} ${unit}`); return; }
+                    if (r.k === 'rep' && !v) { minus.push('нет активного ремонта'); return; }
+                    if (Math.abs(pct(v, m.best)) >= 5) minus.push(`${r.l.toLowerCase()} ${r.hi ? 'ниже' : 'медленнее'} на ${Math.abs(pct(v, m.best))}%`);
+                }
             });
             if (!me.st.fits) minus.unshift('не встаёт: не хватает ЦПУ или реактора');
             return { plus, minus };
