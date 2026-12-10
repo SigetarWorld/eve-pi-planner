@@ -51,6 +51,8 @@
         { name: 'Outgrowth Rogue Drone Hive (10/10)',   ded: '10/10', faction: 'Rogue Drones' }
     ];
 
+    window.evepiEscList = ESC_LIST;   // для генератора фитов (js/fitgen.js)
+
     /* Цвета фракций */
     var FACTION_COLOR = {
         'Angel Cartel':   '#e06040',

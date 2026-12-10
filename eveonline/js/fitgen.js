@@ -71,6 +71,10 @@
     const DRONES = [['Acolyte II', 'Hornet II', 'Hobgoblin II', 'Warrior II'], ['Infiltrator II', 'Vespa II', 'Hammerhead II', 'Valkyrie II'], ['Praetor II', 'Wasp II', 'Ogre II', 'Berserker II']];
     const DRONE_DMG = [0, 2, 1, 3];   // ЭМ, Кин, Терм, Взрыв — порядок в DRONES[i] → индекс урона
     const SHIPS = {
+        ded3: ['Jackdaw', 'Hecate', 'Svipul', 'Confessor', 'Garmur', 'Worm', 'Caldari Navy Hookbill', 'Federation Navy Comet', 'Algos', 'Corax', 'Kestrel', 'Tristan', 'Catalyst'],
+        ded4: ['Gila', 'Ishtar', 'Cerberus', 'Orthrus', 'Caracal Navy Issue', 'Vexor Navy Issue', 'Caracal', 'Vexor', 'Jackdaw', 'Algos'],
+        ded5: ['Tengu', 'Legion', 'Gila', 'Ishtar', 'Cerberus', 'Orthrus', 'Caracal Navy Issue', 'Vexor Navy Issue', 'Caracal', 'Vexor'],
+        ded6: ['Tengu', 'Gila', 'Ishtar', 'Drake Navy Issue', 'Gnosis', 'Myrmidon', 'Drake', 'Cerberus', 'Vexor Navy Issue', 'Caracal'],
         anom: ['Rattlesnake', 'Gila', 'Ishtar', 'Tengu', 'Dominix', 'Raven', 'Drake Navy Issue', 'Myrmidon', 'Gnosis', 'Drake', 'Vexor Navy Issue', 'Vexor', 'Caracal', 'Algos', 'Tristan', 'Kestrel'],
         mission: ['Paladin', 'Golem', 'Vargur', 'Kronos', 'Rattlesnake', 'Raven Navy Issue', 'Dominix', 'Raven', 'Gila', 'Ishtar', 'Drake', 'Myrmidon', 'Vexor', 'Caracal', 'Algos', 'Tristan'],
         ore: ['Hulk', 'Covetor', 'Retriever', 'Skiff', 'Procurer', 'Prospect', 'Venture'],
@@ -179,7 +183,7 @@
         // оружие
         const fam = si.fam;
         const range = task.range;    // 'short' | 'long'
-        const combat = ['anom', 'mission', 'pvp'].includes(task.kind);
+        const combat = ['anom', 'mission', 'expedition', 'pvp'].includes(task.kind);
         if (combat && fam && fam[0] !== 'drone') {
             const n = fam[0] === 'missile' ? si.launchers : si.turrets;
             const count = Math.min(n, si.hi);
@@ -679,7 +683,9 @@
                 <div class="gen-earn">
                     <label>Чем заработать <select class="ct-input" name="earn">
                         <option value="anom">Аномалии (крабинг NPC)</option><option value="mission">Миссии</option>
-                        <option value="mine">Копка</option><option value="explore">Исследование (сканинг)</option></select></label>
+                        <option value="expedition">Экспедиции (DED-комплексы)</option><option value="mine">Копка</option><option value="explore">Исследование (сканинг)</option></select></label>
+                    <label class="gen-exp" hidden>Экспедиция <select class="ct-input" name="exp"></select></label>
+                    <small class="gen-exp-info bd-dim" hidden></small>
                     <label class="gen-mine" hidden>Что копать <select class="ct-input" name="mine"><option value="ore">Руда</option><option value="ice">Лёд</option><option value="gas">Газ</option></select></label>
                     <label class="gen-explore" hidden>Объекты <select class="ct-input" name="explore"><option value="both">Данные и реликвии</option><option value="data">Данные</option><option value="relic">Реликвии</option></select></label>
                     <label class="gen-reg">Регион <select class="ct-input" name="region"><option value="">— выберите регион —</option></select></label>
@@ -709,7 +715,10 @@
         modal.querySelector('.gen-earn').hidden = goal !== 'earn';
         modal.querySelector('.gen-pvp').hidden = goal !== 'pvp';
         modal.querySelector('.gen-mine').hidden = earn !== 'mine';
-        modal.querySelector('.gen-reg').hidden = earn === 'mine' || earn === 'explore';
+        modal.querySelector('.gen-reg').hidden = earn === 'mine' || earn === 'explore' || earn === 'expedition';
+        modal.querySelector('.gen-exp').hidden = earn !== 'expedition';
+        modal.querySelector('.gen-exp-info').hidden = earn !== 'expedition';
+        if (earn === 'expedition') onExp();
         modal.querySelector('.gen-explore').hidden = earn !== 'explore';
         modal.querySelector('.gen-fac').hidden = earn === 'mine' || earn === 'explore';
     };
@@ -749,6 +758,35 @@
     let regionsLoaded = false;
     if (btn) btn.addEventListener('click', () => { if (!regionsLoaded) { regionsLoaded = true; loadRegions().catch(() => { regionsLoaded = false; }); } });
 
+    /* экспедиции (DED-комплексы): список — с вкладки «Карты» → «Эскалации»; ворота ограничивают размер корабля */
+    const ESC_FAC = { 'Angel Cartel': 'angels', 'Blood Raiders': 'blood', Guristas: 'guristas', "Sansha's Nation": 'sansha', Serpentis: 'serpentis', 'Rogue Drones': 'drones' };
+    const expList = () => (window.evepiEscList || []);
+    function gateOf(ded) {
+        const lvl = parseInt(ded, 10) || 10;
+        if (lvl <= 3) return { list: 'ded3', n: 'фрегаты и эсминцы' };
+        if (lvl === 4) return { list: 'ded4', n: 'до крейсеров, без Т3-крейсеров' };
+        if (lvl === 5) return { list: 'ded5', n: 'до крейсеров, Т3 можно' };
+        if (lvl <= 7) return { list: 'ded6', n: 'до линейных крейсеров' };
+        return { list: 'anom', n: 'любые, кроме капитальных' };
+    }
+    function fillExp() {
+        const sel = form.exp; if (sel.options.length) return;
+        const by = {};
+        expList().forEach((e, i) => { (by[e.faction] = by[e.faction] || []).push(`<option value="${i}">DED ${esc(e.ded)} — ${esc(e.name)}</option>`); });
+        sel.innerHTML = Object.entries(by).map(([f, o]) => `<optgroup label="${esc(f)}">${o.join('')}</optgroup>`).join('') || '<option value="">Список экспедиций недоступен</option>';
+        const cur = load('evepi.genExp', null); if (cur != null && sel.querySelector(`option[value="${cur}"]`)) sel.value = cur;
+    }
+    function onExp() {
+        fillExp();
+        const e = expList()[form.exp.value];
+        const info = modal.querySelector('.gen-exp-info');
+        if (!e) { info.textContent = ''; return; }
+        store('evepi.genExp', form.exp.value);
+        if (ESC_FAC[e.faction]) form.faction.value = ESC_FAC[e.faction];
+        info.innerHTML = `Противник: <b>${FACTIONS[ESC_FAC[e.faction]] ? FACTIONS[ESC_FAC[e.faction]].n : esc(e.faction)}</b> · корабли через ворота: <b>${gateOf(e.ded).n}</b> (по таблице ворот DED — проверьте в игре)`;
+    }
+    form.exp.addEventListener('change', onExp);
+
     async function generate() {
         const say = (t) => { outEl.innerHTML = `<p class="bd-dim">${t}</p>`; };
         const goal = form.goal.value;
@@ -760,6 +798,11 @@
             task.deal = f.deal; task.hit = f.hit;
             task.take = f.deal.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
             task.range = 'long'; task.prop = 'ab';
+            if (task.kind === 'expedition') {
+                const e = expList()[form.exp.value];
+                if (!e) { say('Выберите экспедицию.'); return; }
+                task.exp = e; task.gate = gateOf(e.ded);
+            }
         } else {
             task.kind = 'pvp'; task.role = form.role.value;
             task.range = task.role === 'kite' || task.role === 'fleet' ? 'long' : 'short';
@@ -795,6 +838,7 @@
         if (own) ships = [own];
         else if (task.kind === 'pvp') ships = task.role === 'kite' ? SHIPS.kite : task.role === 'fleet' ? SHIPS.fleet : SHIPS[task.eclass];
         else if (task.kind === 'mine') ships = SHIPS[task.mine];
+        else if (task.kind === 'expedition') ships = SHIPS[task.gate.list];
         else ships = SHIPS[task.kind === 'explore' ? 'explore' : task.kind];
         await resolve(ships);
         const picked = [];
@@ -815,7 +859,7 @@
             ctx.si = si;
             const res = await realize(s.id, P, ctx);
             const st = analyze(res, task);
-            const title = { anom: 'Аномалии', mission: 'Миссии', mine: { ore: 'Руда', ice: 'Лёд', gas: 'Газ' }[task.mine], explore: 'Сканинг', pvp: { solo: 'Соло', brawl: 'Ближний бой', kite: 'Кайт', fleet: 'Флот' }[task.role] }[task.kind];
+            const title = { anom: 'Аномалии', mission: 'Миссии', expedition: task.exp ? `DED ${task.exp.ded}` : 'Экспедиция', mine: { ore: 'Руда', ice: 'Лёд', gas: 'Газ' }[task.mine], explore: 'Сканинг', pvp: { solo: 'Соло', brawl: 'Ближний бой', kite: 'Кайт', fleet: 'Флот' }[task.role] }[task.kind];
             const flyable = await canUse(s.id, ctx.skills);
             // ваши сохранённые фиты этого корабля — берём лучший и улучшаем его
             const mine = window.evepiFits ? window.evepiFits.list().filter((f) => parseText(f.text).ship.toLowerCase() === s.n.toLowerCase()) : [];
@@ -837,7 +881,7 @@
         render(results, task);
     }
     function render(results, task) {
-        const fac = task.kind === 'anom' || task.kind === 'mission' ? `урон по противнику: ${task.hit.map((d) => DMG[d]).join(' / ')}, танк против: ${task.take.slice(0, 2).map((d) => DMG[d]).join(' / ')}` : '';
+        const fac = ['anom', 'mission', 'expedition'].includes(task.kind) ? `${task.exp ? `${esc(task.exp.name)} (DED ${task.exp.ded}) · корабли: ${task.gate.n} · ` : ''}урон по противнику: ${task.hit.map((d) => DMG[d]).join(' / ')}, танк против: ${task.take.slice(0, 2).map((d) => DMG[d]).join(' / ')}` : '';
         outEl.innerHTML = `${task.enemy ? `<p class="gen-hint">${esc(task.enemy)}</p>` : ''}${fac ? `<p class="gen-hint">${fac}</p>` : ''}
             ${results.map((x, i) => {
                 const st = x.st;
