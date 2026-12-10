@@ -7197,3 +7197,12 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .ft-view-row:hover { border-color: var(--eve-border); background: hsl(var(--foreground) / 0.04); }
 .ft-view-row span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
 .ft-view-row small { color: var(--text-faint); font-size: 0.74rem; }
+.fits-bonus-g { margin-top: 0.7rem; border-top: 1px solid var(--eve-border); padding-top: 0.4rem; font-size: 0.8rem; }
+.fits-bonus-g h5 { margin: 0.3rem 0 0.2rem; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); font-weight: 500; }
+.fits-bonus-g .fb-h { margin: 0.4rem 0 0.1rem; color: var(--accent); font-size: 0.76rem; }
+.fits-bonus-g ul { margin: 0; padding-left: 1.1rem; color: var(--text-dim); }
+.fits-bonus-g li { margin: 0.1rem 0; }
+.fits-bonus-g li b { color: var(--text); font-weight: 600; }
+.gen-bon { padding: 0.3rem 0.7rem; border-top: 1px solid var(--eve-border); font-size: 0.78rem; }
+.gen-bon summary { cursor: pointer; color: var(--text-dim); }
+.gen-bon .fits-bonus-g { border-top: 0; margin-top: 0; }

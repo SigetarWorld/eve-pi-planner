@@ -75,6 +75,7 @@
         ded4: ['Gila', 'Ishtar', 'Cerberus', 'Orthrus', 'Caracal Navy Issue', 'Vexor Navy Issue', 'Caracal', 'Vexor', 'Jackdaw', 'Algos'],
         ded5: ['Tengu', 'Legion', 'Gila', 'Ishtar', 'Cerberus', 'Orthrus', 'Caracal Navy Issue', 'Vexor Navy Issue', 'Caracal', 'Vexor'],
         ded6: ['Tengu', 'Gila', 'Ishtar', 'Drake Navy Issue', 'Gnosis', 'Myrmidon', 'Drake', 'Cerberus', 'Vexor Navy Issue', 'Caracal'],
+        haul: ['Deluge', 'Viator', 'Prowler', 'Crane', 'Prorator', 'Squall', 'Epithal', 'Iteron Mark V', 'Badger', 'Wreathe', 'Tayra', 'Bestower'],
         anom: ['Rattlesnake', 'Gila', 'Ishtar', 'Tengu', 'Dominix', 'Raven', 'Drake Navy Issue', 'Myrmidon', 'Gnosis', 'Drake', 'Vexor Navy Issue', 'Vexor', 'Caracal', 'Algos', 'Tristan', 'Kestrel'],
         mission: ['Paladin', 'Golem', 'Vargur', 'Kronos', 'Rattlesnake', 'Raven Navy Issue', 'Dominix', 'Raven', 'Gila', 'Ishtar', 'Drake', 'Myrmidon', 'Vexor', 'Caracal', 'Algos', 'Tristan'],
         ore: ['Hulk', 'Covetor', 'Retriever', 'Skiff', 'Procurer', 'Prospect', 'Venture'],
@@ -87,7 +88,7 @@
         kite: ['Caracal', 'Cormorant', 'Caldari Navy Hookbill', 'Kestrel', 'Stabber', 'Talwar', 'Corax', 'Drake', 'Cerberus', 'Orthrus'],
         fleet: ['Ferox', 'Drake', 'Caracal', 'Hurricane', 'Harbinger', 'Brutix', 'Moa', 'Maller', 'Thorax', 'Rupture'],
     };
-    const WANT = [212, 352, 64, 51, 114, 116, 117, 118, 6, 73, 68, 84, 77, 1272, 20, 567, 796, 554, 479, 482, 55, 263, 265, 9,
+    const WANT = [600, 1281, 38, 212, 352, 64, 51, 114, 116, 117, 118, 6, 73, 68, 84, 77, 1272, 20, 567, 796, 554, 479, 482, 55, 263, 265, 9,
         271, 272, 273, 274, 267, 268, 269, 270, 109, 110, 111, 113, 37, 4, 70, 552, 54, 158, 281, 283, 1271, 1153, 1132];
 
     /* ---------- данные: имена → id, навыки ---------- */
@@ -139,21 +140,34 @@
     const SLOT_EFF = { 11: 'low', 13: 'mid', 12: 'high', 2663: 'rig', 3772: 'sub' };
     async function slotOf(typeId) { const t = await D.typeOf(typeId); if (!t) return null; for (const e of t.e) if (SLOT_EFF[e]) return SLOT_EFF[e]; return null; }
     let skillName = null;   // id навыка → английское имя (для бонусов корпуса)
+    const SK = {};
     async function shipInfo(shipId) {
         const t = await D.typeOf(shipId);
         if (!t) return null;
         if (!skillName) {
             const names = Object.keys(WEAPON_SKILLS).concat(['Shield Operation', 'Shield Management', 'Armor Rigging']);
-            await resolve(names);
+            const extra = { ab: 'Afterburner', mwd: 'High Speed Maneuvering', shieldOp: 'Shield Operation', repair: 'Repair Systems', jam: 'Propulsion Jamming', cloak: 'Cloaking' };
+            await resolve(names.concat(Object.values(extra)));
             skillName = new Map(names.map((n) => [idOf(n), n]));
+            Object.entries(extra).forEach(([k, n]) => { SK[k] = idOf(n); });
         }
         const bonusSkills = new Set(); let shieldB = 0; let armorB = 0;
+        const bonus = {};   // к чему у корпуса есть бонусы — по ним подбираются модули
         for (const eid of t.e) {
             const e = await D.effectOf(eid);
             (e && e.m || []).forEach((m) => {
+                if (m.s in t.a && !t.a[m.s]) return;   // бонус со значением 0 — не бонус (например, дроны у Deluge)
                 if (m.sk && skillName.has(m.sk)) bonusSkills.add(skillName.get(m.sk));
                 if ([271, 272, 273, 274, 263, 68, 479].includes(m.t)) shieldB++;
                 if ([267, 268, 269, 270, 265, 84].includes(m.t)) armorB++;
+                if (m.t === 20 && m.sk === SK.ab) bonus.ab = true;
+                if (m.t === 20 && m.sk === SK.mwd) bonus.mwd = true;
+                if ((m.t === 68 || m.t === 73) && m.sk === SK.shieldOp) bonus.shieldRep = true;
+                if ((m.t === 84 || m.t === 73) && m.sk === SK.repair) bonus.armorRep = true;
+                if (m.t === 97) bonus.neut = true;
+                if (m.sk === SK.jam || m.t === 103) bonus.tackle = true;
+                if (m.sk === SK.cloak) bonus.cloak = true;
+                if (m.t === 600 || m.t === 38) bonus.haul = true;
             });
         }
         const a = t.a;
@@ -161,7 +175,7 @@
         const rig = a[1547] || 1;
         const turrets = a[102] || 0; const launchers = a[101] || 0;
         let fam = weapons.find((w) => w[0] !== 'drone' && (w[0] === 'missile' ? launchers : turrets));
-        const droneBoat = weapons.some((w) => w[0] === 'drone') || (!fam && (a[1271] || 0) >= 50);
+        const droneBoat = (a[1271] || 0) > 0 && (weapons.some((w) => w[0] === 'drone') || (!fam && (a[1271] || 0) >= 50));
         if (!fam && !droneBoat) {
             const rs = a[182];   // расовый навык корабля: Амарр — лазеры, Минматар — снарядные
             const race = [3331, 3335, 3339].includes(rs) ? 'energy' : [3329, 3333, 3337].includes(rs) ? 'projectile' : null;
@@ -170,7 +184,7 @@
         if (fam && !fam[1]) fam = [fam[0], rig];
         const tank = shieldB > armorB ? 'shield' : armorB > shieldB ? 'armor' : (a[13] || 0) >= (a[12] || 0) ? 'shield' : 'armor';
         return { t, a, name: t.n, rig, hi: a[14] || 0, mid: a[13] || 0, low: a[12] || 0, rigs: a[1137] || 0, calib: a[1132] || 0,
-            turrets, launchers, fam, droneBoat, bay: a[283] || 0, bw: a[1271] || 0, tank };
+            turrets, launchers, fam, droneBoat, bay: a[283] || 0, bw: a[1271] || 0, tank, bonus };
     }
 
     /* ---------- план фита ---------- */
@@ -218,7 +232,9 @@
             if (opts.length) P.drones.push({ opts });
             if (si.droneBoat) { P.dmgMod = P.dmgMod && !fam ? P.dmgMod : 'Drone Damage Amplifier II'; if (!fam || fam[0] === 'drone') P.dmgRig = null; }
         }
-        const prop = task.prop === 'mwd' ? [`${['', '5MN', '50MN', '500MN'][r]} Microwarpdrive II`, `${['', '5MN', '50MN', '500MN'][r]} Microwarpdrive I`]
+        const B = si.bonus || {};
+        const propKind = B.ab ? 'ab' : B.mwd ? 'mwd' : task.prop;   // бонус корпуса к ускорителю важнее задачи
+        const prop = propKind === 'mwd' ? [`${['', '5MN', '50MN', '500MN'][r]} Microwarpdrive II`, `${['', '5MN', '50MN', '500MN'][r]} Microwarpdrive I`]
             : [`${['', '1MN', '10MN', '100MN'][r]} Afterburner II`, `${['', '1MN', '10MN', '100MN'][r]} Afterburner I`];
         const shield = si.tank === 'shield';
         const hardS = ['EM Shield Hardener II', 'Thermal Shield Hardener II', 'Kinetic Shield Hardener II', 'Explosive Shield Hardener II'];
@@ -241,6 +257,28 @@
             for (let i = 0; i < si.rigs; i++) add('rig', [`${S} Core Defense Field Extender I`], 1);
             return P;
         }
+        if (k === 'haul') {
+            // перевозка: маскировка, нуллификатор, танк и манёвренность; оружие — только если у корпуса бонус к нему
+            add('high', B.cloak ? ['Covert Ops Cloaking Device II', 'Prototype Cloaking Device I'] : ['Prototype Cloaking Device I'], 0);
+            add('high', ['Interdiction Nullifier II', 'Interdiction Nullifier I'], 2);
+            if (fam && fam[0] === 'missile' && si.launchers) {
+                const n = Math.min(si.launchers, si.hi - 2);
+                const alts = ['Rapid Light Missile Launcher II', 'Rapid Light Missile Launcher I', 'Light Missile Launcher II', 'Light Missile Launcher I'];
+                const ammo = () => dmgHit.flatMap((d) => [`Caldari Navy ${MISSILE_NAME[d]} Light Missile`, `${MISSILE_NAME[d]} Light Missile`]);
+                for (let i = 0; i < n; i++) add('high', alts, 6, { weapon: true, ammo });
+            }
+            if (!B.cloak) add('mid', [`${['', '5MN', '50MN', '500MN'][r]} Microwarpdrive II`, `${['', '5MN', '50MN', '500MN'][r]} Microwarpdrive I`], 0);
+            const ext = r >= 2 ? ['Large Shield Extender II', 'Medium Shield Extender II'] : ['Medium Shield Extender II', 'Small Shield Extender II'];
+            if (P.mid.length < si.mid) add('mid', ext, 1);
+            const hard = ['EM Shield Hardener II', 'Multispectrum Shield Hardener II', 'Thermal Shield Hardener II', 'Kinetic Shield Hardener II'];
+            let hi2 = 0;
+            while (P.mid.length < si.mid) { add('mid', [hard[hi2 % hard.length], hard[hi2 % hard.length].replace(/ II$/, ' I')], 3); hi2++; }
+            const cargo = task.haul === 'cargo';
+            if (!cargo) { add('low', ['Damage Control II', 'Damage Control I'], 1); if (P.low.length < si.low) add('low', ['Warp Core Stabilizer II', 'Warp Core Stabilizer I'], 2); }
+            while (P.low.length < si.low) add('low', cargo ? ['Expanded Cargohold II', 'Expanded Cargohold I'] : ['Inertial Stabilizers II', 'Inertial Stabilizers I'], 4);
+            for (let i = 0; i < si.rigs; i++) add('rig', [cargo ? `${S} Cargohold Optimization I` : `${S} Low Friction Nozzle Joints I`], 2);
+            return P;
+        }
         if (k === 'explore') {
             add('high', ['Core Probe Launcher I', 'Expanded Probe Launcher I'], 0);
             add('high', ['Covert Ops Cloaking Device II', 'Prototype Cloaking Device I'], 1);
@@ -259,11 +297,11 @@
         }
         // бой (NPC или игроки)
         const pvp = k === 'pvp';
-        const active = !pvp || task.role === 'solo' || task.role === 'brawl';
+        const active = !pvp || task.role === 'solo' || task.role === 'brawl' || (shield ? B.shieldRep : B.armorRep);
         const midsFree = () => si.mid - P.mid.length;
         add('mid', prop, pvp ? 0 : 4);
         if (pvp && task.role !== 'fleet') add('mid', task.role === 'kite' ? ['Warp Disruptor II', 'Warp Disruptor I'] : ['Warp Scrambler II', 'Warp Scrambler I'], 1);
-        if (pvp && (task.role === 'solo' || task.role === 'brawl') && si.mid >= 4) add('mid', ['Stasis Webifier II', 'Stasis Webifier I'], 2);
+        if (pvp && (task.role === 'solo' || task.role === 'brawl' || B.tackle) && si.mid >= 4) add('mid', ['Stasis Webifier II', 'Stasis Webifier I'], 2);
         const lowDmg = P.dmgMod ? Math.min(si.tank === 'armor' ? 2 : 3, si.low) : 0;
         if (shield) {
             if (active) { add('mid', booster, 0); if (midsFree() > 2) add('mid', ['Shield Boost Amplifier II', 'Shield Boost Amplifier I'], 3); }
@@ -290,7 +328,7 @@
         // свободные хаи: нейтрализатор (ПвП) или сальважер (миссии)
         const freeHi = si.hi - P.high.length;
         for (let i = 0; i < freeHi; i++) {
-            if (pvp && i === 0) add('high', [`${['', 'Small', 'Medium', 'Heavy'][r]} Energy Neutralizer II`, `${['', 'Small', 'Medium', 'Heavy'][r]} Energy Neutralizer I`], 7);
+            if ((pvp || B.neut) && i === 0) add('high', [`${['', 'Small', 'Medium', 'Heavy'][r]} Energy Neutralizer II`, `${['', 'Small', 'Medium', 'Heavy'][r]} Energy Neutralizer I`], 7);
             else if (k === 'mission' && i === 0) add('high', ['Salvager II', 'Salvager I'], 8);
         }
         return P;
@@ -410,6 +448,7 @@
         const prop = r.items.find((it) => it.kind === 'mod' && (it.t.e.includes(6731) || it.t.e.includes(6730)));
         if (prop) { mass += v(prop, 796); vel *= 1 + v(prop, 20) * v(prop, 567) / mass / 100; }
         out.vel = vel; out.align = Math.log(4) * mass * v(ship, 70) / 1e6;
+        out.warp = v(ship, 600) * (v(ship, 1281) || 1); out.cargo = v(ship, 38);
         out.cpu = [r.cpuUse, r.cpuOut]; out.pg = [r.pgUse, r.pgOut];
         // дальность: оружие
         const wpn = r.items.find((it) => it.kind === 'mod' && (it.t.e.includes(42) || it.t.e.includes(40)) && it.charge);
@@ -614,7 +653,7 @@
         // роль фита не ломаем: заменяем только «улучшаемые» модули, ускоритель — только на ускоритель,
         // скорость не роняем больше чем на 15% (кроме цели «выживаемость»)
         const TUNABLE = /Shield Extender|Shield Booster|Boost Amplifier|Shield Amplifier|Hardener|Plates|Armor Repairer|Membrane|Damage Control|Power Diagnostic|Co-Processor|Reactor Control|Capacitor Power Relay|Cap Recharger|Cap Battery|Overdrive|Nanofiber|Inertial|Micro Auxiliary|Magnetic Field|Gyrostabilizer|Heat Sink|Ballistic Control|Drone Damage|Tracking|Guidance|Afterburner|Microwarpdrive/i;
-        const ROLE_RIG = /Gravity Capacitor|Memetic Algorithm|Emission Scope|Ice Harvester|Mining|Cargohold|Salvage|Signal Focusing|Targeting System Subcontroller|Ionic Field/i;
+        const ROLE_RIG = /Low Friction|Hyperspatial|Cargohold Optimization|Gravity Capacitor|Memetic Algorithm|Emission Scope|Ice Harvester|Mining|Cargohold|Salvage|Signal Focusing|Targeting System Subcontroller|Ionic Field/i;
         const isProp = (t) => PROP.some((x) => t.e.includes(x));
         const tunable = async (e) => (e.slot === 'rig' ? !ROLE_RIG.test(e.name) : TUNABLE.test(e.name));
         const speedGuard = (key || w.n) !== 'выживаемость';
@@ -683,9 +722,10 @@
                 <div class="gen-earn">
                     <label>Чем заработать <select class="ct-input" name="earn">
                         <option value="anom">Аномалии (крабинг NPC)</option><option value="mission">Миссии</option>
-                        <option value="expedition">Экспедиции (DED-комплексы)</option><option value="mine">Копка</option><option value="explore">Исследование (сканинг)</option></select></label>
+                        <option value="expedition">Экспедиции (DED-комплексы)</option><option value="mine">Копка</option><option value="haul">Перевозка</option><option value="explore">Исследование (сканинг)</option></select></label>
                     <label class="gen-exp" hidden>Экспедиция <select class="ct-input" name="exp"></select></label>
                     <small class="gen-exp-info bd-dim" hidden></small>
+                    <label class="gen-haul" hidden>Приоритет <select class="ct-input" name="haul"><option value="safe">Безопасность (маскировка, танк, разгон)</option><option value="cargo">Объём трюма</option></select></label>
                     <label class="gen-mine" hidden>Что копать <select class="ct-input" name="mine"><option value="ore">Руда</option><option value="ice">Лёд</option><option value="gas">Газ</option></select></label>
                     <label class="gen-explore" hidden>Объекты <select class="ct-input" name="explore"><option value="both">Данные и реликвии</option><option value="data">Данные</option><option value="relic">Реликвии</option></select></label>
                     <label class="gen-reg">Регион <select class="ct-input" name="region"><option value="">— выберите регион —</option></select></label>
@@ -715,12 +755,13 @@
         modal.querySelector('.gen-earn').hidden = goal !== 'earn';
         modal.querySelector('.gen-pvp').hidden = goal !== 'pvp';
         modal.querySelector('.gen-mine').hidden = earn !== 'mine';
-        modal.querySelector('.gen-reg').hidden = earn === 'mine' || earn === 'explore' || earn === 'expedition';
+        modal.querySelector('.gen-haul').hidden = earn !== 'haul';
+        modal.querySelector('.gen-reg').hidden = earn === 'mine' || earn === 'explore' || earn === 'expedition' || earn === 'haul';
         modal.querySelector('.gen-exp').hidden = earn !== 'expedition';
         modal.querySelector('.gen-exp-info').hidden = earn !== 'expedition';
         if (earn === 'expedition') onExp();
         modal.querySelector('.gen-explore').hidden = earn !== 'explore';
-        modal.querySelector('.gen-fac').hidden = earn === 'mine' || earn === 'explore';
+        modal.querySelector('.gen-fac').hidden = earn === 'mine' || earn === 'explore' || earn === 'haul';
     };
     form.addEventListener('change', sync);
     const close = () => { modal.hidden = true; };
@@ -793,7 +834,7 @@
         const task = {};
         if (goal === 'earn') {
             task.kind = form.earn.value === 'anom' ? 'anom' : form.earn.value;
-            task.mine = form.mine.value; task.explore = form.explore.value;
+            task.mine = form.mine.value; task.explore = form.explore.value; task.haul = form.haul.value;
             const f = FACTIONS[form.faction.value];
             task.deal = f.deal; task.hit = f.hit;
             task.take = f.deal.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
@@ -839,6 +880,7 @@
         else if (task.kind === 'pvp') ships = task.role === 'kite' ? SHIPS.kite : task.role === 'fleet' ? SHIPS.fleet : SHIPS[task.eclass];
         else if (task.kind === 'mine') ships = SHIPS[task.mine];
         else if (task.kind === 'expedition') ships = SHIPS[task.gate.list];
+        else if (task.kind === 'haul') ships = SHIPS.haul;
         else ships = SHIPS[task.kind === 'explore' ? 'explore' : task.kind];
         await resolve(ships);
         const picked = [];
@@ -859,7 +901,7 @@
             ctx.si = si;
             const res = await realize(s.id, P, ctx);
             const st = analyze(res, task);
-            const title = { anom: 'Аномалии', mission: 'Миссии', expedition: task.exp ? `DED ${task.exp.ded}` : 'Экспедиция', mine: { ore: 'Руда', ice: 'Лёд', gas: 'Газ' }[task.mine], explore: 'Сканинг', pvp: { solo: 'Соло', brawl: 'Ближний бой', kite: 'Кайт', fleet: 'Флот' }[task.role] }[task.kind];
+            const title = { haul: task.haul === 'cargo' ? 'Перевозка (трюм)' : 'Перевозка', anom: 'Аномалии', mission: 'Миссии', expedition: task.exp ? `DED ${task.exp.ded}` : 'Экспедиция', mine: { ore: 'Руда', ice: 'Лёд', gas: 'Газ' }[task.mine], explore: 'Сканинг', pvp: { solo: 'Соло', brawl: 'Ближний бой', kite: 'Кайт', fleet: 'Флот' }[task.role] }[task.kind];
             const flyable = await canUse(s.id, ctx.skills);
             // ваши сохранённые фиты этого корабля — берём лучший и улучшаем его
             const mine = window.evepiFits ? window.evepiFits.list().filter((f) => parseText(f.text).ship.toLowerCase() === s.n.toLowerCase()) : [];
@@ -896,14 +938,17 @@
                     ${cell('Запас прочности', `${fmt(st.ehp)} ед.`)}${st.rep ? cell('Ремонт', `${fmt(st.rep, 1)} ед./с`) : st.passive > 5 ? cell('Пассивный щит', `${fmt(st.passive, 1)} ед./с`) : ''}
                     ${cell('Накопитель', st.cap.stable ? 'стабилен' : '<span class="gen-bad">не стабилен</span>')}
                     ${cell('Скорость', `${fmt(st.vel)} м/с`)}${cell('Разгон до варпа', `${fmt(st.align, 1)} с`)}
+                    ${task.kind === 'haul' ? cell('Варп', `${fmt(st.warp, 2)} а.е./с`) + cell('Трюм', `${fmt(st.cargo)} м³`) : ''}
                     ${cell('ЦПУ', `${fmt(st.cpu[0], 1)} / ${fmt(st.cpu[1], 1)}`)}${cell('Реактор', `${fmt(st.pg[0], 1)} / ${fmt(st.pg[1], 1)}`)}
                 </div>
                 ${x.based ? `<div class="gen-based">На основе вашего фита «${esc(x.based)}»: ${x.changes.length ? `замен ${x.changes.length}<ol>${x.changes.map((c) => `<li>${esc(c.from)} → <b>${esc(c.to)}</b> — ${esc(whyText(c.before, c.after))}</li>`).join('')}</ol>` : 'лучше не нашлось — ваш фит уже оптимален среди доступных модулей'}</div>` : ''}
+                <details class="gen-bon"><summary>Бонусы корабля</summary><div data-bonus-ship="${x.s.id}"></div></details>
                 <pre class="gen-eft">${esc(x.text)}</pre>
                 <footer><button type="button" class="bd-link" data-gen-save="${i}">Сохранить в фиты</button><button type="button" class="bd-link" data-gen-copy="${i}">Копировать</button></footer>
             </article>`;
             }).join('')}
             <p class="bd-dim gen-foot">Цифры — точный расчёт по игровым данным с включёнными модулями. Генератор собирает фит по проверенным схемам и подгоняет под навыки и ЦПУ/реактор — перед вылетом проверьте фит в игре.</p>`;
+        if (window.evepiShipBonus) window.evepiShipBonus.fill(outEl);
         outEl.onclick = async (e) => {
             const s = e.target.closest('[data-gen-save]'); const c = e.target.closest('[data-gen-copy]');
             if (s && window.evepiFits) { window.evepiFits.add(results[+s.dataset.genSave].text, { folder: 'gen' }); s.textContent = 'Сохранено в «Сгенерированные» ✓'; }

@@ -78,6 +78,43 @@
     // как в окне фитинга: целые значения — с отбрасыванием дробной части, скорость — до десятых
     const floor = (v) => Math.floor(Number(v || 0) + 1e-9).toLocaleString('ru-RU');
     const mmss = (sec) => { const t = Math.floor(sec + 1e-9); const m = Math.floor(t / 60); return m ? `${m} мин ${t % 60} с` : `${t} с`; };
+    /* ---------- бонусы корабля: тексты из игры (traits, EVE Ref), по-русски ---------- */
+    const TRAITS_KEY = 'evepi.traits';
+    const traits = load(TRAITS_KEY, {});
+    async function traitsOf(id) {
+        if (traits[id] !== undefined) return traits[id];
+        const j = await fetch(`https://ref-data.everef.net/types/${id}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (!j) return null;
+        const tr = j.traits;
+        const txt = (b) => ({ v: b.bonus, u: b.unit_id, t: String((b.bonus_text && (b.bonus_text.ru || b.bonus_text.en)) || '').replace(/<[^>]+>/g, '') });
+        traits[id] = tr ? { role: Object.values(tr.role_bonuses || {}).map(txt), misc: Object.values(tr.misc_bonuses || {}).map(txt),
+            types: Object.fromEntries(Object.entries(tr.types || {}).map(([k, v]) => [k, Object.values(v).map(txt)])) } : null;
+        store(TRAITS_KEY, traits);
+        return traits[id];
+    }
+    const bnum = (v) => Number(v).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+    const unitFmt = (b) => (b.v == null ? '' : b.u === 105 ? `${bnum(b.v)}%` : b.u === 104 ? `${bnum(b.v)}x` : b.u === 139 ? `+${bnum(b.v)}` : b.u === 1 ? `${bnum(b.v)} м` : bnum(b.v));
+    async function shipBonusHtml(shipId) {
+        const tr = await traitsOf(shipId);
+        if (!tr) return '';
+        const li = (list) => `<ul>${list.map((b) => `<li>${b.v != null ? `<b>${unitFmt(b)}</b> ` : ''}${esc(b.t)}</li>`).join('')}</ul>`;
+        const skillParts = await Promise.all(Object.entries(tr.types).map(async ([k, list]) => {
+            const t = window.evepiDogma ? await window.evepiDogma.typeOf(Number(k)) : null;
+            return `<p class="fb-h">За каждый уровень навыка «${esc((t && t.n) || k)}»:</p>${li(list)}`;
+        }));
+        return `<div class="fits-bonus-g"><h5>Бонусы корабля</h5>${skillParts.join('')}
+            ${tr.role.length ? `<p class="fb-h">Ролевые бонусы:</p>${li(tr.role)}` : ''}${tr.misc.length ? `<p class="fb-h">Особенности:</p>${li(tr.misc)}` : ''}</div>`;
+    }
+    function fillBonuses(scope) {
+        scope.querySelectorAll('[data-bonus-ship]').forEach(async (el) => {
+            if (el.dataset.done) return;
+            el.dataset.done = '1';
+            el.innerHTML = await shipBonusHtml(Number(el.dataset.bonusShip));
+        });
+    }
+    window.evepiShipBonus = { fill: fillBonuses };
+    const statsBody = (f, p) => statsHtml(f, p) + (ids[p.ship] ? `<div class="fits-bonus" data-bonus-ship="${ids[p.ship]}"></div>` : '');
+
     function statsHtml(f, p) {
         const v = verdicts.get(`${f.id}|${charSel.value}`);
         const st = v && v.stats;
@@ -187,7 +224,7 @@
                 <button type="button" role="tab" data-act="tab" data-tab-k="stats" aria-selected="${tab === 'stats'}">Характеристики</button>
                 <button type="button" role="tab" data-act="tab" data-tab-k="up" aria-selected="${tab === 'up'}">Улучшение</button>
             </div>
-            <div class="fits-body">${tab === 'fit' ? fitHtml(p) : tab === 'up' ? upHtml(f) : statsHtml(f, p)}</div>
+            <div class="fits-body">${tab === 'fit' ? fitHtml(p) : tab === 'up' ? upHtml(f) : statsBody(f, p)}</div>
             <footer class="fits-act">
                 <button type="button" class="bd-link" data-act="check" title="Навыки и фитинг для выбранного персонажа">Проверить</button>
                 <button type="button" class="bd-link" data-act="copy">Копировать</button>
@@ -201,7 +238,7 @@
         renderTree();
         const sel = tree.sel;
         const f = sel && sel.type === 'fit' && fits.find((x) => x.id === sel.id);
-        if (f) { listEl.innerHTML = cardHtml(f); return; }
+        if (f) { listEl.innerHTML = cardHtml(f); fillBonuses(listEl); return; }
         const fd = sel && sel.type === 'folder' && tree.folders.find((x) => x.id === sel.id);
         if (fd) {
             const list = fitsIn(fd.id);
@@ -232,7 +269,7 @@
             const card = listEl.querySelector(`[data-fit="${CSS.escape(f.id)}"]`);
             if (card) {
                 card.querySelector('.fits-verdict').innerHTML = verdictHtml(f);
-                if (f.tab === 'stats') card.querySelector('.fits-body').innerHTML = statsHtml(f, parse(f.text));
+                if (f.tab === 'stats') { card.querySelector('.fits-body').innerHTML = statsBody(f, parse(f.text)); fillBonuses(card); }
                 if (f.tab === 'up') card.querySelector('.fits-body').innerHTML = upHtml(f);
             }
         }
