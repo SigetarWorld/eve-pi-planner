@@ -288,6 +288,7 @@
         { k: 'align', l: 'Разгон до варпа', hi: false, f: (x) => `${num(x.align, 1)} с`, kind: 'скорость' },
         { k: 'cpuf', l: 'ЦПУ свободно', hi: true, f: (x) => `${num(x.cpuf, 1)} тф`, kind: 'цпу' },
         { k: 'pgf', l: 'Реактор свободно', hi: true, f: (x) => `${num(x.pgf, 1)} МВт`, kind: 'реактор' },
+        { k: 'cost', l: 'Стоимость', hi: false, f: (x) => `${window.evepiFitGen.isk(x.cost)} ISK`, kind: 'стоимость' },
         { k: 'mining', l: 'Копка', hi: true, f: (x) => `${num(x.mining, 1)} м³/мин`, kind: 'копка', skip: (L) => L.every((x) => !x.mining) },
     ];
     const num = (v, d = 0) => Number(v || 0).toLocaleString('ru-RU', { maximumFractionDigits: d });
@@ -331,11 +332,13 @@
                 if (v === m.best) {
                     if (r.k === 'capm') { if (me.st.cap.stable) plus.push(`накопитель стабилен${why ? ` — за счёт ${why}` : ''}`); else plus.push('накопитель держится дольше'); return; }
                     if (r.k === 'cpuf' || r.k === 'pgf') { if (v - next >= 1) plus.push(`больше свободного ${r.k === 'cpuf' ? 'ЦПУ' : 'реактора'}: +${num(v - next, 1)} ${unit}${why ? ` — за счёт ${why}` : ''}`); return; }
+                    if (r.k === 'cost') { if (Math.abs(pct(v, next)) >= 5) plus.push(`дешевле на ${window.evepiFitGen.isk(next - v)} ISK (${Math.abs(pct(v, next))}%) — меньше потеря при сливе`); return; }
                     if (Math.abs(pct(v, next)) >= 5) plus.push(`${r.l.toLowerCase()} ${r.hi ? 'выше' : 'быстрее'} на ${Math.abs(pct(v, next))}%${why ? ` — за счёт ${why}` : ''}`);
                 } else if (v === m.worst) {
                     if (r.k === 'capm') { if (!me.st.cap.stable) minus.push('накопитель не стабилен'); return; }
                     if (r.k === 'cpuf' || r.k === 'pgf') { if (m.best - v >= 1) minus.push(`меньше свободного ${r.k === 'cpuf' ? 'ЦПУ' : 'реактора'}: −${num(m.best - v, 1)} ${unit}`); return; }
                     if (r.k === 'rep' && !v) { minus.push('нет активного ремонта'); return; }
+                    if (r.k === 'cost') { if (Math.abs(pct(v, m.best)) >= 5) minus.push(`дороже на ${window.evepiFitGen.isk(v - m.best)} ISK (+${Math.abs(pct(v, m.best))}%)`); return; }
                     if (Math.abs(pct(v, m.best)) >= 5) minus.push(`${r.l.toLowerCase()} ${r.hi ? 'ниже' : 'медленнее'} на ${Math.abs(pct(v, m.best))}%`);
                 }
             });
@@ -366,6 +369,8 @@
     imp.setAttribute('role', 'dialog'); imp.setAttribute('aria-modal', 'true');
     imp.innerHTML = `<div class="ct-modal-box cmp-box"><h3 class="ct-modal-title"></h3>
         <div class="imp-bar"><label>Что важнее <select class="ct-input imp-pref"><option value="">Авто</option><option value="balance">Баланс</option><option value="dps">Урон</option><option value="tank">Выживаемость</option><option value="speed">Скорость</option><option value="mining">Копка</option></select></label>
+        <label>Стоимость <select class="ct-input imp-cost"><option value="0.5">Учитывать</option><option value="1.5">Важна (дешевле лучше)</option><option value="0">Не важна</option></select></label>
+        <label>Не дороже, млн ISK <input type="number" min="0" step="10" class="ct-input imp-limit" placeholder="без лимита"></label>
         <button type="button" class="btn card-add imp-go">Улучшить</button></div>
         <div class="imp-out"></div><button type="button" class="ct-modal-close" aria-label="Закрыть">×</button></div>`;
     document.body.appendChild(imp);
@@ -386,9 +391,9 @@
         const go = imp.querySelector('.imp-go'); go.disabled = true;
         impOut.innerHTML = '<p class="bd-dim imp-prog">Считаю…</p>';
         try {
-            impRes = await window.evepiFitGen.improveText(impFit.text, charSel.value, imp.querySelector('.imp-pref').value, (n, t) => {
-                const el = impOut.querySelector('.imp-prog'); if (el) el.textContent = `Проверено вариантов: ${n} из ~${t}`;
-            });
+            impRes = await window.evepiFitGen.improveText(impFit.text, charSel.value, imp.querySelector('.imp-pref').value, (n, t, kind) => {
+                const el = impOut.querySelector('.imp-prog'); if (el) el.textContent = kind === 'цены' ? `Загружаю цены в 4 хабах: ${n} из ${t}` : `Проверено вариантов: ${n} из ~${t}`;
+            }, { costWeight: Number(imp.querySelector('.imp-cost').value), limit: Number(imp.querySelector('.imp-limit').value) * 1e6 });
             renderImprove();
         } catch (e) { impOut.innerHTML = `<p class="bd-dim">Не получилось: ${esc(e && e.message || e)}</p>`; }
         go.disabled = false;
@@ -399,9 +404,11 @@
         const row = (l, x, y, f, hi = true) => { const d = y - x; const good = hi ? d > 1e-6 : d < -1e-6; const bad = hi ? d < -1e-6 : d > 1e-6;
             return `<tr><td>${l}</td><td>${f(x)}</td><td class="${good ? 'is-best' : bad ? 'is-worst' : ''}">${f(y)}</td></tr>`; };
         const capT = (x) => (x.cap.stable ? 'стабилен' : 'не стабилен');
+        const isk = window.evepiFitGen.isk;
         impOut.innerHTML = !r.changes.length
-            ? `<p>Лучше не нашлось: для цели «${esc(r.pref)}» каждая замена одного модуля из доступных персонажу даёт не больше, чем сейчас.</p>`
-            : `<p class="cmp-win">Цель: <b>${esc(r.pref)}</b> · замен: ${r.changes.length}</p>
+            ? `<p>Лучше не нашлось: для цели «${esc(r.pref)}»${r.costWeight ? ' с учётом стоимости' : ''}${r.limit ? ` и лимита ${isk(r.limit)} ISK` : ''} каждая замена одного модуля из доступных персонажу не даёт выигрыша.</p>
+               <p class="bd-dim">Стоимость фита сейчас: ${isk(a.cost)} ISK (${window.evepiFitGen.HUBS.map((h) => `${h.name} ${a.costHubs[h.name] == null ? '—' : isk(a.costHubs[h.name])}`).join(' · ')})</p>`
+            : `<p class="cmp-win">Цель: <b>${esc(r.pref)}</b>${r.costWeight ? ' с учётом стоимости' : ''}${r.limit ? ` · лимит ${isk(r.limit)} ISK` : ''} · замен: ${r.changes.length}</p>
             <table class="cmp-table"><thead><tr><th></th><th>Было</th><th>Стало</th></tr></thead><tbody>
                 ${a.dps || b.dps ? row('Урон', a.dps, b.dps, (x) => `${num(x)} dps`) : ''}
                 ${row('Запас прочности', a.ehp, b.ehp, (x) => `${num(x)} ед.`)}
@@ -410,6 +417,8 @@
                 <tr><td>Накопитель</td><td>${capT(a)}</td><td class="${b.cap.stable && !a.cap.stable ? 'is-best' : !b.cap.stable && a.cap.stable ? 'is-worst' : ''}">${capT(b)}</td></tr>
                 ${row('Скорость', a.vel, b.vel, (x) => `${num(x)} м/с`)}
                 ${a.mining || b.mining ? row('Копка', a.mining, b.mining, (x) => `${num(x, 1)} м³/мин`) : ''}
+                ${row('Стоимость (дешевле по хабам)', a.cost, b.cost, (x) => `${isk(x)} ISK`, false)}
+                ${window.evepiFitGen.HUBS.map((h) => row(`&nbsp;&nbsp;${h.name}`, a.costHubs[h.name], b.costHubs[h.name], (x) => (x == null ? 'нет в продаже' : `${isk(x)}`), false)).join('')}
                 ${row('ЦПУ свободно', a.cpu[1] - a.cpu[0], b.cpu[1] - b.cpu[0], (x) => `${num(x, 1)} тф`)}
                 ${row('Реактор свободно', a.pg[1] - a.pg[0], b.pg[1] - b.pg[0], (x) => `${num(x, 1)} МВт`)}
             </tbody></table>

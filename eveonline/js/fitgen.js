@@ -457,10 +457,65 @@
         const modules = p.mods.filter((m) => idOf(m.name)).map((m) => ({ typeId: idOf(m.name), charge: idOf(m.charge) || undefined }));
         const r = await D.evaluate({ ship: shipId, modules, drones, skills: ctx.skills, implants: ctx.implants, active: true, wantAttrs: WANT });
         const st = analyze({ r }, {});
+        const items = [{ typeId: shipId }, ...modules.map((m) => ({ typeId: m.typeId })), ...drones];
+        await loadPrices(items.map((x) => x.typeId));
+        const c = costOf(items); st.cost = c.best; st.costHubs = c.hubs;
         st.mods = p.mods.map((m) => m.name);
         st.drones = drones.map((d) => `${p.stacks.find((x) => idOf(x.name) === d.typeId).name} ×${d.qty}`);
         return st;
     }
+
+    /* ---------- стоимость: минимальная цена продажи в 4 торговых хабах (ESI, как на вкладке цепочек) ---------- */
+    const HUBS = (typeof PI_PRICE_HUBS !== 'undefined' ? PI_PRICE_HUBS : [
+        { name: 'Amarr', regionId: 10000043, systemId: 30002187 }, { name: 'Dodixie', regionId: 10000032, systemId: 30002659 },
+        { name: 'Jita', regionId: 10000002, systemId: 30000142 }, { name: 'Rens', regionId: 10000030, systemId: 30002510 }]);
+    const PRICE_KEY = 'evepi.fitPrices';
+    const prices = load(PRICE_KEY, {});
+    const pricePend = new Map();
+    function hubPrice(typeId, hub) {
+        const k = `${typeId}|${hub.name}`;
+        const c = prices[k];
+        if (c && Date.now() - c.at < 2 * 3600e3) return Promise.resolve(c.p);
+        if (!pricePend.has(k)) {
+            pricePend.set(k, (async () => {
+                let p = null;
+                try {
+                    if (typeof EVE_PRICES !== 'undefined') p = (await EVE_PRICES.sellMin({ typeId, regionId: hub.regionId, systemId: hub.systemId })).price;
+                    else {
+                        const o = await fetch(`${ESI}/markets/${hub.regionId}/orders/?order_type=sell&type_id=${typeId}&datasource=tranquility`).then((r) => r.json());
+                        o.filter((x) => x.system_id === hub.systemId).forEach((x) => { if (p == null || x.price < p) p = x.price; });
+                    }
+                    prices[k] = { p, at: Date.now() }; store(PRICE_KEY, prices);
+                } catch (e) { /* нет цены — считаем без этого хаба */ }
+                pricePend.delete(k);
+                return p;
+            })());
+        }
+        return pricePend.get(k);
+    }
+    async function loadPrices(typeIds, onProgress) {
+        const list = [...new Set(typeIds.filter(Boolean))].flatMap((id) => HUBS.map((h) => [id, h]));
+        let done = 0;
+        await pool(list, async ([id, h]) => { await hubPrice(id, h); done++; if (onProgress) onProgress(done, list.length); }, 8);
+    }
+    const cachedPrice = (id, hub) => { const c = prices[`${id}|${hub.name}`]; return c ? c.p : null; };
+    // items: [{typeId, qty}] → по хабам и «лучшая» (каждый предмет — где дешевле)
+    function costOf(items) {
+        const hubs = {}; let best = 0; const missing = [];
+        HUBS.forEach((h) => { hubs[h.name] = 0; });
+        items.forEach(({ typeId, qty = 1 }) => {
+            let min = null;
+            HUBS.forEach((h) => { const p = cachedPrice(typeId, h); if (p == null) hubs[h.name] = null; else if (hubs[h.name] != null) hubs[h.name] += p * qty; if (p != null && (min == null || p < min)) min = p; });
+            if (min == null) missing.push(typeId); else best += min * qty;
+        });
+        return { hubs, best, missing };
+    }
+    async function pool(list, fn, n) {
+        const out = []; let i = 0;
+        await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (i < list.length) { const k = i++; out[k] = await fn(list[k]); } }));
+        return out;
+    }
+    const isk = (v) => (v == null ? '—' : v >= 1e9 ? `${fmt(v / 1e9, 2)} млрд` : `${fmt(v / 1e6, 1)} млн`);
 
     /* ---------- улучшение фита: поочерёдные замены модулей, только если расчёт показывает выигрыш ---------- */
     const PREFS = {
@@ -472,8 +527,10 @@
     const tankOf = (st) => st.ehp + 60 * (st.rep + (st.passive > 5 ? st.passive : 0));
     function scoreOf(st, b, w) {
         if (!okFit(st)) return -1000 - Math.max(0, st.cpu[0] - st.cpu[1]) - Math.max(0, st.pg[0] - st.pg[1]);
+        // стоимость: дороже фит — больше потеря при сливе, поэтому рост цены идёт в минус
+        const cost = w.c && st.cost != null && b.cost ? w.c * (st.cost - b.cost) / b.cost : 0;
         return w.d * st.dps / Math.max(b.dps, 1) + w.t * tankOf(st) / Math.max(tankOf(b), 1) + w.v * st.vel / Math.max(b.vel, 1)
-            + w.m * st.mining / Math.max(b.mining, 1) + (st.cap.stable ? 0.3 : 0);
+            + w.m * st.mining / Math.max(b.mining, 1) + (st.cap.stable ? 0.3 : 0) - cost;
     }
     function famOf(names) {
         const s2 = names.join('|');
@@ -503,7 +560,7 @@
         return { low: low.filter(Boolean), mid: mid.filter(Boolean), rig };
     }
     const PROP = [6730, 6731];
-    async function improveText(text, cid, prefKey, onProgress) {
+    async function improveText(text, cid, prefKey, onProgress, opt = {}) {
         const p = parseText(text);
         const ctx = await ctxFor(cid);
         await resolve([p.ship, ...p.mods.flatMap((m) => [m.name, m.charge]), ...p.stacks.map((x) => x.name)].filter(Boolean));
@@ -518,9 +575,9 @@
             const r = await D.evaluate({ ship: shipId, modules: st.map((e) => ({ typeId: e.id, charge: e.chargeId })), drones, skills: ctx.skills, implants: ctx.implants, active: true, wantAttrs: WANT });
             return analyze({ r }, {});
         };
-        const base = await evalS(state);
-        const key = prefKey && PREFS[prefKey] ? prefKey : base.mining > 0 ? 'mining' : 'balance';
-        const w = PREFS[key];
+        const costItems = (st) => [{ typeId: shipId }, ...st.map((e) => ({ typeId: e.id })), ...drones.map((d) => ({ typeId: d.typeId, qty: d.qty }))];
+        const evalC = async (st) => { const x = await evalS(st); const c = costOf(costItems(st)); x.cost = c.best; x.costHubs = c.hubs; x.costMissing = c.missing.length; return x; };
+        const key = prefKey && PREFS[prefKey] ? prefKey : null;
         // кандидаты: доступны персонажу, подходят к слоту, кораблю и размеру ригов
         const fam = famOf(state.filter((e) => e.slot === 'high').map((e) => e.name));
         const pool = pools(si, fam, drones.length > 0);
@@ -536,6 +593,11 @@
                 cand[slot].push({ name, id, t });
             }
         }
+        if (onProgress) onProgress(0, 0, 'цены');
+        await loadPrices([shipId, ...state.map((e) => e.id), ...drones.map((d) => d.typeId), ...['low', 'mid', 'rig'].flatMap((k) => cand[k].map((c) => c.id))], (n, t) => onProgress && onProgress(n, t, 'цены'));
+        const base = await evalC(state);
+        const w = { ...PREFS[key || (base.mining > 0 ? 'mining' : 'balance')], c: opt.costWeight == null ? 0.5 : opt.costWeight };
+        const limit = opt.limit > 0 ? opt.limit : null;
         const calib = async (st) => { let c = 0; for (const e of st.filter((x) => x.slot === 'rig')) { const t = await D.typeOf(e.id); c += (t && t.a[1153]) || 0; } return c; };
         const legal = async (st, i) => {
             const e = st[i]; const t = await D.typeOf(e.id);
@@ -558,7 +620,8 @@
                     if (c.name === cur[i].name) continue;
                     const next = cur.map((e) => ({ ...e })); next[i] = { name: c.name, id: c.id, slot, t: c.t };
                     if (!(await legal(next, i))) continue;
-                    const st = await evalS(next);
+                    const st = await evalC(next);
+                    if (limit && st.cost > limit && st.cost > curSt.cost) continue;
                     const sc = scoreOf(st, base, w);
                     if (sc > curSc + 0.01 && (!best || sc > best.sc)) best = { c, st, sc, next };
                 }
@@ -575,7 +638,7 @@
         let out = [`[${p.ship}, ${p.title}${/\(улучш\.\)$/.test(p.title) ? '' : ' (улучш.)'}]`, by('low').join('\n'), by('mid').join('\n'), by('high').join('\n'), by('rig').join('\n'), by('sub').join('\n')].filter((x, k) => k < 5 || x).join('\n\n');
         if (drones.length) out += '\n\n\n' + drones.map((d) => d.line).join('\n');
         if (cargo.length) out += (drones.length ? '\n\n' : '\n\n\n') + cargo.join('\n');
-        return { text: out, before: base, after: curSt, changes, pref: w.n, prefKey: key };
+        return { text: out, before: base, after: curSt, changes, pref: w.n, costWeight: w.c, limit };
     }
     // чем изменение лучше — по разнице характеристик
     function whyText(a, b) {
@@ -586,9 +649,10 @@
         if (!a.cap.stable && b.cap.stable) out.push('накопитель стал стабилен');
         if (a.cap.stable && !b.cap.stable) out.push('накопитель перестал быть стабилен');
         if (!okFit(a) && okFit(b)) out.push('фит теперь встаёт');
+        if (a.cost != null && b.cost != null && Math.abs(b.cost - a.cost) >= 1e5) out.push(`стоимость ${b.cost > a.cost ? '+' : '−'}${isk(Math.abs(b.cost - a.cost))} ISK`);
         return out.join(', ') || 'небольшой выигрыш';
     }
-    window.evepiFitGen = { statsOfText, improveText, whyText, PREFS };
+    window.evepiFitGen = { statsOfText, improveText, whyText, PREFS, isk, HUBS };
 
     /* ---------- окно ---------- */
     const modal = document.createElement('div');
