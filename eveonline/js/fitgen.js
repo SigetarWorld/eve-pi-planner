@@ -461,7 +461,134 @@
         st.drones = drones.map((d) => `${p.stacks.find((x) => idOf(x.name) === d.typeId).name} ×${d.qty}`);
         return st;
     }
-    window.evepiFitGen = { statsOfText };
+
+    /* ---------- улучшение фита: поочерёдные замены модулей, только если расчёт показывает выигрыш ---------- */
+    const PREFS = {
+        balance: { d: 1, t: 1, v: 0.2, m: 1, n: 'баланс' }, dps: { d: 2, t: 0.6, v: 0.1, m: 1, n: 'урон' },
+        tank: { d: 0.6, t: 2, v: 0.1, m: 0.5, n: 'выживаемость' }, speed: { d: 0.6, t: 0.6, v: 1.5, m: 0.5, n: 'скорость' },
+        mining: { d: 0.2, t: 0.5, v: 0.1, m: 2, n: 'копка' },
+    };
+    const okFit = (st) => st.cpu[0] <= st.cpu[1] + 1e-6 && st.pg[0] <= st.pg[1] + 1e-6;
+    const tankOf = (st) => st.ehp + 60 * (st.rep + (st.passive > 5 ? st.passive : 0));
+    function scoreOf(st, b, w) {
+        if (!okFit(st)) return -1000 - Math.max(0, st.cpu[0] - st.cpu[1]) - Math.max(0, st.pg[0] - st.pg[1]);
+        return w.d * st.dps / Math.max(b.dps, 1) + w.t * tankOf(st) / Math.max(tankOf(b), 1) + w.v * st.vel / Math.max(b.vel, 1)
+            + w.m * st.mining / Math.max(b.mining, 1) + (st.cap.stable ? 0.3 : 0);
+    }
+    function famOf(names) {
+        const s2 = names.join('|');
+        if (/Blaster|Railgun/.test(s2)) return 'hybrid';
+        if (/AutoCannon|Artillery|Howitzer|Repeating Cannon/i.test(s2)) return 'projectile';
+        if (/Laser/.test(s2)) return 'energy';
+        if (/Launcher/.test(s2) && !/Probe Launcher/.test(s2)) return 'missile';
+        return null;
+    }
+    function pools(si, fam, hasDrones) {
+        const r = Math.min(3, si.rig); const S = SIZE[r];
+        const dmg = fam === 'missile' ? 'Ballistic Control System II' : fam ? TURRETS[fam].mod : null;
+        const low = [dmg, hasDrones && 'Drone Damage Amplifier II', 'Damage Control II', 'Multispectrum Energized Membrane II',
+            ...[, ['400mm Steel Plates II', '200mm Steel Plates II'], ['1600mm Steel Plates II', '800mm Steel Plates II'], ['1600mm Steel Plates II']][r],
+            `${['', 'Small', 'Medium', 'Large'][r]} Armor Repairer II`, 'EM Armor Hardener II', 'Thermal Armor Hardener II', 'Kinetic Armor Hardener II', 'Explosive Armor Hardener II',
+            'Power Diagnostic System II', 'Co-Processor II', 'Reactor Control Unit II', 'Capacitor Power Relay II', 'Nanofiber Internal Structure II', 'Overdrive Injector System II',
+            fam && fam !== 'missile' && 'Tracking Enhancer II', fam === 'missile' && 'Missile Guidance Enhancer II'];
+        const mid = [...[, ['Medium Shield Extender II', 'Small Shield Extender II'], ['Large Shield Extender II', 'Medium Shield Extender II'], ['Large Shield Extender II']][r],
+            ...[, ['Small Shield Booster II', 'Medium Shield Booster II'], ['Medium Shield Booster II', 'Large Shield Booster II'], ['Large Shield Booster II', 'X-Large Shield Booster II']][r],
+            'Shield Boost Amplifier II', 'EM Shield Hardener II', 'Thermal Shield Hardener II', 'Kinetic Shield Hardener II', 'Explosive Shield Hardener II', 'Multispectrum Shield Hardener II',
+            'Cap Recharger II', `${['', '1MN', '10MN', '100MN'][r]} Afterburner II`, `${['', '5MN', '50MN', '500MN'][r]} Microwarpdrive II`,
+            hasDrones && 'Omnidirectional Tracking Link II', fam && fam !== 'missile' && 'Tracking Computer II', fam === 'missile' && 'Missile Guidance Computer II'];
+        const rig = [fam === 'missile' ? 'Warhead Calefaction Catalyst I' : fam ? TURRETS[fam].rig : null, 'Core Defense Field Extender I', 'Core Defense Operational Solidifier I',
+            'Trimark Armor Pump I', 'Auxiliary Nano Pump I', 'Nanobot Accelerator I', 'EM Shield Reinforcer I', 'Thermal Shield Reinforcer I', 'Kinetic Shield Reinforcer I', 'Explosive Shield Reinforcer I',
+            'EM Armor Reinforcer I', 'Thermal Armor Reinforcer I', 'Kinetic Armor Reinforcer I', 'Explosive Armor Reinforcer I', 'Capacitor Control Circuit I', 'Semiconductor Memory Cell I',
+            'Polycarbon Engine Housing I', 'Ancillary Current Router I', 'Processor Overclocking Unit I'].filter(Boolean).map((n) => `${S} ${n}`);
+        return { low: low.filter(Boolean), mid: mid.filter(Boolean), rig };
+    }
+    const PROP = [6730, 6731];
+    async function improveText(text, cid, prefKey, onProgress) {
+        const p = parseText(text);
+        const ctx = await ctxFor(cid);
+        await resolve([p.ship, ...p.mods.flatMap((m) => [m.name, m.charge]), ...p.stacks.map((x) => x.name)].filter(Boolean));
+        const shipId = idOf(p.ship);
+        if (!shipId) throw new Error(`корабль «${p.ship}» не распознан`);
+        const si = await shipInfo(shipId);
+        const drones = []; const cargo = [];
+        for (const x of p.stacks) { const t = idOf(x.name) && await D.typeOf(idOf(x.name)); if (t && t.c === 18) drones.push({ typeId: idOf(x.name), qty: x.qty, line: `${x.name} x${x.qty}` }); else cargo.push(`${x.name} x${x.qty}`); }
+        const state = [];
+        for (const m of p.mods) { const id = idOf(m.name); if (!id) continue; state.push({ name: m.name, id, slot: await slotOf(id), charge: m.charge, chargeId: idOf(m.charge) || undefined }); }
+        const evalS = async (st) => {
+            const r = await D.evaluate({ ship: shipId, modules: st.map((e) => ({ typeId: e.id, charge: e.chargeId })), drones, skills: ctx.skills, implants: ctx.implants, active: true, wantAttrs: WANT });
+            return analyze({ r }, {});
+        };
+        const base = await evalS(state);
+        const key = prefKey && PREFS[prefKey] ? prefKey : base.mining > 0 ? 'mining' : 'balance';
+        const w = PREFS[key];
+        // кандидаты: доступны персонажу, подходят к слоту, кораблю и размеру ригов
+        const fam = famOf(state.filter((e) => e.slot === 'high').map((e) => e.name));
+        const pool = pools(si, fam, drones.length > 0);
+        await resolve([...pool.low, ...pool.mid, ...pool.rig]);
+        const cand = { low: [], mid: [], rig: [] };
+        for (const slot of ['low', 'mid', 'rig']) {
+            for (const n of pool[slot]) {
+                let name = n; let id = idOf(name);
+                if (id && !(await canUse(id, ctx.skills)) && / II$/.test(name)) { name = name.replace(/ II$/, ' I'); await resolve([name]); id = idOf(name); }
+                if (!id || !(await canUse(id, ctx.skills)) || (await slotOf(id)) !== slot) continue;
+                const t = await D.typeOf(id);
+                if (slot === 'rig' && t.a[1547] && t.a[1547] !== si.a[1547]) continue;
+                cand[slot].push({ name, id, t });
+            }
+        }
+        const calib = async (st) => { let c = 0; for (const e of st.filter((x) => x.slot === 'rig')) { const t = await D.typeOf(e.id); c += (t && t.a[1153]) || 0; } return c; };
+        const legal = async (st, i) => {
+            const e = st[i]; const t = await D.typeOf(e.id);
+            if (t.a[1544]) { let n = 0; for (const x of st) { const tx = await D.typeOf(x.id); if (tx && tx.g === t.g) n++; } if (n > t.a[1544]) return false; }
+            if (PROP.some((x) => t.e.includes(x))) { for (let j = 0; j < st.length; j++) { if (j === i) continue; const t2 = await D.typeOf(st[j].id); if (PROP.some((x) => t2.e.includes(x))) return false; } }
+            if (e.slot === 'rig' && await calib(st) > si.calib) return false;
+            return true;
+        };
+        let cur = state.map((e) => ({ ...e })); let curSt = base; let curSc = scoreOf(base, base, w);
+        const changes = []; let tried = 0;
+        const total = cur.filter((e) => cand[e.slot]).reduce((a, e) => a + cand[e.slot].length, 0) * 2;
+        for (let pass = 0; pass < 2; pass++) {
+            let improved = false;
+            for (let i = 0; i < cur.length; i++) {
+                const slot = cur[i].slot;
+                if (!cand[slot]) continue;
+                let best = null;
+                for (const c of cand[slot]) {
+                    tried++;
+                    if (c.name === cur[i].name) continue;
+                    const next = cur.map((e) => ({ ...e })); next[i] = { name: c.name, id: c.id, slot, t: c.t };
+                    if (!(await legal(next, i))) continue;
+                    const st = await evalS(next);
+                    const sc = scoreOf(st, base, w);
+                    if (sc > curSc + 0.01 && (!best || sc > best.sc)) best = { c, st, sc, next };
+                }
+                if (onProgress) onProgress(Math.min(tried, total), total);
+                if (best) {
+                    changes.push({ slot, from: cur[i].name, to: best.c.name, before: curSt, after: best.st });
+                    cur = best.next; curSt = best.st; curSc = best.sc; improved = true;
+                }
+            }
+            if (!improved) break;
+        }
+        // текст фита
+        const by = (slot) => cur.filter((e) => e.slot === slot).map((e) => e.name + (e.charge ? `, ${e.charge}` : ''));
+        let out = [`[${p.ship}, ${p.title}${/\(улучш\.\)$/.test(p.title) ? '' : ' (улучш.)'}]`, by('low').join('\n'), by('mid').join('\n'), by('high').join('\n'), by('rig').join('\n'), by('sub').join('\n')].filter((x, k) => k < 5 || x).join('\n\n');
+        if (drones.length) out += '\n\n\n' + drones.map((d) => d.line).join('\n');
+        if (cargo.length) out += (drones.length ? '\n\n' : '\n\n\n') + cargo.join('\n');
+        return { text: out, before: base, after: curSt, changes, pref: w.n, prefKey: key };
+    }
+    // чем изменение лучше — по разнице характеристик
+    function whyText(a, b) {
+        const d = (x, y) => (y ? Math.round((x - y) / Math.abs(y) * 100) : 0);
+        const out = [];
+        const add = (label, x, y) => { const v = d(x, y); if (Math.abs(v) >= 2) out.push(`${label} ${v > 0 ? '+' : ''}${v}%`); };
+        add('урон', b.dps, a.dps); add('прочность', tankOf(b), tankOf(a)); add('скорость', b.vel, a.vel); add('копка', b.mining, a.mining);
+        if (!a.cap.stable && b.cap.stable) out.push('накопитель стал стабилен');
+        if (a.cap.stable && !b.cap.stable) out.push('накопитель перестал быть стабилен');
+        if (!okFit(a) && okFit(b)) out.push('фит теперь встаёт');
+        return out.join(', ') || 'небольшой выигрыш';
+    }
+    window.evepiFitGen = { statsOfText, improveText, whyText, PREFS };
 
     /* ---------- окно ---------- */
     const modal = document.createElement('div');
@@ -616,6 +743,21 @@
             const st = analyze(res, task);
             const title = { anom: 'Аномалии', mission: 'Миссии', mine: { ore: 'Руда', ice: 'Лёд', gas: 'Газ' }[task.mine], explore: 'Сканинг', pvp: { solo: 'Соло', brawl: 'Ближний бой', kite: 'Кайт', fleet: 'Флот' }[task.role] }[task.kind];
             const flyable = await canUse(s.id, ctx.skills);
+            // ваши сохранённые фиты этого корабля — берём лучший и улучшаем его
+            const mine = window.evepiFits ? window.evepiFits.list().filter((f) => parseText(f.text).ship.toLowerCase() === s.n.toLowerCase()) : [];
+            if (mine.length) {
+                say(`Улучшаю ваш фит: ${esc(s.n)}…`);
+                const useCid = form.allv.checked ? '' : cid;
+                const pref = task.kind === 'mine' ? 'mining' : task.kind === 'pvp' && task.role === 'kite' ? 'speed' : 'balance';
+                const sts = await Promise.all(mine.map((f) => statsOfText(f.text, useCid).catch(() => null)));
+                const ok = mine.map((f, i) => ({ f, st: sts[i] })).filter((x) => x.st);
+                if (ok.length) {
+                    const b0 = ok[0].st;
+                    const best = ok.reduce((m, x) => (scoreOf(x.st, b0, PREFS[pref]) > scoreOf(m.st, b0, PREFS[pref]) ? x : m), ok[0]);
+                    const im = await improveText(best.f.text, useCid, pref, (n, t) => say(`Улучшаю ваш фит ${esc(s.n)}: проверено ${n} из ~${t}`));
+                    results.push({ s, st: im.after, text: im.text, flyable, based: parseText(best.f.text).title || 'без названия', changes: im.changes });
+                }
+            }
             results.push({ s, si, res, st, text: eft(s.n, `Ген: ${title}`, res), flyable });
         }
         render(results, task);
@@ -638,6 +780,7 @@
                     ${cell('Скорость', `${fmt(st.vel)} м/с`)}${cell('Разгон до варпа', `${fmt(st.align, 1)} с`)}
                     ${cell('ЦПУ', `${fmt(st.cpu[0], 1)} / ${fmt(st.cpu[1], 1)}`)}${cell('Реактор', `${fmt(st.pg[0], 1)} / ${fmt(st.pg[1], 1)}`)}
                 </div>
+                ${x.based ? `<div class="gen-based">На основе вашего фита «${esc(x.based)}»: ${x.changes.length ? `замен ${x.changes.length}<ol>${x.changes.map((c) => `<li>${esc(c.from)} → <b>${esc(c.to)}</b> — ${esc(whyText(c.before, c.after))}</li>`).join('')}</ol>` : 'лучше не нашлось — ваш фит уже оптимален среди доступных модулей'}</div>` : ''}
                 <pre class="gen-eft">${esc(x.text)}</pre>
                 <footer><button type="button" class="bd-link" data-gen-save="${i}">Сохранить в фиты</button><button type="button" class="bd-link" data-gen-copy="${i}">Копировать</button></footer>
             </article>`;

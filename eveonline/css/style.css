@@ -7155,3 +7155,10 @@ button.bd-mark-stock.on:hover { box-shadow: 0 0 0 1px var(--accent); color: var(
 .cmp-verd ul.is-plus li::marker { content: '+ '; color: var(--green); }
 .cmp-verd ul.is-minus li::marker { content: '− '; color: hsl(var(--attention)); }
 .cmp-note { font-size: 0.72rem; margin-top: 0.6rem; }
+.imp-bar { display: flex; align-items: flex-end; gap: 0.8rem; margin-bottom: 0.8rem; }
+.imp-bar label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.74rem; color: var(--text-dim); }
+.imp-list { margin: 0 0 0.6rem; padding-left: 1.3rem; font-size: 0.82rem; }
+.imp-list li { margin: 0.15rem 0; }
+.imp-acts { display: flex; gap: 0.8rem; align-items: center; margin-top: 0.6rem; }
+.gen-based { padding: 0.4rem 0.7rem; border-top: 1px solid var(--eve-border); font-size: 0.76rem; color: var(--accent); }
+.gen-based ol { margin: 0.25rem 0 0; padding-left: 1.2rem; color: var(--text-dim); }

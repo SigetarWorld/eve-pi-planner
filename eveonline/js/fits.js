@@ -158,6 +158,7 @@
             <footer class="fits-act">
                 <button type="button" class="bd-link" data-act="check" title="Навыки и фитинг для выбранного персонажа">Проверить</button>
                 <button type="button" class="bd-link" data-act="copy">Копировать</button>
+                <button type="button" class="bd-link" data-act="improve" title="Подобрать замены модулей, которые дают выигрыш">Улучшить</button>
                 ${sameShip(p.ship) > 1 ? '<button type="button" class="bd-link" data-act="compare" title="Сравнить все фиты этого корабля">Сравнить</button>' : ''}
                 <button type="button" class="bd-link fits-del" data-act="del">Удалить</button>
             </footer>
@@ -244,6 +245,7 @@
             try { await navigator.clipboard.writeText(f.text); say('Фит скопирован — в игре: окно фитинга → «Импорт из буфера»'); } catch (err) { say('Не удалось скопировать'); }
         }
         if (b.dataset.act === 'compare') openCompare(parse(f.text).ship);
+        if (b.dataset.act === 'improve') openImprove(f);
         if (b.dataset.act === 'del') {
             const p = parse(f.text);
             if (!window.confirm(`Удалить фит «${p.title || p.ship}»?`)) return;
@@ -358,7 +360,72 @@
             <p class="bd-dim cmp-note">По навыкам выбранного персонажа, модули включены. Зелёным — лучшее значение, красным — худшее.</p>`;
     }
 
-    window.evepiFits = { add(text) { const n = addFits(splitFits(text)); if (n) refresh(); return n; } };
+    /* ---------- улучшение фита ---------- */
+    const imp = document.createElement('div');
+    imp.className = 'ct-modal'; imp.hidden = true;
+    imp.setAttribute('role', 'dialog'); imp.setAttribute('aria-modal', 'true');
+    imp.innerHTML = `<div class="ct-modal-box cmp-box"><h3 class="ct-modal-title"></h3>
+        <div class="imp-bar"><label>Что важнее <select class="ct-input imp-pref"><option value="">Авто</option><option value="balance">Баланс</option><option value="dps">Урон</option><option value="tank">Выживаемость</option><option value="speed">Скорость</option><option value="mining">Копка</option></select></label>
+        <button type="button" class="btn card-add imp-go">Улучшить</button></div>
+        <div class="imp-out"></div><button type="button" class="ct-modal-close" aria-label="Закрыть">×</button></div>`;
+    document.body.appendChild(imp);
+    const impOut = imp.querySelector('.imp-out');
+    imp.querySelector('.ct-modal-close').addEventListener('click', () => { imp.hidden = true; });
+    imp.addEventListener('click', (e) => { if (e.target === imp) imp.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !imp.hidden) imp.hidden = true; });
+    let impFit = null; let impRes = null;
+    const SLOT_RU = { low: 'Лоу', mid: 'Мид', high: 'Хай', rig: 'Риг', sub: 'Подсистема' };
+    function openImprove(f) {
+        impFit = f; impRes = null;
+        imp.querySelector('.ct-modal-title').textContent = `Улучшение фита: ${parse(f.text).ship} · ${parse(f.text).title || 'без названия'}`;
+        impOut.innerHTML = '<p class="bd-dim">Генератор по очереди пробует заменить каждый модуль (лоу, мид, риги) на другие подходящие и оставляет замену, только если точный расчёт показывает выигрыш. Оружие и груз не трогает.</p>';
+        imp.hidden = false;
+    }
+    imp.querySelector('.imp-go').addEventListener('click', async () => {
+        if (!impFit || !window.evepiFitGen) return;
+        const go = imp.querySelector('.imp-go'); go.disabled = true;
+        impOut.innerHTML = '<p class="bd-dim imp-prog">Считаю…</p>';
+        try {
+            impRes = await window.evepiFitGen.improveText(impFit.text, charSel.value, imp.querySelector('.imp-pref').value, (n, t) => {
+                const el = impOut.querySelector('.imp-prog'); if (el) el.textContent = `Проверено вариантов: ${n} из ~${t}`;
+            });
+            renderImprove();
+        } catch (e) { impOut.innerHTML = `<p class="bd-dim">Не получилось: ${esc(e && e.message || e)}</p>`; }
+        go.disabled = false;
+    });
+    function renderImprove() {
+        const r = impRes; const a = r.before; const b = r.after;
+        const tank = (x) => x.ehp + 60 * (x.rep + (x.passive > 5 ? x.passive : 0));
+        const row = (l, x, y, f, hi = true) => { const d = y - x; const good = hi ? d > 1e-6 : d < -1e-6; const bad = hi ? d < -1e-6 : d > 1e-6;
+            return `<tr><td>${l}</td><td>${f(x)}</td><td class="${good ? 'is-best' : bad ? 'is-worst' : ''}">${f(y)}</td></tr>`; };
+        const capT = (x) => (x.cap.stable ? 'стабилен' : 'не стабилен');
+        impOut.innerHTML = !r.changes.length
+            ? `<p>Лучше не нашлось: для цели «${esc(r.pref)}» каждая замена одного модуля из доступных персонажу даёт не больше, чем сейчас.</p>`
+            : `<p class="cmp-win">Цель: <b>${esc(r.pref)}</b> · замен: ${r.changes.length}</p>
+            <table class="cmp-table"><thead><tr><th></th><th>Было</th><th>Стало</th></tr></thead><tbody>
+                ${a.dps || b.dps ? row('Урон', a.dps, b.dps, (x) => `${num(x)} dps`) : ''}
+                ${row('Запас прочности', a.ehp, b.ehp, (x) => `${num(x)} ед.`)}
+                ${a.rep || b.rep ? row('Ремонт', a.rep, b.rep, (x) => `${num(x, 1)} ед./с`) : ''}
+                ${row('Прочность за минуту боя', tank(a), tank(b), (x) => `${num(x)} ед.`)}
+                <tr><td>Накопитель</td><td>${capT(a)}</td><td class="${b.cap.stable && !a.cap.stable ? 'is-best' : !b.cap.stable && a.cap.stable ? 'is-worst' : ''}">${capT(b)}</td></tr>
+                ${row('Скорость', a.vel, b.vel, (x) => `${num(x)} м/с`)}
+                ${a.mining || b.mining ? row('Копка', a.mining, b.mining, (x) => `${num(x, 1)} м³/мин`) : ''}
+                ${row('ЦПУ свободно', a.cpu[1] - a.cpu[0], b.cpu[1] - b.cpu[0], (x) => `${num(x, 1)} тф`)}
+                ${row('Реактор свободно', a.pg[1] - a.pg[0], b.pg[1] - b.pg[0], (x) => `${num(x, 1)} МВт`)}
+            </tbody></table>
+            <h4 class="cmp-h">Что заменено и почему</h4>
+            <ol class="imp-list">${r.changes.map((c) => `<li><span class="bd-dim">${SLOT_RU[c.slot] || c.slot}:</span> ${esc(c.from)} → <b>${esc(c.to)}</b> — ${esc(window.evepiFitGen.whyText(c.before, c.after))}</li>`).join('')}</ol>
+            <pre class="gen-eft">${esc(r.text)}</pre>
+            <div class="imp-acts"><button type="button" class="btn card-add" data-imp="new">Сохранить как новый</button><button type="button" class="btn card-add" data-imp="replace">Заменить мой фит</button><button type="button" class="bd-link" data-imp="copy">Копировать</button></div>`;
+    }
+    impOut.addEventListener('click', async (e) => {
+        const b = e.target.closest('[data-imp]'); if (!b || !impRes) return;
+        if (b.dataset.imp === 'new') { addFits([impRes.text]); refresh(); b.textContent = 'Сохранено ✓'; }
+        if (b.dataset.imp === 'replace') { impFit.text = impRes.text.replace(/ \(улучш\.\)\]/, ']'); verdicts.clear(); store(KEY, fits); refresh(); b.textContent = 'Заменено ✓'; }
+        if (b.dataset.imp === 'copy') { try { await navigator.clipboard.writeText(impRes.text); b.textContent = 'Скопировано ✓'; } catch (err) { /* */ } }
+    });
+
+    window.evepiFits = { add(text) { const n = addFits(splitFits(text)); if (n) refresh(); return n; }, list: () => fits.map((f) => ({ id: f.id, text: f.text })) };
     // при открытии вкладки — свежий список персонажей и итоги
     document.querySelectorAll('nav button[data-tab="fits"]').forEach((b) => b.addEventListener('click', () => { fillChars(); render(); checkAll(); }));
     fillChars();
