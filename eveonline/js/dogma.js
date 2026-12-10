@@ -13,12 +13,16 @@
     let saveTimer = 0;
     const save = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) { /* */ } }, 300); };
     const pend = new Map();
+    // ход загрузки — для экрана ожидания на вкладке «Фиты» (событие evepi:dogma {total, done})
+    const prog = { total: 0, done: 0 };
+    const tell = () => { document.dispatchEvent(new CustomEvent('evepi:dogma', { detail: { total: prog.total, done: prog.done } })); if (prog.done >= prog.total) { prog.total = 0; prog.done = 0; } };
     function get(kind, id, url, pack) {
         if (cache[kind][id] !== undefined) return Promise.resolve(cache[kind][id]);
         const k = kind + id;
         if (!pend.has(k)) {
+            prog.total++;
             pend.set(k, fetch(REF + url).then((r) => (r.ok ? r.json() : null)).then((j) => { cache[kind][id] = j ? pack(j) : null; save(); return cache[kind][id]; })
-                .catch(() => null));
+                .catch(() => null).finally(() => { prog.done++; tell(); }));
         }
         return pend.get(k);
     }
@@ -52,7 +56,7 @@
     const OPS = [-1, 0, 1, 2, 3, 4, 5, 6, 7];
     const PENALIZABLE = new Set([0, 1, 4, 5, 6]);
 
-    async function pool(list, fn, n = 16) {
+    async function pool(list, fn, n = 24) {
         const out = []; let i = 0;
         await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (i < list.length) { const k = i++; out[k] = await fn(list[k]); } }));
         return out;

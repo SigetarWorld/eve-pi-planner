@@ -181,4 +181,20 @@
     document.querySelectorAll('nav button[data-tab="fits"]').forEach((b) => b.addEventListener('click', () => { fillChars(); render(); checkAll(); }));
     fillChars();
     refresh();
+    /* экран ожидания: только если загрузка данных игры затянулась (дольше ~2 с и ещё много впереди) */
+    const sect = document.getElementById('fits');
+    const wait = document.createElement('div');
+    wait.className = 'fits-wait'; wait.hidden = true;
+    wait.innerHTML = '<div class="fits-wait-box"><b>Загружаю данные игры</b><span class="fits-wait-txt"></span><i class="fits-wait-bar"><s></s></i><small>Один раз — дальше данные хранятся в браузере.</small></div>';
+    sect.appendChild(wait);
+    let waitStart = 0;
+    document.addEventListener('evepi:dogma', (e) => {
+        const { total, done } = e.detail;
+        if (done >= total) { wait.hidden = true; waitStart = 0; return; }
+        if (!waitStart) waitStart = Date.now();
+        if (wait.hidden && (Date.now() - waitStart < 2000 || total - done < 80)) return;
+        wait.hidden = false;
+        wait.querySelector('.fits-wait-txt').textContent = `${done} из ${total}`;
+        wait.querySelector('s').style.width = `${Math.round(done / total * 100)}%`;
+    });
 }());
