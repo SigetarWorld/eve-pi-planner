@@ -420,10 +420,44 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
 
-    const rowsHtml = (list) => { const rows = list.filter((r) => r.queued).concat(list.filter((r) => !r.queued && r.must), list.filter((r) => !r.queued && !r.must)); return `<table class="bd-bps-table fit-table"><thead><tr><th>Навык</th><th>Есть → нужно</th><th>SP</th><th>Время</th><th>Для чего</th></tr></thead><tbody>
+    const rowsHtml = (list) => { const rows = list.filter((r) => r.queued).concat(list.filter((r) => !r.queued && r.must), list.filter((r) => !r.queued && !r.must)); return `<table class="bd-bps-table fit-table fit-skills"><colgroup><col><col class="fit-c-lv"><col class="fit-c-sp"><col class="fit-c-time"><col class="fit-c-for"></colgroup><thead><tr><th>Навык</th><th>Есть → нужно</th><th>SP</th><th>Время</th><th>Для чего</th></tr></thead><tbody>
         ${rows.map((r) => `<tr${r.queued ? ' class="is-queued"' : ''}><td>${esc(r.name)}${r.queued ? ' <span class="fit-q">в очереди</span>' : ''}${r.must ? ' <span class="fit-need">нужно</span>' : ''}</td>
             <td class="bd-bps-num">${ROMAN[r.from]} → ${ROMAN[r.to]}</td><td class="bd-bps-num">${num(r.sp)}</td><td class="bd-bps-num">${dur(r.min)}</td><td class="fit-for">${esc(r.forText)}</td></tr>`).join('')}
     </tbody></table>`; };
+
+    /* разбор одного персонажа: недостающие навыки, «сверх минимума», фитинг и итог «фит доступен» */
+    async function analyze(fit, needs, rec, c) {
+        let ch;
+        try { ch = await charData(c); } catch (e) { return { noAccess: true }; }
+        const fx = await fitting(fit, needs, ch).catch(() => null);
+        // навыки, которые дают CPU/энергосеть: если без них фит не включается — в минимум
+        // (самый быстрый из достаточных, или все, если по одному не хватает), остальные — «подтянуть»
+        const fitSkills = [];
+        if (fx) {
+            for (const k of ['cpu', 'pg']) {
+                const sk = fx.opts[k].filter((x) => x.skill && skillIds[x.skill]);
+                if (!sk.length) continue;
+                const timed = await Promise.all(sk.map(async (x) => ({ x, rows: await missing([[skillIds[x.skill], { lv: 5, why: `+${f2(x.gain)} ${x.unit}` }]], ch, null) })));
+                const okOnes = timed.filter((t) => t.x.ok).sort((a, b) => a.rows.reduce((s2, r) => s2 + r.min, 0) - b.rows.reduce((s2, r) => s2 + r.min, 0));
+                timed.forEach((t) => {
+                    const inMust = okOnes.length ? t === okOnes[0] : true;
+                    fitSkills.push({ id: skillIds[t.x.skill], why: `${inMust ? 'чтобы хватило ' + (k === 'cpu' ? 'CPU' : 'энергосети') + ': ' : ''}+${f2(t.x.gain)} ${t.x.unit}`, must: inMust });
+                });
+            }
+        }
+        const must = await missing([...needs.need.entries()].map(([id, v]) => [id, { lv: v.lv }])
+            .concat(fitSkills.filter((f) => f.must).map((f) => [f.id, { lv: 5, why: f.why }])), ch, needs);
+        // «сверх минимума» — считаем от состояния после минимума
+        const ch2 = { ...ch, lv: new Map(ch.lv), spIn: new Map(ch.spIn) };
+        must.forEach((m) => { ch2.lv.set(m.id, m.to); ch2.spIn.set(m.id, spFor(m.t.rank, m.to)); });
+        const recAll = new Map(rec);
+        fitSkills.filter((f) => !f.must).forEach((f) => recAll.set(f.id, { lv: 5, why: f.why }));
+        const extra = await missing([...recAll.entries()], ch2, null);
+        must.forEach((r) => { r.must = true; });
+        const all = must.concat(extra);
+        const ok = !must.length && !(fx && (fx.cpuUse > fx.cpuOut + 1e-6 || fx.pgUse > fx.pgOut + 1e-6));
+        return { ch, fx, must, extra, all, ok };
+    }
 
     async function run() {
         ta.value = squeeze(ta.value);
@@ -441,37 +475,12 @@
             + (needs.unknown.length ? ` · не распознано: ${needs.unknown.join(', ')}` : '');
         if (!list.length) { out.innerHTML = '<p class="bd-dim">Нет персонажей — войдите через «LOG IN with EVE Online».</p>'; return; }
         const blocks = await Promise.all(list.map(async (c) => {
-            let ch;
-            try { ch = await charData(c); } catch (e) {
+            const r = await analyze(fit, needs, rec, c);
+            if (r.noAccess) {
                 return `<section class="fit-char"><h4>${esc(c.characterName)}</h4><p class="bd-dim">Нет доступа к навыкам.</p>
                     <button type="button" class="btn card-add" data-fit-grant>Дать доступ к навыкам</button></section>`;
             }
-            const fx = await fitting(fit, needs, ch).catch(() => null);
-            // навыки, которые дают CPU/энергосеть: если без них фит не включается — в минимум
-            // (самый быстрый из достаточных, или все, если по одному не хватает), остальные — «подтянуть»
-            const fitSkills = [];
-            if (fx) {
-                for (const k of ['cpu', 'pg']) {
-                    const sk = fx.opts[k].filter((x) => x.skill && skillIds[x.skill]);
-                    if (!sk.length) continue;
-                    const timed = await Promise.all(sk.map(async (x) => ({ x, rows: await missing([[skillIds[x.skill], { lv: 5, why: `+${f2(x.gain)} ${x.unit}` }]], ch, null) })));
-                    const okOnes = timed.filter((t) => t.x.ok).sort((a, b) => a.rows.reduce((s2, r) => s2 + r.min, 0) - b.rows.reduce((s2, r) => s2 + r.min, 0));
-                    timed.forEach((t) => {
-                        const inMust = okOnes.length ? t === okOnes[0] : true;
-                        fitSkills.push({ id: skillIds[t.x.skill], why: `${inMust ? 'чтобы хватило ' + (k === 'cpu' ? 'CPU' : 'энергосети') + ': ' : ''}+${f2(t.x.gain)} ${t.x.unit}`, must: inMust });
-                    });
-                }
-            }
-            const must = await missing([...needs.need.entries()].map(([id, v]) => [id, { lv: v.lv }])
-                .concat(fitSkills.filter((f) => f.must).map((f) => [f.id, { lv: 5, why: f.why }])), ch, needs);
-            // «сверх минимума» — считаем от состояния после минимума
-            const ch2 = { ...ch, lv: new Map(ch.lv), spIn: new Map(ch.spIn) };
-            must.forEach((m) => { ch2.lv.set(m.id, m.to); ch2.spIn.set(m.id, spFor(m.t.rank, m.to)); });
-            const recAll = new Map(rec);
-            fitSkills.filter((f) => !f.must).forEach((f) => recAll.set(f.id, { lv: 5, why: f.why }));
-            const extra = await missing([...recAll.entries()], ch2, null);
-            must.forEach((r) => { r.must = true; });
-            const all = must.concat(extra);
+            const { ch, fx, must, all } = r;
             const allSp = all.reduce((a, r) => a + r.sp, 0);
             const allMin = all.reduce((a, r) => a + r.min, 0);
             const head = all.length
@@ -480,6 +489,7 @@
             const fitShort = fx && (fx.cpuUse > fx.cpuOut || fx.pgUse > fx.pgOut)
                 ? ` <span class="fit-bad">· не хватает ${fx.cpuUse > fx.cpuOut ? 'CPU' : ''}${fx.cpuUse > fx.cpuOut && fx.pgUse > fx.pgOut ? ' и ' : ''}${fx.pgUse > fx.pgOut ? 'энергосети' : ''}</span>` : '';
             return `<section class="fit-char">
+                <div class="fit-verdict ${r.ok ? 'is-ok' : 'is-no'}">${r.ok ? '✓ Фит доступен' : '✗ Фит пока недоступен'}<small>${r.ok ? 'все навыки есть, CPU и энергосети хватает' : [must.length ? `не хватает ${must.length} ${plural(must.length, 'навыка', 'навыков', 'навыков')}` : '', fx && fx.cpuUse > fx.cpuOut ? 'не хватает CPU' : '', fx && fx.pgUse > fx.pgOut ? 'не хватает энергосети' : ''].filter(Boolean).join(' · ')}</small></div>
                 <h4><img src="https://images.evetech.net/characters/${Number(c.characterId)}/portrait?size=32" alt="" width="24" height="24">${esc(c.characterName)} ${head}${fitShort}</h4>
                 ${all.length ? `${rowsHtml(all)}${must.length ? '<p class="bd-dim fit-legend">«нужно» — без этих навыков фит не встанет; остальные усиливают фит.</p>' : ''}` : ''}
                 ${fittingHtml(fx)}
@@ -489,6 +499,28 @@
         out.innerHTML = blocks.join('') + '<p class="bd-dim bd-note">Время — по атрибутам персонажа (с имплантами), без ускорителей. «Сверх минимума» — навыки, влияющие на модули этого фита; урон и танк в цифрах не считаются. Фитинг — без имплантов персонажа и бонусов корпуса к отдельным модулям, поэтому может немного расходиться с игрой.</p>';
         store(TYPES_KEY, types);
     }
+    /* для вкладки «Фиты» (js/fits.js): итог по фиту для персонажа и открыть окно с фитом */
+    const needsCache = new Map();
+    window.evepiFit = {
+        parse: parseFit,
+        async verdict(text, charId) {
+            const fit = parseFit(text);
+            if (!needsCache.has(text)) needsCache.set(text, (async () => { const nd = await fitNeeds(fit); return { nd, rec: await recommendations(nd, fit) }; })());
+            const { nd, rec } = await needsCache.get(text);
+            const c = (typeof eveChars === 'function' ? eveChars() : []).find((x) => String(x.characterId) === String(charId));
+            if (!c) return null;
+            const r = await analyze(fit, nd, rec, c);
+            store(TYPES_KEY, types);
+            return r.noAccess ? { noAccess: true } : { ok: r.ok, must: r.must.length, cpuShort: r.fx ? Math.max(0, r.fx.cpuUse - r.fx.cpuOut) : 0, pgShort: r.fx ? Math.max(0, r.fx.pgUse - r.fx.pgOut) : 0, min: r.must.reduce((x, y) => x + y.min, 0) };
+        },
+        open(text, charId) {
+            fillChars();
+            if (charId) { sel.value = String(charId); store(CHAR_KEY, sel.value); }
+            ta.value = squeeze(text); fitRows();
+            modal.hidden = false;
+            run().catch((e) => { note.textContent = 'Ошибка: ' + (e && e.message || e); });
+        },
+    };
     modal.querySelector('[data-fit-go]').addEventListener('click', () => { run().catch((e) => { note.textContent = 'Ошибка: ' + (e && e.message || e); }); });
     out.addEventListener('change', (e) => {
         const inp = e.target.closest('[data-man]');

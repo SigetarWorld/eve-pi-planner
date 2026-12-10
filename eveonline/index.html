@@ -5,7 +5,7 @@
     <title>EVE Planner</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style/app.css?v=3">
-    <link rel="stylesheet" href="css/style.css?v=352">
+    <link rel="stylesheet" href="css/style.css?v=353">
 </head>
 <body>
     <script src="/style/layout.js?v=1"></script>
@@ -41,6 +41,7 @@
                 <button data-tab="calculator">Карты</button>
                 <button data-tab="production">Производство</button>
                 <button data-tab="skills">Прокачка</button>
+                <button data-tab="fits">Фиты</button>
             </nav>
         </div>
     </div>
@@ -268,6 +269,25 @@
             </div>
             <div id="sk-body" class="sk-body"></div>
         </section>
+
+        <!-- Вкладка «Фиты»: сохранённые фиты (js/fits.js), проверка — окно «Фит» (js/fit.js) -->
+        <section id="fits" class="tab-content">
+            <div class="prod-bar">
+                <h2 class="prod-title">Фиты</h2>
+                <label class="fits-char-l">Персонаж <select id="fits-char" class="ct-input" aria-label="Персонаж для проверки фитов"></select></label>
+                <button type="button" id="fits-export" class="btn card-add" title="Выгрузить все фиты одним текстовым файлом">Выгрузить</button>
+                <label class="btn card-add fits-file" title="Загрузить фиты из текстового файла">Загрузить<input type="file" id="fits-import" accept=".txt,text/plain"></label>
+            </div>
+            <div class="fits-layout">
+                <div class="fits-add">
+                    <textarea id="fits-text" class="ct-input" rows="14" placeholder="Вставьте фит из игры (окно фитинга → «Копировать в буфер»). Можно несколько подряд."></textarea>
+                    <button type="button" id="fits-save" class="btn card-add">Сохранить</button>
+                    <p id="fits-msg" class="fits-msg" aria-live="polite"></p>
+                    <p class="bd-dim fits-note">Фиты хранятся в этом браузере. Чтобы перенести на другой компьютер — «Выгрузить», там — «Загрузить».</p>
+                </div>
+                <div id="fits-list" class="fits-list"></div>
+            </div>
+        </section>
     </main>
 
     <script src="js/data.js?v=2"></script>
@@ -285,7 +305,8 @@
     <script src="js/escalations.js?v=11"></script>
     <script src="js/planets2.js?v=29"></script>
     <script src="js/skills.js?v=4"></script>
-    <script src="js/fit.js?v=9"></script>
+    <script src="js/fit.js?v=10"></script>
+    <script src="js/fits.js?v=1"></script>
     <script src="js/pihauler.js?v=1"></script>
     <script src="js/build.js?v=37"></script>
     <script>
