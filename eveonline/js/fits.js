@@ -270,7 +270,8 @@
         ['ремонт', /Shield Booster|Armor Repairer|Boost Amplifier|Nano Pump|Nanobot|Solidifier|Hull Repairer|Shield Recharger|Purger/i],
         ['скорость', /Afterburner|Microwarpdrive|Nanofiber|Overdrive|Inertial|Polycarbon|Auxiliary Thrusters|Hyperspatial|Low Friction/i],
         ['накопитель', /Cap Recharger|Capacitor Power Relay|Cap Battery|Capacitor Flux|Capacitor Control|Cap Booster|Semiconductor/i],
-        ['ресурсы', /Co-Processor|Reactor Control|Power Diagnostic|Micro Auxiliary|Processor Overclocking|Ancillary Current/i],
+        ['цпу', /Co-Processor|Processor Overclocking/i],
+        ['реактор', /Reactor Control|Power Diagnostic|Micro Auxiliary|Ancillary Current/i],
         ['копка', /Miner|Mining|Harvester|Strip/i],
     ];
     const kindOf = (n) => (KIND.find(([, re]) => re.test(n)) || ['прочее'])[0];
@@ -283,8 +284,8 @@
         { k: 'capm', l: 'Накопитель', hi: true, f: (x) => (x.cap.stable ? 'стабилен' : `не стабилен (−${num(x.cap.use - x.cap.peak, 1)} ГДж/с)`), kind: 'накопитель' },
         { k: 'vel', l: 'Скорость', hi: true, f: (x) => `${num(x.vel)} м/с`, kind: 'скорость' },
         { k: 'align', l: 'Разгон до варпа', hi: false, f: (x) => `${num(x.align, 1)} с`, kind: 'скорость' },
-        { k: 'cpuf', l: 'ЦПУ свободно', hi: true, f: (x) => `${num(x.cpuf, 1)} тф`, kind: 'ресурсы' },
-        { k: 'pgf', l: 'Реактор свободно', hi: true, f: (x) => `${num(x.pgf, 1)} МВт`, kind: 'ресурсы' },
+        { k: 'cpuf', l: 'ЦПУ свободно', hi: true, f: (x) => `${num(x.cpuf, 1)} тф`, kind: 'цпу' },
+        { k: 'pgf', l: 'Реактор свободно', hi: true, f: (x) => `${num(x.pgf, 1)} МВт`, kind: 'реактор' },
         { k: 'mining', l: 'Копка', hi: true, f: (x) => `${num(x.mining, 1)} м³/мин`, kind: 'копка', skip: (L) => L.every((x) => !x.mining) },
     ];
     const num = (v, d = 0) => Number(v || 0).toLocaleString('ru-RU', { maximumFractionDigits: d });
