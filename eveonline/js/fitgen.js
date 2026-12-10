@@ -528,7 +528,13 @@
                 const shieldTank = (t.a[263] || 0) >= (t.a[265] || 0);
                 const res = (shieldTank ? RES.shield : RES.armor).map((a) => t.a[a] || 1);
                 task.hit = [0, 1, 2, 3].sort((a, b) => res[b] - res[a]);
-                task.enemy = `${t.n}: ${shieldTank ? 'щит' : 'броня'}, слабее всего к ${DMG[task.hit[0]]}`;
+                // танк — против оружия противника (по бонусам его корпуса)
+                const ei = await shipInfo(idOf(en));
+                const ef = ei && (ei.droneBoat && !ei.fam ? 'drone' : ei.fam && ei.fam[0]);
+                const TAKE = { hybrid: [2, 1, 0, 3], projectile: [3, 2, 0, 1], energy: [0, 1, 2, 3], missile: [2, 1, 3, 0], drone: [1, 2, 3, 0] };
+                if (TAKE[ef]) { task.take = TAKE[ef]; task.deal = [0, 1, 2, 3].map((d) => (d === task.take[0] ? 0.6 : d === task.take[1] ? 0.4 : 0)); }
+                const ENAME = { hybrid: 'гибриды', projectile: 'снарядные', energy: 'лазеры', missile: 'ракеты', drone: 'дроны' };
+                task.enemy = `${t.n}: ${shieldTank ? 'щит' : 'броня'}, слабее всего к ${DMG[task.hit[0]]}${ef ? `; оружие — ${ENAME[ef]}, танк против ${DMG[task.take[0]]} / ${DMG[task.take[1]]}` : ''}`;
                 task.eclass = t.a[1547] >= 3 ? 'big' : t.a[1547] === 2 ? (t.g === 419 || t.g === 540 ? 'big' : 'cruiser') : 'frig';
             }
         }
