@@ -91,7 +91,8 @@
                     ${p.cargo.length ? `<div class="fits-sec"><div class="fits-sec-h">Дроны и груз</div>${p.cargo.map((m) => `<div class="fits-mod">${icon(m.name)}<span>${esc(m.name)}</span><b>×${m.qty}</b></div>`).join('')}</div>` : ''}
                 </div>` : ''}
                 <footer class="fits-act">
-                    <button type="button" class="bd-link" data-act="check">Проверить навыки и фитинг</button>
+                    <button type="button" class="bd-link" data-act="check" title="Навыки и фитинг для выбранного персонажа">Проверить</button>
+                    <button type="button" class="bd-link" data-act="rename">Переименовать</button>
                     <button type="button" class="bd-link" data-act="copy">Копировать</button>
                     <button type="button" class="bd-link fits-del" data-act="del">Удалить</button>
                 </footer>
@@ -151,6 +152,26 @@
         if (!f) return;
         if (b.dataset.act === 'toggle') { f.open = !f.open; store(KEY, fits); render(); }
         if (b.dataset.act === 'check' && window.evepiFit) window.evepiFit.open(f.text, charSel.value);
+        if (b.dataset.act === 'rename') {
+            const name = card.querySelector('.fits-name');
+            const inp = Object.assign(document.createElement('input'), { className: 'ct-input fits-rename', value: parse(f.text).title, maxLength: 60 });
+            name.replaceWith(inp); inp.focus(); inp.select();
+            let done = false;
+            const finish = (ok) => {
+                if (done) return; done = true;
+                const v = inp.value.replace(/[\[\],\r\n]/g, ' ').trim();
+                if (ok && v) {
+                    const lines = f.text.replace(/\r/g, '').split('\n');
+                    const i = lines.findIndex((l) => l.trim());
+                    lines[i] = `[${parse(f.text).ship}, ${v}]`;
+                    f.text = lines.join('\n');
+                    store(KEY, fits);
+                }
+                render();
+            };
+            inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') finish(true); if (ev.key === 'Escape') finish(false); });
+            inp.addEventListener('blur', () => finish(true));
+        }
         if (b.dataset.act === 'copy') {
             try { await navigator.clipboard.writeText(f.text); say('Фит скопирован — в игре: окно фитинга → «Импорт из буфера»'); } catch (err) { say('Не удалось скопировать'); }
         }
@@ -162,20 +183,6 @@
         }
     });
     charSel.addEventListener('change', () => { store(CHAR_KEY, charSel.value); render(); checkAll(); });
-
-    root.querySelector('#fits-export').addEventListener('click', () => {
-        const text = fits.map((f) => f.text).join('\n\n\n');
-        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text + '\n'], { type: 'text/plain;charset=utf-8' })), download: 'EVE_фиты.txt' });
-        document.body.appendChild(a); a.click(); a.remove();
-    });
-    root.querySelector('#fits-import').addEventListener('change', async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const n = addFits(splitFits(await file.text()));
-        say(n ? `Загружено фитов: ${n}` : 'Новых фитов в файле нет');
-        e.target.value = '';
-        refresh();
-    });
 
     // при открытии вкладки — свежий список персонажей и итоги
     document.querySelectorAll('nav button[data-tab="fits"]').forEach((b) => b.addEventListener('click', () => { fillChars(); render(); checkAll(); }));

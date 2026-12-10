@@ -5,7 +5,7 @@
     <title>EVE Planner</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/style/app.css?v=3">
-    <link rel="stylesheet" href="css/style.css?v=355">
+    <link rel="stylesheet" href="css/style.css?v=356">
 </head>
 <body>
     <script src="/style/layout.js?v=1"></script>
@@ -275,15 +275,13 @@
             <div class="prod-bar">
                 <h2 class="prod-title">Фиты</h2>
                 <label class="fits-char-l">Персонаж <select id="fits-char" class="ct-input" aria-label="Персонаж для проверки фитов"></select></label>
-                <button type="button" id="fits-export" class="btn card-add" title="Выгрузить все фиты одним текстовым файлом">Выгрузить</button>
-                <label class="btn card-add fits-file" title="Загрузить фиты из текстового файла">Загрузить<input type="file" id="fits-import" accept=".txt,text/plain"></label>
             </div>
             <div class="fits-layout">
                 <div class="fits-add">
                     <textarea id="fits-text" class="ct-input" rows="14" placeholder="Вставьте фит из игры (окно фитинга → «Копировать в буфер»). Можно несколько подряд."></textarea>
                     <button type="button" id="fits-save" class="btn card-add">Сохранить</button>
                     <p id="fits-msg" class="fits-msg" aria-live="polite"></p>
-                    <p class="bd-dim fits-note">Фиты хранятся в этом браузере. Чтобы перенести на другой компьютер — «Выгрузить», там — «Загрузить».</p>
+                    <p class="bd-dim fits-note">Фиты хранятся в этом браузере.</p>
                 </div>
                 <div id="fits-list" class="fits-list"></div>
             </div>
@@ -307,7 +305,7 @@
     <script src="js/skills.js?v=4"></script>
     <script src="js/dogma.js?v=2"></script>
     <script src="js/fit.js?v=13"></script>
-    <script src="js/fits.js?v=3"></script>
+    <script src="js/fits.js?v=4"></script>
     <script src="js/pihauler.js?v=1"></script>
     <script src="js/build.js?v=37"></script>
     <script>
