@@ -10,7 +10,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap");
 @import url("tokens.css?v=2");
 @import url("base.css?v=2");
-@import url("layout.css?v=2");
+@import url("layout.css?v=3");
 @import url("components.css?v=5");
 
 /* При прокрутке отделяем крупные блоки от неподвижного фона.

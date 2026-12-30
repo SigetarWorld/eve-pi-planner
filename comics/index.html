@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Комиксы — Sigetar.ru</title>
+    <meta name="description" content="Авторские комиксы Sigetar. Читайте выпуски в браузере или скачивайте в PDF.">
+    <link rel="stylesheet" href="/style/site.css?v=8">
+    <style>
+        .intro { display:grid; grid-template-columns: 1fr 1.3fr; align-items:center; gap:2rem; padding:2rem 0; }
+        .intro .eyebrow { color:hsl(var(--secondary-light)); letter-spacing:.28em }
+        .intro svg { display:block; width:100%; color:hsl(var(--primary)); fill:hsl(var(--space-deep)) }
+        .intro .section-lead { margin-bottom:0 }
+        .shelf { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:1.5rem }
+        article { display:flex; flex-direction:column; background:hsl(var(--card)); border:1px solid hsl(var(--border)); padding:1rem; contain:layout }
+        article h2 { font:700 1.35rem/1.3 var(--font-heading); overflow-wrap:anywhere; margin:1rem 0 .4rem }
+        article p { color:hsl(var(--muted-foreground)); margin:0 0 1rem; font-family:var(--font-mono) }
+        .cover { display:grid; place-items:center; aspect-ratio:3/4; background:linear-gradient(135deg,hsl(var(--card-2)),hsl(var(--space-deep))); color:hsl(var(--primary)); font:900 2rem var(--font-display); text-decoration:none }
+        .cover img { width:100%; height:100%; object-fit:contain; min-height:0 }
+        .controls { display:flex; gap:.6rem; margin-top:auto; flex-wrap:wrap }
+        .controls .btn { flex:1; padding:.7rem; text-decoration:none }
+        #notice { text-align:center; padding:2rem 1rem; color:hsl(var(--muted-foreground)); border-block:1px solid hsl(var(--border)); background:hsl(var(--card) / .55) }
+        @media(max-width:760px){.intro { grid-template-columns:1fr; gap:1.5rem; padding:0 } }
+    </style>
+</head>
+<body>
+<script src="/style/layout.js?v=2"></script>
+<main>
+    <div class="intro">
+        <div>
+            <p class="eyebrow">// Sigetar · Авторская серия</p>
+            <h1 class="section-title">Комиксы</h1>
+            <p class="section-lead">Мои истории в рисунках. Выпуски можно читать в браузере или скачать в PDF.</p>
+        </div>
+        <svg viewBox="0 0 600 245" aria-hidden="true">
+            <defs>
+                <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3"/></pattern>
+                <clipPath id="strip"><path d="M22 8H197L145 237H1ZM209 8H431L379 237H157ZM443 8H599L578 237H391Z"/></clipPath>
+                <path id="star" d="M0 -10L2 -2L9 0L2 2L0 10L-2 2L-9 0L-2 -2Z"/>
+            </defs>
+            <g clip-path="url(#strip)">
+                <path fill="hsl(var(--secondary))" d="M0 0H600V245H0Z"/>
+                <path fill="url(#dots)" d="M0 0H600V245H0Z"/>
+                <circle cx="102" cy="112" r="70" fill="currentColor"/>
+                <path d="M0 135L45 170L91 105L112 129L144 94L179 160L160 244H0Z"/>
+                <path fill="hsl(var(--secondary-light))" d="M90 112L63 156L84 137L79 150L106 127ZM142 102L119 135L135 125Z"/>
+                <path d="M150 245L207 0H437L384 245Z"/>
+                <path stroke="hsl(var(--secondary-light))" stroke-width="2" d="M162 187L268 122M176 130L252 97M247 245L326 158M325 224L404 118M240 55L340 28M171 229L261 151"/>
+                <path fill="currentColor" d="M142 245L306 115L291 147Z"/>
+                <path fill="hsl(var(--foreground))" d="M230 125L385 51L316 165L314 124L353 78L292 120Z"/>
+                <path fill="hsl(var(--secondary-light))" d="M293 126L344 91L297 151Z"/>
+                <circle cx="569" cy="199" r="125" fill="currentColor"/>
+                <circle cx="590" cy="212" r="135"/>
+                <path stroke="currentColor" fill="none" stroke-width="5" d="M430 221L605 104M443 224L605 116"/>
+                <g fill="hsl(var(--foreground))"><use href="#star" x="48" y="36"/><use href="#star" x="258" y="70"/><use href="#star" x="481" y="49"/><use href="#star" x="531" y="180"/></g>
+            </g>
+        </svg>
+    </div>
+    <hr class="rule">
+    <p id="notice" role="status">Загрузка выпусков…</p>
+    <div class="shelf"></div>
+    <template id="issue">
+        <article>
+            <a class="cover" target="_blank" rel="noopener">PDF</a>
+            <h2></h2><p></p>
+            <div class="controls"><a class="btn btn--sm" target="_blank" rel="noopener">Читать</a><a class="btn btn--sm btn--teal" download>Скачать</a></div>
+        </article>
+    </template>
+</main>
+<script>
+(async () => {
+    const notice = document.querySelector('#notice');
+    try {
+        const response = await fetch('issues.json', {cache:'no-cache'});
+        if (!response.ok) throw Error();
+        const issues = await response.json();
+        if (!issues.length) {
+            notice.textContent = 'Здесь появится первый выпуск.';
+            return;
+        }
+        for (const issue of issues) {
+            const card = document.querySelector('#issue').content.cloneNode(true);
+            card.querySelector('h2').textContent = issue.title;
+            card.querySelector('p').textContent = 'PDF · ' + (issue.bytes / 1048576).toLocaleString('ru-RU',{maximumFractionDigits:2}) + ' МБ';
+            for (const link of card.querySelectorAll('a')) {
+                link.href = './' + encodeURIComponent(issue.file);
+                link.setAttribute('aria-label', (link.hasAttribute('download') ? 'Скачать ' : 'Читать ') + issue.title);
+            }
+            if (issue.cover) {
+                const img = new Image();
+                img.alt = '';
+                img.loading = 'lazy';
+                img.onerror = () => img.replaceWith('PDF');
+                img.src = './' + encodeURIComponent(issue.cover);
+                card.querySelector('.cover').replaceChildren(img);
+            }
+            document.querySelector('.shelf').append(card);
+        }
+        notice.hidden = true;
+    } catch {
+        notice.textContent = 'Не удалось загрузить выпуски. Обновите страницу.';
+    }
+})();
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@
         { href: "/valheim/",     label: "Valheim",      match: /^\/valheim\// },
         { href: "/eveonline/",   label: "EVE Online",   match: /^\/eveonline\// },
         { href: "/clashroyale/", label: "Clash Royale", match: /^\/clashroyale\// },
+        { href: "/comics/",      label: "Комиксы",      match: /^\/comics\// },
         { href: "/log/",         label: "Log",          match: /^\/log\// }
     ];
     var FOOTER_TEXT = "© 2026 Sigetar · [ Sigetar ]";
