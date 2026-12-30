@@ -1,0 +1,84 @@
+(async () => {
+    'use strict';
+    const id = key => document.getElementById(key);
+    const format = n => Number.isFinite(n) ? n.toLocaleString('ru-RU') : '—';
+    const roles = {leader:'Глава', coLeader:'Соруководитель', elder:'Старейшина', admin:'Старейшина', member:'Участник'};
+    const labels = Array.from(document.querySelectorAll('th'), th => th.textContent);
+    const body = document.querySelector('tbody');
+    function showEmpty(message) {
+        id('stamp').textContent = message;
+        id('empty').hidden = false;
+    }
+    let data;
+    const url = 'https://raw.githubusercontent.com/SigetarWorld/eve-pi-planner/clan-data/clan.json';
+    async function read(source) {
+        const response = await fetch(source, {cache:'no-cache', signal: AbortSignal.timeout(12000)});
+        if (!response.ok) throw Error();
+        const value = await response.json();
+        if (value && (value.tag !== '#9QY9U88J' || !Array.isArray(value.memberList))) throw Error();
+        return value;
+    }
+    async function refresh() {
+        try {
+            const fresh = await read(url);
+            if (!fresh) throw Error();
+            data = fresh;
+            id('stamp').textContent = '';
+        } catch {
+            if (!data) {
+                try { data = await read('clan.json'); } catch { /* Нет локальной копии */ }
+                if (!data) return showEmpty('Статистика пока недоступна');
+            }
+            id('stamp').textContent = 'Сохранённые данные · ';
+        }
+        id('empty').hidden = true;
+        id('name').textContent = data.name;
+        id('region').textContent = data.region || '';
+        id('description').hidden = !data.description;
+        if (data.description) {
+            id('description').textContent = data.description;
+            id('description').hidden = false;
+        }
+        id('stamp').textContent += 'Последнее изменение ' + new Date(data.updatedAt).toLocaleString('ru-RU', {dateStyle:'medium',timeStyle:'short'});
+        id('members').textContent = format(data.members) + ' / 50';
+        id('score').textContent = format(data.clanScore);
+        id('war').textContent = format(data.clanWarTrophies);
+        id('donations').textContent = format(data.donationsPerWeek);
+        id('entry').textContent = format(data.requiredTrophies);
+        document.querySelector('.metrics').hidden = false;
+        id('roster').hidden = false;
+        render();
+    }
+    function render() {
+        if (!data) return;
+        const term = id('search').value.trim().toLowerCase();
+        const key = id('sort').value;
+        const players = data.memberList.filter(p => (p.name + ' ' + p.tag).toLowerCase().includes(term));
+        players.sort((a,b) => key === 'clanRank' ? a.clanRank-b.clanRank : (b[key] ?? -1)-(a[key] ?? -1) || a.clanRank-b.clanRank);
+        body.replaceChildren();
+        for (const p of players) {
+            const row = body.insertRow();
+            const link = document.createElement('a');
+            link.textContent = p.name;
+            link.href = 'https://royaleapi.com/player/' + encodeURIComponent(p.tag.slice(1));
+            link.target = '_blank';
+            link.rel = 'noopener';
+            const tag = document.createElement('small');
+            tag.textContent = p.tag;
+            row.insertCell().textContent = format(p.clanRank);
+            row.insertCell().append(link, tag);
+            row.insertCell().textContent = roles[p.role] || 'Участник';
+            for (const stat of ['trophies','donations','donationsReceived']) {
+                const cell = row.insertCell();
+                cell.dataset.label = labels[cell.cellIndex];
+                cell.textContent = format(p[stat]);
+            }
+        }
+        id('count').textContent = players.length;
+        id('none').hidden = players.length > 0;
+    }
+    id('search').addEventListener('input',render);
+    id('sort').addEventListener('change',render);
+    await refresh();
+    setInterval(refresh, 15 * 60 * 1000);
+})();

@@ -1,72 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clash Royale — Sigetar.ru</title>
-    <meta name="description" content="Раздел Clash Royale на sigetar.ru — скоро.">
-    <link rel="stylesheet" href="/style/site.css?v=8">
-    <style>
-        /* Clash Royale — временная страница «Скоро».
-           Общий стиль: /style/site.css (E:\WebSite\Style). Здесь — только своё. */
-
-        /* Картинка раздела на весь экран — неподвижным слоем (без мигания при прокрутке) */
-        .cr-bg {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background:
-                linear-gradient(180deg, hsl(var(--space-deep) / .72), hsl(var(--background) / .92)),
-                url("img/ClashRoyale.jpg") center / cover no-repeat;
-            will-change: transform;
-            transform: translateZ(0);
-        }
-
-        main.cr-soon {
-            display: grid;
-            place-items: center;
-        }
-
-        .cr-soon .panel {
-            width: 100%;
-            max-width: 560px;
-            padding: 32px 28px;
-            text-align: center;
-            background: color-mix(in srgb, hsl(var(--card)) 90%, hsl(var(--background)));
-        }
-
-        .cr-soon .panel:hover {
-            transform: none;
-        }
-
-        .cr-soon h1 {
-            margin: 0 0 1rem;
-            font-family: var(--font-display);
-            font-weight: 900;
-            font-size: clamp(1.8rem, 6vw, 2.75rem);
-            line-height: 1.05;
-            text-transform: uppercase;
-            color: hsl(var(--primary));
-            text-shadow: 0 0 18px hsl(var(--primary) / .45);
-        }
-
-        .cr-soon .panel p {
-            margin: 0 0 1.75rem;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CitadelClubPerm — Clash Royale · Sigetar.ru</title>
+<meta name="description" content="Клан CitadelClubPerm в Clash Royale. Рейтинг, состав, трофеи игроков и пожертвования карт.">
+<link rel="stylesheet" href="/style/site.css?v=8">
+<link rel="stylesheet" href="clan.css?v=1">
 </head>
 <body>
-    <script src="/style/layout.js?v=2"></script>
-    <div class="cr-bg" aria-hidden="true"></div>
-
-    <main class="cr-soon">
-        <div class="panel">
-            <p class="eyebrow">// Clash Royale</p>
-            <h1>Скоро</h1>
-            <p>Раздел о Clash Royale в разработке. Пока профиль игрока и колода — на главной странице.</p>
-            <a class="btn" href="/#clashroyale">На главную</a>
+<script src="/style/layout.js?v=2"></script>
+<main>
+    <div class="banner">
+        <p class="eyebrow">// Clash Royale · Клан</p>
+        <h1 class="section-title" id="name">CitadelClubPerm</h1>
+        <p class="tagline"><span>#9QY9U88J</span><span id="region"></span></p>
+        <p id="description" hidden></p>
+        <div class="links">
+            <a class="btn btn--sm" href="https://royaleapi.com/clan/9QY9U88J" target="_blank" rel="noopener">Клан на RoyaleAPI ↗</a>
+            <a class="back" href="/#clashroyale">Колода Sigetar →</a>
         </div>
-    </main>
+    </div>
+    <div class="bar">
+        <h2>Статистика клана</h2>
+        <span id="stamp" role="status">Загрузка…</span>
+    </div>
+    <div class="metrics" hidden>
+        <div class="panel">Участники<strong id="members"></strong></div>
+        <div class="panel">Очки клана<strong id="score"></strong></div>
+        <div class="panel">Военные трофеи<strong id="war"></strong></div>
+        <div class="panel">Карт за неделю<strong id="donations"></strong></div>
+        <div class="panel">Трофеи для входа<strong id="entry"></strong></div>
+    </div>
+    <div id="empty" class="panel" hidden>
+        <h3>Состав и рейтинг</h3>
+        <p>Здесь появятся трофеи игроков, роли в клане и статистика пожертвований. Пока состав можно посмотреть на <a href="https://royaleapi.com/clan/9QY9U88J" rel="noopener" target="_blank">RoyaleAPI ↗</a>.</p>
+    </div>
+    <section id="roster" hidden>
+        <div class="bar">
+            <h2>Состав <span id="count"></span></h2>
+            <div class="filters">
+                <input type="search" id="search" aria-label="Поиск по имени или тегу" placeholder="Имя или тег игрока">
+                <select id="sort" aria-label="Сортировка участников">
+                    <option value="clanRank">По месту в клане</option>
+                    <option value="trophies">По трофеям</option>
+                    <option value="donations">По отданным картам</option>
+                    <option value="donationsReceived">По полученным картам</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table aria-label="Игроки клана">
+                <thead><tr><th>Место</th><th>Игрок</th><th>Роль</th><th>Трофеи</th><th>Отдано карт</th><th>Получено карт</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <p id="none" hidden>Игроки не найдены.</p>
+        </div>
+    </section>
+</main>
+<script src="clan.js?v=2"></script>
 </body>
 </html>
