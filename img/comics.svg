@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="hsl(36 95% 55%)" fill="hsl(220 50% 3%)" viewBox="0 0 600 245" aria-hidden="true">
+            <defs>
+                <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3"/></pattern>
+                <clipPath id="strip"><path d="M22 8H197L145 237H1ZM209 8H431L379 237H157ZM443 8H599L578 237H391Z"/></clipPath>
+                <path id="star" d="M0 -10L2 -2L9 0L2 2L0 10L-2 2L-9 0L-2 -2Z"/>
+            </defs>
+            <g clip-path="url(#strip)">
+                <path fill="hsl(220 45% 34%)" d="M0 0H600V245H0Z"/>
+                <path fill="url(#dots)" d="M0 0H600V245H0Z"/>
+                <circle cx="102" cy="112" r="70" fill="currentColor"/>
+                <path d="M0 135L45 170L91 105L112 129L144 94L179 160L160 244H0Z"/>
+                <path fill="hsl(220 60% 72%)" d="M90 112L63 156L84 137L79 150L106 127ZM142 102L119 135L135 125Z"/>
+                <path d="M150 245L207 0H437L384 245Z"/>
+                <path stroke="hsl(220 60% 72%)" stroke-width="2" d="M162 187L268 122M176 130L252 97M247 245L326 158M325 224L404 118M240 55L340 28M171 229L261 151"/>
+                <path fill="currentColor" d="M142 245L306 115L291 147Z"/>
+                <path fill="hsl(190 30% 92%)" d="M230 125L385 51L316 165L314 124L353 78L292 120Z"/>
+                <path fill="hsl(220 60% 72%)" d="M293 126L344 91L297 151Z"/>
+                <circle cx="569" cy="199" r="125" fill="currentColor"/>
+                <circle cx="590" cy="212" r="135"/>
+                <path stroke="currentColor" fill="none" stroke-width="5" d="M430 221L605 104M443 224L605 116"/>
+                <g fill="hsl(190 30% 92%)"><use href="#star" x="48" y="36"/><use href="#star" x="258" y="70"/><use href="#star" x="481" y="49"/><use href="#star" x="531" y="180"/></g>
+            </g>
+        </svg>

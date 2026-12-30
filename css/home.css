@@ -322,3 +322,21 @@
         gap: 1.75rem;
     }
 }
+
+/* Комиксы — общий рисунок из трёх кадров, как в каталоге. */
+.comic-row { --shared-img: url("../img/comics.svg"); }
+.comic-row .panel { min-width: 0; }
+.comic-row h3.h-split { flex-wrap: wrap; gap: .4rem; }
+.comic-latest, .comic-next {
+    display: flex; gap: 1rem; padding: 1rem; margin-top: 1rem;
+    background: hsl(var(--space-deep) / .86); border: 1px solid hsl(var(--border) / .7);
+    color: hsl(var(--foreground)); overflow-wrap: anywhere; text-decoration: none;
+}
+.comic-latest { align-items: center; }
+.comic-latest img { width: 32%; height: auto; max-height: 120px; object-fit: contain; }
+.comic-latest img[src="/img/comics.svg"] { aspect-ratio: 3/4; object-fit: cover; }
+.comic-link { display: inline-block; margin-top: 1rem; color: hsl(var(--primary)); font-weight: 600; text-decoration: none; }
+.comic-latest:hover, .comic-link:hover { color: hsl(var(--primary-glow)); text-decoration: underline; }
+.comic-next { flex-direction: column; gap: .5rem; }
+.comic-next p { margin: 0; color: hsl(var(--muted-foreground)); }
+.comic-next progress { display: block; width: 100%; accent-color: hsl(var(--primary)); }
