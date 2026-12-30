@@ -9,3 +9,19 @@
 @import url("tokens.css?v=2");
 @import url("base.css?v=2");
 @import url("layout.css?v=2");
+
+/* Отделяем содержимое вкладок от фона. У самих вкладок есть
+   фиксированные диалоги, поэтому их контейнеры не трансформируем. */
+#planets2-cards,
+#accounts,
+#chain-builder,
+#map-planet,
+#map-plan,
+#map-jump,
+#map-esc,
+.prod-layout,
+#sk-body,
+.fits-layout {
+    contain: layout;
+    will-change: transform;
+}

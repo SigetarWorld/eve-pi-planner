@@ -12,3 +12,24 @@
 @import url("base.css?v=2");
 @import url("layout.css?v=2");
 @import url("components.css?v=5");
+
+/* При прокрутке отделяем крупные блоки от неподвижного фона.
+   Слой на группу, а не на каждый значок или предмет. */
+.page-section > .hero,
+.page-section > .grid,
+.log-day,
+.vm-about,
+.rm-wrap,
+.vm-section,
+.vs-boxes,
+.vs-rest-list,
+.ic-grid,
+.cr-soon > .panel {
+    contain: layout;
+    will-change: transform;
+}
+
+.ic-tile,
+.vm-about-item {
+    contain: layout paint;
+}
