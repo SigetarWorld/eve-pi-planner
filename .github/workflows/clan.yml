@@ -1,0 +1,70 @@
+name: Clash Royale clan
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+concurrency: clan-data-update
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public clan fields via RoyaleAPI
+        env:
+          CLASH_ROYALE_API_KEY: ${{ secrets.CLASH_ROYALE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, urllib.request, urllib.error
+          token = os.environ.get('CLASH_ROYALE_API_KEY', '').strip()
+          if not token:
+              raise SystemExit('Missing Actions secret CLASH_ROYALE_API_KEY')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          request = urllib.request.Request('https://proxy.royaleapi.dev/v1/clans/%239QY9U88J',
+                                           headers={'Authorization': 'Bearer ' + token})
+          try:
+              with urllib.request.build_opener(NoRedirect).open(request, timeout=20) as response:
+                  clan = json.load(response)
+          except urllib.error.HTTPError as error:
+              raise SystemExit('Clan API HTTP ' + str(error.code))
+          players = clan.get('memberList')
+          if (clan.get('tag') != '#9QY9U88J' or not clan.get('name') or not isinstance(players, list)
+                  or len(players) != clan.get('members') or any(not p.get('tag') or not p.get('name') for p in players)):
+              raise SystemExit('Invalid clan response')
+          fields = 'tag name description members clanScore clanWarTrophies requiredTrophies donationsPerWeek'.split()
+          result = {k:clan.get(k) for k in fields}
+          result['region'] = (clan.get('location') or {}).get('name')
+          result['updatedAt'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          keys = 'tag name role clanRank trophies donations donationsReceived'.split()
+          result['memberList'] = [{k:p.get(k) for k in keys} for p in players]
+          payload = json.dumps(result, ensure_ascii=False)
+          if token in payload:
+              raise SystemExit('Unexpected response')
+          with open('clan.json','w',encoding='utf-8') as f:
+              f.write(payload)
+          PY
+      - name: Publish only clan.json on the data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          if ! gh api "$repo/git/ref/heads/clan-data" --silent 2>/dev/null; then
+            gh api "$repo/git/refs" -f ref=refs/heads/clan-data -f sha="$GITHUB_SHA" --silent
+          fi
+          path="$repo/contents/clan.json"
+          args=()
+          if gh api "$path?ref=clan-data" > previous.json 2>/dev/null; then
+            args+=(-f sha="$(jq -er .sha previous.json)")
+            jq -r .content previous.json | base64 -d > previous-clan.json
+            if diff -q <(jq -S 'del(.updatedAt)' previous-clan.json) <(jq -S 'del(.updatedAt)' clan.json); then
+              echo 'No changes'
+              exit 0
+            fi
+          fi
+          gh api --method PUT "$path" -f branch=clan-data -f message="Update public clan statistics" \
+            -f content="$(base64 -w0 clan.json)" "${args[@]}" --silent
