@@ -64,24 +64,20 @@
     /* ---------- Клонирование ---------- */
     var accountsEl = document.getElementById('accounts');
 
-    /* Получить группы и построить карту charName → groupIndex.
-       Используем eveChars() для маппинга charId→charName. */
-    function getCharGroupMap() {
-        var map = {};
-        try {
-            var groups = JSON.parse(localStorage.getItem('evepi.charGroups') || '[]');
-            var chars = typeof eveChars === 'function' ? eveChars() : [];
-            for (var gi = 0; gi < groups.length; gi++) {
-                for (var ci = 0; ci < groups[gi].length; ci++) {
-                    var id = Number(groups[gi][ci]);
-                    var ch = chars.find(function(c) { return Number(c.characterId) === id; });
-                    if (ch && ch.characterName) {
-                        map[ch.characterName.toLowerCase()] = gi;
-                    }
-                }
-            }
-        } catch(e) { /* */ }
-        return map;
+    var roster = document.getElementById('eve-roster-list');
+
+    /* Столбцы списка становятся рядами карточек. Учитываем и «без группы». */
+    function getRosterOrder() {
+        var order = new Map();
+        if (roster) {
+            roster.querySelectorAll('.eve-roster-name').forEach(function (label, index) {
+                var group = label.closest('.eve-group');
+                order.set(label.textContent.trim().toLowerCase(), {
+                    index: index, group: Number(group.dataset.group)
+                });
+            });
+        }
+        return order;
     }
 
     /* Сливаем колонии одной планеты (2 продукта P1) в одну строку через «|» */
@@ -122,23 +118,19 @@
         var cards = accountsEl.querySelectorAll('.card > .uv');
         if (!cards.length) { dst.innerHTML = '<p style="color:var(--text-dim);padding:1rem;">Карточек нет — подключите персонажа через «LOG IN with EVE Online», карточка появится сама.</p>'; return; }
 
-        /* Собираем карточки в массив для сортировки по группам */
-        var cardArr = [];
-        cards.forEach(function (uv) {
+        var order = getRosterOrder();
+        var cardArr = Array.from(cards, function (uv, index) {
             var parentCard = uv.closest('.card');
-            var name = parentCard ? (parentCard.dataset.name || '') : '';
-            cardArr.push({ uv: uv, parentCard: parentCard, name: name });
+            var name = (parentCard.dataset.name || '').trim().toLowerCase();
+            var position = order.get(name);
+            return {
+                uv: uv, parentCard: parentCard,
+                group: position ? position.group : -1,
+                // Сохраняем карточки отключённых персонажей в конце в прежнем порядке.
+                index: position ? position.index : order.size + index
+            };
         });
-
-        /* Сортировка по группам: сгруппированные идут первыми, по порядку групп,
-           внутри группы — по порядку персонажей в группе,
-           негруппированные — в конце в исходном порядке */
-        var groupMap = getCharGroupMap();
-        cardArr.sort(function(a, b) {
-            var ga = groupMap.hasOwnProperty(a.name.toLowerCase()) ? groupMap[a.name.toLowerCase()] : 9999;
-            var gb = groupMap.hasOwnProperty(b.name.toLowerCase()) ? groupMap[b.name.toLowerCase()] : 9999;
-            return ga - gb;
-        });
+        cardArr.sort(function (a, b) { return a.index - b.index; });
 
         dst.innerHTML = '';
 
@@ -147,8 +139,7 @@
         cardArr.forEach(function (item) {
             var uv = item.uv;
             var parentCard = item.parentCard;
-            var curGroup = groupMap.hasOwnProperty(item.name.toLowerCase())
-                ? groupMap[item.name.toLowerCase()] : -1;
+            var curGroup = item.group;
 
             /* Новая группа начинается с новой строки (без разделительной линии — бережём место) */
             var newGroup = prevGroup !== -1 && curGroup !== prevGroup;
@@ -623,11 +614,13 @@
         observer.observe(accountsEl, { childList: true, subtree: true });
     }
 
-    // При изменении группировки персонажей — пересортировка карточек
-    document.addEventListener('evepi:groups', function() {
-        clearTimeout(debounce);
-        debounce = setTimeout(refreshPlanets2, 300);
-    });
+    // renderEveRoster заменяет содержимое при переносе, входе и отключении.
+    if (roster) {
+        new MutationObserver(function () {
+            clearTimeout(debounce);
+            debounce = setTimeout(refreshPlanets2, 300);
+        }).observe(roster, { childList: true });
+    }
 
     // Первичная отрисовка с небольшой задержкой (карточки создаются в app.js)
     setTimeout(refreshPlanets2, 400);
