@@ -12,24 +12,34 @@
     let data;
     const url = 'https://raw.githubusercontent.com/SigetarWorld/eve-pi-planner/clan-data/clan.json';
     async function read(source) {
-        const response = await fetch(source, {cache:'no-cache', signal: AbortSignal.timeout(12000)});
+        const response = await fetch(source === url ? url + '?v=' + Math.floor(Date.now()/60000) : source, {cache:'no-cache', signal: AbortSignal.timeout(12000)});
         if (!response.ok) throw Error();
         const value = await response.json();
         if (value && (value.tag !== '#9QY9U88J' || !Array.isArray(value.memberList))) throw Error();
         return value;
+    }
+    const dateTime = new Intl.DateTimeFormat('ru-RU', {day:'2-digit', month:'2-digit', year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    let saved = false;
+    function stamp() {
+        if (!data) return;
+        const age = Math.floor((Date.now() - Date.parse(data.updatedAt))/60000);
+        const stale = age >= 30;
+        id('stamp').classList.toggle('stale', stale || saved);
+        id('stamp').textContent = (saved ? 'Сохранённые данные · ' : '') + 'Выгрузка ' + dateTime.format(new Date(data.updatedAt)) +
+            (stale ? ' · задержка обновления' : '');
     }
     async function refresh() {
         try {
             const fresh = await read(url);
             if (!fresh) throw Error();
             data = fresh;
-            id('stamp').textContent = '';
+            saved = false;
         } catch {
             if (!data) {
                 try { data = await read('clan.json'); } catch { /* Нет локальной копии */ }
                 if (!data) return showEmpty('Статистика пока недоступна');
             }
-            id('stamp').textContent = 'Сохранённые данные · ';
+            saved = true;
         }
         id('empty').hidden = true;
         id('name').textContent = data.name;
@@ -39,7 +49,7 @@
             id('description').textContent = data.description;
             id('description').hidden = false;
         }
-        id('stamp').textContent += 'Последнее изменение ' + new Date(data.updatedAt).toLocaleString('ru-RU', {dateStyle:'medium',timeStyle:'short'});
+        stamp();
         id('members').textContent = format(data.members) + ' / 50';
         id('score').textContent = format(data.clanScore);
         id('war').textContent = format(data.clanWarTrophies);
@@ -54,7 +64,16 @@
         const term = id('search').value.trim().toLowerCase();
         const key = id('sort').value;
         const players = data.memberList.filter(p => (p.name + ' ' + p.tag).toLowerCase().includes(term));
-        players.sort((a,b) => key === 'clanRank' ? a.clanRank-b.clanRank : (b[key] ?? -1)-(a[key] ?? -1) || a.clanRank-b.clanRank);
+        players.sort((a,b) => {
+            const rank = a.clanRank - b.clanRank;
+            if (key === 'clanRank') return rank;
+            if (key === 'lastSeen' || key === 'oldest') {
+                const x = Date.parse(a.lastSeen), y = Date.parse(b.lastSeen);
+                if (!Number.isFinite(x) || !Number.isFinite(y)) return Number.isFinite(y) - Number.isFinite(x) || rank;
+                return (key === 'oldest' ? x-y : y-x) || rank;
+            }
+            return (b[key] ?? -1) - (a[key] ?? -1) || rank;
+        });
         body.replaceChildren();
         for (const p of players) {
             const row = body.insertRow();
@@ -73,6 +92,10 @@
                 cell.dataset.label = labels[cell.cellIndex];
                 cell.textContent = format(p[stat]);
             }
+            const seen = row.insertCell();
+            seen.dataset.label = labels[seen.cellIndex];
+            const time = Date.parse(p.lastSeen);
+            seen.textContent = Number.isFinite(time) ? dateTime.format(time) : '—';
         }
         id('count').textContent = players.length;
         id('none').hidden = players.length > 0;
@@ -80,5 +103,7 @@
     id('search').addEventListener('input',render);
     id('sort').addEventListener('change',render);
     await refresh();
-    setInterval(refresh, 15 * 60 * 1000);
+    setInterval(stamp, 60000);
+    setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 })();

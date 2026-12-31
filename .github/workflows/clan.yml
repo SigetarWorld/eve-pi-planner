@@ -41,6 +41,17 @@ jobs:
           result['updatedAt'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
           keys = 'tag name role clanRank trophies donations donationsReceived'.split()
           result['memberList'] = [{k:p.get(k) for k in keys} for p in players]
+          def last_seen(value):
+              if not value:
+                  return None
+              try:
+                  dt = datetime.datetime.fromisoformat(value.replace('Z','+00:00'))
+                  return dt.astimezone(datetime.timezone.utc).isoformat(timespec='seconds')
+              except (ValueError,TypeError):
+                  return None
+          for record, player in zip(result['memberList'], players):
+              record['lastSeen'] = last_seen(player.get('lastSeen'))
+          print('Players with lastSeen:', sum(bool(p['lastSeen']) for p in result['memberList']))
           payload = json.dumps(result, ensure_ascii=False)
           if token in payload:
               raise SystemExit('Unexpected response')
@@ -60,11 +71,6 @@ jobs:
           args=()
           if gh api "$path?ref=clan-data" > previous.json 2>/dev/null; then
             args+=(-f sha="$(jq -er .sha previous.json)")
-            jq -r .content previous.json | base64 -d > previous-clan.json
-            if diff -q <(jq -S 'del(.updatedAt)' previous-clan.json) <(jq -S 'del(.updatedAt)' clan.json); then
-              echo 'No changes'
-              exit 0
-            fi
           fi
           gh api --method PUT "$path" -f branch=clan-data -f message="Update public clan statistics" \
             -f content="$(base64 -w0 clan.json)" "${args[@]}" --silent

@@ -6,7 +6,7 @@
 <title>CitadelClubPerm — Clash Royale · Sigetar.ru</title>
 <meta name="description" content="Клан CitadelClubPerm в Clash Royale. Рейтинг, состав, трофеи игроков и пожертвования карт.">
 <link rel="stylesheet" href="/style/site.css?v=8">
-<link rel="stylesheet" href="clan.css?v=1">
+<link rel="stylesheet" href="clan.css?v=2">
 </head>
 <body>
 <script src="/style/layout.js?v=2"></script>
@@ -42,22 +42,25 @@
             <div class="filters">
                 <input type="search" id="search" aria-label="Поиск по имени или тегу" placeholder="Имя или тег игрока">
                 <select id="sort" aria-label="Сортировка участников">
-                    <option value="clanRank">По месту в клане</option>
+                    <option value="clanRank">По месту в API</option>
                     <option value="trophies">По трофеям</option>
+                    <option value="lastSeen">Сначала активные</option>
+                    <option value="oldest">Сначала давно не заходившие</option>
                     <option value="donations">По отданным картам</option>
                     <option value="donationsReceived">По полученным картам</option>
                 </select>
             </div>
         </div>
+        <p class="roster-note">При равном числе трофеев порядок в игре может отличаться. Последний вход — время последней активности по данным Clash Royale, в вашем часовом поясе.</p>
         <div class="table-wrap">
             <table aria-label="Игроки клана">
-                <thead><tr><th>Место</th><th>Игрок</th><th>Роль</th><th>Трофеи</th><th>Отдано карт</th><th>Получено карт</th></tr></thead>
+                <thead><tr><th>Место по API</th><th>Игрок</th><th>Роль</th><th>Трофеи</th><th>Отдано карт</th><th>Получено карт</th><th>Последний вход</th></tr></thead>
                 <tbody></tbody>
             </table>
             <p id="none" hidden>Игроки не найдены.</p>
         </div>
     </section>
 </main>
-<script src="clan.js?v=2"></script>
+<script src="clan.js?v=4"></script>
 </body>
 </html>
