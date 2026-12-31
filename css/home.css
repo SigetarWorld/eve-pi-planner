@@ -58,13 +58,6 @@
     background-clip: text;
     color: transparent;
     filter: drop-shadow(0 0 18px hsl(var(--primary) / .45));
-    animation: shimmer 6s linear infinite;
-}
-
-@keyframes shimmer {
-    to {
-        background-position: 200% center;
-    }
 }
 
 .hero-role {
@@ -149,6 +142,24 @@
 
 
 /* ---------- Картинки для общих рядов плиток (.grid--shared-bg) ---------- */
+/* Как в статистике Valheim, ряд остаётся отдельной группой,
+   а каждая карточка ограничивает область перерисовки. */
+.grid--shared-bg > .panel--shared {
+    contain: layout paint;
+}
+
+/* Курсор при прокрутке не должен сдвигать фрагменты панорамы. */
+.grid--shared-bg > .panel--shared,
+.grid--shared-bg .ship {
+    transition: border-color .2s;
+}
+
+.grid--shared-bg > .panel--shared:hover,
+.grid--shared-bg .ship:hover {
+    transform: none;
+    box-shadow: none;
+}
+
 .grid--shared-bg {
     --shared-img: url("../img/eveonline.jpg");
 }

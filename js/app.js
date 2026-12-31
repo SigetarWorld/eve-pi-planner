@@ -93,6 +93,9 @@
         setActive(current);
     }
 
+    // В общей шапке только ссылки. Без кнопок вкладок отслеживать прокрутку незачем.
+    if (!buttons.length) return;
+
     var ticking = false;
     window.addEventListener("scroll", function () {
         if (!ticking) {
