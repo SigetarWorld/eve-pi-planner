@@ -4,7 +4,7 @@
     const format = n => Number.isFinite(n) ? n.toLocaleString('ru-RU') : '—';
     const roles = {leader:'Глава', coLeader:'Соруководитель', elder:'Старейшина', admin:'Старейшина', member:'Участник'};
     const labels = Array.from(document.querySelectorAll('th'), th => th.textContent);
-    const body = document.querySelector('tbody');
+    const table = document.querySelector('.table-wrap table');
     function showEmpty(message) {
         id('stamp').textContent = message;
         id('empty').hidden = false;
@@ -32,6 +32,12 @@
         try {
             const fresh = await read(url);
             if (!fresh) throw Error();
+            // Не пересоздаём строки при повторном получении того же снимка.
+            if (data && data.updatedAt === fresh.updatedAt) {
+                saved = false;
+                stamp();
+                return;
+            }
             data = fresh;
             saved = false;
         } catch {
@@ -59,6 +65,18 @@
         id('roster').hidden = false;
         render();
     }
+    const day = 86400000;
+    function updateActivity(now = Date.now()) {
+        for (const clock of table.querySelectorAll('time')) {
+            const elapsed = Math.max(0, now - Date.parse(clock.dateTime));
+            const minutes = Math.floor(elapsed / 60000);
+            const label = Math.floor(minutes / 1440) + ' д ' + Math.floor(minutes / 60) % 24 + ' ч ' + minutes % 60 + ' мин';
+            if (clock.textContent !== label) clock.textContent = label;
+            const row = clock.closest('tr');
+            row.classList.toggle('idle-warning', elapsed > 3 * day && elapsed <= 6 * day);
+            row.classList.toggle('idle-danger', elapsed > 6 * day);
+        }
+    }
     function render() {
         if (!data) return;
         const term = id('search').value.trim().toLowerCase();
@@ -74,9 +92,16 @@
             }
             return (b[key] ?? -1) - (a[key] ?? -1) || rank;
         });
-        body.replaceChildren();
-        for (const p of players) {
-            const row = body.insertRow();
+        const fragment = document.createDocumentFragment();
+        // Как группы биомов в Valheim, ограничиваем высоту каждого слоя.
+        let group;
+        for (const [index, p] of players.entries()) {
+            if (index % 8 === 0) {
+                group = document.createElement('tbody');
+                fragment.append(group);
+            }
+            const row = document.createElement('tr');
+            group.append(row);
             const link = document.createElement('a');
             link.textContent = p.name;
             link.href = 'https://royaleapi.com/player/' + encodeURIComponent(p.tag.slice(1));
@@ -95,15 +120,23 @@
             const seen = row.insertCell();
             seen.dataset.label = labels[seen.cellIndex];
             const time = Date.parse(p.lastSeen);
-            seen.textContent = Number.isFinite(time) ? dateTime.format(time) : '—';
+            if (Number.isFinite(time)) {
+                const clock = document.createElement('time');
+                clock.dateTime = new Date(time).toISOString();
+                seen.append(clock);
+            } else {
+                seen.textContent = '—';
+            }
         }
+        table.replaceChildren(table.tHead, fragment);
+        updateActivity();
         id('count').textContent = players.length;
         id('none').hidden = players.length > 0;
     }
     id('search').addEventListener('input',render);
     id('sort').addEventListener('change',render);
     await refresh();
-    setInterval(stamp, 60000);
+    setInterval(() => { stamp(); updateActivity(); }, 60000);
     setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { updateActivity(); refresh(); } });
 })();

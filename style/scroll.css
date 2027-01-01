@@ -1,0 +1,12 @@
+/* Звёзды прокручиваются с документом. Нет неподвижной сетки поверх экрана. */
+body::before, body::after { content: none; }
+body {
+    background-color: hsl(var(--space-deep));
+    background-image:
+        radial-gradient(1px 1px at 20% 30%, hsl(0 0% 100% / .7), transparent),
+        radial-gradient(1px 1px at 75% 80%, hsl(0 0% 100% / .5), transparent),
+        radial-gradient(1px 1px at 60% 10%, hsl(var(--secondary) / .7), transparent),
+        radial-gradient(ellipse at 70% 420px, hsl(220 45% 34% / .6), transparent 65%);
+    background-size: 480px 480px, 530px 530px, 600px 600px, 100% 1400px;
+    background-repeat: repeat, repeat, repeat, no-repeat;
+}
