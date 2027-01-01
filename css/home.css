@@ -338,7 +338,7 @@
 .comic-row { --shared-img: url("../img/comics.svg"); }
 .comic-row .panel { min-width: 0; }
 .comic-row h3.h-split { flex-wrap: wrap; gap: .4rem; }
-.comic-latest, .comic-next {
+.comic-latest {
     display: flex; gap: 1rem; padding: 1rem; margin-top: 1rem;
     background: hsl(var(--space-deep) / .86); border: 1px solid hsl(var(--border) / .7);
     color: hsl(var(--foreground)); overflow-wrap: anywhere; text-decoration: none;
@@ -348,6 +348,31 @@
 .comic-latest img[src="/img/comics.svg"] { aspect-ratio: 3/4; object-fit: cover; }
 .comic-link { display: inline-block; margin-top: 1rem; color: hsl(var(--primary)); font-weight: 600; text-decoration: none; }
 .comic-latest:hover, .comic-link:hover { color: hsl(var(--primary-glow)); text-decoration: underline; }
-.comic-next { flex-direction: column; gap: .5rem; }
-.comic-next p { margin: 0; color: hsl(var(--muted-foreground)); }
-.comic-next progress { display: block; width: 100%; accent-color: hsl(var(--primary)); }
+
+.video-card {display:flex;flex-direction:column;gap:.65rem;min-width:0}
+.video-card h3.h-split {margin:0;flex-wrap:wrap;gap:.4rem}
+.video-cover {
+    display:grid;place-items:center;position:relative;min-height:130px;height:clamp(130px,12vw,185px);
+    background:var(--poster) center / cover no-repeat, var(--shared-img) center / cover;
+    border:1px solid hsl(var(--border));text-decoration:none;
+    --poster:url("https://sun9-56.vkuserphoto.ru/s/v1/ig2/asBQKAndyfY92lLXwfBHZdcBsr-m51aP57hi3IoW8YTADEg7Ynh2uycZIr_dLAPfinb0ZcQSG1-iPQrXLC08RRLi1_CwTw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=o8iZjwzGuey5C3cDPu3L5Y6bA13uAB2quR5xP17Pbh4&cs=480x270");
+}
+.comic-row .video-cover {
+    --poster:url("https://sun9-6.vkuserphoto.ru/s/v1/ig2/UIGMrE9o17w4ROfst6iavnUXkPdY55L5Xwe7MIAeVeBPfghuEInYxT1vEIDCf9ThMdUB-jGL0eEBDunGMxNHkEtWAd_ViQ.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,1080x608,1280x720,1440x810,1672x941&from=bu&u=ntJW3eeigakqJB13vmAKYfX8VANG2u3prc6RBaO7jrM&cs=480x270");
+}
+.video-play,.video-length {background:hsl(var(--space-deep)/.88);color:white}
+.video-play {display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid hsl(var(--primary));padding-left:3px}
+.video-length {position:absolute;bottom:6px;right:6px;padding:1px 6px;font-size:.8rem}
+.video-actions {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.75rem;margin-top:auto}
+.video-cover:hover .video-play {color:hsl(var(--space-deep));background:hsl(var(--primary))}
+
+.grid--shared-bg--vh .video-cover {
+    --poster:url("https://sun9-61.vkuserphoto.ru/s/v1/ig2/Mo6soLVljverLmPlfC2JYe63fhZyOgepg_ewuhZEOwOkZqsLB2so9U1Q6_nEA42JoUU29R1eY-cAeyaYZ6uSFih2.jpg?as=32x18%2C48x27%2C72x40%2C108x61%2C160x90%2C240x135%2C360x202%2C480x270%2C540x304%2C640x360%2C720x405%2C1080x607%2C1280x720%2C1440x810%2C1664x936&from=bu&quality=95&cs=480x270");
+}
+.vh-updates summary {cursor:pointer;color:hsl(var(--primary));margin-top:.7rem;font-weight:600}
+.vh-updates summary:hover {color:hsl(var(--primary-glow))}
+
+.comic-teaser {display:block;text-decoration:none;color:hsl(var(--foreground));line-height:1.35}
+.comic-teaser img {display:block;width:100%;height:auto;max-height:185px;object-fit:contain;background:#0a0e16;margin-bottom:.6rem}
+.comic-teaser:hover, .comic-stats summary {color:hsl(var(--primary))}
+.comic-stats summary {margin-top:.7rem;cursor:pointer;font-weight:600}
