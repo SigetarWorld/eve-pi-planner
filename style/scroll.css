@@ -1,12 +1,25 @@
-/* Звёзды прокручиваются с документом. Нет неподвижной сетки поверх экрана. */
+/* Фон движется вместе со страницей. Свечение затухает до краёв каждого повтора. */
 body::before, body::after { content: none; }
 body {
-    background-color: hsl(var(--space-deep));
+    --sky-height: clamp(840px, 110vh, 1440px);
+    background-color: hsl(var(--background));
     background-image:
-        radial-gradient(1px 1px at 20% 30%, hsl(0 0% 100% / .7), transparent),
-        radial-gradient(1px 1px at 75% 80%, hsl(0 0% 100% / .5), transparent),
-        radial-gradient(1px 1px at 60% 10%, hsl(var(--secondary) / .7), transparent),
-        radial-gradient(ellipse at 70% 420px, hsl(220 45% 34% / .6), transparent 65%);
-    background-size: 480px 480px, 530px 530px, 600px 600px, 100% 1400px;
-    background-repeat: repeat, repeat, repeat, no-repeat;
+        repeating-linear-gradient(0deg, hsl(var(--secondary) / .04) 0 1px, transparent 1px 3px),
+        radial-gradient(1px 1px at 20% 30%, hsl(0 0% 100% / .7), transparent 50%),
+        radial-gradient(1px 1px at 75% 80%, hsl(0 0% 100% / .6), transparent 50%),
+        radial-gradient(1.5px 1.5px at 50% 50%, hsl(0 0% 100% / .8), transparent 50%),
+        radial-gradient(1px 1px at 10% 70%, hsl(var(--secondary) / .7), transparent 50%),
+        radial-gradient(1px 1px at 90% 20%, hsl(36 95% 70% / .5), transparent 50%),
+        radial-gradient(1px 1px at 35% 85%, hsl(0 0% 100% / .5), transparent 50%),
+        radial-gradient(1px 1px at 60% 10%, hsl(0 0% 100% / .6), transparent 50%),
+        radial-gradient(ellipse 66% 50% at 70% 50%, hsl(var(--secondary) / .6), transparent),
+        radial-gradient(ellipse 55% 50% at 10% 50%, hsl(var(--card-2) / .55), transparent),
+        linear-gradient(180deg, hsl(var(--space-deep)), hsl(var(--space-mid)) 50%, hsl(var(--space-deep)));
+    background-size: 100% 3px,
+        800px 800px, 800px 800px, 800px 800px, 800px 800px,
+        800px 800px, 800px 800px, 800px 800px,
+        100% var(--sky-height), 100% var(--sky-height), 100% var(--sky-height);
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+        0 calc(var(--sky-height) * -.12), 0 calc(var(--sky-height) * .38), 0 0;
+    background-repeat: repeat;
 }

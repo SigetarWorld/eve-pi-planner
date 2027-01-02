@@ -94,10 +94,14 @@
                 var left = g.width - w;            /* прижата вправо */
                 var top = (g.height - h) / 2;      /* по вертикали — по центру */
                 Array.prototype.forEach.call(cards, function (card) {
+                    // При contain: layout отсчёт координат уже начинается от сетки.
+                    var local = card.offsetParent === grid;
+                    var x = card.offsetLeft - (local ? 0 : grid.offsetLeft);
+                    var y = card.offsetTop - (local ? 0 : grid.offsetTop);
                     card.style.setProperty("--bg-w", w + "px");
                     card.style.setProperty("--bg-h", h + "px");
-                    card.style.setProperty("--bg-x", (left - (card.offsetLeft - grid.offsetLeft) - card.clientLeft) + "px");
-                    card.style.setProperty("--bg-y", (top - (card.offsetTop - grid.offsetTop) - card.clientTop) + "px");
+                    card.style.setProperty("--bg-x", (left - x - card.clientLeft) + "px");
+                    card.style.setProperty("--bg-y", (top - y - card.clientTop) + "px");
                 });
             }
 

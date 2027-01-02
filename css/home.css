@@ -60,6 +60,13 @@
     filter: drop-shadow(0 0 18px hsl(var(--primary) / .45));
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .hero-title .t-shimmer { animation: shimmer 6s linear infinite; }
+}
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
 .hero-role {
     margin: 0 0 1.25rem;
     font-family: var(--font-heading);
@@ -148,16 +155,9 @@
     contain: layout paint;
 }
 
-/* Курсор при прокрутке не должен сдвигать фрагменты панорамы. */
-.grid--shared-bg > .panel--shared,
-.grid--shared-bg .ship {
-    transition: border-color .2s;
-}
-
-.grid--shared-bg > .panel--shared:hover,
-.grid--shared-bg .ship:hover {
-    transform: none;
-    box-shadow: none;
+@media (prefers-reduced-motion: reduce) {
+    .grid--shared-bg > .panel--shared:hover,
+    .grid--shared-bg .ship:hover { transform: none; }
 }
 
 .grid--shared-bg {
