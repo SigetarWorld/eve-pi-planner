@@ -163,19 +163,19 @@ const whFlow = (() => {
         return {shared:true,active,items,dailyRuns:mixed?1:(rates[0]??1),mixed};
     }
 
+    const resourceIcon = name => '<img class="wf-icon" width="24" height="24" alt="" src="img/'+name.toLowerCase().replace(/ /g,'-')+'.png">';
+
     function planetForm(panel,name,planet,plants,refresh) {
         const plan=sharedPlan(name,planet,plants);
         const line=document.createElement('details');
         line.className='wf-line';
         line.innerHTML=`<summary></summary>
-            <div class="wf-products"></div>
-            <div class="wf-tools">
-              <label class="wf-add">Добавить P4 на эту планету<select></select></label>
-              <label>Загрузок в день<input type="number" min="0" max="1000" step="any"></label>
+            <div class="wf-picker">
+              <div class="wf-products"></div>
+              <label class="wf-add"><select aria-label="Добавить P4 на эту планету"></select></label>
             </div>
             <section class="wf-load">
-              <strong>Общая загрузка P1 на планету</strong>
-              <p class="wf-note">Введите количество каждого ресурса один раз за одну загрузку. Пустое поле считается нулём.</p>
+              <strong><span class="wf-tier">P1</span> Суточная загрузка планеты</strong>
               <div class="wf-tools wf-materials"></div>
               <div class="wf-outputs"></div>
               <p class="wf-note wf-rule"></p>
@@ -184,19 +184,18 @@ const whFlow = (() => {
         panel.append(line);
         const list=line.querySelector('.wf-products');
         const add=line.querySelector('.wf-add select');
-        const runs=line.querySelector('input');
         const grid=line.querySelector('.wf-materials');
         const outputs=line.querySelector('.wf-outputs');
         const warning=line.querySelector('.wf-message');
         if (plan.mixed) warning.textContent='У схем была разная частота. Их суточные объёмы объединены в одну загрузку в день. Проверьте количества P1.';
-        runs.value=plan.dailyRuns;
+        plan.dailyRuns=1;
         function save() {
             try { localStorage.setItem(planKey(name,planet),JSON.stringify(plan)); }
             catch { warning.textContent='Не удалось сохранить загрузку в браузере.'; }
         }
         function choices(select,current) {
             select.replaceChildren();
-            if (!current) select.add(new Option('Выберите P4…',''));
+            if (!current) select.add(new Option('＋ Добавить P4',''));
             for (const item of PI_BY_LEVEL[4]) {
                 if (item===current || !plan.active.includes(item)) select.add(new Option(item,item));
             }
@@ -207,7 +206,6 @@ const whFlow = (() => {
             choices(add);
             add.parentElement.hidden=plan.active.length===PI_BY_LEVEL[4].length;
             line.querySelector('.wf-load').hidden=!plan.active.length;
-            runs.parentElement.hidden=!plan.active.length;
             const factories=[];
             const required=new Set();
             plan.active.forEach((item,index)=>{
@@ -217,55 +215,54 @@ const whFlow = (() => {
                 const row=document.createElement('section');
                 row.className='wf-product-row';
                 row.innerHTML=`<div class="wf-tools">
-                    <label>Продукция P4 · фабрик ${count}<select></select></label>
-                    <button type="button" class="btn card-add wf-remove">Убрать из расчёта</button></div>`;
+                    <label>${resourceIcon(item)}<select aria-label="Продукция P4 ${index+1}"></select></label>
+                    <button type="button" class="wf-remove" title="Убрать из расчёта" aria-label="Убрать ${escapeHtml(item)}">×</button></div>`;
                 list.append(row);
                 const select=row.querySelector('select');
                 choices(select,item);
                 select.onchange=()=>{plan.active[index]=select.value;commit();};
                 row.querySelector('.wf-remove').onclick=()=>{plan.active.splice(index,1);commit();};
             });
-            line.querySelector('.wf-rule').textContent=plan.active.length>1?'Оценка выпуска по очереди, по одному циклу на фабрику в порядке списка. Если сырья для схемы не хватает, остальные продолжают работу. Для добавленной вручную схемы без данных EVE предполагается одна фабрика.':'';
+            line.querySelector('.wf-rule').textContent=plan.active.length>1?'По одному циклу на фабрику в порядке списка. Для ручных схем без данных EVE учитывается одна фабрика.':'';
             const fields=names.filter(n=>required.has(n));
-            grid.innerHTML=fields.map(n=>'<label>'+escapeHtml(n)+'<input type="number" min="0" max="10000000000000" placeholder="0" step="any"><small></small></label>').join('');
+            grid.innerHTML=fields.map(n=>'<label>'+resourceIcon(n)+'<span>'+escapeHtml(n)+'</span><input type="number" min="0" max="10000000000000" placeholder="0" step="any"><small></small></label>').join('');
             const inputs=[...grid.querySelectorAll('input')];
             inputs.forEach((v,i)=>v.value=plan.items[fields[i]]??'');
             function update(persist=false) {
-                const good=runs.value!=='' && runs.checkValidity() && inputs.every(v=>v.checkValidity());
-                const ready=good && plan.active.length>0 && (+runs.value===0 || inputs.some(v=>v.value!==''));
+                const good=inputs.every(v=>v.checkValidity());
+                const ready=good && plan.active.length>0 && inputs.some(v=>v.value!=='');
                 const items=Object.fromEntries(inputs.map((v,i)=>[fields[i],Number(v.value)]));
                 const {products,left}=allocate(good?items:{},factories);
-                line.weekly=ready?Object.fromEntries(fields.map(n=>[n,items[n]*Number(runs.value)*7])):null;
+                line.weekly=ready?Object.fromEntries(fields.map(n=>[n,items[n]*7])):null;
                 line.incomplete=!!plan.active.length && !ready;
                 line.hasData=ready;
-                inputs.forEach((v,i)=>v.nextElementSibling.textContent=ready?'Остаток '+fmt(left[fields[i]]):'');
+                inputs.forEach((v,i)=>v.nextElementSibling.textContent=ready && left[fields[i]]>0?'Остаток '+fmt(left[fields[i]]):'');
                 outputs.replaceChildren();
                 const captions=[];
                 for (const p of products) {
-                    const daily=p.output*Number(runs.value);
+                    const daily=p.output;
                     const weekly=Math.floor(daily*7);
-                    captions.push(p.item+' · '+(ready?daily.toLocaleString('ru-RU')+' шт./день · '+fmt(weekly)+' шт./нед.':good?'укажите P1':'проверьте ввод'));
+                    captions.push(p.item+' · '+(ready?fmt(daily)+'/день':good?'укажите P1':'проверьте ввод'));
                     if (!ready) continue;
                     const row=document.createElement('div');
                     const title=document.createElement('strong');
-                    title.textContent=p.item+' · '+fmt(p.output)+' шт./загрузку · '+daily.toLocaleString('ru-RU')+' шт./день · '+fmt(weekly)+' шт./нед.';
+                    title.textContent=p.item+' · '+fmt(daily)+' в день · '+fmt(weekly)+' в неделю';
                     row.append(title);
                     if (weekly>p.count*168) row.append(' · выше мощности фабрик');
-                    if (!p.output && +runs.value) row.append(' · не хватает '+p.needs.filter(([n,q])=>left[n]<q).map(([n])=>n).join(', '));
+                    if (!p.output) row.append(' · не хватает '+p.needs.filter(([n,q])=>left[n]<q).map(([n])=>n).join(', '));
                     if (weekly) {
                         const copy=document.createElement('button');
                         copy.type='button';
                         copy.className='btn card-add';
-                        copy.textContent='Добавить такой же выпуск';
+                        copy.textContent='＋ Такой же выпуск';
                         copy.onclick=()=>refresh(p.item,weekly);
                         row.append(copy);
                     }
                     outputs.append(row);
                 }
-                line.querySelector('summary').textContent=name+' · '+planet+' — '+(captions.join(' / ')||'Выберите P4');
+                line.querySelector('summary').innerHTML='<span class="wf-pilot">'+escapeHtml(name)+'</span><span class="wf-planet">'+escapeHtml(planet)+'</span><span class="wf-tags">'+(captions.map((c,i)=>'<span>'+resourceIcon(products[i].item)+escapeHtml(c)+'</span>').join('')||'Выберите P4')+'</span>';
                 if (persist) {
                     if (good) {
-                        plan.dailyRuns=runs.value;
                         inputs.forEach((v,i)=>plan.items[fields[i]]=v.value);
                         plan.mixed=false;
                         warning.textContent='';
@@ -274,7 +271,7 @@ const whFlow = (() => {
                     refresh();
                 }
             }
-            for (const el of [runs,...inputs]) el.oninput=()=>update(true);
+            for (const el of inputs) el.oninput=()=>update(true);
             update();
         }
         function commit() { render();save();refresh(); }
@@ -360,7 +357,7 @@ const whFlow = (() => {
     function mount(box, {hist, today, saved}) {
         const day = hist[today];
         box.innerHTML = `
-            <p class="wf-note">Раскройте планету, выберите один или несколько P4 и введите общую загрузку P1 на планету. Выход P4 рассчитывается по рецептам. По умолчанию одна загрузка в день. Расход за неделю равен объёму загрузки × загрузки в день × 7. Настройки хранятся в этом браузере.</p>
+            <p class="wf-intro"><span class="wf-tier">P4</span> Производство <span>Одна общая загрузка P1 в сутки</span></p>
             <div class="wf-plans"></div>
             <div class="wf-tools">
               <label>Склад<select id="wf-owner">${option('', 'Все склады')}${keys(day).map(k => option(k, day[k].title)).join('')}</select></label>
@@ -430,7 +427,7 @@ const whFlow = (() => {
             }
             const caption = (single ? 'Темп за '+selected[0].label+' · остаток на сегодня · ' : '') + (full.length ? 'Полных недель для расчёта: '+full.length+' из '+selected.length+' · в среднем за неделю'
                 : 'Сопоставимых дней: '+coverage+' из '+selected.reduce((sum,w)=>sum+w.length,0)+'. Показаны суммы за доступные дни. Для недельного баланса нужны 7 дней подряд с исходным остатком.');
-            if (model && !configured) advice += '<p class="wf-down">Для общего прогноза заполните общую загрузку P1 каждой планеты или укажите 0 загрузок для неработающих.</p>';
+            if (model && !configured) advice += '<p class="wf-down">Для общего прогноза заполните общую загрузку P1 каждой планеты.</p>';
             if (model && configured) {
                 const first = rows.filter(r=>r.burn).sort((a,b)=>a.stock/a.burn-b.stock/b.burn)[0];
                 if (first) advice = '<p>Первым закончится '+first.n+' · запас на '+(Math.floor(70*first.stock/first.burn)/10).toLocaleString('ru-RU')+' дн. при текущих загрузках без завоза.</p>'+advice;
@@ -438,14 +435,14 @@ const whFlow = (() => {
             const daysLeft = (stock, burn) => burn > 0 ? (stock*70 < burn && stock ? '&lt;0,1' : (Math.floor(stock*70/burn)/10).toLocaleString('ru-RU')) : '—';
             result.innerHTML = `<p class="wf-caption">P1 · ${caption}</p>${advice}
               <div class="st-scroll"><table class="stats-p1"><thead><tr><th>Ресурс P1</th><th>Остаток</th><th>Приход</th><th>Расход</th><th>Баланс</th><th>Загрузка P1/нед.${started&&!configured?'*':''}</th><th>Запас, дн.</th><th>На доп. P4</th><th>Баланс с P4</th><th>Запас с P4, дн.</th></tr></thead>
-              <tbody>${rows.map(r=>`<tr class="${r.per?'wf-used':''}"><th scope="row">${r.n}</th><td>${fmt(r.stock)}</td>
+              <tbody>${rows.map(r=>`<tr class="${r.per?'wf-used':''}"><th scope="row">${resourceIcon(r.n)}${r.n}</th><td>${fmt(r.stock)}</td>
                 ${coverage ? '<td>'+fmt(r.plus)+'</td><td>'+fmt(r.minus)+'</td>'+delta(r.net) : '<td>—</td>'.repeat(3)}
                 <td>${started?fmt(r.current):'—'}</td><td>${forecast?daysLeft(r.stock,r.burn):'—'}</td>
                 <td>${r.per&&valid&&units.value?fmt(r.planned):'—'}</td>
                 ${r.per&&valid&&full.length?delta(r.balance):'<td>—</td>'}<td>${r.per&&valid&&forecast?daysLeft(r.stock,r.burn+r.planned):'—'}</td></tr>`).join('')}</tbody></table></div>
               <p class="wf-note">${started&&!configured?'* Сумма только по заполненным планетам. ':''}Баланс с P4 — наблюдаемый баланс за вычетом только дополнительного выпуска. Запас в днях при равномерном расходе без завоза. Прочерк — нет расхода или данных. Цветом выделены ресурсы выбранного рецепта.</p>`;
             box.querySelector('.wf-history div').innerHTML = `<div class="st-scroll"><table class="stats-p1"><thead><tr><th>Ресурс P1</th>${weeks.map(w=>'<th>'+w.label+'<br>'+w.count+'/'+w.length+' дн.</th>').join('')}</tr></thead>
-              <tbody>${names.map(n=>'<tr><th scope="row">'+n+'</th>'+weeks.map(w=>w.count ? delta(w.rows[n].plus-w.rows[n].minus):'<td>—</td>').join('')+'</tr>').join('')}</tbody></table></div>
+              <tbody>${names.map(n=>'<tr><th scope="row">'+resourceIcon(n)+n+'</th>'+weeks.map(w=>w.count ? delta(w.rows[n].plus-w.rows[n].minus):'<td>—</td>').join('')+'</tr>').join('')}</tbody></table></div>
               <p class="wf-note">Слева последняя неделя. Сравниваются только соседние дни с одинаковым набором складов. Неполные недели исключены из прогноза.</p>`;
         }
         for (const control of [owner,period,product,get('source')]) control.onchange = draw;
