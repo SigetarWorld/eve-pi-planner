@@ -1,0 +1,35 @@
+#wh-flow {font-size:.87rem;line-height:1.45;color:var(--text);min-width:0}
+#wh-flow .wf-tools, #wh-flow .wf-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:.75rem;margin:.75rem 0}
+#wh-flow label {color:var(--text-dim);font-size:.8rem}
+#wh-flow select,#wh-flow input {display:block;width:100%;margin-top:.25rem;padding:.5rem;background:var(--bg-base);color:var(--text);font:inherit;border:1px solid var(--eve-border);color-scheme:dark}
+#wh-flow input:disabled {opacity:.45}
+#wh-flow .wf-summary div {padding:.6rem .9rem;background:var(--bg-panel);border:1px solid var(--eve-border);color:var(--text-dim)}
+#wh-flow b {display:block;font:700 1.3rem var(--font-heading);color:var(--accent)}
+#wh-flow summary {cursor:pointer;color:var(--accent);margin-bottom:.55rem}
+#wh-flow .wf-plans div {border-bottom:1px solid var(--eve-border);padding:.35rem 0}
+#wh-flow .wf-plans button {margin-left:.5rem}
+#wh-flow .wf-note {font-size:.78rem;color:var(--text-dim);margin:.7rem 0}
+#wh-flow .wf-caption {color:var(--cyan)}
+#wh-flow table {width:100%;font-variant-numeric:tabular-nums}
+#wh-flow th,#wh-flow td {padding:.34rem .5rem;text-align:right}
+#wh-flow th:first-child {text-align:left;position:sticky;left:0;background:var(--bg-panel)}
+#wh-flow .wf-used th {color:var(--accent)}
+#wh-flow .wf-used {background:var(--accent-soft)}
+#wh-flow tbody tr:hover {background:var(--bg-hover)}
+#wh-flow .wf-up {color:var(--green)}
+#wh-flow .wf-down {color:var(--red)}
+
+#wh-flow .wf-line {border:1px solid var(--eve-border);margin:.45rem 0;padding:.6rem .8rem;background:var(--bg-panel)}
+#wh-flow .wf-line summary {margin:0}
+#wh-flow .wf-line small {display:block;color:var(--text-dim);margin-top:.2rem}
+#wh-flow .wf-materials {grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+#wh-flow .wf-plans table :is(td,th) {text-align:left;white-space:normal;min-width:110px}
+#wh-flow .wf-plans table td {border-bottom:1px solid var(--eve-border)}
+#wh-flow .wf-plans .wf-tools {border:0}
+
+
+#wh-flow .wf-product-row {border-top:1px solid var(--eve-border);padding:.6rem 0}
+#wh-flow .wf-product-row strong {color:var(--accent)}
+#wh-flow .wf-product-row .wf-tools {align-items:end}
+#wh-flow .wf-add:not([hidden]) {display:block;max-width:350px;margin:.7rem 0}
+#wh-flow .wf-product-row button[hidden] {display:none}

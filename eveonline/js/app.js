@@ -3359,7 +3359,7 @@ const whFmt = (n) => (n ? Math.floor(n).toLocaleString('ru-RU') : '');
    всего уровня, внизу — итог). Справа — график занимаемого объёма за
    10 дней по тем же фильтрам. История — срез раз в день: при каждом
    открытии «Склада» сегодняшний срез перезаписывается (в браузере,
-   WH_HIST_KEY, хранится 30 дней). */
+   WH_HIST_KEY, хранится 64 дня). */
 const WH_HIST_KEY = 'evepi.wh.history';
 // tiers — свёрнутые уровни (их строки скрыты, заголовок уровня остаётся)
 const WH_DAYS_KEY = 'evepi.wh.days';
@@ -3440,10 +3440,14 @@ function whSaveHistory(owners) {
         o.entries.forEach((e) => { items[e.name] = (items[e.name] || 0) + e.qty; });
         day[whOwnerKey(o)] = { title: o.title, items };
     });
-    hist[whDayKey(new Date())] = day;
-    const cut = whDayKey(new Date(Date.now() - 30 * 864e5));
+    const now = new Date();
+    const today = whDayKey(now);
+    whFlow.capture(hist[today], day);
+    hist[today] = day;
+    const cut = whDayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 64));
     Object.keys(hist).forEach((k) => { if (k < cut) delete hist[k]; });
     store.set(WH_HIST_KEY, hist);
+    return { hist, today, saved: JSON.stringify(store.get(WH_HIST_KEY, {})) === JSON.stringify(hist) };
 }
 
 /* Графики справа — по одному на уровень ([P4]…[P0]), количество каждого
@@ -3458,7 +3462,7 @@ const WH_SERIES_OTHER = '#7d8796';
 function whChartHtml(names, owners) {
     const hist = store.get(WH_HIST_KEY, {}) || {};
     const keys = new Set(owners.map(whOwnerKey));
-    // период — из выпадающего списка (7…30 дней; история хранится 30 дней)
+    // период — из выпадающего списка (7…30 дней; история хранится 64 дня)
     const N = whFilter.days;
     const days = [];
     for (let i = N - 1; i >= 0; i -= 1) {
@@ -3906,23 +3910,37 @@ document.addEventListener('change', (event) => {
     mineRedraw();
 });
 
+let whRequest = 0;
 async function renderWarehouse() {
+    const request = ++whRequest;
+    const flow = document.getElementById('wh-flow');
+    flow.textContent = 'Загрузка складов из EVE…';
     const body = document.getElementById('wh-body');
     const chars = typeof eveChars === 'function' ? eveChars() : [];
     if (!chars.length) {
         body.innerHTML = '<p class="evt-dim">Подключите персонажей через «LOG IN with EVE Online»</p>';
+        flow.textContent = body.textContent;
         return;
     }
     body.innerHTML = '<p class="evt-dim">Загрузка складов из EVE…</p>';
     try {
-        whLast = await loadWarehouse(chars);
+        const result = await loadWarehouse(chars);
+        if (request !== whRequest) return;
+        whLast = result;
         window._whLast = whLast;          // expose for planets2.js
-        if (whLast.length) whSaveHistory(whLast);
+        const snapshot = whLast.length ? whSaveHistory(whLast) : null;
         if (whFilter.owner && !whLast.some((o) => whOwnerKey(o) === whFilter.owner)) whFilter.owner = '';
         body.innerHTML = warehouseHtml(whLast);
         whApplyWhere(body);
         whRedrawSum();
+        if (snapshot) {
+            whFlow.mount(flow, snapshot);
+            if (whView === 'flow') whFlow.loadPlans(flow);
+        }
+        else flow.textContent = 'Нет доступных складов с планетарными ресурсами.';
     } catch (e) {
+        if (request !== whRequest) return;
+        flow.textContent = 'Не удалось получить данные склада.';
         body.innerHTML = `<p class="evt-bad">Ошибка: ${escapeHtml(e.message)}</p>`;
     }
 }
@@ -3941,6 +3959,7 @@ async function renderWarehouse() {
         modal.querySelector('.ct-modal-close').focus();
         // при каждом открытии — сводная таблица
         whView = 'sum';
+        document.getElementById('wh-flow').hidden = true;
         modal.querySelectorAll('[data-role="wh-view"]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.view === 'sum')));
         const mine = document.getElementById('wh-mine');
         if (mine) mine.hidden = true;
@@ -3960,8 +3979,10 @@ async function renderWarehouse() {
         const whBody = document.getElementById('wh-body');
         if (mine && whBody) {
             mine.hidden = whView !== 'mine';
-            whBody.hidden = whView === 'mine';
+            whBody.hidden = whView === 'mine' || whView === 'flow';
+            document.getElementById('wh-flow').hidden = whView !== 'flow';
             if (whView === 'mine') renderMining();
+            if (whView === 'flow') whFlow.loadPlans(document.getElementById('wh-flow'));
         }
     };
     tabs.forEach((t) => t.addEventListener('click', () => {
@@ -4594,9 +4615,11 @@ function viewStockOf(name) {
             /* Факт для сравнения с планом: всё, что колония выпускает
                (рецепты фабрик), и P1 из того, что добывают экстракторы */
             const made = new Set();
+            const p4Plants = [];
             pins.forEach((p) => {
                 const sid = (p.factory_details && p.factory_details.schematic_id) || p.schematic_id;
                 if (sid && schematics[sid]) made.add(schematics[sid]);
+                if (sid && piTierOf(schematics[sid]) === 4) p4Plants.push(schematics[sid]);
                 const ext = p.extractor_details && PI_NAME_BY_ID.get(p.extractor_details.product_type_id);
                 if (ext) {
                     made.add(ext);
@@ -4610,7 +4633,7 @@ function viewStockOf(name) {
             const extPins = pins.filter((p) => p.extractor_details && p.extractor_details.product_type_id);
             const extEnds = extPins.map((p) => (p.expiry_time ? new Date(p.expiry_time).getTime() : 0));
             const extStarts = extPins.map((p) => (p.install_time ? new Date(p.install_time).getTime() : 0));
-            out.set(planet.name || String(col.planet_id), { stock, where, stores, from: col.last_update, made, main, extEnds, extStarts, planetType: PLANET_TYPE_OF_ESI[col.planet_type] || '' });
+            out.set(planet.name || String(col.planet_id), { stock, where, stores, from: col.last_update, made, main, p4Plants, extEnds, extStarts, planetType: PLANET_TYPE_OF_ESI[col.planet_type] || '' });
         });
         return out;
     }).catch(() => {
